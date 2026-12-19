@@ -459,6 +459,8 @@ button{transition:transform .08s,filter .12s}button:active:not(:disabled){transf
 .logo{margin:0;font-family:Cinzel,serif;font-size:clamp(40px,10vw,72px);letter-spacing:.06em;color:#ffe39a;text-shadow:0 0 24px #e0ac4566,0 3px 0 #5e3d0e,0 6px 18px #000}
 .home .sub{margin:0 0 6px;opacity:.85}
 .hm-btns{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(100%,340px)}.hm-btns>button{width:100%}.hm-btns small{opacity:.75;font-weight:600}
+.hm-btns .ghost{padding:11px 14px;font-size:15px;min-height:0;height:auto}.hm-btns .pri.big{width:100%;height:auto;min-height:52px}
+@media(max-width:620px){.hpicks.n3{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.hpicks.n3>.hpick{scroll-snap-align:center}}
 .hm-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}.hm-row button{padding:9px 6px;font-size:13px}
 .hm-foot{font-size:13px;opacity:.85;margin:6px 0 0}.hm-foot b{color:#ff9b80}
 .intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#020b0e;cursor:pointer;animation:inFade 3.4s ease-in forwards}
@@ -510,6 +512,21 @@ button{transition:transform .08s,filter .12s}button:active:not(:disabled){transf
 .hp i{transition:width .45s cubic-bezier(.3,.7,.2,1)}
 .banner.turn{top:46%;padding:8px 26px;min-width:0;animation-duration:1.3s}.banner.turn b{font-size:clamp(18px,4vw,26px);color:#bff7e6}
 @media(prefers-reduced-motion:reduce){.intro,.in-logo,.in-sea,.divefx,.divefx *,#app.enter main,.panel{animation:none!important}.intro{display:none}}
+
+.i-nix{animation-name:iBreathe}
+.ent.st-venom .spr{filter:hue-rotate(40deg) saturate(1.2) drop-shadow(0 0 8px #7be05a)}
+.aura .vb{position:absolute;bottom:20%;width:7px;height:7px;border-radius:50%;border:1.5px solid #7be05a;background:#7be05a44;animation:vbR 1.8s ease-in infinite}
+.aura .vb:nth-child(1){left:34%}.aura .vb:nth-child(2){left:50%;animation-delay:-.6s}.aura .vb:nth-child(3){left:64%;animation-delay:-1.2s}
+@keyframes vbR{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(-60px) scale(1.2);opacity:0}}
+.f-venomtick{color:#9be87a}.st.venom{color:#9be87a;border-color:#7be05a88}
+
+.i-gull{animation-name:iHover}.i-gull .wing{transform-box:fill-box;animation:iFlap .28s ease-in-out infinite alternate}.i-gull .wl{transform-origin:100% 50%}.i-gull .wr{transform-origin:0 50%}
+.i-lamprey,.i-oeel,.i-diver2{animation-name:iHover}.i-gargoyle,.i-anvil,.i-shellk,.i-bosun,.i-verger,.i-smelter,.i-cantor,.i-deckhand{animation-name:iBreathe}
+.i-stevedore,.i-tug,.i-cart,.i-ccrab{animation-name:iRock}.i-buoy,.i-wisp,.i-imp,.i-cogd{animation-name:iDrift}.i-tongs,.i-saw,.i-rigspider{animation-name:iPant}.i-spring{animation-name:iJelly}
+.i-bellringer,.i-krane,.i-slag,.i-gearwright,.i-siren,.i-admiral{animation-name:iBreathe}
+.i-bellringer .bell{transform-box:view-box;transform-origin:140px 70px;animation:bellS 2.4s ease-in-out infinite}@keyframes bellS{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.i-krane .claw{transform-box:view-box;transform-origin:22px 28px;animation:bellS 3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.i-gull .wing,.i-bellringer .bell,.i-krane .claw{animation:none}}
 
 /* living backgrounds */
 svg.bg .ray{animation:rayS 8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
@@ -703,7 +720,7 @@ const CH=[null,
  {n:'The Sunken Streets',pools:POOLS,boss:'engine',top:'Surface',bot:'The depths',lead:'The old city streets, where the tide first broke in.'},
  {n:'The Foundry Deeps',pools:POOLS2,boss:'bellows',bgk:'forge',top:'The Tide Engine\u2019s wreck',bot:'The furnace floor',lead:'Below the city the old foundry still burns. Its furnaces never went out, even underwater, and the machines here run hot.'},
  {n:'The Abyssal Heart',pools:POOLS3,boss:'clock',bgk:'abyss',top:'The foundry floor',bot:'The Clockheart',lead:'Under the foundry the trench drops into the dark. Down here the machines make their own light, and at the very bottom the great Clockheart still beats, winding the whole drowned city.',endT:'The Clockheart stops',endL:'Its last tick rolls through the trench and the whole drowned city falls still. The tide is yours.'}];
-const chap=()=>CH[(S&&S.ch)||1]||CH[1];
+const chap=()=>{const n=(S&&S.ch)||1,c=CH[n]||CH[1],st=c.sets&&S&&S.sets?c.sets[S.sets[n]||0]:null;return st?{...c,...st}:c};
 const NT={fight:'Fight',elite:'Elite',event:'Unknown',shop:'Shop',rest:'Air pocket',chest:'Cache',boss:'Boss'};
 const NG={
 fight:'<path d="M-8-8L8 8M8-8L-8 8" stroke="#f1f7f3" stroke-width="3" stroke-linecap="round"/>',
@@ -749,6 +766,7 @@ const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 <radialGradient id="gViolet" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f1e4ff"/><stop offset=".4" stop-color="#c9a2ff" stop-opacity=".8"/><stop offset="1" stop-color="#c9a2ff" stop-opacity="0"/></radialGradient>
 <linearGradient id="gAbyss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4290"/><stop offset=".55" stop-color="#2a2560"/><stop offset="1" stop-color="#14112e"/></linearGradient>
 <radialGradient id="gBio" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8fdff"/><stop offset=".35" stop-color="#7ff0ff" stop-opacity=".75"/><stop offset="1" stop-color="#7ff0ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="gNixCoat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a6466"/><stop offset=".5" stop-color="#2c3e40"/><stop offset="1" stop-color="#141e20"/></linearGradient>
 <radialGradient id="gHeart" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd0d8"/><stop offset=".35" stop-color="#ff5a7a" stop-opacity=".8"/><stop offset="1" stop-color="#ff5a7a" stop-opacity="0"/></radialGradient>
 <radialGradient id="gShade" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 <filter id="fLit" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/><feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1.35" lighting-color="#fff" result="df"><feDistantLight azimuth="225" elevation="42"/></feDiffuseLighting><feSpecularLighting in="b" surfaceScale="5" specularConstant=".75" specularExponent="26" lighting-color="#fff2d0" result="sp"><feDistantLight azimuth="225" elevation="34"/></feSpecularLighting><feSpecularLighting in="b" surfaceScale="5" specularConstant=".55" specularExponent="10" lighting-color="#8fe8ff" result="rim"><feDistantLight azimuth="20" elevation="12"/></feSpecularLighting><feComposite in="SourceGraphic" in2="df" operator="arithmetic" k1="1.1" result="lit"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/><feComposite in="rim" in2="SourceAlpha" operator="in" result="rimi"/><feComposite in="lit" in2="spi" operator="arithmetic" k2="1" k3=".6" result="o1"/><feComposite in="o1" in2="rimi" operator="arithmetic" k2="1" k3=".35" result="o"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .12 0" result="na"/><feComposite in="na" in2="SourceAlpha" operator="in" result="nm"/><feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="ol"/><feFlood flood-color="#05090b" flood-opacity=".9"/><feComposite in2="ol" operator="in" result="olc"/><feMerge><feMergeNode in="olc"/><feMergeNode in="o"/><feMergeNode in="nm"/></feMerge></filter>
@@ -779,7 +797,7 @@ function idl(key,uid){
  const d=IDLE[key]||3;let h=0;for(const ch of String(uid||key))h=(h*31+ch.charCodeAt(0))%997;
  const off=((performance.now()/1000+h*.37)%d).toFixed(2);
  let svg=SPR[key];
- if(key==='wren'||key==='marla'){const sh=shadow(62,152,40,7);svg=svg.replace('<g class="bob">'+sh,sh+'<g>')}
+ if(key==='wren'||key==='marla'||key==='nix'){const sh=shadow(62,152,40,7);svg=svg.replace('<g class="bob">'+sh,sh+'<g>')}
  const lit=SET.art?'<g filter="url(#fLit)">':'<g>';
  return svg.replace(/^(<svg[^>]*>)(<ellipse[^>]*gShade[^>]*\/>)?/,(m,a,b)=>a+(b||'')+lit+`<g class="idl i-${key}" style="animation-duration:${d}s;animation-delay:-${off}s">`).replace(/<\/svg>$/,'</g></g></svg>');
 }
@@ -1819,9 +1837,9 @@ function overload(){const k=S.combat;k.ovl=1;addFx('p','Overload!','ovl');if(has
 function ventPr(){const k=S.combat,n=k.pr||0;if(k.dbl)return n;k.pr=0;if(n)addFx('p','Vented '+n,'vent');return n}
 function endOverload(){const k=S.combat;k.dbl=0;k.ovl=0;k.pr=0;addFx('p','Gauge empties','vent');if(!P().pw.gov)hurtP(4)}
 function dealTo(t,d){const b=Math.min(t.block,d);t.block-=b;d-=b;t.hp=Math.max(0,t.hp-d);addFx(t.uid,d>0?'-'+d:'Blocked',d>0?'dmg':'blk');if(t.hp>0&&trOf(t)==='fathom')fathomPhase(t);if(t.hp<=0&&downed(t))S.stats.kills++}
-function hit(t,base){if(!t||t.hp<=0)return;const p=P();let d=base+(p.st.str||0);if(p.st.weak)d=Math.floor(d*.75);if(t.st.exp)d=Math.floor(d*1.5);const tr=trOf(t);if(tr==='hard'||(tr==='fathom'&&!(t.fp))){d-=3;addFx(t.uid,'','plate')}dealTo(t,Math.max(0,d));if(tr==='thorns'&&S.hp>0){addFx('p','Spikes!','st');hurtP(2)}}
+function hit(t,base){if(!t||t.hp<=0)return;const p=P();let d=base+(p.st.str||0);if(p.st.weak)d=Math.floor(d*.75);if(t.st.exp)d=Math.floor(d*1.5);const tr=trOf(t);if(tr==='hard'||(tr==='fathom'&&!(t.fp))){d-=3;addFx(t.uid,'','plate')}dealTo(t,Math.max(0,d));if(tr==='heat'&&t.hp>0){t.heat=(t.heat||0)+1;if(t.heat>=6){t.heat=0;addFx(t.uid,'Eruption!','ovl');hurtP(14)}}if(tr==='thorns'&&S.hp>0){addFx('p','Spikes!','st');hurtP(2)}}
 function gainB(n){P().block+=n;addFx('p','+'+n+' Block','blk')}
-function apply(t,k,n){if(k==='glow'&&t.uid!=='p'&&P().pw.oil)n+=P().pw.oil;if(k==='rust'&&t.uid!=='p'&&P().pw.oxid)n+=P().pw.oxid;t.st[k]=(t.st[k]||0)+n;addFx(t.uid,'+'+n+' '+SN[k],'st')}
+function apply(t,k,n){if(k==='glow'&&t.uid!=='p'&&P().pw.oil)n+=P().pw.oil;if(k==='rust'&&t.uid!=='p'&&P().pw.oxid)n+=P().pw.oxid;if(k==='venom'&&t.uid!=='p'&&has('fangring'))n+=1;t.st[k]=(t.st[k]||0)+n;addFx(t.uid,'+'+n+' '+SN[k],'st')}
 function heal(n){const b=S.hp;S.hp=Math.min(S.maxHp,S.hp+n);if(S.hp>b)addFx('p','+'+(S.hp-b)+' HP','heal')}
 function draw(n){const k=S.combat;for(let i=0;i<n;i++){if(k.hand.length>=10)break;if(!k.draw.length){if(!k.disc.length)break;k.draw=shuffle(k.disc);k.disc=[];Snd.sfx('shuffle')}k.hand.push(k.draw.pop())}}
 function calcE(e,base){let d=base+(e.st.str||0)+(tideNow()>=3?1:0);if(e.st.weak)d=Math.floor(d*.75);if(P().st.exp)d=Math.floor(d*1.5);return Math.max(0,d)}
@@ -1852,7 +1870,7 @@ function newRun(h='wren',opts={}){
  const H=HEROES[h]||HEROES.wren;
  S=null;
  S={rs:opts.seed!=null?opts.seed:null,daily:opts.daily||null,tide:opts.daily?0:(opts.tide||0),screen:'map',hero:HEROES[h]?h:'wren',hp:H.hp,maxHp:H.hp,gold:99,deck:[],relics:H.relics.slice(),potions:[null,null],ch:1,map:genMap(),pos:null,path:[],stats:{depth:0,kills:0},combat:null,reward:null,shop:null,event:null,chest:null,modal:null,uid:0};
- S.map=genMap();
+ S.sets={1:rnd(3),2:rnd(3),3:rnd(3)};S.map=genMap();
  H.deck.forEach(id=>S.deck.push(newCard(id)));
  const L=S.daily?1:lvlOf(S.hero);S.maxHp+=S.daily?0:hpBonus(S.hero);S.hp=S.maxHp;if(L>=5)S.potions[0]=pick(Object.keys(T));if(L>=7)S.gold+=50;if(S.tide>=5)S.deck.push(newCard('sea'));
  S.fathom=!S.daily&&!!META.fathom;S.stats.dmg=0;S.stats.big=0;S.stats.cd={};S.stats.turns=0;S.stats.bosses=0;
@@ -1946,11 +1964,12 @@ const TR={
 Object.assign(E.sentinel,{tr:'thorns'});Object.assign(E.pump,{tr:'tandem'});Object.assign(E.crucible,{tr:'enrage'});Object.assign(E.epress,{tr:'hard'});
 Object.assign(E.warden,{tr:'ward'});Object.assign(E.ediver,{tr:'revive'});Object.assign(E.engine,{tr:'tide'});Object.assign(E.bellows,{tr:'bellows'});Object.assign(E.clock,{tr:'clock'});
 E.engine.phase='The Tide Engine opens every valve!';E.bellows.phase='The Bellows Queen roars white-hot!';E.clock.phase='The Clockheart\u2019s heart races!';
-const trOf=e=>e&&E[e.key]&&E[e.key].tr;
-function trCount(e){const t=trOf(e);if(t==='tide')return (e.tide||0)+'/3';if(t==='bellows'){const k=S.combat;return ((k&&k.cpt||0)%3)+'/3'}if(t==='clock')return 'in '+(4-((e.clk||0)%4));if(t==='revive')return e.rev?'':'1';if(t==='fathom')return 'phase '+((e.fp||0)+1)+'/3';return ''}
+const trOf=e=>e&&(e.etr||(E[e.key]&&E[e.key].tr));
+function trCount(e){const t=trOf(e);if(t==='tide')return (e.tide||0)+'/3';if(t==='bellows'){const k=S.combat;return ((k&&k.cpt||0)%3)+'/3'}if(t==='clock')return 'in '+(4-((e.clk||0)%4));if(t==='revive')return e.rev?'':'1';if(t==='heat')return (e.heat||0)+'/6';if(t==='cannon')return Math.min(3,e.cn||0)+'/3';if(t==='toll')return 'in '+(3-((e.tl||0)%3));if(t==='build')return 'in '+(3-((e.bc||0)%3));if(t==='charge')return (e.ct||0)%2?'next turn':'';if(t==='song')return (e.sg||0)%2?'next turn':'';if(t==='fathom')return 'phase '+((e.fp||0)+1)+'/3';return ''}
 function downed(t){
  if(t.hp>0)return false;const tr=trOf(t);
  if(tr==='revive'&&!t.rev){t.rev=1;t.hp=Math.ceil(t.max/2);t.st={};t.block=0;addFx(t.uid,'Rises again!','ovl');return false}
+ if(tr==='boom'&&!t.boomed){t.boomed=1;addFx(t.uid,'Boom!','ovl');hurtP(8)}
  if(tr==='tandem')S.combat.enemies.forEach(o=>{if(o!==t&&o.hp>0&&trOf(o)==='tandem'&&!o.od){o.od=1;apply(o,'str',4);o.block+=10;addFx(o.uid,'Overdrive!','ovl')}});
  return true;
 }
@@ -2013,10 +2032,20 @@ ${rivets(Array.from({length:24},(_,i)=>[70+(i%6)*40+(i>11?-6:0),56+Math.floor(i/
 <path d="M120 196q-6 18 4 28M190 200q6 14-2 24" stroke="#2a2440" stroke-width="5" stroke-dasharray="7 4" fill="none"/>
 ${[[60,40],[110,30],[280,70],[300,150]].map(([x,y],i)=>`<circle class="void" cx="${x}" cy="${y}" r="2.6" fill="#7ff0ff" style="animation-delay:-${i}s"/>`).join('')}</svg>`;
 function fathomPhase(e){const p=e.hp<=e.max/3?2:e.hp<=e.max*2/3?1:0;if(p>(e.fp||0)){e.fp=p;e.mi=-1;const P=FATHOM_P[p];banner(P.t,P.s);addFx(e.uid,'','roar');e.phase=p}return e.fp||0}
+function enemyAfter(e){
+ const k=S.combat,tr=trOf(e);
+ if(tr==='mend'){k.enemies.forEach(o=>{if(o!==e&&o.hp>0&&o.hp<o.max){const b=o.hp;o.hp=Math.min(o.max,o.hp+6);addFx(o.uid,'+'+(o.hp-b)+' HP','heal')}})}
+ if(tr==='charge'){e.ct=(e.ct||0)+1;if(e.ct%2===0)apply(e,'str',3)}
+ if(tr==='grab'&&k.disc.length){const j=rnd(k.disc.length),c=k.disc.splice(j,1)[0];addFx(e.uid,'Grabs '+C[c.id].n,'st')}
+ if(tr==='song'){e.sg=(e.sg||0)+1;if(e.sg%2===0){k.lull=1;addFx('p','Siren song','st')}}
+}
 function nextIntent(e){
  const d=E[e.key],tr=d.tr;
  if(tr==='fathom'){const ph=fathomPhase(e),mv=ph?FATHOM_P[ph].moves:d.moves;e.mi=((e.mi??-1)+1)%mv.length;e.intent={...mv[e.mi]};return}
  if(d.special&&!e.used&&e.hp<=e.max/2){e.used=1;e.phase=1;e.intent={...d.special,nm:'Fury'};if(d.phase){banner(d.phase,TR[tr]&&tr==='clock'?'It gains 1 Strength every turn from now on.':'Its next attack is a flurry of hits.');addFx(e.uid,'','roar')}return}
+ if(tr==='toll'){e.tl=(e.tl||0)+1;if(e.tl%3===0){e.intent={blk:8,weak:1,exp:1,nm:'Toll'};return}}
+ if(tr==='build'){e.bc=(e.bc||0)+1;if(e.bc%3===0){e.intent={blk:10,build:1,nm:'Assemble'};return}}
+ if(tr==='cannon'){e.cn=(e.cn||0)+1;if(e.cn>=3){e.intent={atk:30,fire:1,nm:'Broadside'};return}}
  if(tr==='tide'){e.tide=(e.tide||0)+1;if(e.tide>=3){e.tide=0;e.intent={atk:12,junk:2,flood:1,nm:'Flood'};return}}
  if(tr==='clock'){e.clk=(e.clk||0)+1;if(e.clk%4===3){e.intent={rewind:1,blk:10,nm:'Rewind'};return}}
  e.mi=d.rand?rnd(d.moves.length):(e.mi+1)%d.moves.length;e.intent={...d.moves[e.mi]};
@@ -2027,7 +2056,7 @@ function fightIntro(){
  const e=k.enemies.find(x=>trOf(x))||k.enemies[0],t=TR[trOf(e)];
  banner(k.kind==='boss'?E[e.key].n:'Elite: '+E[e.key].n,t?t.n+': '+t.d.split('.')[0]+'.':'');
 }
-const stCls=st=>['weak','exp','daz','glow','rust','str'].filter(x=>st[x]).map(x=>'st-'+x).join(' ');
+const stCls=st=>['weak','exp','daz','glow','rust','str','venom'].filter(x=>st[x]).map(x=>'st-'+x).join(' ');
 function aura(st,pw){
  let h='';
  if(st.daz)h+='<span class="stars"><i></i><i></i><i></i></span>';
@@ -2035,6 +2064,7 @@ function aura(st,pw){
  if(st.weak)h+='<span class="crack"></span>';
  if(st.glow)h+='<span class="emb"></span><span class="emb"></span><span class="emb"></span>';
  if(st.rust)h+='<span class="flake"></span><span class="flake"></span>';
+ if(st.venom)h+='<span class="vb"></span><span class="vb"></span><span class="vb"></span>';
  if(pw&&pw.moth)h+=`<span class="moths">${'<i></i>'.repeat(Math.min(4,pw.moth))}</span>`;
  return h?`<span class="aura" aria-hidden="true">${h}</span>`:'';
 }
@@ -2043,7 +2073,8 @@ function hitFlavor(u,sp){
  if(!canFx()||!sp)return;
  if(u==='p'){
   pop(ZAP('#ff6a4d'),sp,{size:120,from:.6,to:1.15,d:360,rot:20});
-  if(hero()==='wren')pop(V.puff,{x:sp.x+sp.w*.15,y:sp.y-sp.h*.25},{size:70,from:.4,to:1.3,d:520,dy:-20});
+  if(hero()==='nix')pop(V.splat,{x:sp.x,y:sp.y-sp.h*.1},{size:60,from:.3,to:1,d:360});
+  else if(hero()==='wren')pop(V.puff,{x:sp.x+sp.w*.15,y:sp.y-sp.h*.25},{size:70,from:.4,to:1.3,d:520,dy:-20});
   else pop(V.flash,{x:sp.x-sp.w*.2,y:sp.y},{size:80,from:.3,to:1.1,d:360});
   return;
  }
@@ -2062,9 +2093,9 @@ function vHome(){
  const intro=!introDone?`<div class="intro" id="intro" data-act="skipintro"><div class="in-sea"></div><div class="in-logo"><svg viewBox="-60 -60 120 120" class="in-gear"><path d="${gearD(0,0,52,14,10)}" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/><circle r="22" fill="#062228" stroke="#5e3d0e" stroke-width="3"/><path d="M-12 4q12-18 24 0" stroke="#6fd0b6" stroke-width="4" fill="none"/></svg><h1>Tidewound</h1><p>A descent into the drowned clockwork city</p></div><span class="in-tap">Tap to skip</span></div>`:'';
  const toF=3-(META.wins%3);
  return `<section class="title home">${bg('title')}<div class="hm">
-  <div class="hm-art">${idl('wren','h1')}${idl('marla','h2')}</div>
+  <div class="hm-art">${idl('wren','h1')}${idl('nix','h3')}${idl('marla','h2')}</div>
   <h1 class="logo">Tidewound</h1><p class="sub">A deckbuilding descent into the drowned clockwork city</p>
-  <div class="hm-btns">${hasSave&&S&&!S.ended?'<button class="pri big" data-act="cont">Continue run</button>':''}<button class="${hasSave&&S&&!S.ended?'ghost':'pri'} big" data-act="new">New dive</button>
+  <div class="hm-btns">${hasSave&&S&&!S.ended?'<button class="pri big" data-act="cont">Continue run</button>':''}<button class="${hasSave&&S&&!S.ended?'ghost hmb':'pri big'}" data-act="new">New dive</button>
   <button class="ghost" data-act="daily">Daily challenge${META.best[todayKey()]!=null?` <small>best ${META.best[todayKey()]}</small>`:''}</button>
   <div class="hm-row"><button class="ghost" data-act="panel" data-p="library">Card library</button><button class="ghost" data-act="panel" data-p="progress">Progress</button><button class="ghost" data-act="panel" data-p="settings">Settings</button></div></div>
   <p class="hm-foot">${META.wins} win${META.wins===1?'':'s'} \u00b7 ${META.maxTide?'Tide '+META.maxTide+' unlocked':'Win a run to unlock the Tides'} \u00b7 ${META.fathom?'<b>Fathom waits at the bottom of your next dive</b>':toF+' more win'+(toF>1?'s':'')+' until Fathom rises'}</p>
@@ -2113,6 +2144,156 @@ function incomingV(k){
  return `<span class="incoming ${net?'':'safe'}" data-tip="s:incoming:${tot}">${ic('atk')}${net}${k.p.block&&tot!==net?`<s>${tot}</s>`:''}</span>`;
 }
 function vConfirmEnd(){if(!confirmEnd)return '';const k=S.combat;return `<div class="panelbg" data-act="endno"></div><div class="panel small" role="dialog"><h2>End your turn?</h2><p>You still have ${k.energy} energy and cards you can play.</p><div class="row"><button class="ghost" data-act="endno">Keep playing</button><button class="pri" data-act="endyes">End turn</button></div><p class="mute">You can turn this question off in Settings.</p></div>`}
+/* ---------- boss sets: each chapter has 3 bosses, picked at random each run, and each brings its own machines ---------- */
+Object.assign(E,{
+gull:{n:'Clockwork Gull',hp:[14,17],rand:1,moves:[{atk:4,hits:2},{atk:5,weak:1}]},
+lamprey:{n:'Pipe Lamprey',hp:[24,27],moves:[{atk:7},{atk:3,exp:1,blk:4}]},
+gargoyle:{n:'Gutter Gargoyle',hp:[36,40],start:0,moves:[{blk:8,str:1},{atk:10},{atk:5,hits:2}]},
+verger:{n:'The Brass Verger',hp:[58,62],start:0,tr:'mend',moves:[{atk:10},{blk:12},{atk:6,weak:1}]},
+bellringer:{n:'The Drowned Bellringer',hp:[140,140],start:0,boss:1,tr:'toll',moves:[{atk:7,hits:2},{blk:14,str:2},{atk:16}],special:{atk:5,hits:4}},
+stevedore:{n:'Rust Stevedore',hp:[30,34],moves:[{atk:8},{blk:6,atk:4}]},
+buoy:{n:'Mine Buoy',hp:[16,18],tr:'boom',moves:[{atk:3},{blk:5}]},
+diver2:{n:'Pearl Diver Bot',hp:[22,25],rand:1,moves:[{atk:5,hits:2},{atk:4,exp:1}]},
+tug:{n:'Tugboat Brute',hp:[60,64],start:0,tr:'charge',moves:[{atk:9},{blk:10},{atk:5,hits:2}]},
+krane:{n:'Harbor Master Krane',hp:[135,135],start:0,boss:1,tr:'grab',moves:[{atk:9,hits:2},{blk:12,str:2},{atk:18}],special:{atk:4,hits:5}},
+imp:{n:'Ember Imp',hp:[16,19],rand:1,moves:[{atk:4,hits:2},{atk:5,weak:1}]},
+cart:{n:'Ore Cart',hp:[38,42],moves:[{atk:11},{blk:9,atk:3}]},
+tongs:{n:'Tong Crawler',hp:[30,33],moves:[{atk:6,exp:1},{atk:9}]},
+smelter:{n:'Smelter Priest',hp:[80,86],start:0,tr:'mend',moves:[{atk:13},{blk:12,str:2},{atk:7,hits:2}]},
+slag:{n:'The Slag Titan',hp:[205,205],start:0,boss:1,tr:'heat',moves:[{atk:9,hits:2},{blk:18,str:2},{atk:24}],special:{atk:6,hits:4}},
+cogd:{n:'Cog Drone',hp:[14,16],rand:1,moves:[{atk:4,hits:2},{atk:6}]},
+saw:{n:'Saw Spider',hp:[32,36],moves:[{atk:5,hits:2},{atk:8,weak:1}]},
+spring:{n:'Spring Hopper',hp:[34,38],start:0,moves:[{blk:8,str:2},{atk:12}]},
+anvil:{n:'Anvil Golem',hp:[84,90],start:0,tr:'hard',moves:[{atk:14},{blk:14},{atk:8,hits:2}]},
+gearwright:{n:'The Gearwright',hp:[195,195],start:0,boss:1,tr:'build',moves:[{atk:8,hits:2},{blk:16,str:2},{atk:22}],special:{atk:5,hits:5}},
+oeel:{n:'Organ Eel',hp:[30,34],moves:[{atk:5,hits:2},{atk:6,weak:1}]},
+wisp:{n:'Glow Wisp',hp:[20,23],rand:1,moves:[{atk:6},{atk:3,exp:1}]},
+shellk:{n:'Shell Knight',hp:[46,50],start:0,moves:[{blk:12,str:2},{atk:13}]},
+cantor:{n:'Pipe Cantor',hp:[118,124],start:0,tr:'mend',moves:[{atk:16},{blk:14,str:2},{atk:8,hits:2,weak:1}]},
+siren:{n:'The Siren Organ',hp:[255,255],start:0,boss:1,tr:'song',moves:[{atk:10,hits:2},{blk:18,weak:2},{atk:28}],special:{atk:6,hits:5}},
+deckhand:{n:'Hollow Deckhand',hp:[36,40],moves:[{atk:10},{atk:5,hits:2}]},
+ccrab:{n:'Cannon Crab',hp:[40,44],start:0,moves:[{blk:10},{atk:15}]},
+rigspider:{n:'Rigging Spider',hp:[26,30],rand:1,moves:[{atk:4,hits:3},{atk:5,weak:1}]},
+bosun:{n:'The Iron Bosun',hp:[122,128],start:0,tr:'ward',moves:[{blk:16,str:2},{atk:18},{atk:9,hits:2,weak:1}]},
+admiral:{n:'The Drowned Admiral',hp:[250,250],start:0,boss:1,tr:'cannon',moves:[{atk:10,hits:2},{blk:20,str:2},{atk:12,exp:2}],special:{atk:6,hits:5}}
+});
+Object.assign(TR,{
+ mend:{n:'Field Repairs',d:'At the end of each of its turns, it repairs every other machine in the fight for 6 HP.'},
+ boom:{n:'Live Mine',d:'When it is destroyed, it explodes and deals 8 damage to you.'},
+ charge:{n:'Full Steam',d:'Every other turn it builds up steam and gains 3 Strength.'},
+ toll:{n:'The Bell Tolls',d:'Every 3rd turn the bell tolls: you become Weak and Exposed for 1 turn and it gains 8 Block.'},
+ grab:{n:'Claw Grab',d:'At the end of each of its turns, the crane snatches a random card from your discard pile. You get it back after the fight.'},
+ heat:{n:'Slag Heat',d:'Every hit from your attacks adds 1 Heat to it. At 6 Heat it erupts for 14 damage to you, then cools down to 0.'},
+ build:{n:'Assembly Line',d:'Every 3rd turn it builds a Cog Drone to fight beside it, up to 2 at a time.'},
+ song:{n:'Siren Song',d:'Every 2nd turn its song lulls you: you start your next turn with 1 less energy.'},
+ cannon:{n:'Broadside',d:'It loads a cannon each turn. When it has 3 shots loaded, it fires a broadside for 30 damage, then reloads from 0.'}
+});
+const POOLS1B={easy:[['gull','gull'],['lamprey'],['gargoyle']],hard:[['gargoyle','gull'],['lamprey','gull'],['lamprey','lamprey'],['gull','gull','gull'],['gargoyle','lamprey']],elite:[['verger'],['gargoyle','gargoyle']]};
+const POOLS1C={easy:[['stevedore'],['buoy','buoy'],['diver2']],hard:[['stevedore','buoy'],['diver2','buoy'],['diver2','diver2'],['buoy','buoy','buoy'],['stevedore','diver2']],elite:[['tug'],['stevedore','stevedore']]};
+const POOLS2B={easy:[['imp','imp'],['cart'],['tongs']],hard:[['cart','imp'],['tongs','imp'],['imp','imp','imp'],['tongs','tongs'],['cart','tongs']],elite:[['smelter'],['cart','cart']]};
+const POOLS2C={easy:[['cogd','cogd'],['saw'],['spring']],hard:[['saw','cogd'],['spring','cogd'],['cogd','cogd','cogd'],['saw','spring'],['saw','saw']],elite:[['anvil'],['spring','spring']]};
+const POOLS3B={easy:[['oeel'],['wisp','wisp'],['shellk']],hard:[['oeel','wisp'],['shellk','wisp'],['wisp','wisp','wisp'],['oeel','oeel'],['shellk','oeel']],elite:[['cantor'],['shellk','shellk']]};
+const POOLS3C={easy:[['deckhand'],['ccrab'],['rigspider','rigspider']],hard:[['deckhand','rigspider'],['ccrab','rigspider'],['rigspider','rigspider','rigspider'],['deckhand','ccrab'],['deckhand','deckhand']],elite:[['bosun'],['ccrab','ccrab']]};
+CH[1].sets=[{boss:'engine',pools:POOLS},{boss:'bellringer',pools:POOLS1B,bot:'The bell tower',tint:'#6fb7ff'},{boss:'krane',pools:POOLS1C,bot:'The harbor',tint:'#e0ac45'}];
+CH[2].sets=[{boss:'bellows',pools:POOLS2},{boss:'slag',pools:POOLS2B,bot:'The slag pits',tint:'#ff6a1a'},{boss:'gearwright',pools:POOLS2C,bot:'The workshop',tint:'#c9d2d4'}];
+CH[3].sets=[{boss:'clock',pools:POOLS3},{boss:'siren',pools:POOLS3B,bot:'The organ loft',tint:'#7ff0ff',endT:'The Siren Organ falls silent',endL:'Its last chord fades into the trench and the drowned city wakes from the song. The tide is yours.'},{boss:'admiral',pools:POOLS3C,bot:'The sunken flagship',tint:'#ff9b80',endT:'The Drowned Admiral strikes its colours',endL:'The flagship settles into the mud and its guns go quiet for good. The tide is yours.'}];
+E.bellringer.phase='The great bell cracks and rings without stopping!';E.krane.phase='Krane\u2019s claw tears loose and swings wild!';E.slag.phase='The Slag Titan splits open, white-hot inside!';E.gearwright.phase='The Gearwright throws every gear it has!';E.siren.phase='Every pipe of the Siren Organ screams at once!';E.admiral.phase='The Admiral orders all hands to battle!';
+const eyeP=(x,y,r,c='#ffd75e')=>`<circle cx="${x}" cy="${y}" r="${r+2}" fill="#0a0d0e" stroke="url(#gBrass)" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.35}" fill="#fff" opacity=".8"/><circle cx="${x}" cy="${y}" r="${r*2.4}" fill="url(#gGlow)" opacity=".35"/>`;
+const legS=(pts,col='url(#gSteel)',w=4)=>pts.map(p=>`<path d="${p}" stroke="#141a1c" stroke-width="${w+3}" fill="none" stroke-linecap="round"/><path d="${p}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`).join('');
+Object.assign(IDLE,{gull:1.2,lamprey:2.6,gargoyle:3.6,verger:3.2,bellringer:2.4,stevedore:2.8,buoy:3,diver2:2.2,tug:2.6,krane:3,imp:1.4,cart:2.2,tongs:1.8,smelter:3.2,slag:3,cogd:1.3,saw:1.6,spring:2,anvil:3.8,gearwright:2.6,oeel:2.6,wisp:2.2,shellk:3.4,cantor:3,siren:3,deckhand:3,ccrab:2.4,rigspider:1.6,bosun:3.4,admiral:3.2});
+Object.assign(SPR,{
+gull:`<svg class="spr" viewBox="0 0 150 120">${shadow(75,114,28,4)}<g class="wing wl"><path d="M70 54Q40 14 6 24q16 6 22 18q-14 2-16 12q26 4 58 4z" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2"/><path d="M60 50L20 28M58 56L22 46" stroke="#1d2729" stroke-width="1.2"/></g><g class="wing wr"><path d="M80 54Q110 14 144 24q-16 6-22 18q14 2 16 12q-26 4-58 4z" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2"/><path d="M90 50l40-22M92 56l36-10" stroke="#1d2729" stroke-width="1.2"/></g>
+<path d="M56 60q18-16 42-4q10 6 8 16q-20 14-46 6z" fill="#e8ecee" stroke="#1d2729" stroke-width="2"/><path d="M64 74q16 6 36-2" stroke="#9aa7a9" stroke-width="2" fill="none"/>
+<path d="M58 58l-22-2 20 10z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.5"/>${eyeP(64,58,3.4,'#ff6a4d')}<path d="M98 66l14 6-14 4z" fill="#9aa7a9" stroke="#1d2729" stroke-width="1.2"/>${legS(['M74 80l-4 16','M86 80l4 16'],'url(#gBrass)',2.2)}${rivets([[80,62],[90,66]],1.3,'#5e3d0e')}</svg>`,
+lamprey:`<svg class="spr" viewBox="0 0 180 110">${shadow(92,104,70,5)}<path d="M168 60q-30-24-70-14t-66 6q-14 4-14 18q2 16 18 16q40-6 70 2t62-28z" fill="url(#gRust)" stroke="#2a1006" stroke-width="2.5"/>${[56,76,96,116,136].map(x=>`<path d="M${x} 46q-4 18 2 40" stroke="#2a1006" stroke-width="2" fill="none"/><rect x="${x-3}" y="62" width="6" height="6" rx="1" fill="#e0ac45" opacity=".7"/>`).join('')}
+<circle cx="30" cy="70" r="20" fill="#1a0806" stroke="url(#gSteel)" stroke-width="4"/>${Array.from({length:10},(_,i)=>{const a=i*36*Math.PI/180;return `<path d="M${(30+18*Math.cos(a)).toFixed(1)} ${(70+18*Math.sin(a)).toFixed(1)}L${(30+9*Math.cos(a+.2)).toFixed(1)} ${(70+9*Math.sin(a+.2)).toFixed(1)}" stroke="#e8ecee" stroke-width="2.2"/>`}).join('')}<circle cx="30" cy="70" r="6" fill="#ff6a4d" opacity=".8"/>${eyeP(50,54,3,'#ffd75e')}${eyeP(62,52,2.4,'#ffd75e')}</svg>`,
+gargoyle:`<svg class="spr" viewBox="0 0 170 170">${shadow(86,162,56,6)}<path d="M120 60q36-30 46-6q-16 0-20 14q14 2 14 16q-24-4-40-10z" fill="url(#gStone)" stroke="#1a1c1e" stroke-width="2"/><path d="M50 60q-36-30-46-6q16 0 20 14q-14 2-14 16q24-4 40-10z" fill="url(#gStone)" stroke="#1a1c1e" stroke-width="2"/>
+<path d="M54 150q-6-50 8-80q24-22 48 0q14 30 8 80z" fill="url(#gStone)" stroke="#1a1c1e" stroke-width="2.5"/><path d="M60 150l-8 8h22M112 150l8 8h-22" stroke="#1a1c1e" stroke-width="5" stroke-linecap="round"/>
+<path d="M58 62q-6-30 28-38q34 8 28 38q-10 14-28 14t-28-14z" fill="url(#gStone)" stroke="#1a1c1e" stroke-width="2.5"/><path d="M60 30l-8-18 16 12M112 30l8-18-16 12" fill="url(#gStone)" stroke="#1a1c1e" stroke-width="2"/>
+${eyeP(74,48,4,'#6fb7ff')}${eyeP(98,48,4,'#6fb7ff')}<path d="M70 64q16 10 32 0" stroke="#1a1c1e" stroke-width="3" fill="none"/><path d="M74 64l2 6 4-5 4 5 4-5 4 5 2-6" stroke="#e8ecee" stroke-width="1.5" fill="none"/><path d="M86 76q-6 36 4 70" stroke="#3a4448" stroke-width="2" fill="none"/>${rivets([[72,100],[100,100],[70,124],[102,124]],1.6,'#6fb7ff')}<path d="M86 98l-6 10 6-2 6 2z" fill="#6fb7ff" opacity=".6"/></svg>`,
+verger:`<svg class="spr" viewBox="0 0 160 190">${shadow(80,182,52,6)}<path d="M44 180l8-110q28-16 56 0l8 110z" fill="#3a2a40" stroke="#120a14" stroke-width="2.5"/><path d="M80 70v110M60 90h40" stroke="url(#gBrass)" stroke-width="3"/>${rivets([[64,120],[96,120],[62,150],[98,150]],1.6,'#e0ac45')}
+<path d="M50 74q-20 20-24 50l10 4q6-20 18-34" fill="#3a2a40" stroke="#120a14" stroke-width="2"/><path d="M24 124l-4 44" stroke="url(#gWood)" stroke-width="5"/><path d="M8 168h26M20 168v-6" stroke="url(#gBrass)" stroke-width="4"/>
+<path d="M110 74q22 18 26 46l-10 4q-6-18-18-30" fill="#3a2a40" stroke="#120a14" stroke-width="2"/><path d="M128 124q0 12 8 14q8-2 8-14q0-10-8-12q-8 2-8 12z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.5"/><circle cx="136" cy="138" r="3" fill="#5e3d0e"/>
+<path d="M58 70q-2-34 22-44q24 10 22 44z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2.5"/><path d="M80 26v-14M74 16h12" stroke="url(#gBrass)" stroke-width="3"/>${eyeP(72,50,3.2,'#6fd0b6')}${eyeP(88,50,3.2,'#6fd0b6')}<path d="M70 62h20" stroke="#5e3d0e" stroke-width="2"/></svg>`,
+bellringer:`<svg class="spr" viewBox="0 0 280 250">${shadow(140,244,110,8)}<path d="M60 244V60l80-50 80 50v184z" fill="url(#gStone)" stroke="#1a1c1e" stroke-width="3"/><path d="M60 60h160M70 120h140M70 180h140" stroke="#1a1c1e" stroke-width="2.5"/>${[[86,150],[194,150],[86,210],[194,210]].map(([x,y])=>`<rect x="${x-9}" y="${y-14}" width="18" height="26" rx="9" fill="#0a1418" stroke="#3a4448" stroke-width="2"/><rect x="${x-6}" y="${y-10}" width="12" height="18" rx="6" fill="#6fb7ff" opacity=".35"/>`).join('')}
+<g class="bell"><path d="M140 70q-46 0-46 60l-8 26h108l-8-26q0-60-46-60z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="3"/><path d="M96 140q44 12 88 0" stroke="#5e3d0e" stroke-width="2.5" fill="none"/><path d="M110 100q30-20 60 0" stroke="#fff3b0" stroke-width="3" fill="none" opacity=".6"/><circle cx="140" cy="166" r="9" fill="#5e3d0e"/><circle cx="140" cy="166" r="22" fill="url(#gGlow)" opacity=".3"/></g>
+<path d="M140 70V40" stroke="#1a1c1e" stroke-width="6"/>${eyeP(118,118,5,'#6fb7ff')}${eyeP(162,118,5,'#6fb7ff')}
+<path d="M60 120q-30 10-40 50l14 6q8-24 26-34" fill="url(#gStone)" stroke="#1a1c1e" stroke-width="2.5"/><path d="M20 172l-6 40" stroke="url(#gWood)" stroke-width="6"/><path d="M4 214q10-10 20 0z" fill="url(#gBrass)"/>
+<path d="M220 120q30 10 40 50l-14 6q-8-24-26-34" fill="url(#gStone)" stroke="#1a1c1e" stroke-width="2.5"/><path d="M256 176q10 14 2 30" stroke="#1a1c1e" stroke-width="5" stroke-dasharray="6 3" fill="none"/>
+<path d="M120 10l20-10 20 10" stroke="url(#gBrass)" stroke-width="3" fill="none"/></svg>`,
+stevedore:`<svg class="spr" viewBox="0 0 150 170">${shadow(76,164,46,6)}${legS(['M60 120l-6 38','M90 120l6 38'],'url(#gRust)',8)}<path d="M38 70q-4 46 10 56h56q14-10 10-56q-38-14-76 0z" fill="url(#gRust)" stroke="#2a1006" stroke-width="2.5"/>${rivets([[50,84],[100,84],[52,108],[98,108],[76,76]],1.8,'#e0ac45')}<rect x="56" y="90" width="40" height="18" rx="3" fill="#2a1006" stroke="#e0ac45" stroke-width="1.5"/>
+<path d="M40 74q-22 6-26 34l12 2" fill="none" stroke="#2a1006" stroke-width="12" stroke-linecap="round"/><path d="M40 74q-22 6-26 34l12 2" fill="none" stroke="url(#gRust)" stroke-width="8" stroke-linecap="round"/><path d="M18 112q-10 4-8 14q6 6 14 0" stroke="url(#gSteel)" stroke-width="4" fill="none"/>
+<path d="M110 74q22 10 22 36" stroke="#2a1006" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M110 74q22 10 22 36" stroke="url(#gRust)" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="118" y="108" width="28" height="22" rx="2" fill="url(#gWood)" stroke="#2a1a04" stroke-width="1.5"/><path d="M118 118h28" stroke="#2a1a04"/>
+<rect x="54" y="38" width="44" height="34" rx="8" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2.5"/>${eyeP(68,54,4,'#ff8a3d')}${eyeP(86,54,4,'#ff8a3d')}<path d="M60 66h32" stroke="#1d2729" stroke-width="2"/><path d="M52 40h48l-4-8H56z" fill="url(#gRust)" stroke="#2a1006" stroke-width="1.5"/></svg>`,
+buoy:`<svg class="spr" viewBox="0 0 120 130">${shadow(60,124,34,5)}<path d="M60 126v-14" stroke="#2c201b" stroke-width="4" stroke-dasharray="5 2"/><circle cx="60" cy="64" r="38" fill="url(#gRust)" stroke="#2a1006" stroke-width="3"/>${Array.from({length:10},(_,i)=>{const a=i*36*Math.PI/180;return `<path d="M${(60+36*Math.cos(a)).toFixed(1)} ${(64+36*Math.sin(a)).toFixed(1)}l${(12*Math.cos(a)).toFixed(1)} ${(12*Math.sin(a)).toFixed(1)}" stroke="url(#gSteel)" stroke-width="5" stroke-linecap="round"/><circle cx="${(60+49*Math.cos(a)).toFixed(1)}" cy="${(64+49*Math.sin(a)).toFixed(1)}" r="3" fill="#ff6a4d"/>`}).join('')}
+<path d="M24 64h72" stroke="#2a1006" stroke-width="3"/>${rivets([[34,58],[48,58],[72,58],[86,58]],1.6,'#e0ac45')}<circle class="core" cx="60" cy="46" r="7" fill="#ff4d3a"/><circle cx="60" cy="46" r="16" fill="url(#gRed)" opacity=".6"/><path d="M44 80q16 8 32 0" stroke="#e0ac45" stroke-width="2" fill="none" opacity=".6"/></svg>`,
+diver2:`<svg class="spr" viewBox="0 0 150 120">${shadow(76,114,40,5)}<path d="M136 60q-20-28-60-26q-40 2-58 26q18 24 58 26q40-2 60-26z" fill="url(#gTeal)" stroke="#0b2a30" stroke-width="2.5"/><path d="M136 60l12-14v28z" fill="url(#gTeal)" stroke="#0b2a30" stroke-width="2"/>${[50,70,90,110].map(x=>`<path d="M${x} 38q-4 22 0 44" stroke="#0b2a30" stroke-width="1.5" fill="none"/>`).join('')}
+<circle cx="36" cy="58" r="14" fill="url(#gGlass)" stroke="url(#gBrass)" stroke-width="3"/><circle cx="36" cy="58" r="5" fill="#ffd75e"/>${legS(['M60 80l-8 18','M86 82l4 18'],'url(#gBrass)',2.4)}<path d="M18 62q-10 8-4 18" stroke="url(#gSteel)" stroke-width="3" fill="none"/><circle cx="14" cy="82" r="5" fill="#eef6ff" stroke="#9fb4d8"/>${rivets([[60,50],[80,48],[100,50]],1.4,'#ffd75e')}</svg>`,
+tug:`<svg class="spr" viewBox="0 0 200 180">${shadow(100,174,78,7)}<path d="M20 120q0 40 40 44h90q34-4 40-44z" fill="url(#gRust)" stroke="#2a1006" stroke-width="3"/><path d="M20 120h170" stroke="#e0ac45" stroke-width="4"/>${[40,70,100,130,160].map(x=>`<circle cx="${x}" cy="142" r="7" fill="#1a0806" stroke="#e0ac45" stroke-width="2"/>`).join('')}
+<path d="M60 120V70h80v50" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2.5"/><rect x="72" y="80" width="18" height="16" rx="3" fill="#0a1418" stroke="url(#gBrass)" stroke-width="2"/><rect x="104" y="80" width="18" height="16" rx="3" fill="#0a1418" stroke="url(#gBrass)" stroke-width="2"/><rect x="74" y="82" width="14" height="12" fill="#ffd75e" opacity=".7"/><rect x="106" y="82" width="14" height="12" fill="#ffd75e" opacity=".7"/>
+<rect x="118" y="30" width="20" height="40" fill="url(#gRust)" stroke="#2a1006" stroke-width="2"/><path d="M114 30h28" stroke="#1a0806" stroke-width="5"/><ellipse class="steam" cx="128" cy="20" rx="14" ry="8" fill="#d8e6e2"/><ellipse class="steam" cx="132" cy="12" rx="10" ry="6" fill="#d8e6e2" style="animation-delay:-2.5s"/>
+<path d="M14 130q-10 0-10 14t14 14" stroke="#3a2a1a" stroke-width="8" fill="none"/><circle cx="22" cy="118" r="10" fill="none" stroke="#c9902a" stroke-width="5"/><path d="M190 120l8-20" stroke="#1d2729" stroke-width="4"/></svg>`,
+krane:`<svg class="spr" viewBox="0 0 290 250">${shadow(150,244,110,8)}<path d="M120 244V60h40v184z" fill="url(#gRust)" stroke="#2a1006" stroke-width="3"/>${[80,110,140,170,200,230].map(y=>`<path d="M120 ${y}l40 30M160 ${y}l-40 30" stroke="#2a1006" stroke-width="2.5"/>`).join('')}<path d="M90 244h100" stroke="#2a1006" stroke-width="10"/>${[100,140,180].map(x=>`<circle cx="${x}" cy="240" r="8" fill="#1a0806" stroke="#e0ac45" stroke-width="2"/>`).join('')}
+<rect x="104" y="40" width="80" height="44" rx="4" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2.5"/><rect x="114" y="50" width="26" height="18" fill="#0a1418" stroke="url(#gBrass)" stroke-width="2"/><rect x="117" y="53" width="20" height="12" fill="#ffd75e" opacity=".75"/>${eyeP(160,60,6,'#e0ac45')}
+<path d="M140 40L20 20l-4 10L130 56" fill="url(#gRust)" stroke="#2a1006" stroke-width="2.5"/>${[40,64,88,112].map(x=>`<path d="M${x} ${24+(x-20)*.08}l12 ${18-(x-20)*.05}" stroke="#2a1006" stroke-width="2"/>`).join('')}<path d="M184 50l60 10v12l-60-6z" fill="url(#gRust)" stroke="#2a1006" stroke-width="2"/><rect x="232" y="70" width="34" height="34" rx="3" fill="#3a3430" stroke="#1a1c1e" stroke-width="2"/>
+<g class="claw"><path d="M22 28v66" stroke="#2c201b" stroke-width="3" stroke-dasharray="6 2"/><rect x="10" y="92" width="24" height="14" rx="3" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2"/><path d="M12 106q-14 16-2 34M32 106q14 16 2 34M22 106v30" stroke="url(#gSteel)" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>`,
+imp:`<svg class="spr" viewBox="0 0 120 130">${shadow(60,124,26,4)}<circle cx="60" cy="64" r="44" fill="url(#gFire)" opacity=".35"/><path class="flick" d="M60 118c-26-2-34-24-22-44c2 10 8 12 8 6c-2-18 8-30 16-40c2 18 22 26 18 48c-2 20-10 30-20 30z" fill="#ff6a4d"/><path d="M60 112c-12 0-14-14-6-24c2 8 8 6 8 0c8 8 8 24-2 24z" fill="#ffd75e"/>
+<rect x="44" y="66" width="32" height="26" rx="6" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2"/>${eyeP(54,78,3.4,'#fff3b0')}${eyeP(68,78,3.4,'#fff3b0')}<path d="M44 76l-14-6M76 76l14-6" stroke="url(#gSteel)" stroke-width="3" stroke-linecap="round"/><path d="M48 66l-6-12M72 66l6-12" stroke="url(#gBrass)" stroke-width="3" stroke-linecap="round"/></svg>`,
+cart:`<svg class="spr" viewBox="0 0 170 140">${shadow(86,134,66,6)}<path d="M20 50l14 66h100l14-66z" fill="url(#gRust)" stroke="#2a1006" stroke-width="3"/><path d="M26 74h118M30 96h110" stroke="#2a1006" stroke-width="2"/>${rivets([[34,62],[136,62],[40,106],[130,106]],2,'#e0ac45')}
+${[[36,44,14],[62,36,18],[96,38,16],[124,44,12]].map(([x,y,r])=>`<path d="M${x-r} ${y+10}l${r*.6}-${r} ${r*.9} ${r*.3} ${r*.5} ${r*.8}z" fill="#2a2420" stroke="#120a07"/><circle cx="${x}" cy="${y+4}" r="${r*.3}" fill="#ff8a3d" opacity=".7"/>`).join('')}
+${[52,118].map(x=>`<circle cx="${x}" cy="120" r="14" fill="#1a0806" stroke="url(#gSteel)" stroke-width="4"/><circle cx="${x}" cy="120" r="4" fill="url(#gBrass)"/>`).join('')}${eyeP(30,86,4,'#ff6a1a')}<path d="M4 128h162" stroke="#3a2a1a" stroke-width="4"/></svg>`,
+tongs:`<svg class="spr" viewBox="0 0 170 130">${shadow(86,124,60,5)}${legS(['M60 80q-20 10-26 40','M74 84q-6 16-4 36','M104 84q6 16 4 36','M118 80q20 10 26 40'],'url(#gSteel)',3.4)}
+<ellipse cx="90" cy="74" rx="40" ry="22" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2.5"/><path d="M58 70q32-14 64 0" stroke="#1d2729" stroke-width="2" fill="none"/>${rivets([[70,80],[90,84],[110,80]],1.6,'#e0ac45')}
+<path d="M54 66L14 40M54 74L14 90" stroke="#141a1c" stroke-width="8" stroke-linecap="round"/><path d="M54 66L14 40M54 74L14 90" stroke="url(#gSteel)" stroke-width="5" stroke-linecap="round"/><path d="M14 40q-10 12 0 24M14 90q-10-12 0-24" stroke="url(#gBrass)" stroke-width="4" fill="none"/><circle cx="14" cy="64" r="8" fill="url(#gFire)"/>${eyeP(62,62,3.4,'#ff6a1a')}</svg>`,
+smelter:`<svg class="spr" viewBox="0 0 170 200">${shadow(86,192,56,6)}<path d="M44 190l10-100q32-20 64 0l10 100z" fill="#3a1a10" stroke="#120604" stroke-width="2.5"/><path d="M56 120h60M52 150h68" stroke="#ff8a3d" stroke-width="2" opacity=".7"/><path d="M86 92v98" stroke="url(#gBrass)" stroke-width="3"/>
+<path d="M50 96q-24 16-28 50" stroke="#3a1a10" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M14 146h22l-4 22H18z" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2"/><path class="flick" d="M25 146q-8-14 0-22q8 8 0 22" fill="#ffd75e"/>
+<path d="M122 96q22 14 26 48" stroke="#3a1a10" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M148 144v40" stroke="url(#gWood)" stroke-width="6"/><circle cx="148" cy="142" r="10" fill="url(#gFire)"/>
+<path d="M60 90q-4-44 26-56q30 12 26 56z" fill="#3a1a10" stroke="#120604" stroke-width="2.5"/><path d="M70 62q16-8 32 0v16q-16 8-32 0z" fill="#1a0806"/>${eyeP(78,70,3.4,'#ff6a1a')}${eyeP(94,70,3.4,'#ff6a1a')}<path d="M86 34V18" stroke="url(#gBrass)" stroke-width="4"/><circle cx="86" cy="16" r="6" fill="url(#gFire)"/></svg>`,
+slag:`<svg class="spr" viewBox="0 0 290 250">${shadow(146,244,116,8)}<circle class="pulse" cx="146" cy="130" r="110" fill="url(#gFire)" opacity=".3"/>
+<path d="M60 240q-20-60 0-110q20-60 86-74q66 14 86 74q20 50 0 110z" fill="#2a1a14" stroke="#0e0604" stroke-width="3"/>${[[96,110,30],[150,90,26],[196,120,28],[120,170,32],[176,184,26]].map(([x,y,r])=>`<path d="M${x-r} ${y}q${r*.4}-${r} ${r} -${r*.6}t${r} ${r*.6}q-${r*.6} ${r*.8}-${r} ${r*.6}t-${r} -${r*.6}z" fill="#3a2418" stroke="#0e0604" stroke-width="2"/>`).join('')}
+<path class="flick" d="M80 130q30-10 40 20t40-10 44 30M90 200q30-20 60 0t50-14" stroke="#ff6a1a" stroke-width="6" fill="none"/><path d="M80 130q30-10 40 20t40-10 44 30M90 200q30-20 60 0t50-14" stroke="#ffd75e" stroke-width="2" fill="none"/>
+<path d="M60 130q-40 0-54 40l20 10q10-20 34-26M232 130q40 0 54 40l-20 10q-10-20-34-26" fill="#2a1a14" stroke="#0e0604" stroke-width="2.5"/><circle cx="16" cy="180" r="16" fill="url(#gFire)"/><circle cx="276" cy="180" r="16" fill="url(#gFire)"/>
+${eyeP(124,84,7,'#ffd75e')}${eyeP(168,84,7,'#ffd75e')}<path d="M120 108q26 16 52 0" stroke="#ff6a1a" stroke-width="5" fill="none"/></svg>`,
+cogd:`<svg class="spr" viewBox="0 0 110 110">${shadow(55,104,22,4)}<path class="spin" d="${gearD(55,50,34,10,8)}" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2" style="animation-duration:3s"/><circle cx="55" cy="50" r="18" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2"/>${eyeP(55,50,6,'#6fd0b6')}<path d="M40 86l-6 12M70 86l6 12" stroke="url(#gSteel)" stroke-width="3"/><ellipse cx="55" cy="90" rx="16" ry="4" fill="#6fd0b6" opacity=".4"/></svg>`,
+saw:`<svg class="spr" viewBox="0 0 160 130">${shadow(80,124,56,5)}${legS(['M60 76q-24 0-34 44','M66 82q-14 14-16 38','M94 82q14 14 16 38','M100 76q24 0 34 44'],'url(#gSteel)',3)}
+<ellipse cx="80" cy="70" rx="30" ry="20" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2.5"/><path class="spin" d="${gearD(80,36,26,16,6)}" fill="#cfd8da" stroke="#1d2729" stroke-width="1.5" style="animation-duration:.8s"/><circle cx="80" cy="36" r="7" fill="url(#gBrass)"/>${eyeP(64,72,3,'#ff4d3a')}${eyeP(74,76,2.4,'#ff4d3a')}</svg>`,
+spring:`<svg class="spr" viewBox="0 0 130 170">${shadow(66,164,36,5)}<path d="M40 160h52" stroke="url(#gSteel)" stroke-width="8" stroke-linecap="round"/><path d="M66 156c-24-4 24-10 0-14s24-10 0-14 24-10 0-14 24-10 0-14" stroke="url(#gBrass)" stroke-width="6" fill="none"/>
+<path d="M30 100q0-56 36-62q36 6 36 62z" fill="url(#gTeal)" stroke="#0b2a30" stroke-width="2.5"/><path d="M36 92h60" stroke="#0b2a30" stroke-width="2"/>${eyeP(66,64,8,'#ffd75e')}${rivets([[44,84],[88,84],[66,46]],1.8,'#e0ac45')}<path d="M30 80l-16-10M102 80l16-10" stroke="url(#gSteel)" stroke-width="4" stroke-linecap="round"/></svg>`,
+anvil:`<svg class="spr" viewBox="0 0 190 190">${shadow(96,182,68,7)}<path d="M50 182l10-54h72l10 54z" fill="url(#gStone)" stroke="#1a1c1e" stroke-width="2.5"/><path d="M20 70h140q10 0 10 10t-10 10h-40l-8 38H68l-8-38H40q-30 0-36-20z" fill="url(#gSteel)" stroke="#1d2729" stroke-width="3"/><path d="M24 76h136" stroke="#fff" stroke-width="2" opacity=".35"/>
+${eyeP(80,100,6,'#ff8a3d')}${eyeP(112,100,6,'#ff8a3d')}<path d="M50 70q-30-10-40-50l14-4q8 26 34 40M142 70q30-10 40-50l-14-4q-8 26-34 40" fill="url(#gStone)" stroke="#1a1c1e" stroke-width="2"/><rect x="2" y="2" width="30" height="20" rx="3" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2"/><rect x="160" y="2" width="28" height="20" rx="3" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2"/>${rivets([[60,140],[132,140],[70,166],[122,166]],2,'#e0ac45')}</svg>`,
+gearwright:`<svg class="spr" viewBox="0 0 290 250">${shadow(146,244,110,8)}<path class="spin" d="${gearD(146,96,86,16,14)}" fill="#3a3430" stroke="#1a1c1e" stroke-width="2" style="animation-duration:30s"/>
+<path d="M96 244l12-90h76l12 90z" fill="url(#gSteel)" stroke="#1d2729" stroke-width="3"/>${rivets([[112,180],[180,180],[108,214],[184,214]],2.2,'#e0ac45')}
+<rect x="100" y="60" width="92" height="96" rx="16" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="3"/><circle cx="146" cy="96" r="26" fill="#0a1418" stroke="#5e3d0e" stroke-width="3"/><circle cx="146" cy="96" r="18" fill="url(#gGlass)"/><circle cx="146" cy="96" r="8" fill="#6fd0b6"/><path d="M126 138h40" stroke="#5e3d0e" stroke-width="3"/>
+${[[100,80,-1,30],[100,120,-1,60],[192,80,1,30],[192,120,1,60]].map(([x,y,s,l])=>`<path d="M${x} ${y}l${s*l} ${-20+l*.4}l${s*20} 20" stroke="#141a1c" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x} ${y}l${s*l} ${-20+l*.4}l${s*20} 20" stroke="url(#gSteel)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="spin" d="${gearD(x+s*(l+20),y+l*.4,10,8,3)}" fill="url(#gBrass)" style="animation-duration:2s"/>`).join('')}
+<path d="M120 60l-6-24h64l-6 24" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/><circle cx="168" cy="44" r="8" fill="url(#gGlass)" stroke="url(#gBrass)" stroke-width="3"/></svg>`,
+oeel:`<svg class="spr" viewBox="0 0 190 120">${shadow(96,114,72,5)}<path d="M176 60q-20 30-60 20t-70 4q-24 2-32-14q8-16 32-14q30 4 70-6t60 10z" fill="url(#gAbyss)" stroke="#07051a" stroke-width="2.5"/>${[60,84,108,132,156].map((x,i)=>`<rect x="${x-4}" y="${34-i%2*6}" width="8" height="${24+i%2*6}" rx="3" fill="url(#gBrass)" stroke="#4a3a10" stroke-width="1.2"/><circle cx="${x}" cy="${34-i%2*6}" r="3" fill="#7ff0ff" opacity=".8"/>`).join('')}
+${eyeP(30,64,4,'#7ff0ff')}<path d="M14 72q10 4 22 0" stroke="#e8ecee" stroke-width="2" fill="none"/><path d="M176 60l12-16v32z" fill="url(#gAbyss)" stroke="#07051a" stroke-width="2"/></svg>`,
+wisp:`<svg class="spr" viewBox="0 0 110 130">${shadow(55,124,20,4)}<circle class="lglow" cx="55" cy="56" r="40" fill="url(#gBio)"/><path d="M55 24q20 14 20 34t-20 30q-20-10-20-30t20-34z" fill="#7ff0ff" fill-opacity=".35" stroke="#e8fdff" stroke-width="1.5"/><circle cx="55" cy="58" r="10" fill="#e8fdff"/><path d="M55 90q-8 14 0 28M45 86q-10 10-6 22M65 86q10 10 6 22" stroke="#7ff0ff" stroke-width="2" fill="none" opacity=".7"/><rect x="47" y="14" width="16" height="10" rx="2" fill="url(#gBrass)"/></svg>`,
+shellk:`<svg class="spr" viewBox="0 0 150 180">${shadow(76,172,44,6)}${legS(['M60 130l-6 36','M92 130l6 36'],'url(#gAbyss)',8)}<path d="M36 70q-6 50 12 66h56q18-16 12-66q-40-16-80 0z" fill="url(#gAbyss)" stroke="#07051a" stroke-width="2.5"/>
+<path d="M30 60q46-40 92 0q-10 30-46 30t-46-30z" fill="#e8dcc8" stroke="#5a4a30" stroke-width="2.5"/>${[44,60,76,92,108].map(x=>`<path d="M76 88L${x} 52" stroke="#a89878" stroke-width="1.5"/>`).join('')}
+<path d="M40 90q-20 10-22 40" stroke="#07051a" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M8 126l20-6 4 20-20 6z" fill="#e8dcc8" stroke="#5a4a30" stroke-width="2"/><path d="M112 90q20 6 22 30l12-40" stroke="url(#gSteel)" stroke-width="5" fill="none" stroke-linecap="round"/>${eyeP(66,102,3.4,'#7ff0ff')}${eyeP(86,102,3.4,'#7ff0ff')}</svg>`,
+cantor:`<svg class="spr" viewBox="0 0 170 200">${shadow(86,192,56,6)}${[46,62,78,94,110,126].map((x,i)=>`<rect x="${x-6}" y="${30+Math.abs(i-2.5)*12}" width="12" height="${150-Math.abs(i-2.5)*12}" rx="5" fill="url(#gBrass)" stroke="#4a3a10" stroke-width="1.6"/><ellipse cx="${x}" cy="${44+Math.abs(i-2.5)*12}" rx="4" ry="2.5" fill="#07051a"/>`).join('')}
+<path d="M30 190q0-60 56-70q56 10 56 70z" fill="url(#gAbyss)" stroke="#07051a" stroke-width="2.5"/>${eyeP(72,150,4,'#7ff0ff')}${eyeP(100,150,4,'#7ff0ff')}<path d="M70 170q16 10 32 0" stroke="#7ff0ff" stroke-width="2" fill="none"/><circle class="lglow" cx="86" cy="110" r="20" fill="url(#gBio)"/></svg>`,
+siren:`<svg class="spr" viewBox="0 0 300 260">${shadow(150,254,120,8)}<path d="M40 254V120q110-120 220 0v134z" fill="#1a1438" stroke="#07051a" stroke-width="3"/>${Array.from({length:11},(_,i)=>{const x=60+i*18,h=60+Math.sin(i*.6)*20+Math.abs(i-5)*-6+60;return `<rect x="${x-7}" y="${200-h}" width="14" height="${h}" rx="6" fill="url(#gBrass)" stroke="#4a3a10" stroke-width="1.6"/><ellipse cx="${x}" cy="${214-h}" rx="5" ry="3" fill="#07051a"/>`}).join('')}
+<path d="M70 200h160v40H70z" fill="url(#gAbyss)" stroke="#07051a" stroke-width="2.5"/>${[90,120,150,180,210].map(x=>`<rect x="${x-10}" y="206" width="20" height="10" rx="2" fill="#e8dcc8"/>`).join('')}
+<path d="M150 120q-26 0-26 30t26 40q26-10 26-40t-26-30z" fill="#e8dcc8" stroke="#5a4a30" stroke-width="2"/>${eyeP(140,146,4,'#7ff0ff')}${eyeP(160,146,4,'#7ff0ff')}<path d="M140 170q10 8 20 0" stroke="#5a4a30" stroke-width="2.5" fill="none"/><circle class="lglow" cx="150" cy="150" r="56" fill="url(#gBio)" opacity=".4"/>
+<path d="M124 120q-30-40-10-70M176 120q30-40 10-70" stroke="#7ff0ff" stroke-width="2" fill="none" opacity=".5" stroke-dasharray="5 6"/></svg>`,
+deckhand:`<svg class="spr" viewBox="0 0 140 180">${shadow(70,172,40,6)}${legS(['M58 126l-6 40','M82 126l6 40'],'#3a3428',8)}<path d="M38 70q-4 46 10 60h44q14-14 10-60q-32-12-64 0z" fill="#3a3428" stroke="#141008" stroke-width="2.5"/><path d="M44 80q26 8 52 0M42 100q28 8 56 0" stroke="#5a5040" stroke-width="2" fill="none"/>
+<path d="M40 74q-20 14-20 44" stroke="#3a3428" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M16 118l-4-50" stroke="url(#gWood)" stroke-width="5"/><path d="M2 66q10-8 20 0l-10 14z" fill="url(#gSteel)"/>
+<circle cx="70" cy="48" r="22" fill="#0a0a12" stroke="#3a3428" stroke-width="3"/><path d="M48 44q22-24 44 0l-4-10q-18-14-36 0z" fill="#2a2418"/><circle class="void" cx="62" cy="50" r="3" fill="#c9a2ff"/><circle class="void" cx="78" cy="50" r="3" fill="#c9a2ff"/><circle cx="70" cy="50" r="18" fill="url(#gViolet)" opacity=".3"/></svg>`,
+ccrab:`<svg class="spr" viewBox="0 0 180 140">${shadow(92,134,66,6)}${legS(['M60 96l-20 30','M74 100l-8 30','M110 100l8 30','M124 96l20 30'],'url(#gRust)',5)}<path d="M40 96q0-40 52-46q52 6 52 46q-52 14-104 0z" fill="url(#gRust)" stroke="#2a1006" stroke-width="3"/>
+<rect x="70" y="30" width="56" height="20" rx="8" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2.5" transform="rotate(-14 98 40)"/><circle cx="72" cy="46" r="10" fill="#0a0a0a" stroke="url(#gBrass)" stroke-width="3"/><circle cx="72" cy="46" r="4" fill="#ff6a4d"/>
+<path d="M40 86q-26-6-30-30l14-4q4 14 20 18" fill="url(#gRust)" stroke="#2a1006" stroke-width="2"/><path d="M10 56l-6-10 14 2z" fill="url(#gRust)"/>${eyeP(84,74,3.4,'#ffd75e')}${eyeP(102,74,3.4,'#ffd75e')}${rivets([[60,88],[124,88]],1.8,'#e0ac45')}</svg>`,
+rigspider:`<svg class="spr" viewBox="0 0 150 140">${shadow(76,134,48,5)}<path d="M76 0v44" stroke="#bfae8a" stroke-width="2"/>${legS(['M60 70q-30-20-46 10','M62 78q-26 4-36 40','M90 78q26 4 36 40','M92 70q30-20 46 10'],'#3a2a1a',3)}<ellipse cx="76" cy="70" rx="24" ry="20" fill="#3a2a1a" stroke="#120a04" stroke-width="2.5"/><path d="M56 66h40M58 78h36" stroke="#bfae8a" stroke-width="1.5"/>${eyeP(68,60,3,'#ff6a4d')}${eyeP(84,60,3,'#ff6a4d')}<circle cx="76" cy="52" r="5" fill="url(#gBrass)"/></svg>`,
+bosun:`<svg class="spr" viewBox="0 0 190 210">${shadow(96,202,64,7)}${legS(['M76 150l-8 46','M116 150l8 46'],'url(#gSteel)',10)}<path d="M46 80q-8 60 14 76h72q22-16 14-76q-50-18-100 0z" fill="url(#gSteel)" stroke="#1d2729" stroke-width="3"/>${rivets([[60,96],[96,92],[132,96],[60,124],[132,124],[96,140]],2.2,'#e0ac45')}<path d="M70 104h52v26H70z" fill="#0a1418" stroke="url(#gBrass)" stroke-width="2"/>
+<path d="M46 84q-26 12-30 50" stroke="#1d2729" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M10 130h20v36H10z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/><path d="M146 84q26 10 30 44" stroke="#1d2729" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M176 126v60M164 186h24M168 140q8 10 16 0" stroke="url(#gSteel)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<rect x="70" y="36" width="52" height="44" rx="10" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2.5"/><path d="M64 40h64l-6-14H70z" fill="#1a2430" stroke="#0a0e12" stroke-width="2"/>${eyeP(86,56,4,'#ff8a3d')}${eyeP(106,56,4,'#ff8a3d')}<path d="M80 70h32" stroke="#1d2729" stroke-width="2.5"/></svg>`,
+admiral:`<svg class="spr" viewBox="0 0 300 260">${shadow(150,254,120,8)}<path d="M20 200q40 60 130 56q90 4 130-56z" fill="#2a1a10" stroke="#0e0604" stroke-width="3"/>${[60,100,140,180,220].map(x=>`<circle cx="${x}" cy="220" r="9" fill="#0a0604" stroke="url(#gBrass)" stroke-width="2.5"/>`).join('')}
+<path d="M100 200V100q50-30 100 0v100z" fill="#1a2430" stroke="#0a0e12" stroke-width="3"/><path d="M108 130h84M108 160h84" stroke="url(#gBrass)" stroke-width="3"/>${rivets([[120,120],[180,120],[120,150],[180,150]],2,'#e0ac45')}
+<path d="M100 110q-50 10-70 60l20 6q16-34 50-42M200 110q50 10 70 60l-20 6q-16-34-50-42" fill="#1a2430" stroke="#0a0e12" stroke-width="2.5"/><path d="M262 176q10 30-6 50" stroke="url(#gSteel)" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M30 176l-10 40" stroke="url(#gBrass)" stroke-width="6"/><path d="M8 218h26" stroke="url(#gBrass)" stroke-width="5"/>
+<circle cx="150" cy="70" r="30" fill="#0a0a12" stroke="#1a2430" stroke-width="4"/><path d="M110 56q40-40 80 0l-6-16q-34-24-68 0z" fill="#1a2430" stroke="url(#gBrass)" stroke-width="2.5"/><path d="M144 26h12l-6-10z" fill="url(#gBrass)"/><circle class="void" cx="140" cy="72" r="4" fill="#ff9b80"/><circle class="void" cx="160" cy="72" r="4" fill="#ff9b80"/><circle cx="150" cy="72" r="26" fill="url(#gRed)" opacity=".25"/>
+<path d="M120 100q30 14 60 0" stroke="url(#gBrass)" stroke-width="4" fill="none"/><path d="M112 98l-10 10M188 98l10 10" stroke="url(#gBrass)" stroke-width="3"/></svg>`
+});
 function startFight(keys,kind,row=0){
  const enemies=keys.map((key,i)=>{const d=E[key],hp=Math.round((d.hp[0]+rnd(d.hp[1]-d.hp[0]+1))*(d.boss?1:1+.05*Math.max(0,row-6))*(kind==='elite'?1.1*(tideNow()>=1?1.15:1):1)*(d.boss&&tideNow()>=2?1.15:1)),mi=d.start??rnd(d.moves.length);return{uid:'e'+i,key,hp,max:hp,block:0,st:{},mi,intent:{...d.moves[mi]}}});
  S.combat={kind,enemies,p:{uid:'p',block:0,st:{},pw:{}},draw:shuffle(S.deck.map(c=>({...c}))),hand:[],disc:[],sunk:[],energy:0,turn:0,sel:-1,look:null,pr:has('pvalve')?2:0,ovl:0};
@@ -2122,17 +2303,19 @@ function startFight(keys,kind,row=0){
  if(has('lens'))enemies.forEach(e=>e.st.exp=1);
  if(has('lantern'))enemies.forEach(e=>e.st.glow=3);
  if(has('mcharm'))enemies.forEach(e=>e.st.daz=1);
+ if(has('vialbelt')){const e=pick(enemies);e.st.venom=(e.st.venom||0)+3}
+ if(kind==='elite')S.combat.enemies.forEach(e=>{if(!trOf(e))e.etr=S.combat.enemies.length>1?'tandem':'charge'});
  S.combat.enemies.forEach(e=>{if(trOf(e)==='ward')e.block=12});
  fightIntro();
- startTurn();fx=[];
+ startTurn();if(has('dblbot'))addHooks(2);fx=[];
 }
 function startTurn(){
  const k=S.combat,p=k.p;if(k.turn>0)p.block=0;k.turn++;S.stats.turns=(S.stats.turns||0)+1;if(k.turn>1)banner('Your turn','');
- k.energy=3+(k.turn===1&&has('cog')?1:0)+(has('clock')&&k.turn%3===0?1:0);
+ k.energy=3+(k.turn===1&&has('cog')?1:0)+(has('clock')&&k.turn%3===0?1:0);if(k.lull){k.energy=Math.max(0,k.energy-1);k.lull=0;addFx('p','Lulled: -1 energy','st')}
  draw(5+(p.pw.gauge||0)+(k.turn===1&&has('spring')?2:0));
  if(p.pw.heart)addPr(p.pw.heart);
  if(p.pw.beacon)alive().forEach(e=>apply(e,'glow',p.pw.beacon));
- k.cpt=0;if(p.pw.mlamp)addMoth(p.pw.mlamp);
+ k.cpt=0;k.hooks=0;if(p.pw.mlamp)addMoth(p.pw.mlamp);if(p.pw.brew)alive().forEach(e=>apply(e,'venom',p.pw.brew));
 }
 async function playCard(i,t){
  const k=S.combat,c=k.hand[i],d=C[c.id];
@@ -2193,11 +2376,12 @@ async function endTurn(){
  await flyHand();
  if(P().pw.plating)gainB(P().pw.plating);
  if(P().pw.moth&&alive().length){render();await sleep(200);for(let i=0;i<P().pw.moth;i++){const a=alive();if(!a.length)break;const e=pick(a);addFx(e.uid,'','mothbite');mothHit(e,2);render();await sleep(canFx()?160:0)}if(!alive().length){busy=false;winFight();return}}
- k.disc.push(...k.hand);k.hand=[];tick(P());
+ k.disc.push(...k.hand.filter(c=>c.id!=='hook'));k.hand=[];tick(P());
  render();await sleep(380);
  for(const e of k.enemies){
   if(e.hp<=0)continue;
   if(trOf(e)!=='ward')e.block=0;
+  if(e.st.venom){const v=e.st.venom;e.hp=Math.max(0,e.hp-v);addFx(e.uid,'-'+v+' Venom','venomtick');if(e.hp<=0&&downed(e))S.stats.kills++;render();await sleep(320);if(e.hp<=0)continue}
   if(e.st.glow){const g=e.st.glow;e.hp=Math.max(0,e.hp-g);addFx(e.uid,'-'+g+' Glow','burn');if(e.hp<=0&&downed(e))S.stats.kills++;if(!P().pw.eternal){e.st.glow=Math.floor(g/2);if(!e.st.glow)delete e.st.glow}render();await sleep(320);if(e.hp<=0)continue}
   if(e.st.rust){e.hp=Math.max(0,e.hp-e.st.rust);addFx(e.uid,'-'+e.st.rust+' Rust','rot');if(e.hp<=0&&downed(e))S.stats.kills++;e.st.rust--;if(!e.st.rust)delete e.st.rust;render();await sleep(320);if(e.hp<=0)continue}
   const m=e.intent;S.stats.killer=E[e.key].n;
@@ -2210,8 +2394,11 @@ async function endTurn(){
   if(m.junk){for(let j=0;j<m.junk;j++)k.disc.push(newCard('sea'));addFx('p','+'+m.junk+' Seawater','st')}
   if(m.rewind){const b=e.hp;e.hp=Math.min(e.max,e.hp+12);for(const x of['glow','rust','weak','exp','daz'])delete e.st[x];addFx(e.uid,'Rewind! +'+(e.hp-b)+' HP','heal');Snd.sfx('rewind');addFx(e.uid,'','roar')}
   if(m.flood)quake();
+  if(m.fire)e.cn=0;
+  if(m.build){const n=k.enemies.filter(x=>x.hp>0&&x.key==='cogd').length;if(n<2&&k.enemies.length<4){const d=E.cogd,hp=d.hp[0]+rnd(d.hp[1]-d.hp[0]+1);k.enemies.push({uid:'e'+k.enemies.length,key:'cogd',hp,max:hp,block:0,st:{},mi:rnd(d.moves.length),intent:{...d.moves[0]}});addFx(e.uid,'Builds a Cog Drone','st')}}
   delete e.st.daz;tick(e);
   if(trOf(e)==='enrage'||(trOf(e)==='clock'&&e.phase))apply(e,'str',1);
+  enemyAfter(e);
   if(trOf(e)==='fathom'&&e.fp===2)apply(e,'str',2);
   nextIntent(e);
   render();await sleep(480);
@@ -2268,7 +2455,7 @@ function gaugeFx(){
  gaugeShown=v;
 }
 const PI='<svg class="pi" viewBox="-10 -10 20 20" role="img" aria-label="Pressure"><circle r="9" fill="url(#gBrass)" stroke="#2a1a04" stroke-width="1.2"/><circle r="6.6" fill="#f6efdc"/><path d="M0 1.5L-1.6 0L4-5L1.6 0Z" fill="#d9341f"/><circle r="1.6" fill="#7a5418"/></svg>';
-const ico=t=>t.replace(/(\S*)\{([PXWRSDGM])\}/g,(m,pre,x)=>'<span class="nw">'+pre+(x==='P'?PI:`<svg class="pi" viewBox="-10 -10 20 20" role="img" aria-label="${SN[{X:'exp',W:'weak',R:'rust',S:'str',D:'daz',G:'glow',M:'moth'}[x]]}">${STI[{X:'exp',W:'weak',R:'rust',S:'str',D:'daz',G:'glow',M:'moth'}[x]]}</svg>`)+'</span>');
+const ico=t=>t.replace(/(\S*)\{([PXWRSDGMV])\}/g,(m,pre,x)=>'<span class="nw">'+pre+(x==='P'?PI:`<svg class="pi" viewBox="-10 -10 20 20" role="img" aria-label="${SN[{X:'exp',W:'weak',R:'rust',S:'str',D:'daz',G:'glow',M:'moth',V:'venom'}[x]]}">${STI[{X:'exp',W:'weak',R:'rust',S:'str',D:'daz',G:'glow',M:'moth',V:'venom'}[x]]}</svg>`)+'</span>');
 function cardV(c,act,i,cls=''){
  const d=C[c.id],k=S.combat;
  const dim=act==='hand'&&(d.c>k.energy||(busy&&!acting));
@@ -2290,7 +2477,7 @@ function prChip(k){const v=k.pr||0,a=-120+v*24;return `<span class="st gauge ${v
 function stv(st,pw,k,e){
  let h=k?prChip(k):'';
  if(e&&trOf(e)&&!E[e.key].boss)h+=chip('tr',`t:${e.uid}`,STI.trait,trCount(e),TR[trOf(e)].n);
- if(pw){if(pw.moth)h+=chip('pw',`s:moth:${pw.moth}`,STI.moth,pw.moth,'Moths');if(pw.mlamp)h+=chip('pw',`s:mlamp:${pw.mlamp}`,STI.mlamp,'+'+pw.mlamp,'Moth Lantern');if(pw.oxid)h+=chip('pw',`s:oxid:${pw.oxid}`,STI.oxid,'+'+pw.oxid,'Oxidize')}
+ if(pw){if(pw.moth)h+=chip('pw',`s:moth:${pw.moth}`,STI.moth,pw.moth,'Moths');if(pw.mlamp)h+=chip('pw',`s:mlamp:${pw.mlamp}`,STI.mlamp,'+'+pw.mlamp,'Moth Lantern');if(pw.oxid)h+=chip('pw',`s:oxid:${pw.oxid}`,STI.oxid,'+'+pw.oxid,'Oxidize');if(pw.barb)h+=chip('pw',`s:barb:${pw.barb}`,STI.barb,'+'+pw.barb,'Barbed Hooks');if(pw.brew)h+=chip('pw',`s:brew:${pw.brew}`,STI.brew,'+'+pw.brew,'Venom Still');if(pw.fence)h+=chip('pw',`s:fence:${pw.fence}`,STI.fence,pw.fence,'Fence the Goods')}
  h+=Object.entries(st).filter(([,v])=>v).map(([x,v])=>chip(x,`s:${x}:${v}`,STI[x]||'',v,`${SN[x]} ${v}`)).join('');
  if(pw){if(pw.plating)h+=chip('pw',`s:plating:${pw.plating}`,STI.plating,pw.plating,'Barnacle Plating');if(pw.gauge)h+=chip('pw',`s:gauge:${pw.gauge}`,STI.gauge,'+'+pw.gauge,'Gauge Lock');if(pw.heart)h+=chip('pw',`s:heart:${pw.heart}`,STI.heart,'+'+pw.heart,'Boiler Heart');if(pw.gov)h+=chip('pw',`s:gov:${pw.gov}`,STI.gov,'','Governor');if(pw.oil)h+=chip('pw',`s:oil:${pw.oil}`,STI.oil,'+'+pw.oil,'Lamp Oil');if(pw.beacon)h+=chip('pw',`s:beacon:${pw.beacon}`,STI.beacon,pw.beacon,'Beacon');if(pw.eternal)h+=chip('pw','s:eternal:1',STI.eternal,'','Eternal Flame')}
  return `<div class="sts">${h}</div>`;
@@ -2305,7 +2492,7 @@ function intentV(e){
  if(m.str)o.push(`<span class="u">${ic('buf')}</span>`);
  if(m.weak||m.exp)o.push(`<span class="d">${ic('deb')}</span>`);
  if(m.junk)o.push(`<span class="j">${ic('junk')}</span>`);
- if(m.rewind)o.push(`<span class="u">${ic('buf')}</span>`);
+ if(m.rewind||m.build)o.push(`<span class="u">${ic('buf')}</span>`);
  return `<div class="intent ${m.nm?'named':''}" data-tip="i:${e.uid}">${o.join('')}</div>`;
 }
 function intentText(e){
@@ -2316,6 +2503,7 @@ function intentText(e){
  if(m.weak)o.push(`make you Weak for ${m.weak} turn`);
  if(m.exp)o.push(`make you Exposed for ${m.exp} turn${m.exp>1?'s':''}`);
  if(m.junk)o.push(`add ${m.junk} Seawater to your discard pile`);
+ if(m.build)o.push('build a Cog Drone');
  if(m.rewind)o.push('rewind its clock, healing 12 HP and shaking off Glow, Rust, Weak and Exposed');
  const mz=m.atk?Math.min(e.st.daz||0,m.hits||1):0;
  return (m.nm?m.nm+': ':'')+o.join(', ').replace(/, ([^,]*)$/,' and $1')+(mz?(mz>=(m.hits||1)?'. It is Dazzled, so the attack will miss':`. It is Dazzled, so the first ${mz>1?mz+' hits':'hit'} will miss`):'');
@@ -2364,7 +2552,7 @@ function vCombat(){
  else if(k.ovl)info=`<span><b>Overload!</b> Your next card plays twice. Then the gauge empties and Wren takes ${P().pw.gov?'no':'4'} damage.</span>`;
  else if(S.stats.depth<=1&&k.turn<=1)info=`<span>Drag a card onto a target. Tap anything to read it.</span>`;
  else info='';
- return `<div class="field" style="--cw:${cw}px">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}"></div>`:''}${bossBar(k)}${bannerV(k)}
+ return `<div class="field" style="--cw:${cw}px">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${bossBar(k)}${bannerV(k)}
  <div class="belt"><span>Tonics</span>${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}. Drag it to drink it, or tap to read it.">${flask(T[t].col)}</button>`:'<span class="pot empty"></span>').join('')}</div>
  <button class="ent player ${stCls(p.st)}" id="ent-p" data-act="me" aria-label="You">${idl(hero(),'p')}${aura(p.st,p.pw)}<span class="nm">${HN()}</span>${hpv(S.hp,S.maxHp,p.block)}${busy?'':incomingV(k)}${stv(p.st,p.pw,hero()==='wren'?k:null)}</button>
  <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>`<button class="ent ${E[e.key].boss?'boss':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?'dead':''} ${aim&&e.hp>0?'aim':''}" id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${E[e.key].n}">${e.hp>0?intentV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}</button>`).join('')}</div></div>
@@ -2407,14 +2595,14 @@ function vChapter(){
  const c=chap(),n=S.ch||1;
  return `<section class="scene chapter"><div class="pic wide">${scene(800,300,`<g transform="translate(0 -100)">${bg(c.bgk||'forge').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`,'scenepic')}</div>
  <p class="kicker">Chapter ${n}</p><h1>${c.n}</h1><p class="lead">${c.lead}</p>
- <p class="lead small">${S.chHeal?`You catch your breath on the way down and heal ${S.chHeal} HP.`:'You catch your breath on the way down.'} New machines wait below, and a new boss at the bottom.</p>
+ <p class="lead small">${S.chHeal?`You catch your breath on the way down and heal ${S.chHeal} HP.`:'You catch your breath on the way down.'} New machines wait below, and ${E[c.boss].n} waits at the bottom.</p>
  <button class="pri big" data-act="tomap">Dive on</button></section>`;
 }
 function vEnd(win){
  const st=S.stats,bc=st.cd&&Object.entries(st.cd).sort((a,b)=>b[1]-a[1])[0],L=lvlOf(hero());
- const art=win?(S.fathomBeat&&SPR.fathom?SPR.fathom:SPR[CH[CH.length-1].boss]):SPR[hero()];
- return `<section class="scene end"><div class="pic">${art.replace('class="spin"','').replace('class="bob"','')}</div><h1>${win?(S.fathomBeat?'Fathom sinks for good':(CH[CH.length-1].endT||'The last boss goes cold')):'Your air ran out'}</h1>
- <p class="lead">${win?(S.fathomBeat?'The iron leviathan settles into the trench and the whole sea goes quiet.':(CH[CH.length-1].endL||'The drowned city can rest.')):`The depths keep ${HN()} for now, in ${chap().n}.${st.killer?` ${st.killer} landed the last blow.`:''}`}</p>
+ const art=win?(S.fathomBeat&&SPR.fathom?SPR.fathom:SPR[chap().boss]):SPR[hero()];
+ return `<section class="scene end"><div class="pic">${art.replace('class="spin"','').replace('class="bob"','')}</div><h1>${win?(S.fathomBeat?'Fathom sinks for good':(chap().endT||CH[CH.length-1].endT||'The last boss goes cold')):'Your air ran out'}</h1>
+ <p class="lead">${win?(S.fathomBeat?'The iron leviathan settles into the trench and the whole sea goes quiet.':(chap().endL||CH[CH.length-1].endL||'The drowned city can rest.')):`The depths keep ${HN()} for now, in ${chap().n}.${st.killer?` ${st.killer} landed the last blow.`:''}`}</p>
  ${S.daily?`<p class="dscore">Daily score <b>${S.dailyScore||0}</b>${META.best[S.daily]!=null?` \u00b7 today\u2019s best ${META.best[S.daily]}`:''}</p>`:''}
  <div class="stats"><div><b>${S.ch||1}</b>Chapter reached</div><div><b>${st.depth}</b>Depth reached</div><div><b>${st.kills}</b>Machines stopped</div><div><b>${st.dmg||0}</b>Damage dealt</div><div><b>${st.big||0}</b>Biggest hit${st.bigc?`<small>${C[st.bigc].n}</small>`:''}</div><div><b>${bc?C[bc[0]].n:'None'}</b>Best card${bc?`<small>${bc[1]} damage</small>`:''}</div><div><b>${st.turns||0}</b>Turns played</div><div><b>${S.deck.length}</b>Cards in deck</div></div>
  <p class="xpline">${HN()} earned <b>${S.xpGain||0} XP</b>${S.lvlUp?` and reached <b>level ${S.lvlUp}</b>: ${(PERKS.find(p=>p[0]===S.lvlUp)||[0,''])[1]}`:` \u00b7 level ${L}`}.${win&&!S.daily&&META.maxTide>(S.tide||0)?` <b>Tide ${META.maxTide}</b> is open.`:''}${win&&META.fathom&&!S.fathomBeat?' <b>Fathom rises on your next dive.</b>':''}</p>
@@ -2464,6 +2652,7 @@ function oneFx(f,seen,played){
  const restart=c=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
  const sp=ctr(el);
  if(f.c==='burn'){restart('burn');if(canFx()){pop(V.fire,sp&&{x:sp.x,y:sp.y+sp.h*.15},{size:sp?Math.max(60,sp.h*.7):80,from:.3,to:1.15,d:560,dy:-16});pop(V.fire,sp&&{x:sp.x-sp.w*.22,y:sp.y+sp.h*.2},{size:44,from:.2,to:1,d:480,dy:-10})}once('fire')}
+ if(f.c==='venomtick'){restart('rot');if(canFx())pop(V.splat,sp,{size:sp?Math.max(60,sp.h*.7):70,from:.3,to:1.15,d:480});once('hiss')}
  if(f.c==='rot'){restart('rot');if(canFx())pop(V.drops('#c4532f'),sp,{size:sp?Math.max(60,sp.h*.6):70,from:.5,to:1.1,d:480,dy:18});once('hiss')}
  if(f.c==='mothbite'){if(canFx()){const a=document.getElementById('ent-p');shoot(V.moth,a&&ctr(a),sp,{size:30,d:300,arc:-50,face:false})}once('sparkle')}
  if(f.c==='plate'){if(canFx())pop(V.shield,sp,{size:sp?Math.min(140,sp.h*.9):90,from:.8,to:1,d:300});once('clank')}
@@ -2581,6 +2770,133 @@ STI.oxid='<circle r="8" fill="#5a2a12" stroke="#e7a35a" stroke-width="1.2"/><pat
 STI.mlamp='<path d="M-4-7h8l2 4v8l-2 3h-8l-2-3v-8z" fill="#3a2a40" stroke="#e0ac45" stroke-width="1.2"/><circle r="3" fill="#ffd75e"/>';
 STI.trait='<path d="M0-9l3 6 6 1-4.5 4 1 6.5L0 5.5-5.5 8.5l1-6.5L-9-2l6-1z" fill="#ff6a4d" stroke="#3a0e08" stroke-width="1"/>';
 STI.boss='<path d="M-8 5V-3l-2-5 5 3 5-6 5 6 5-3-2 5v8z" fill="#e0ac45" stroke="#3a2a08" stroke-width="1"/>';
+/* ---------- Nix the smuggler: Venom, Hooks and Slip ---------- */
+HEROES.nix={n:'Nix',hp:64,relics:['vialbelt','dblbot'],deck:['hslash','hslash','hslash','hslash','duck','duck','duck','duck','eeltox','slip'],tag:'The smuggler',blurb:'A smuggler who runs eel venom through the drowned canals. Coats machines in Venom that never wears off, throws hooks that cost nothing, and gets paid when cargo is dumped.'};
+BUILDS.nix=[['Venom','Stack Venom that never wears off. Toxic Bloom doubles it and Venom Still keeps adding more every turn.'],['Hooks','Fill your hand with free Hooks. Barbed Hooks makes each one hit harder and Reel In grows with every Hook you throw.'],['Slip','Ditch cards on purpose. Cards with Slip fire their bonus when another card throws them away.']];
+SN.venom='Venom';SD.venom='loses that much HP at the start of its turn, and Venom never wears off';
+GL.Venom='At the start of its turn, the enemy loses HP equal to its Venom. Venom never wears off by itself.';
+GL.Hook='A free attack card. It deals 4 damage, then sinks.';
+GL.Slip='A bonus that fires only when another card makes you discard this one.';
+KW.push(['Venom','Venomed|Venom'],['Hook','Hooks|Hook'],['Slip','Slip']);
+STI.venom='<path d="M0-8C-5-1-7 2-7 4a7 7 0 0 0 14 0C7 2 5-1 0-8z" fill="#7be05a" stroke="#1c3a10" stroke-width="1"/><path d="M-3 3q3 3 6 0" stroke="#1c3a10" stroke-width="1.4" fill="none"/><circle cx="-2" cy="0" r="1" fill="#1c3a10"/><circle cx="2" cy="0" r="1" fill="#1c3a10"/>';
+STI.barb='<path d="M-6 7V-4a4 4 0 0 1 8 0v2" stroke="#cfd8da" stroke-width="2" fill="none"/><path d="M2-2l3 3-4 0z" fill="#cfd8da"/><path d="M-6 7l-3-3" stroke="#cfd8da" stroke-width="2"/>';
+STI.brew='<path d="M-4-8h8v4l4 9a3 3 0 0 1-3 4h-10a3 3 0 0 1-3-4l4-9z" fill="#2a4a20" stroke="#7be05a" stroke-width="1.2"/><circle cx="-1" cy="3" r="2" fill="#7be05a"/>';
+STI.fence='<circle r="7" fill="#e0ac45" stroke="#5e3d0e" stroke-width="1.2"/><path d="M-3 0h6M0-3v6" stroke="#5e3d0e" stroke-width="1.6"/>';
+Object.assign(R,{
+ vialbelt:{n:'Vial Bandolier',col:'#7be05a',h:'nix',d:'At the start of each fight, apply 3 Venom to a random enemy.'},
+ dblbot:{n:'Double-Bottomed Bag',col:'#a8742a',h:'nix',d:'At the start of each fight, add 2 Hooks to your hand.'},
+ fangring:{n:'Fang Ring',col:'#c9a2ff',h:'nix',d:'Whenever you apply Venom, apply 1 more.'},
+ oilcloth:{n:'Oilcloth Wrap',col:'#4a6a6a',h:'nix',d:'Whenever a card makes you discard, gain 3 Block.'}
+});
+STARTERS.push('vialbelt','dblbot');
+Object.assign(RI,{
+ vialbelt:`<path d="M-17 -6q17 10 34 0" stroke="#5a3a1a" stroke-width="5" fill="none"/>${[-10,0,10].map((x,i)=>`<rect x="${x-3}" y="-6" width="6" height="14" rx="2" fill="${['#7be05a','#c9a2ff','#7be05a'][i]}" stroke="#1c2a10" stroke-width="1"/><rect x="${x-2}" y="-9" width="4" height="4" fill="url(#gBrass)"/>`).join('')}`,
+ dblbot:`<path d="M-14-4h28l-3 18h-22z" fill="url(#gWood)" stroke="#2a1a04" stroke-width="1.5"/><path d="M-14 4h28" stroke="#2a1a04" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M-8-4q0-10 8-10t8 10" stroke="#5a3a1a" stroke-width="2.4" fill="none"/><path d="M4 8v-14a4 4 0 0 1 8 0" stroke="#cfd8da" stroke-width="1.8" fill="none"/>`,
+ fangring:`<circle r="11" fill="none" stroke="url(#gBrass)" stroke-width="4"/><path d="M-4-11l4 10 4-10" fill="#efe8d8" stroke="#5a4a30" stroke-width="1"/><circle cy="-1" r="2" fill="#7be05a"/>`,
+ oilcloth:`<path d="M-14-10q14 6 28 0v20q-14 6-28 0z" fill="#2c4a4a" stroke="#0e1c1c" stroke-width="1.5"/><path d="M-14-2q14 6 28 0M-14 6q14 6 28 0" stroke="#5a8a8a" stroke-width="1.2" fill="none"/>`
+});
+const hookN=()=>S&&S.combat?(S.combat.hooks||0):0;
+function addHooks(n){const k=S.combat;for(let i=0;i<n;i++){if(k.hand.length>=10)break;k.hand.push(newCard('hook'))}addFx('p','+'+n+' Hook'+(n>1?'s':''),'st')}
+function slipDiscard(n){
+ const k=S.combat;let got=0;
+ for(let i=0;i<n;i++){const ids=k.hand.map((c,j)=>j).filter(j=>!k.hand[j].keep);if(!ids.length)break;const j=pick(ids),c=k.hand.splice(j,1)[0];k.disc.push(c);got++;const d=C[c.id];if(d.slip){addFx('p','Slip: '+d.n,'st');d.slip()}}
+ if(got){if(has('oilcloth'))gainB(3*got);if(P().pw.fence)for(let i=0;i<got;i++){const a=alive();if(a.length)dealTo(pick(a),P().pw.fence)}}
+ return got;
+}
+Object.assign(C,{
+hslash:{n:'Hook Slash',t:'A',c:1,tg:1,r:-1,h:'nix',d:'Deal 6 damage.',s:'6 dmg',f:t=>hit(t,6)},
+duck:{n:'Duck',t:'S',c:1,r:-1,h:'nix',d:'Gain 5 Block.',s:'5 Block',f:()=>gainB(5)},
+eeltox:{n:'Eel Toxin',t:'S',c:1,tg:1,r:-1,h:'nix',d:'Apply 4 Venom.',s:'4{V}',f:t=>apply(t,'venom',4)},
+slip:{n:'Slip Away',t:'S',c:1,r:-1,h:'nix',d:'Gain 3 Block. Discard 1 random card. Draw 2 cards.',s:'3 Block, ditch 1, draw 2',f:()=>{gainB(3);slipDiscard(1);draw(2)}},
+hook:{n:'Hook',t:'A',c:0,tg:1,r:-2,sink:1,h:'nix',d:'Deal 4 damage. Sink.',s:'4 dmg',now:()=>4+(P().pw.barb||0)+' dmg',f:t=>{hit(t,4+(P().pw.barb||0));S.combat.hooks=(S.combat.hooks||0)+1}},
+sting:{n:'Jelly Sting',t:'A',c:1,tg:1,r:0,h:'nix',d:'Deal 4 damage. Apply 2 Venom.',s:'4 dmg, 2{V}',f:t=>{hit(t,4);if(t.hp>0)apply(t,'venom',2)}},
+mist:{n:'Venom Mist',t:'S',c:1,r:0,h:'nix',d:'Apply 2 Venom to ALL enemies.',s:'2{V} to all',f:()=>alive().forEach(e=>apply(e,'venom',2))},
+laced:{n:'Laced Blade',t:'A',c:1,tg:1,r:0,h:'nix',d:'Deal 7 damage. If the enemy has Venom, apply 3 more.',s:'7 dmg, +3{V} if {V}',f:t=>{const v=t.st.venom>0;hit(t,7);if(v&&t.hp>0)apply(t,'venom',3)}},
+bundle:{n:'Hook Bundle',t:'S',c:1,r:0,h:'nix',d:'Add 3 Hooks to your hand.',s:'+3 Hooks',f:()=>addHooks(3)},
+castl:{n:'Cast Line',t:'A',c:1,tg:1,r:0,h:'nix',d:'Deal 5 damage. Add 1 Hook to your hand.',s:'5 dmg, +1 Hook',f:t=>{hit(t,5);addHooks(1)}},
+quick:{n:'Quickdraw',t:'S',c:0,r:0,h:'nix',d:'Draw 1 card. Add 1 Hook to your hand.',s:'Draw 1, +1 Hook',f:()=>{draw(1);addHooks(1)}},
+ditch:{n:'Ditch the Cargo',t:'S',c:1,r:0,h:'nix',d:'Discard 2 random cards. Draw 3 cards.',s:'Ditch 2, draw 3',f:()=>{slipDiscard(2);draw(3)}},
+contra:{n:'Contraband',t:'S',c:1,r:0,h:'nix',d:'Gain 5 Block. Slip: gain 1 energy and draw 1 card.',s:'5 Block. Slip: +1 energy, draw',f:()=>gainB(5),slip:()=>{S.combat.energy++;draw(1)}},
+shank:{n:'Hidden Shank',t:'A',c:1,tg:1,r:0,h:'nix',d:'Deal 8 damage. Slip: deal 8 damage to a random enemy.',s:'8 dmg. Slip: 8 random',f:t=>hit(t,8),slip:()=>{const a=alive();if(a.length)hit(pick(a),8)}},
+bloom:{n:'Toxic Bloom',t:'S',c:2,tg:1,r:1,h:'nix',d:'Double the enemy\u2019s Venom.',s:'Double {V}',f:t=>{const v=t.st.venom||0;if(v){t.st.venom=v*2;addFx(t.uid,'+'+v+' Venom','st')}}},
+batch:{n:'Bad Batch',t:'A',c:1,tg:1,r:1,h:'nix',d:'The enemy loses HP equal to its Venom right now.',s:'{V} bites now',now:()=>'',f:t=>{const v=t.st.venom||0;if(v)dealTo(t,v)}},
+reel:{n:'Reel In',t:'A',c:1,tg:1,r:1,h:'nix',d:'Deal 4 damage, plus 3 for each Hook you played this turn.',s:'4 +3 per Hook',now:()=>4+3*hookN()+' dmg',f:t=>hit(t,4+3*hookN())},
+barbs:{n:'Barbed Hooks',t:'P',c:1,r:1,h:'nix',d:'Your Hooks deal 3 more damage.',s:'Hooks +3',f:()=>{P().pw.barb=(P().pw.barb||0)+3;addFx('p','Barbed Hooks','st')}},
+dropb:{n:'Dead Drop',t:'S',c:0,r:1,h:'nix',d:'Discard 1 random card. Gain 1 energy. Draw 1 card.',s:'Ditch 1, +1 energy, draw 1',f:()=>{slipDiscard(1);S.combat.energy++;draw(1)}},
+decoy:{n:'Decoy Crate',t:'S',c:1,r:1,h:'nix',d:'Gain 8 Block. Slip: gain 8 Block.',s:'8 Block. Slip: 8 Block',f:()=>gainB(8),slip:()=>gainB(8)},
+fence:{n:'Fence the Goods',t:'P',c:1,r:1,h:'nix',d:'Whenever a card makes you discard, deal 4 damage to a random enemy for each card discarded.',s:'4 random per ditch',f:()=>{P().pw.fence=(P().pw.fence||0)+4;addFx('p','Fence the Goods','st')}},
+brew:{n:'Venom Still',t:'P',c:2,r:2,h:'nix',d:'At the start of each turn, apply 2 Venom to ALL enemies.',s:'2{V} to all each turn',f:()=>{P().pw.brew=(P().pw.brew||0)+2;addFx('p','Venom Still','st')}},
+kraken:{n:'Kraken Ink',t:'S',c:1,r:2,sink:1,h:'nix',d:'Apply 6 Venom to ALL enemies. Sink.',s:'6{V} to all',f:()=>alive().forEach(e=>apply(e,'venom',6))},
+hstorm:{n:'Hook Storm',t:'S',c:1,r:2,sink:1,h:'nix',d:'Add 6 Hooks to your hand. Sink.',s:'+6 Hooks',f:()=>addHooks(6)},
+srun:{n:'Smuggler\u2019s Run',t:'S',c:1,r:2,h:'nix',d:'Discard your whole hand. Draw that many cards, plus 2.',s:'Ditch hand, draw +2',f:()=>{const n=slipDiscard(S.combat.hand.length);draw(n+2)}}
+});
+Object.assign(LOCK,{bloom:2,brew:2,hstorm:4,srun:4});
+IDLE.nix=2.6;
+SPR.nix=`<svg class="spr" viewBox="0 0 130 160"><g class="bob">${shadow(64,152,38,7)}
+<path d="M50 112l-8 34h14l6-30M72 112l6 34h14l-6-34" fill="#1e2a2c" stroke="#0a1012" stroke-width="2"/>
+<path d="M40 146h18v6H38zM76 146h20l2 6H76z" fill="#2a1a10" stroke="#0a0604" stroke-width="1.5"/>
+<path d="M36 64q-6 34 4 56h52q10-24 2-56q-28-10-58 0z" fill="url(#gNixCoat)" stroke="#0a1012" stroke-width="2.2"/>
+<path d="M48 66q16 6 34 0l-4 50H52z" fill="#141e20" opacity=".6"/>
+<path d="M34 76q30 22 62 -2" stroke="#5a3a1a" stroke-width="6" fill="none"/>${[44,54,64,74,84].map((x,i)=>`<rect x="${x-2.6}" y="${80+Math.abs(i-2)*-2+(i===2?4:0)}" width="5.2" height="10" rx="1.6" fill="${i%2?'#c9a2ff':'#7be05a'}" stroke="#0a1012" stroke-width=".8"/><rect x="${x-1.6}" y="${77+Math.abs(i-2)*-2+(i===2?4:0)}" width="3.2" height="3.4" fill="url(#gBrass)"/>`).join('')}
+<path d="M40 104h50" stroke="#2a1a10" stroke-width="4"/><rect x="60" y="101" width="10" height="7" rx="1.5" fill="url(#gBrass)"/>
+<path d="M38 68q-16 12-18 32l9 4q4-14 14-22" fill="url(#gNixCoat)" stroke="#0a1012" stroke-width="2"/>
+<path d="M22 102l-8 6M16 92q-10 6-8 18q4 8 12 4" stroke="url(#gSteel)" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="24" cy="102" r="5" fill="#2a2018" stroke="#0a0604"/>
+<path d="M92 68q16 10 18 30l-9 4q-4-14-12-20" fill="url(#gNixCoat)" stroke="#0a1012" stroke-width="2"/>
+<path d="M106 102l8-4M112 90q12 2 14 14q-2 10-12 8" stroke="url(#gSteel)" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="104" cy="102" r="5" fill="#2a2018" stroke="#0a0604"/>
+<path d="M40 54q24-14 50 0l-4 14q-21-8-42 0z" fill="#2a3a3c" stroke="#0a1012" stroke-width="2"/>
+<path d="M44 30q20-26 42 0q6 14 2 28q-22 8-46 0q-4-14 2-28z" fill="url(#gNixCoat)" stroke="#0a1012" stroke-width="2.4"/>
+<path d="M48 36q17-10 34 0v14q-17 6-34 0z" fill="#d9b48a" stroke="#3a2414" stroke-width="1.5"/>
+<rect x="47" y="38" width="15" height="9" rx="4.5" fill="#0b2a30" stroke="url(#gBrass)" stroke-width="2.2"/><rect x="66" y="38" width="15" height="9" rx="4.5" fill="#0b2a30" stroke="url(#gBrass)" stroke-width="2.2"/>
+<circle cx="54" cy="42" r="2.2" fill="#7be05a"/><circle cx="73" cy="42" r="2.2" fill="#7be05a"/><path d="M62 42h4" stroke="url(#gBrass)" stroke-width="2"/>
+<path d="M50 48q14 10 28 0v6q-14 8-28 0z" fill="#3a4a4c" stroke="#0a1012" stroke-width="1.4"/><circle cx="64" cy="53" r="3.4" fill="url(#gSteel)" stroke="#0a1012"/>
+<path d="M78 52q16 4 18 20" stroke="#2a3a3c" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M58 14q8-10 18-4" stroke="#0a1012" stroke-width="2" fill="none"/></g></svg>`;
+Object.assign(V,{
+ slash:`<svg viewBox="-60 -60 120 120"><path d="M-46 30Q0-40 50-26" stroke="#e8fdff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".9"/><path d="M-40 40Q6-24 52-10" stroke="#7be05a" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></svg>`,
+ hook:`<svg viewBox="-20 -20 40 40"><path d="M-2-14v18a6 6 0 0 0 12 0v-3" stroke="#cfd8da" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M10 1l3 5-6-1z" fill="#cfd8da"/><circle cx="-2" cy="-15" r="3" fill="none" stroke="#e0ac45" stroke-width="2"/></svg>`,
+ vial:`<svg viewBox="-20 -20 40 40"><rect x="-5" y="-12" width="10" height="22" rx="4" fill="#7be05a" stroke="#1c3a10" stroke-width="1.6"/><rect x="-3.5" y="-16" width="7" height="5" fill="#e0ac45"/><circle cx="-1" cy="2" r="2" fill="#e8ffd8"/></svg>`,
+ splat:`<svg viewBox="-50 -50 100 100"><path d="M0-30C10-20 30-26 24-8C40 0 26 18 10 14C6 34-12 30-10 14C-30 20-34 0-18-6C-28-22-10-34 0-30Z" fill="#7be05a" opacity=".85"/><circle cx="-26" cy="-26" r="5" fill="#7be05a"/><circle cx="30" cy="22" r="4" fill="#7be05a"/><circle cx="6" cy="-4" r="8" fill="#c8ffa8" opacity=".6"/></svg>`
+});
+async function nixSlash(t,n=1){const b=entC(t);dash(b,420);Snd.sfx('whoosh');await sleep(150);for(let i=0;i<n;i++){Snd.sfx('hit');await pop(V.slash,b,{size:b?Math.max(110,b.h*1.1):130,from:.5,to:1.1,rot:i*70-20,d:230})}}
+async function nixVial(ts){const w=wrenC();Snd.sfx('splash');let last;for(const t of ts){const b=entC(t);if(!b)continue;last=shoot(V.vial,w&&{x:w.x,y:w.y-w.h*.4},b,{size:34,d:340,arc:-60,spin:540,face:false}).then(()=>pop(V.splat,b,{size:Math.max(70,b.h*.8),from:.3,to:1.1,d:380}));await sleep(60)}await last}
+async function nixHooks(t,n){const w=wrenC(),cs=t?[entC(t)]:allC();Snd.sfx('chain');let last;for(let i=0;i<Math.max(1,Math.min(n,5));i++){const b=cs[i%cs.length];last=shoot(V.hook,w&&{x:w.x,y:w.y-w.h*.5},b,{size:36,d:260,spin:360,face:false});await sleep(70)}await last}
+async function nixDitch(){const w=wrenC();Snd.sfx('shuffle');pose('pose-swing',500);await pop(V.puff,above(w,w?w.h*.3:0),{size:60,from:.5,to:1.2,d:360,dy:-10})}
+Object.assign(MOVES,{
+ hslash:t=>nixSlash(t),hook:t=>nixHooks(t,1),castl:t=>nixSlash(t),shank:t=>nixSlash(t,2),reel:async t=>{await nixHooks(t,Math.max(1,hookN()));await nixSlash(t)},
+ eeltox:t=>nixVial([t]),sting:async t=>{await nixSlash(t);await nixVial([t])},laced:async t=>{await nixSlash(t);await nixVial([t])},bloom:t=>nixVial([t]),batch:t=>nixVial([t]),
+ mist:()=>nixVial(alive()),kraken:()=>nixVial(alive()),brew:async()=>{await raise2();await nixVial(alive())},
+ duck:()=>guard(),decoy:()=>guard(),contra:()=>guard(),slip:async()=>{await guard();await nixDitch()},ditch:()=>nixDitch(),dropb:()=>nixDitch(),srun:()=>nixDitch(),fence:()=>nixDitch(),
+ bundle:async()=>{const w=wrenC();Snd.sfx('chain');await pop(V.hook,above(w,w?w.h*.6:0),{size:50,from:.4,to:1.2,rot:180,d:380})},quick:async()=>{const w=wrenC();await pop(V.hook,above(w,w?w.h*.6:0),{size:44,from:.4,to:1.1,d:300})},
+ hstorm:async()=>{await nixHooks(null,5)},barbs:async()=>{const w=wrenC();pose('pose-glow',600);await pop(V.hook,above(w,w?w.h*.6:0),{size:60,from:.4,to:1.3,rot:360,d:420})}
+});
+async function raise2(){pose('pose-glow',600);await sleep(200)}
+Object.assign(CA,{
+ hslash:`<path d="M10 34Q30 4 52 8" stroke="#e8fdff" stroke-width="3" fill="none" opacity=".8"/><path d="M38 6v16a5 5 0 0 0 10 0v-3" stroke="url(#gSteel)" stroke-width="3" fill="none"/><path d="M48 19l3 4-5-1z" fill="#cfd8da"/><path d="M30 8l8-2" stroke="#5a3a1a" stroke-width="4"/>`,
+ duck:`<path d="M14 34q16-30 32 0z" fill="#2c4a4a" stroke="#0e1c1c" stroke-width="1.5"/><path d="M20 30q10-14 20 0" stroke="#5a8a8a" stroke-width="1.5" fill="none"/><path d="M6 14l12 4M54 14l-12 4M30 2v10" stroke="#e8fdff" stroke-width="2" stroke-dasharray="3 2"/>`,
+ eeltox:`<rect x="24" y="8" width="12" height="26" rx="5" fill="#7be05a" stroke="#1c3a10" stroke-width="1.6"/><rect x="26" y="3" width="8" height="6" fill="url(#gBrass)"/><path d="M8 30q8-10 14-4t12-4" stroke="#3a6a5a" stroke-width="3" fill="none"/><circle cx="29" cy="20" r="2.5" fill="#e8ffd8"/>`,
+ slip:`<path d="M12 30q18-26 36-10" stroke="#bff7e6" stroke-width="2" fill="none" stroke-dasharray="4 3"/><rect x="38" y="14" width="12" height="16" rx="2" fill="#e8dcc0" stroke="#5a4a30" transform="rotate(20 44 22)"/><rect x="10" y="10" width="12" height="16" rx="2" fill="#e8dcc0" stroke="#5a4a30" transform="rotate(-15 16 18)"/>`,
+ hook:`<path d="M26 4v20a7 7 0 0 0 14 0v-4" stroke="url(#gSteel)" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M40 19l4 6-7-1z" fill="#cfd8da"/><circle cx="26" cy="4" r="3" fill="none" stroke="#e0ac45" stroke-width="2"/>`,
+ sting:`<path d="M18 8q12-8 24 0q-4 8-12 8t-12-8z" fill="#c9a2ff" fill-opacity=".6" stroke="#e8d8ff" stroke-width="1.5"/><path d="M22 14q-2 10 2 20M30 16v18M38 14q2 10-2 20" stroke="#7be05a" stroke-width="1.6" fill="none"/>`,
+ mist:`<ellipse cx="30" cy="22" rx="26" ry="12" fill="#7be05a" opacity=".3"/><ellipse cx="22" cy="18" rx="12" ry="7" fill="#7be05a" opacity=".4"/><ellipse cx="40" cy="24" rx="12" ry="7" fill="#7be05a" opacity=".35"/>${[[14,26],[30,14],[46,20]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#e8ffd8"/>`).join('')}`,
+ laced:`<path d="M8 32L46 8" stroke="url(#gSteel)" stroke-width="4" stroke-linecap="round"/><path d="M46 8l6-4-2 7z" fill="#cfd8da"/><path d="M20 24l6-4" stroke="#7be05a" stroke-width="3"/><circle cx="34" cy="30" r="3" fill="#7be05a"/><circle cx="40" cy="34" r="2" fill="#7be05a"/>`,
+ bundle:`${[18,28,38].map((x,i)=>`<path d="M${x} ${6+i*2}v16a5 5 0 0 0 10 0v-3" stroke="url(#gSteel)" stroke-width="2.6" fill="none" transform="rotate(${(i-1)*12} ${x} 20)"/>`).join('')}<path d="M14 26q16 8 32 0" stroke="#8a6a3a" stroke-width="3" fill="none"/>`,
+ castl:`<path d="M6 34L40 10" stroke="url(#gWood)" stroke-width="3"/><path d="M40 10q8 10 4 24" stroke="#e8fdff" stroke-width="1" fill="none"/><path d="M42 26v6a4 4 0 0 0 8 0" stroke="url(#gSteel)" stroke-width="2.4" fill="none"/>`,
+ quick:`<path d="M20 30l10-24 10 24" stroke="#ffd75e" stroke-width="2" fill="none" stroke-dasharray="3 2"/><path d="M28 10v12a4 4 0 0 0 8 0" stroke="url(#gSteel)" stroke-width="2.6" fill="none"/>`,
+ ditch:`<rect x="18" y="12" width="24" height="18" rx="2" fill="url(#gWood)" stroke="#2a1a04" stroke-width="1.5" transform="rotate(-18 30 21)"/><path d="M10 36q20-8 40 0" stroke="#6fb7ff" stroke-width="3" fill="none"/><path d="M14 32q4-4 8 0M38 32q4-4 8 0" stroke="#bff7e6" stroke-width="1.5" fill="none"/>`,
+ contra:`<rect x="14" y="10" width="32" height="22" rx="3" fill="url(#gWood)" stroke="#2a1a04" stroke-width="1.5"/><path d="M14 18h32" stroke="#2a1a04" stroke-width="1.5"/><circle cx="30" cy="24" r="4" fill="url(#gBrass)"/><path d="M20 6l4 4M40 6l-4 4" stroke="#ffd75e" stroke-width="2"/>`,
+ shank:`<path d="M14 30L44 10" stroke="url(#gSteel)" stroke-width="3" stroke-linecap="round"/><path d="M44 10l4-6 1 7z" fill="#cfd8da"/><rect x="10" y="28" width="10" height="5" rx="1" fill="#2a1a10" transform="rotate(-34 15 30)"/><path d="M36 30q8-4 14 2" stroke="#3a4a4c" stroke-width="5" fill="none" opacity=".7"/>`,
+ bloom:`<circle cx="30" cy="20" r="6" fill="#7be05a"/>${[0,60,120,180,240,300].map(a=>`<ellipse cx="30" cy="9" rx="5" ry="9" fill="#7be05a" opacity=".55" transform="rotate(${a} 30 20)"/>`).join('')}<circle cx="30" cy="20" r="3" fill="#e8ffd8"/>`,
+ batch:`<path d="M22 6h16v6l8 16a5 5 0 0 1-4 8H18a5 5 0 0 1-4-8l8-16z" fill="#2a4a20" stroke="#7be05a" stroke-width="1.6"/><path d="M16 28h28" stroke="#7be05a" stroke-width="1.5"/><path d="M24 20l12 8M36 20l-12 8" stroke="#ff6a4d" stroke-width="2.2"/>`,
+ reel:`<circle cx="22" cy="22" r="10" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.5"/><circle cx="22" cy="22" r="3" fill="#5e3d0e"/><path d="M22 12L52 8" stroke="#e8fdff" stroke-width="1"/><path d="M50 8v10a4 4 0 0 1-8 0" stroke="url(#gSteel)" stroke-width="2.4" fill="none"/>`,
+ barbs:`<path d="M26 4v22a8 8 0 0 0 16 0v-5" stroke="url(#gSteel)" stroke-width="3.6" fill="none"/>${[10,16,22].map(y=>`<path d="M26 ${y}l-5-3" stroke="#cfd8da" stroke-width="2"/>`).join('')}<path d="M42 19l4 6-7-1z" fill="#cfd8da"/>`,
+ dropb:`<path d="M30 4v18" stroke="#bff7e6" stroke-width="2" stroke-dasharray="3 2"/><rect x="22" y="22" width="16" height="12" rx="2" fill="url(#gWood)" stroke="#2a1a04"/><circle cx="46" cy="12" r="6" fill="url(#gGlow)"/>`,
+ decoy:`<rect x="12" y="10" width="36" height="24" rx="2" fill="url(#gWood)" stroke="#2a1a04" stroke-width="1.5"/><path d="M12 10l36 24M48 10L12 34" stroke="#2a1a04" stroke-width="1.4"/><path d="M30 2l14 6-14 6-14-6z" fill="url(#gTeal)" opacity=".7"/>`,
+ fence:`<circle cx="22" cy="22" r="10" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.5"/><circle cx="38" cy="18" r="8" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.5"/><path d="M18 22h8M22 18v8M35 18h6" stroke="#5e3d0e" stroke-width="1.8"/>`,
+ brew:`<path d="M18 30h24l-3-14H21z" fill="url(#gCopper)" stroke="#3a1a0a"/><path d="M30 16V6q10 0 14 8" stroke="url(#gCopper)" stroke-width="3" fill="none"/><circle cx="46" cy="18" r="3" fill="#7be05a"/><circle cx="46" cy="26" r="2" fill="#7be05a"/><circle cx="30" cy="34" r="8" fill="url(#gFire)" opacity=".5"/>`,
+ kraken:`<path d="M6 30q10-24 24-10t24-8" stroke="#3a1a60" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M6 30q10-24 24-10t24-8" stroke="#7be05a" stroke-width="2" fill="none" stroke-dasharray="4 4"/><circle cx="20" cy="12" r="6" fill="#3a1a60" opacity=".7"/>`,
+ hstorm:`${[10,18,26,34,42,50].map((x,i)=>`<path d="M${x} ${4+i%2*6}v12a4 4 0 0 0 8 0" stroke="url(#gSteel)" stroke-width="2.2" fill="none" transform="rotate(${i*14-35} ${x} 16)"/>`).join('')}`,
+ srun:`<path d="M4 34q26-14 52 0" stroke="#6fb7ff" stroke-width="3" fill="none"/><path d="M18 30l6-14h12l6 14z" fill="url(#gWood)" stroke="#2a1a04"/><path d="M30 16V4l10 6z" fill="#e8dcc0" stroke="#5a4a30"/>`
+});
 Object.assign(STI,{
  daz:'<path d="M-8.5 0q8.5-8 17 0q-8.5 8-17 0z" fill="#fff8d6" stroke="#4a2e08" stroke-width="1"/><circle r="2.8" fill="#8a5ab0"/><path d="M-7 7L7-7" stroke="#c9a2ff" stroke-width="2.2" stroke-linecap="round"/>',
  glow:'<path d="M0 9c-6 0-7-6-3-10c1 3 2 3 2 1c0-5 2-6 3-9c1 6 6 7 5 12c0 4-3 6-7 6z" fill="#ffb347" stroke="#5a1a08" stroke-width=".8"/><path d="M0 7c-2 0-3-3 0-5c1 2 2 1 2 0c1 2 1 5-2 5z" fill="#fff3b0"/>',
@@ -2607,6 +2923,9 @@ function tipHTML(code){
   if(a==='beacon')return `<h4>Beacon</h4><p>At the start of each turn, apply ${n} <u class="kw">Glow</u> to ALL enemies.</p>${gloss('Glow')}`;
   if(a==='eternal')return `<h4>Eternal Flame</h4><p>Enemies\u2019 <u class="kw">Glow</u> is no longer halved after it burns.</p>${gloss('Glow')}`;
   if(a==='incoming'){const k=S.combat,net=Math.max(0,n-k.p.block);return `<h4>Incoming: ${net} damage</h4><p>The machines plan to hit for ${n} in total next turn${k.p.block?`, and your ${k.p.block} Block takes ${n-net} of it`:''}. This already counts Strength, Weak, Exposed and hits that Dazzle will make miss.</p>`}
+  if(a==='barb')return `<h4>Barbed Hooks</h4><p>Your <u class="kw">Hooks</u> deal ${n} more damage.</p>${gloss('Hook')}`;
+  if(a==='brew')return `<h4>Venom Still</h4><p>At the start of each turn, apply ${n} <u class="kw">Venom</u> to ALL enemies.</p>${gloss('Venom')}`;
+  if(a==='fence')return `<h4>Fence the Goods</h4><p>Whenever a card makes you discard, deal ${n} damage to a random enemy for each card discarded.</p>`;
   if(a==='moth')return `<h4>Moths ${n}</h4><p>At the end of your turn, each Moth bites a random enemy for 2 damage. Moths stay for the whole fight.</p>`;
   if(a==='mlamp')return `<h4>Moth Lantern</h4><p>Gain ${n} Moth${n>1?'s':''} at the start of each turn.</p>`;
   if(a==='oxid')return `<h4>Oxidize</h4><p>Whenever you apply <u class="kw">Rust</u>, apply ${n} more.</p>${gloss('Rust')}`;
