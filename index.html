@@ -736,6 +736,27 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .pk-bar{position:sticky;bottom:0;margin-top:auto;display:flex;gap:10px;justify-content:center;padding:14px 0 calc(14px + max(env(safe-area-inset-bottom),18px));background:linear-gradient(#04141800,#041418 34%);z-index:3}
 .pk-bar .pri{flex:0 1 260px}
 @media(min-width:900px){.title.pick .hpick .hp-art svg{height:clamp(110px,22vh,200px)}.pk-bar{background:none}}
+/* tall phones: two rows of cards, bigger fighters sitting higher */
+.hand.hr2{flex-direction:column;align-items:center;gap:6px}
+.hand.hr2 .hrow{display:flex;justify-content:center;align-items:flex-end;gap:6px}
+.hand.hr2 .card+.card{margin-left:0}
+.s-combat main>.hand.hr2 .hrow{pointer-events:none}
+.s-combat main>.field.hr2{padding-bottom:calc(var(--cw)*3.12 + 112px)}
+@media (pointer:coarse){.s-combat main>.field.hr2{padding-bottom:calc(var(--cw)*3.12 + 140px)}}
+@media(max-aspect-ratio:7/10){
+ .s-combat .field.tallf .player .spr{height:clamp(70px,14vh,190px);max-width:30vw}
+ .s-combat .field.tallf .foes.n1 .spr{height:clamp(70px,15vh,200px);max-width:40vw}
+ .s-combat .field.tallf .foes.n2 .spr{height:clamp(56px,11vh,150px);max-width:28vw}
+ .s-combat .field.tallf .foes.n3 .spr{height:clamp(46px,9.5vh,120px);max-width:30vw}
+ .s-combat .field.tallf .foes.n3>.ent:nth-child(2) .spr{height:clamp(42px,8.5vh,110px)}
+ .s-combat .field.tallf .ent.boss .spr{height:clamp(90px,19vh,250px);max-width:50vw}
+ .s-combat .field.tallf .foes.n2>.ent:nth-child(2){margin-bottom:6vh}
+}
+/* intro waits for a tap so the title music can play */
+.intro{animation:none}
+.in-tap{bottom:max(48px,calc(env(safe-area-inset-bottom) + 40px));font-size:17px;font-weight:800;letter-spacing:.08em;color:#ffe39a;opacity:0;animation:inTap 1.8s ease-in-out 2.2s infinite}
+@keyframes inTap{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.in-tap{animation:none;opacity:.9}}
 </style>
 </head>
 <body>
@@ -1640,6 +1661,7 @@ const Snd=(()=>{
   bigdeath:t=>{tone('sine',70,28,t,.01,.9,1.6);hush(t,1.4,.6,'lowpass',900,1,80);for(let i=0;i<8;i++)tone('square',900+i*220,0,t+.5+i*.07,.002,.04,.06);tone('sawtooth',220,40,t+1.5,.02,.12,.9)},
   turnyou:t=>{[523,659,784].forEach((f,i)=>tone('triangle',f,0,t+i*.06,.004,.07,.25));hush(t,.3,.06,'bandpass',3000,1,6000,1)},
   turnfoe:t=>{tone('sawtooth',98,92,t,.05,.07,.6);tone('sawtooth',147,138,t+.02,.05,.05,.6);hush(t,.5,.12,'lowpass',400,1,150)},
+  open:t=>{tone('sine',73,36,t,.02,.32,2.6);hush(t,2.2,.2,'lowpass',700,1,120);[50,57,62,65,69,74].forEach((m,i)=>{tone('triangle',NT(m),0,t+.25+i*.13,.01,.07,1.6);tone('sine',NT(m+12),0,t+.25+i*.13,.004,.03,1.2)});tone('sine',NT(86),0,t+1.2,.003,.06,2.2);tone('sine',NT(93),0,t+1.25,.003,.03,1.8)},
   alarm:t=>{for(let i=0;i<3;i++){tone('square',880,0,t+i*.22,.005,.07,.1);tone('square',622,0,t+i*.22+.11,.005,.07,.1)}tone('sine',160,50,t,.01,.3,.7);hush(t,.9,.3,'highpass',1500,.7,6000,1)}
  };
  function sfx(n){if(!ctx||!on||ctx.state!=='running'||!SFX[n])return;try{SFX[n](ctx.currentTime+.01)}catch(e){}}
@@ -1650,7 +1672,9 @@ const Snd=(()=>{
  function vols(){if(!musB)return;const s=(typeof SET==='object'&&SET)||{};musB.gain.setTargetAtTime(s.mus??.7,ctx.currentTime,.05);fxB.gain.setTargetAtTime(s.fx??.9,ctx.currentTime,.05)}
  const NT=m=>440*Math.pow(2,(m-69)/12);
  const TR={
-  menu:{bpm:66,root:50,sc:[0,2,3,5,7,8,10],prog:[0,5,3,4],arp:[0,2,4,2,7,4,2,4],al:.035,pad:.05,bass:1,drum:0,wave:'triangle'},
+  home:{bpm:74,root:50,sc:[0,2,3,5,7,8,10],prog:[0,5,2,6,0,5,3,4],arp:[0,2,4,2,4,7,4,2],al:.018,pad:.05,bass:1,drum:0,wave:'triangle',ml:.07,
+  mel:['4 _ _ 3 4 _ 7 _','5 _ _ 4 2 _ _ _','2 _ 4 _ 6 _ 5 4','4 _ _ _ 3 _ 1 _','7 _ _ 6 7 _ 9 _','8 _ _ 7 5 _ _ _','6 _ 5 _ 4 _ 3 _','4 _ _ _ _ _ _ _']},
+ menu:{bpm:66,root:50,sc:[0,2,3,5,7,8,10],prog:[0,5,3,4],arp:[0,2,4,2,7,4,2,4],al:.035,pad:.05,bass:1,drum:0,wave:'triangle'},
   map:{bpm:76,root:52,sc:[0,2,3,5,7,8,10],prog:[0,3,5,4],arp:[0,4,2,4],al:.03,pad:.045,bass:1,drum:0,wave:'sine'},
   map2:{bpm:80,root:50,sc:[0,1,3,5,7,8,10],prog:[0,5,6,4],arp:[0,2,4,6],al:.03,pad:.05,bass:1,drum:0,wave:'triangle'},
   map3:{bpm:64,root:47,sc:[0,2,3,5,7,8,11],prog:[0,5,3,4],arp:[0,4,7,4],al:.028,pad:.055,bass:1,drum:0,wave:'sine'},
@@ -1672,6 +1696,7 @@ const Snd=(()=>{
     if(s===0&&T.pad){[0,2,4].forEach((x,j)=>{const f=NT(deg(ch+x,0));[f,f*1.004].forEach(ff=>tone(T.wave==='square'?'triangle':'sawtooth',ff,0,nt,.4,T.pad/(j+2),step*8-.2,lp))})}
     const a=T.arp[i%T.arp.length];if(T.al&&(T.drum<3||s%2===0))tone(T.wave,NT(deg(ch+a,1)),0,nt,.005,T.al,step*.9,lp);
     if(T.bass&&(s===0||s===4||(T.bass>1&&(s===3||s===6))))tone('sine',NT(deg(ch,-1)),0,nt,.01,T.bass>2?.16:.11,step*(T.bass>1?1.4:3),b);
+    if(T.mel){const row=T.mel[bar%T.mel.length].split(' '),tk=row[s];if(tk&&tk!=='_'){let L=1;while(s+L<8&&row[s+L]==='_')L++;const f=NT(deg(+tk,1)),d=step*L;tone('sine',f,0,nt,.02,T.ml,d*.95,b);tone('triangle',f*2,0,nt,.005,T.ml*.35,Math.min(d,.5),lp);tone('sine',f*3,0,nt,.003,T.ml*.12,.35,b)}}
     if(T.drum){if(s===0||(T.drum>1&&s===4)||(T.drum>2&&s===6))tone('sine',110,40,nt,.003,T.drum>2?.28:.2,.22,b);if(s===2||s===6)hush(nt,.06,T.drum>1?.07:.045,'highpass',5000,.7,0,1,b);if(T.drum>1&&s===4)hush(nt,.14,.08,'bandpass',1800,.9,900,1,b)}
     nt+=step;i++}
   },100);
@@ -1703,7 +1728,7 @@ const Snd=(()=>{
  function toggle(){on=!on;if(!on){stopMus();stopAmb()}else{const sc=scene;scene=null;setTimeout(()=>setScene(sc),50)}try{localStorage.setItem('tidewound-sound',on?'on':'off')}catch(e){}init();if(ctx){master.gain.setTargetAtTime(on?.9:0,ctx.currentTime,.05);if(on){unlock();if(scene&&!amb)startAmb(scene)}else stopAmb()}}
  ['pointerdown','click','keydown','touchend'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend().catch(()=>{});else if(on)ctx.resume().catch(()=>{})});
- return{sfx,scene:setScene,toggle,isOn:()=>on,vols,sting};
+ return{sfx,scene:setScene,toggle,isOn:()=>on,vols,sting,ok:()=>!!(ctx&&on&&ctx.state==='running')};
 })();
 
 /* ---------- motion helpers ---------- */
@@ -2255,7 +2280,7 @@ function hitFlavor(u,sp){
 let panel=null,pickSel='wren',pickTide=0,introDone=false,confirmEnd=false,libTab='c';
 const HERO_ORDER=()=>Object.keys(HEROES);
 function vHome(){
- const intro=!introDone?`<div class="intro" id="intro" data-act="skipintro"><div class="in-sea"></div><div class="in-logo"><svg viewBox="-60 -60 120 120" class="in-gear"><path d="${gearD(0,0,52,14,10)}" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/><circle r="22" fill="#062228" stroke="#5e3d0e" stroke-width="3"/><path d="M-12 4q12-18 24 0" stroke="#6fd0b6" stroke-width="4" fill="none"/></svg><h1>Tidewound</h1><p>A descent into the drowned clockwork city</p></div><span class="in-tap">Tap to skip</span></div>`:'';
+ const intro=!introDone?`<div class="intro" id="intro" data-act="skipintro"><div class="in-sea"></div><div class="in-logo"><svg viewBox="-60 -60 120 120" class="in-gear"><path d="${gearD(0,0,52,14,10)}" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/><circle r="22" fill="#062228" stroke="#5e3d0e" stroke-width="3"/><path d="M-12 4q12-18 24 0" stroke="#6fd0b6" stroke-width="4" fill="none"/></svg><h1>Tidewound</h1><p>A descent into the drowned clockwork city</p></div><span class="in-tap">Tap to start</span></div>`:'';
  const toF=3-(META.wins%3);
  return `<section class="title home">${bg('title')}<div class="hm">
   <div class="hm-art clockart">${homeClock()}</div>
@@ -2724,7 +2749,11 @@ function vMap(){
 }
 function vCombat(){
  const k=S.combat,p=k.p,sc=k.sel>=0?k.hand[k.sel]:null,sd=sc&&C[sc.id],aim=!!(sd&&sd.tg&&sd.c<=k.energy&&!busy);
- const W=clamp(vw(),320,1240),cw=clamp(Math.round(Math.min(W*.18,(innerHeight||800)*.13)),60,108),n=k.hand.length,ov=n>1?Math.min(8,(W-30-n*cw)/(n-1)):0;
+ const W=clamp(vw(),320,1240),n=k.hand.length,IH=innerHeight||800,tall=IH/W>1.45,hr=tall&&n>=5?2:1,per=Math.ceil(n/hr);
+ let cw=clamp(Math.round(Math.min(W*.18,IH*.13)),60,108);
+ /* tall phones: use the height. 5+ cards go on two rows so names fit, fewer cards get bigger */
+ if(tall&&n)cw=clamp(Math.floor(Math.min((W-24-(per-1)*6)/per,IH*(hr>1?.105:.14))),60,108);
+ const ov=hr>1?6:n>1?Math.min(tall?6:8,(W-30-n*cw)/(n-1)):0;
  let info;
  if(acting)info=`<span><b>${acting}</b></span>`;
  else if(busy)info=alive().length?'The machines are moving…':'The last one sinks.';
@@ -2737,12 +2766,12 @@ function vCombat(){
  else if(S.stats.depth<=1&&k.turn<=1&&!mechWarn(null))info=`<span>Drag a card onto a target. Tap anything to read it.</span>`;
  else info=mechWarn(null)?`<span>${mechWarn(null).trim()}</span>`:'';
  const tdl=k.turnAt?(performance.now()-k.turnAt)/1000:9,tst=tdl<1.2&&!k.eturn&&k.turn>1,fdl=k.fightAt?(performance.now()-k.fightAt)/1000:9;
- return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${bannerV(k)}
+ return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''} ${hr>1?'hr2':''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${bannerV(k)}
  <div class="belt"><span>Tonics</span>${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}. Drag it to drink it, or tap to read it.">${flask(T[t].col)}</button>`:'<span class="pot empty"></span>').join('')}</div>
  <button class="ent player ${stCls(p.st)} ${tst?'tstart':''}" id="ent-p" data-act="me" aria-label="You">${idl(hero(),'p')}${aura(p.st,p.pw)}<span class="nm">${HN()}</span>${hpv(S.hp,S.maxHp,p.block)}${busy?'':incomingV(k)}${stv(p.st,p.pw,hero()==='wren'?k:null)}</button>
  <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>{const dv=e.hp<=0?deathV(e):null;return `<button class="ent ${E[e.key].boss?'boss':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?(dv?dv.cls:'dead'):''} ${aim&&e.hp>0?'aim':''}" ${dv?`style="${dv.st}"`:''} id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${E[e.key].n}">${e.hp>0?intentV(e):''}${e.hp>0?mechV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}${dv?dv.fx:''}</button>`}).join('')}</div></div>
  <div class="info ${info?'':'quiet'}">${info}</div>
- <div class="hand ${cw<100?'sm':''}" style="--cw:${cw}px;--ov:${ov.toFixed(1)}px">${k.hand.map((c,i)=>cardV(c,'hand',i)).join('')||'<span class="mute">No cards in hand</span>'}</div>
+ <div class="hand ${cw<100?'sm':''} ${hr>1?'hr2':''}" style="--cw:${cw}px;--ov:${ov.toFixed(1)}px">${hr>1?[0,1].map(r=>`<div class="hrow">${k.hand.slice(r*per,(r+1)*per).map((c,j)=>cardV(c,'hand',r*per+j)).join('')}</div>`).join(''):k.hand.map((c,i)=>cardV(c,'hand',i)).join('')||'<span class="mute">No cards in hand</span>'}</div>
  <div class="ctrl"><div class="orb ${k.energy?'':'zero'} ${tst?'refill':''}" style="--td:-${Math.min(tdl,9).toFixed(2)}s" aria-label="Energy">${k.energy}/${k.emax||3}</div><button class="pile" data-act="pile" data-p="draw">Draw ${k.draw.length}</button><button class="pile" data-act="pile" data-p="disc">Discard ${k.disc.length}</button><button class="pri ${k.eturn?'foe':''}" data-act="end" ${busy?'disabled':''}>${k.eturn?'Enemy turn':'End turn'}</button></div>`;
 }
 function vReward(){
@@ -2824,9 +2853,9 @@ function render(){
  app.className='s-'+scr;
  app.innerHTML=(scr==='pick'?vPick():scr==='title'?vTitle():topbar()+'<main>'+VIEWS[scr]()+'</main>'+(S.modal?vModal():'')+(scr==='combat'?vConfirmEnd():''))+vPanel();
  if(scr!==lastScr){app.classList.add('enter');lastScr=scr}
- if(scr==='title'&&!introDone){clearTimeout(introT);introT=setTimeout(()=>{introDone=true;const i=document.getElementById('intro');if(i){i.classList.add('out');setTimeout(()=>i.remove(),600)}},3400)}
+ 
  runFx();dealFx();
- Snd.scene(scr==='combat'&&S.combat?fightKind(S.combat):scr==='title'||scr==='pick'?'menu':scr==='shop'?'shop':scr==='rest'?'rest':scr==='win'||scr==='over'?null:['map','event','reward','chest','chapter'].includes(scr)?((S.ch||1)>2?'map3':(S.ch||1)>1?'map2':'map'):null);
+ Snd.scene(scr==='combat'&&S.combat?fightKind(S.combat):scr==='title'?'home':scr==='pick'?'menu':scr==='shop'?'shop':scr==='rest'?'rest':scr==='win'||scr==='over'?null:['map','event','reward','chest','chapter'].includes(scr)?((S.ch||1)>2?'map3':(S.ch||1)>1?'map2':'map'):null);
  if((scr==='win'||scr==='over')&&lastSting!==S){lastSting=S;Snd.sting(scr==='win')}
  if(!busy&&S)save();
 }
@@ -2877,7 +2906,7 @@ function act(a,ds){
  case'tide':Snd.sfx('ui');pickTide=+ds.i;render();break;
  case'go':pickHero=false;startDive(pickSel,{tide:pickTide});break;
  case'daily':{panel=null;const hs=HERO_ORDER();const sd=seedFrom('tidewound-'+todayKey());startDive(hs[sd%hs.length],{daily:todayKey(),seed:sd});break}
- case'skipintro':introDone=true;{const i=document.getElementById('intro');if(i){i.classList.add('out');setTimeout(()=>i.remove(),400)}}break;
+ case'skipintro':introDone=true;{let tries=0;const go=()=>{if(Snd.ok()){Snd.sfx('open');return}if(++tries<8)setTimeout(go,120)};setTimeout(go,60)}{const i=document.getElementById('intro');if(i){i.classList.add('out');setTimeout(()=>i.remove(),500)}}break;
  case'panel':Snd.sfx('ui');panel=ds.p;render();break;
  case'panelx':panel=null;render();break;
  case'libtab':Snd.sfx('ui');libTab=ds.v;render();break;
@@ -3210,7 +3239,7 @@ function endDrag(){clearPop();if(!drag)return;if(drag.raf)cancelAnimationFrame(d
 /* finger slide: pop the card under the finger, push up to play it */
 function clearPop(){document.querySelectorAll('.hand .card.pop,.hand .card.nb-l,.hand .card.nb-r').forEach(x=>x.classList.remove('pop','nb-l','nb-r'))}
 function popAt(i){if(!drag||!drag.cards)return;if(drag.pop===i)return;clearPop();const cs=drag.cards;if(!cs[i])return;drag.pop=i;cs[i].classList.add('pop');if(cs[i-1])cs[i-1].classList.add('nb-l');if(cs[i+1])cs[i+1].classList.add('nb-r');drag.ax=drag.last?drag.last[0]:drag.x;drag.ay=drag.last?drag.last[1]:drag.y;if(drag.scrub)Snd.sfx('tick')}
-function cardUnder(x){const R=drag.rects;let j=0;for(let i=0;i<R.length;i++)if(x>=R[i].left)j=i;return j}
+function cardUnder(x){const R=drag.rects,rt=R[drag.i]?R[drag.i].top:0;let j=-1;for(let i=0;i<R.length;i++){if(Math.abs(R[i].top-rt)>24)continue;if(j<0||x>=R[i].left)j=i}return j<0?drag.i:j}
 function beginPlay(e){
  const k=S.combat;let tg,no=false;
  if(drag.kind==='pot'){const t=T[S.potions[drag.i]];if(!t){drag=null;return false}tg=!!t.tg}
