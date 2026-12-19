@@ -825,6 +825,8 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 /* live damage on hand cards */
 .card b.dm{color:#ffe7a8}.card b.dm.up{color:#9dffb0}.card b.dm.dn{color:#ff9a8a}
 .card .xv{display:inline-flex;align-items:center;gap:1px;margin-left:3px;padding:0 4px;border-radius:7px;background:#ff8a8a26;border:1px solid #ff8a8a66;color:#ffb0a8;font-weight:900}.card .xv svg.pi{width:12px;height:12px}
+.map .mgear{animation:spin 80s linear infinite}.map .mgear.r{animation-direction:reverse}
+.lowfx .map .mgear{animation:none}
 </style>
 </head>
 <body>
@@ -1647,31 +1649,67 @@ ${open?'<path d="M-60-10l16-46h88l16 46z" fill="url(#gWood)" stroke="#2a1a04" st
 };
 
 /* ---------- map art ---------- */
+/* ---------- map backgrounds: a layered descent for each chapter ---------- */
 function mapBack(W,H){
- if((S&&S.ch||1)>2){
-  const f=Math.max(1,Math.round(H/760)),rnd2=(i)=>((i*9301+49297)%233280)/233280;
-  let s=`<defs><linearGradient id="mapg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1e1a"/><stop offset=".12" stop-color="#1e1a46"/><stop offset=".6" stop-color="#0a0820"/><stop offset=".9" stop-color="#1a0618"/><stop offset="1" stop-color="#3a0c26"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#mapg)"/>`;
-  s+=`<path d="M0 28q${W/4}-14 ${W/2} 0t${W/2} 0" stroke="#ffb067" stroke-opacity=".4" stroke-width="2" fill="none"/>`;
-  s+=`<path d="M0 0h${W*.12}l-${W*.03} ${H*.15} ${W*.05} ${H*.15}-${W*.04} ${H*.2} ${W*.05} ${H*.2}-${W*.03} ${H*.3}H0z" fill="#06051a" opacity=".85"/><path d="M${W} 0h-${W*.12}l${W*.04} ${H*.18}-${W*.05} ${H*.16} ${W*.04} ${H*.22}-${W*.05} ${H*.2} ${W*.03} ${H*.24}H${W}z" fill="#06051a" opacity=".85"/>`;
-  for(let i=0;i<9*f;i++){const x=rnd2(i+20)*W,y=80+rnd2(i+30)*(H-200);s+=`<path d="${gearD(x,y,10+rnd2(i)*16,8,3)}" fill="#161236" opacity=".7"/>`}
+ const ch=Math.min(3,S&&S.ch||1),R=i=>sr(i*3.7+ch*11),f=Math.max(1,Math.round(H/700));
+ const P={1:{g:['#2a8f9a','#126070','#0a3a46','#05202a','#03141a'],far:'#0b4450',near:'#062a33',lit:'#ffd98a',ray:'#d8fff6'},
+  2:{g:['#3e5a52','#2a3430','#1d1a16','#1a0e08','#2e1004'],far:'#2a221c',near:'#140d09',lit:'#ff9a4a',ray:'#ffe2b8'},
+  3:{g:['#2a2660','#1a1646','#0e0b2c','#08061a','#1e0618'],far:'#262060',near:'#05040f',lit:'#8fe9ff',ray:'#c9b8ff'}}[ch];
+ let s=`<defs><linearGradient id="mapg" x1="0" y1="0" x2="0" y2="1">${P.g.map((c,i)=>`<stop offset="${[0,.18,.5,.82,1][i]}" stop-color="${c}"/>`).join('')}</linearGradient>
+ <linearGradient id="mray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.ray}" stop-opacity=".22"/><stop offset="1" stop-color="${P.ray}" stop-opacity="0"/></linearGradient>
+ <radialGradient id="mlit"><stop offset="0" stop-color="${P.lit}" stop-opacity=".55"/><stop offset="1" stop-color="${P.lit}" stop-opacity="0"/></radialGradient></defs>
+ <rect width="${W}" height="${H}" fill="url(#mapg)"/>`;
+ // light from above
+ s+=[.12,.38,.62,.86].map((x,i)=>`<path d="M${W*x-18} 0h${36+i*8}l${60+i*20} ${H*.55}h-${110+i*24}z" fill="url(#mray)" opacity="${.55-i*.08}"/>`).join('');
+ s+=`<path d="M0 28q${W/4}-14 ${W/2} 0t${W/2} 0" stroke="${P.ray}" stroke-opacity=".45" stroke-width="2" fill="none"/>`;
+ const side=(y,i)=>i%2?W:0,dir=i=>i%2?-1:1;
+ if(ch===1){
+  // far skyline down both edges
+  for(const L of [0,1]){let x0=L?W:0,d=L?-1:1,p=`M${x0} 0`;for(let y=0;y<H;y+=60){const w=30+R(y+L*7)*44;p+=`H${x0+d*w}v${-(8+R(y)*14)}h${d*(-w*.35)}v${8+R(y)*14}H${x0+d*w}V${y+60}`}p+=`H${x0}Z`;s+=`<path d="${p}" fill="${P.far}" opacity=".55"/>`}
+  // near buildings with lit windows
+  for(let i=0;i<5*f;i++){const y=90+i*(H-200)/(5*f),x=side(y,i),d=dir(i),w=56+R(i)*40,h=130+R(i+3)*80,bx=d>0?x:x-w;
+   const roof=i%3===0?`<path d="M${bx-4} ${y}l${w/2+4} -${w*.45} ${w/2+4} ${w*.45}z" fill="${P.near}"/>`:i%3===1?`<path d="M${bx} ${y}a${w/2} ${w*.4} 0 0 1 ${w} 0z" fill="${P.near}"/>`:`<rect x="${bx+w*.6}" y="${y-26}" width="${w*.18}" height="26" fill="${P.near}"/>`;
+   let win='';for(let r=0;r<Math.floor(h/34);r++)for(let c=0;c<2;c++){const on=R(i*17+r*5+c)>.62;win+=`<rect x="${bx+w*.18+c*w*.38}" y="${y+14+r*34}" width="${w*.22}" height="16" rx="${w*.11}" fill="${on?P.lit:'#0a3a44'}" opacity="${on?.5:.6}"/>`}
+   s+=`<g opacity=".85">${roof}<rect x="${bx}" y="${y}" width="${w}" height="${h}" fill="${P.near}"/>${win}<rect x="${bx-3}" y="${y+h*.45}" width="${w+6}" height="4" fill="#0b4450"/></g>`;
+   s+=kelp(d>0?bx+w+6:bx-6,y+h,26+R(i+5)*30,'#0d3a2c',3)}
+  // leaning clock tower and street lamps
+  const ty=H*.42,tx=W*.08;s+=`<g transform="rotate(-6 ${tx} ${ty+260})" opacity=".7"><rect x="${tx-24}" y="${ty}" width="48" height="260" fill="${P.near}"/><path d="M${tx-30} ${ty}l30-46 30 46z" fill="${P.near}"/><circle cx="${tx}" cy="${ty+30}" r="34" fill="url(#mlit)"/><circle cx="${tx}" cy="${ty+30}" r="15" fill="#123f44" stroke="#2c6a6a" stroke-width="3"/><path d="M${tx} ${ty+30}v-10M${tx} ${ty+30}l7 4" stroke="${P.lit}" stroke-width="2"/></g>`;
+  for(let i=0;i<4*f;i++){const y=160+i*(H-260)/(4*f)+40,x=i%2?W*.94:W*.06;s+=`<path d="M${x} ${y+70}V${y}" stroke="${P.near}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="22" fill="url(#mlit)"/><rect x="${x-4}" y="${y-6}" width="8" height="11" rx="2" fill="${P.lit}" opacity=".6"/>`}
+  for(let i=0;i<3*f;i++)s+=`<g transform="translate(0 ${(170+i*H/(3*f+.5)).toFixed(0)}) scale(${(W/800).toFixed(2)})">${fxSchool(0,i*7+2,'#0a3a44',6,40+i*9)}</g>`;
+  for(let i=0;i<2*f;i++)s+=fxJelly((W*(.25+.5*sr(i+3))).toFixed(0),(240+i*H/(2*f+.4)).toFixed(0),.75,i+5,i%2?'#c9a2ff':'#9fe7ff');
+  for(let i=0;i<12*f;i++)s+=`<circle class="bub" cx="${(R(i+40)*W).toFixed(0)}" cy="${(120+R(i+50)*(H-160)).toFixed(0)}" r="${(1.2+R(i)*2).toFixed(1)}" fill="none" stroke="#d8fff6" stroke-opacity=".5" style="animation-delay:-${(R(i+7)*9).toFixed(1)}s"/>`;
+  s+=`<ellipse cx="${W/2}" cy="${H-40}" rx="${W*.55}" ry="90" fill="url(#mlit)" opacity=".5"/>`;
+ }else if(ch===2){
+  // pipes down both edges with flanges and valves
+  for(const L of [0,1]){const x=L?W-16:16;s+=`<path d="M${x} 0V${H}" stroke="${P.far}" stroke-width="22"/><path d="M${x+(L?-26:26)} 0V${H}" stroke="${P.near}" stroke-width="12" opacity=".8"/>`;
+   for(let y=40;y<H;y+=110)s+=`<rect x="${x-15}" y="${y}" width="30" height="8" rx="2" fill="#3a2a18"/>`;
+   for(let y=180+L*90;y<H;y+=320)s+=`<g transform="translate(${x} ${y})"><circle r="16" fill="none" stroke="#5a3a1e" stroke-width="4"/><path d="M-16 0h32M0-16v32" stroke="#5a3a1e" stroke-width="3"/></g>`}
+  // catwalk girders reaching in from the sides
+  for(let i=0;i<4*f;i++){const y=140+i*(H-220)/(4*f),L=i%2,len=W*(.2+R(i)*.12),x0=L?W:0,x1=L?W-len:len;
+   let tr='';for(let k=0;k<len;k+=18){const a=L?W-k:k;tr+=`M${a} ${y}l${L?-9:9} 12l${L?-9:9} -12`}
+   s+=`<g opacity=".8"><path d="M${x0} ${y}H${x1}M${x0} ${y+12}H${x1}" stroke="${P.near}" stroke-width="4"/><path d="${tr}" stroke="${P.near}" stroke-width="2" fill="none"/><path d="M${x1} ${y+12}v40" stroke="${P.near}" stroke-width="3"/><circle cx="${x1}" cy="${y+56}" r="16" fill="url(#mlit)"/><rect x="${x1-4}" y="${y+50}" width="8" height="10" rx="2" fill="${P.lit}" opacity=".6"/></g>`}
+  // big gears half off the edges, turning slowly
+  for(let i=0;i<3;i++){const y=H*(.2+i*.28),L=i%2,x=L?W+10:-10,r=70+i*14;s+=`<g transform="translate(${x} ${y})" opacity=".55"><g class="mgear${i%2?' r':''}"><path d="${gearD(0,0,r,14,12)}" fill="${P.far}"/><circle r="${r*.55}" fill="none" stroke="${P.near}" stroke-width="8"/>${[0,1,2,3,4,5].map(k=>`<rect x="-4" y="${-r*.55}" width="8" height="${r*.55}" fill="${P.near}" transform="rotate(${k*60})"/>`).join('')}</g></g>`}
+  // furnaces glowing at the edges
+  for(let i=0;i<3*f;i++){const y=260+i*(H-360)/(3*f),L=(i+1)%2,w=70,x=L?W-w-30:30;s+=`<g><rect x="${x}" y="${y}" width="${w}" height="60" rx="6" fill="${P.near}"/><path d="M${x+14} ${y+60}v-24a21 21 0 0 1 42 0v24z" fill="${P.lit}" opacity=".55"/><ellipse cx="${x+w/2}" cy="${y+56}" rx="60" ry="26" fill="url(#mlit)"/><rect x="${x+w*.6}" y="${y-50}" width="14" height="50" fill="${P.near}"/></g>`}
+  for(let i=0;i<16*f;i++)s+=`<circle class="ember" cx="${(sr(i+60)*W).toFixed(0)}" cy="${(200+sr(i+70)*(H-200)).toFixed(0)}" r="${(1+sr(i)*1.6).toFixed(1)}" fill="#ffb067" ${AN((12+sr(i+80)*8).toFixed(1),(sr(i+90)*12).toFixed(1))}/>`;
+  s+=`<ellipse cx="${W/2}" cy="${H-30}" rx="${W*.6}" ry="120" fill="url(#mlit)" opacity=".7"/>`;
+ }else{
+  // jagged cliff walls
+  for(const L of [0,1]){const x0=L?W:0,d=L?-1:1;let p=`M${x0} 0`;for(let y=0;y<=H;y+=50)p+=`L${x0+d*(18+R(y+L*9)*46)} ${y}`;p+=`L${x0} ${H}Z`;s+=`<path d="${p}" fill="${P.near}" opacity=".9"/>`;
+   let p2=`M${x0} 0`;for(let y=0;y<=H;y+=70)p2+=`L${x0+d*(40+R(y+L*5+3)*60)} ${y}`;p2+=`L${x0} ${H}Z`;s+=`<path d="${p2}" fill="${P.far}" opacity=".5"/>`}
+  // giant ribs arching in
+  for(let i=0;i<3*f;i++){const y=140+i*(H-240)/(3*f),L=i%2,x0=L?W:0,d=L?-1:1;s+=`<g opacity=".55">${[0,1,2].map(k=>`<path d="M${x0} ${y+k*34}q${d*W*.32} -40 ${d*W*.36} 50" stroke="#14102e" stroke-width="${10-k*2}" fill="none" stroke-linecap="round"/>`).join('')}</g>`}
+  // glowing coral and crystals on ledges
+  for(let i=0;i<5*f;i++){const y=120+i*(H-200)/(5*f),L=(i+1)%2,x=L?W-40-R(i)*20:40+R(i)*20,col=i%2?'#ff7ab8':'#8fe9ff';
+   s+=`<g opacity=".8">${[0,1,2].map(k=>`<path d="M${x} ${y+30}q${(k-1)*10} -16 ${(k-1)*14} -${26+k*4}" stroke="${col}" stroke-opacity=".55" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="${x+(k-1)*14}" cy="${y+4-k*4}" r="2.6" fill="${col}"/>`).join('')}<ellipse cx="${x}" cy="${y+16}" rx="30" ry="18" fill="${col}" opacity=".12"/></g>`}
   for(let i=0;i<26*f;i++)s+=`<circle class="void" cx="${(sr(i+60)*W).toFixed(0)}" cy="${(80+sr(i+70)*(H-120)).toFixed(0)}" r="${(1+sr(i)*1.8).toFixed(1)}" fill="${i%3?'#7ff0ff':'#c9a2ff'}" ${AN((3+sr(i+80)*4).toFixed(1),(sr(i+90)*6).toFixed(1))}/>`;
-  for(let i=0;i<3*f;i++)s+=fxJelly((W*(.15+.7*sr(i+7))).toFixed(0),(200+i*H/(3*f+.4)).toFixed(0),.9,i+3,i%2?'#c9a2ff':'#9fe7ff');
-  s+=`<circle class="beat" cx="${W/2}" cy="${H-60}" r="${W*.45}" fill="url(#gHeart)" opacity=".22"/>`;
-  return s;
+  for(let i=0;i<3*f;i++)s+=fxJelly((W*(.2+.6*sr(i+7))).toFixed(0),(200+i*H/(3*f+.4)).toFixed(0),.85,i+3,i%2?'#c9a2ff':'#9fe7ff');
+  s+=`<circle class="beat" cx="${W/2}" cy="${H-60}" r="${W*.45}" fill="url(#gHeart)" opacity=".25"/>`;
  }
- const c2=(S&&S.ch||1)>1;
- let s=c2?`<defs><linearGradient id="mapg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4f4c"/><stop offset=".35" stop-color="#1f2624"/><stop offset=".75" stop-color="#170d09"/><stop offset="1" stop-color="#3a1206"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#mapg)"/>`:`<defs><linearGradient id="mapg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17707e"/><stop offset=".35" stop-color="#0c3e48"/><stop offset=".75" stop-color="#061c22"/><stop offset="1" stop-color="#1c0a06"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#mapg)"/>${rays(4,W,H*.6,8)}`;
- s+=`<path d="M0 28q${W/4}-14 ${W/2} 0t${W/2} 0" stroke="#bff7e6" stroke-opacity=".5" stroke-width="2" fill="none"/>`;
- const rnd2=(i)=>((i*9301+49297)%233280)/233280;
- const f=Math.max(1,Math.round(H/760));
- for(let i=0;i<7*f;i++){const x=rnd2(i+3)*W,y=120+rnd2(i+11)*(H-260),w=24+rnd2(i)*40,h=40+rnd2(i+5)*70;s+=`<path d="M${x} ${y+h}V${y}l${w/2}-${w*.35} ${w/2} ${w*.35}V${y+h}z" fill="${c2?'#120c0a':'#041a1f'}" opacity=".55"/>${c2?`<rect x="${x+w*.35}" y="${y-w*.35-30}" width="${w*.3}" height="30" fill="#120c0a" opacity=".55"/><circle cx="${x+w/2}" cy="${y+h-10}" r="${w*.3}" fill="url(#gFire)" opacity=".35"/>`:''}`}
- for(let i=0;i<9*f;i++){const x=rnd2(i+20)*W,y=80+rnd2(i+30)*(H-200);s+=`<path d="${gearD(x,y,10+rnd2(i)*16,8,3)}" fill="${c2?'#2a1d17':'#0a3039'}" opacity=".6"/>`}
- for(let i=0;i<10*f;i++){const x=rnd2(i+40)*W,base=100+rnd2(i+50)*(H-160);s+=c2?`<circle class="bub" cx="${x}" cy="${base}" r="${1.5+rnd2(i)*2}" fill="#ffb067" opacity=".6" style="animation-delay:-${(rnd2(i+7)*9).toFixed(1)}s"/>`:kelp(x,base,30+rnd2(i)*40,'#0d3a2c',3)}
- s+=`<circle cx="${W/2}" cy="${H-70}" r="${W*.45}" fill="url(#gFire)" opacity="${c2?.22:.1}"/>`;
- if(!c2){for(let i=0;i<3*f;i++)s+=`<g transform="translate(0 ${(160+i*H/(3*f+.5)).toFixed(0)}) scale(${(W/800).toFixed(2)})">${fxSchool(0,i*7+2,'#0a3a44',6,40+i*9)}</g>`;for(let i=0;i<2*f;i++)s+=fxJelly((W*(.2+.6*sr(i+3))).toFixed(0),(220+i*H/(2*f+.4)).toFixed(0),.8,i+5,i%2?'#c9a2ff':'#9fe7ff')}
- else{for(let i=0;i<14*f;i++)s+=`<circle class="ember" cx="${(sr(i+60)*W).toFixed(0)}" cy="${(200+sr(i+70)*(H-200)).toFixed(0)}" r="${(1+sr(i)*1.6).toFixed(1)}" fill="#ffb067" ${AN((12+sr(i+80)*8).toFixed(1),(sr(i+90)*12).toFixed(1))}/>`}
  return s;
 }
+
 Object.assign(NG,{
 fight:`<circle r="13" fill="#3a1512"/><path d="M-8-8L7 7M8-8L-7 7" stroke="url(#gSteel)" stroke-width="3.5" stroke-linecap="round"/><path d="M-9 4l5 5M9 4l-5 5" stroke="url(#gBrass)" stroke-width="3" stroke-linecap="round"/>`,
 elite:`<circle r="14" fill="#3a1512"/><path d="M-10 7V-1l-3-9 8 6 5-8 5 8 8-6-3 9v8z" fill="url(#gRust)" stroke="#5e2614"/><circle cx="0" cy="2" r="2.5" fill="#ffd75e"/>`,
