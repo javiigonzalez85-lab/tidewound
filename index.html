@@ -645,6 +645,47 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .bossk{flex-wrap:wrap;justify-content:center}
 .tier{display:inline-block;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:6px;margin-right:4px;background:#ffffff14;color:#bff7e6}.tier.t-r{color:#c9a2ff}.tier.t-b{color:#ffd75e;background:#e0ac4522}.tier.t-s{color:#6fb7ff}.tier.t-st{color:#9aa7a9}
 .intent.hid span{font-weight:900;font-size:15px;color:#cfd8da;padding:0 6px}
+/* ---------- upgrades, mechanic meters, back button, map in battle, arms, fight start and end ---------- */
+.card.up{box-shadow:0 0 0 2px #7cf29a99,0 0 14px #7cf29a55}.card.up .cn{color:#bfffcf}
+.choices .choice small{display:block;opacity:.8}
+.mech{display:inline-flex;align-items:center;gap:4px;max-width:100%;font-size:11px;font-weight:800;line-height:1.1;padding:3px 7px;border-radius:9px;background:#0a1416e0;border:1px solid #e0ac4588;color:#ffe39a;white-space:nowrap;z-index:3}
+.mech svg{width:12px;height:12px;flex:none}.mech em{display:inline-flex;gap:2px;margin-left:2px}.mech em i{width:6px;height:6px;border-radius:50%;background:#ffffff2e}.mech em i.on{background:#ffd75e}
+.mech.hot{border-color:#ff6a4d;color:#ffb3a0;animation:mechP 1s ease-in-out infinite}.mech.hot em i.on{background:#ff6a4d}
+@keyframes mechP{50%{box-shadow:0 0 12px #ff6a4d99}}
+.bossbar .bt.hot{border-color:#ff6a4d!important;color:#ffb3a0!important;animation:mechP 1s ease-in-out infinite}
+.info b.warn{color:#ff9b80}
+.nextbar .back{background:#0b2a30;border:1px solid #e0ac4588;color:#ffe39a}
+.modal .mapwrap{max-height:70dvh;overflow:auto;border-radius:10px}.modal .mapwrap .nextbar,.modal .mapwrap .key{display:none}
+/* arms that move */
+.spr .arm{transform-box:view-box}
+.idl .arm{animation:aIdle 3.2s ease-in-out infinite}.idl .armL{animation-delay:-1.6s}
+@keyframes aIdle{50%{transform:rotate(-3deg)}}
+.ent.pose-swing .armR{animation:aSwing .6s ease-in-out}@keyframes aSwing{30%{transform:rotate(50deg)}62%{transform:rotate(-95deg)}}
+.ent.pose-throw .armR{animation:aThrow .52s ease-in-out}@keyframes aThrow{35%{transform:rotate(65deg)}62%{transform:rotate(-115deg)}}
+.ent.pose-throw .armL{animation:aThrowL .52s ease-in-out}@keyframes aThrowL{35%{transform:rotate(-20deg)}62%{transform:rotate(25deg)}}
+.ent.pose-throw .spr{animation:pthrow .52s}@keyframes pthrow{35%{transform:rotate(-5deg) translateX(-6px)}62%{transform:rotate(6deg) translateX(12px)}}
+.ent.pose-aim .armR{animation:aAim .6s ease-out}@keyframes aAim{30%,75%{transform:rotate(-70deg)}}
+.ent.pose-cast .armR,.ent.pose-glow .armR{animation:aCastR .65s ease-out}@keyframes aCastR{40%,70%{transform:rotate(-85deg)}}
+.ent.pose-cast .armL,.ent.pose-glow .armL{animation:aCastL .65s ease-out}@keyframes aCastL{40%,70%{transform:rotate(45deg)}}
+.ent.pose-drink .armR{animation:aDrink .62s ease-in-out}@keyframes aDrink{40%,65%{transform:rotate(-140deg)}}
+.ent.pose-brace .armR{animation:aBraceR .55s}@keyframes aBraceR{35%,70%{transform:rotate(-35deg)}}
+.ent.pose-brace .armL{animation:aBraceL .55s}@keyframes aBraceL{35%,70%{transform:rotate(30deg)}}
+.ent.pose-leap .armR{animation:aLeapR .6s}@keyframes aLeapR{35%{transform:rotate(-130deg)}60%{transform:rotate(-40deg)}}
+.ent.pose-leap .armL{animation:aLeapL .6s}@keyframes aLeapL{35%{transform:rotate(110deg)}}
+.ent.pose-win .spr{animation:pwin 1.1s ease-out}@keyframes pwin{25%{transform:translateY(-22px) scale(1.04)}45%{transform:translateY(0)}60%{transform:translateY(-10px)}80%{transform:none}}
+.ent.pose-win .armR{animation:aWinR 1.1s ease-out}@keyframes aWinR{20%,75%{transform:rotate(-150deg)}}
+.ent.pose-win .armL{animation:aWinL 1.1s ease-out}@keyframes aWinL{20%,75%{transform:rotate(140deg)}}
+@keyframes lunge{0%{transform:none}25%{transform:translateX(12px) scale(.96) rotate(3deg)}50%{transform:translateX(-44px) scale(1.08) rotate(-5deg)}70%{transform:translateX(-30px) scale(1.04)}100%{transform:none}}
+.ent.lunge{animation:lunge .5s ease-in-out}
+/* fight start */
+.field.fstart .ent.player{animation:enterL .7s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--fd)}
+.field.fstart .foes .ent{animation:enterR .75s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--fd) + .08s)}
+.field.fstart .foes .ent:nth-child(2){animation-delay:calc(var(--fd) + .18s)}.field.fstart .foes .ent:nth-child(3){animation-delay:calc(var(--fd) + .28s)}
+@keyframes enterL{0%{transform:translateX(-120px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes enterR{0%{transform:translateX(140px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.banner.win b{color:#ffe39a;text-shadow:0 0 22px #ffd75eaa,0 2px 0 #000}
+@media(prefers-reduced-motion:reduce){.idl .arm,.ent[class*=pose-] .arm,.ent.pose-win .spr,.ent.pose-throw .spr,.field.fstart .ent,.mech.hot{animation:none!important}}
+@media(max-width:460px){.top .dl{display:none}}
 </style>
 </head>
 <body>
@@ -884,8 +925,8 @@ wren:`<svg class="spr" viewBox="0 0 130 160"><g class="bob">${shadow(62,152,40,7
 <rect x="40" y="104" width="10" height="12" rx="2" fill="#3e2a10"/><rect x="74" y="104" width="10" height="12" rx="2" fill="#3e2a10"/>
 <path d="M44 122h15l-1 22H45zM66 122h15l-1 22H67z" fill="#1f4f51" stroke="#0e2a2c" stroke-width="1.5"/><path d="M45 132h13M67 132h13" stroke="#0e2a2c" stroke-width="1.5"/>
 <path d="M37 141h25v10q0 3-3 3H40q-3 0-3-3z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.5"/><path d="M64 141h25v10q0 3-3 3H67q-3 0-3-3z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.5"/>${rivets([[41,147],[58,147],[68,147],[85,147]],1.3,'#5e3d0e')}
-<g transform="rotate(-28 88 78)"><rect x="80" y="72" width="14" height="36" rx="6" fill="url(#gTeal)" stroke="#0e2a2c" stroke-width="1.5"/><rect x="79" y="100" width="16" height="9" rx="3" fill="url(#gBrass)"/></g>
-<g transform="rotate(-34 104 70)"><rect x="98" y="30" width="11" height="58" rx="3" fill="url(#gSteel)" stroke="#2c3739" stroke-width="1.5"/><rect x="95" y="58" width="17" height="14" rx="3" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.2"/><circle cx="103.5" cy="65" r="3" fill="#ff6a4d"/><path d="M96 22h19l-3 10h-13z" fill="url(#gSteel)" stroke="#2c3739" stroke-width="1.2"/><path d="M103.5 12v10" stroke="#d7e0e2" stroke-width="3"/><path d="M99 14l4.5-6 4.5 6" fill="#d7e0e2"/></g>
+<g class="arm armR" style="transform-origin:86px 74px"><g transform="rotate(-28 88 78)"><rect x="80" y="72" width="14" height="36" rx="6" fill="url(#gTeal)" stroke="#0e2a2c" stroke-width="1.5"/><rect x="79" y="100" width="16" height="9" rx="3" fill="url(#gBrass)"/></g>
+<g transform="rotate(-34 104 70)"><rect x="98" y="30" width="11" height="58" rx="3" fill="url(#gSteel)" stroke="#2c3739" stroke-width="1.5"/><rect x="95" y="58" width="17" height="14" rx="3" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.2"/><circle cx="103.5" cy="65" r="3" fill="#ff6a4d"/><path d="M96 22h19l-3 10h-13z" fill="url(#gSteel)" stroke="#2c3739" stroke-width="1.2"/><path d="M103.5 12v10" stroke="#d7e0e2" stroke-width="3"/><path d="M99 14l4.5-6 4.5 6" fill="#d7e0e2"/></g></g>
 <ellipse cx="62" cy="72" rx="31" ry="9" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.5"/>${rivets([[36,72],[46,77],[62,80],[78,77],[88,72]],1.6,'#5e3d0e')}
 <circle cx="62" cy="42" r="32" fill="url(#gBrassR)" stroke="#5e3d0e" stroke-width="2"/>
 <path d="M36 28q26-22 52 0" stroke="#fff3c4" stroke-opacity=".55" stroke-width="3" fill="none"/>
@@ -1783,8 +1824,8 @@ mcharm:`<circle r="17" fill="url(#gGlow)" opacity=".5"/><path d="M0-3C-6-16-19-1
 IDLE.marla=3;
 Object.assign(SPR,{
 marla:`<svg class="spr" viewBox="0 0 130 160"><g class="bob">${shadow(62,152,40,7)}
-<path d="M42 120L16 10" stroke="#2a1a08" stroke-width="5.5" stroke-linecap="round"/><path d="M42 120L16 10" stroke="url(#gWood)" stroke-width="3.2" stroke-linecap="round"/><path d="M16 10q-2-8-10-5q-4 3 0 8" stroke="url(#gBrass)" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="13" y="12" width="7" height="5" rx="1" fill="url(#gBrass)" transform="rotate(-13 16 14)"/>
-<path class="lampf" d="M6 20q-4-5 0-11q4 6 0 11z" fill="#ffb347"/><circle cx="6" cy="16" r="7" fill="url(#gGlow)" opacity=".8"/>
+<g class="arm armL" style="transform-origin:50px 74px"><path d="M42 120L16 10" stroke="#2a1a08" stroke-width="5.5" stroke-linecap="round"/><path d="M42 120L16 10" stroke="url(#gWood)" stroke-width="3.2" stroke-linecap="round"/><path d="M16 10q-2-8-10-5q-4 3 0 8" stroke="url(#gBrass)" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="13" y="12" width="7" height="5" rx="1" fill="url(#gBrass)" transform="rotate(-13 16 14)"/>
+<path class="lampf" d="M6 20q-4-5 0-11q4 6 0 11z" fill="#ffb347"/><circle cx="6" cy="16" r="7" fill="url(#gGlow)" opacity=".8"/></g>
 <path d="M52 68q-16 12-22 30l7 3q6-14 18-26z" fill="#a8402a" stroke="#4a160a" stroke-width="1.2"/>
 <path d="M48 124h13l-1 18H49zM66 124h13l-1 18H67z" fill="#2a1a2e" stroke="#12091a" stroke-width="1.5"/>
 <path d="M43 139h19v10q0 3-3 3H43q-3 0-3-3zM64 139h21v10q0 3-3 3H67q-3 0-3-3z" fill="#5a3418" stroke="#2a1408" stroke-width="1.5"/><path d="M44 143h17M65 143h19" stroke="#2a1408" stroke-width="1.2"/>${rivets([[46,147],[58,147],[68,147],[81,147]],1.1,'#e0ac45')}
@@ -1793,14 +1834,14 @@ marla:`<svg class="spr" viewBox="0 0 130 160"><g class="bob">${shadow(62,152,40,
 ${rivets([[66,80],[67.5,91],[69,102]],1.7,'#e0ac45')}
 <rect x="44" y="96" width="42" height="6" rx="2" fill="#3e2410" stroke="#1a0c04" stroke-width="1"/><rect x="60" y="95" width="8" height="8" rx="1.5" fill="none" stroke="url(#gBrass)" stroke-width="2"/>
 <rect x="74" y="100" width="9" height="11" rx="2" fill="#5a3418" stroke="#2a1408" stroke-width="1"/><rect x="47" y="100" width="8" height="12" rx="2" fill="#6a3a18" stroke="#2a1408" stroke-width="1"/><path d="M49 100v-4h4v4" fill="none" stroke="url(#gBrass)" stroke-width="1.4"/>
-<path d="M50 74q-10 16-8 40" stroke="#170a1e" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M50 74q-10 16-8 40" stroke="url(#gCoat)" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="42" cy="115" r="5" fill="#e3aa80" stroke="#7a4a2a" stroke-width="1"/>
+<g class="arm armL" style="transform-origin:50px 74px"><path d="M50 74q-10 16-8 40" stroke="#170a1e" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M50 74q-10 16-8 40" stroke="url(#gCoat)" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="42" cy="115" r="5" fill="#e3aa80" stroke="#7a4a2a" stroke-width="1"/></g>
 <path d="M48 64q14 9 28 0l2 7q-16 9-32 0z" fill="#c4532f" stroke="#5a1a0a" stroke-width="1.2"/><path d="M53 67l1 5M60 69v5M67 69l-1 5" stroke="#ffb47a" stroke-opacity=".6" stroke-width="1.2"/>
-<path d="M75 74q16 4 26 16" stroke="#170a1e" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M75 74q16 4 26 16" stroke="url(#gCoat)" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="101" cy="90" r="5" fill="#e3aa80" stroke="#7a4a2a" stroke-width="1"/>
+<g class="arm armR" style="transform-origin:76px 74px"><path d="M75 74q16 4 26 16" stroke="#170a1e" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M75 74q16 4 26 16" stroke="url(#gCoat)" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="101" cy="90" r="5" fill="#e3aa80" stroke="#7a4a2a" stroke-width="1"/>
 <circle class="lglow" cx="104" cy="109" r="27" fill="url(#gGlow)"/>
 <path d="M97 95q7-9 14 0" stroke="url(#gBrass)" stroke-width="2.2" fill="none"/><path d="M95 95h18l-3 5H98z" fill="url(#gBrass)" stroke="#4a2e08" stroke-width="1.2"/>
 <rect x="96.5" y="100" width="15" height="16" rx="3" fill="#fff3b0" stroke="#4a2e08" stroke-width="1.6"/><path d="M101.5 100v16M106.5 100v16" stroke="#4a2e08" stroke-width="1.1"/>
 <path class="lampf" d="M104 113q-4.5-4.5 0-10q4.5 5.5 0 10z" fill="#ff8a3c"/><path class="lampf" d="M104 112q-2-2 0-5q2 3 0 5z" fill="#fff6c8"/>
-<rect x="94.5" y="115.5" width="19" height="4.5" rx="1.8" fill="url(#gBrass)" stroke="#4a2e08" stroke-width="1.2"/>
+<rect x="94.5" y="115.5" width="19" height="4.5" rx="1.8" fill="url(#gBrass)" stroke="#4a2e08" stroke-width="1.2"/></g>
 <g class="mothf"><path d="M118 92c-3-4-7-3-6 0c1 2 4 2 6 0c2 2 5 2 6 0c1-3-3-4-6 0z" fill="#e8d7b0" stroke="#5a4a30" stroke-width=".8"/></g>
 <rect x="58" y="55" width="11" height="11" rx="3" fill="#d39a72"/>
 <path d="M54 46q-6 10-4 22q2 4 4 0q0-8 4-14z" fill="#7a2e1a" stroke="#3a1208" stroke-width="1"/><path d="M53 58q-5 8-3 18" stroke="#7a2e1a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M51 64l4 1M50 70l4 1" stroke="#3a1208" stroke-width="1"/>
@@ -1911,9 +1952,9 @@ function overload(){const k=S.combat;k.ovl=1;addFx('p','Overload!','ovl');if(has
 function ventPr(){const k=S.combat,n=k.pr||0;if(k.dbl)return n;k.pr=0;if(n)addFx('p','Vented '+n,'vent');return n}
 function endOverload(){const k=S.combat;k.dbl=0;k.ovl=0;k.pr=0;addFx('p','Gauge empties','vent');if(!P().pw.gov&&!has('scap'))hurtP(has('overcore')?8:4)}
 function dealTo(t,d){const b=Math.min(t.block,d);t.block-=b;d-=b;t.hp=Math.max(0,t.hp-d);addFx(t.uid,d>0?'-'+d:'Blocked',d>0?'dmg':'blk');if(t.hp>0&&trOf(t)==='fathom')fathomPhase(t);if(t.hp<=0&&downed(t))S.stats.kills++}
-function hit(t,base){if(!t||t.hp<=0)return;const p=P();let d=base+(p.st.str||0);if(p.st.weak)d=Math.floor(d*.75);if(t.st.exp)d=Math.floor(d*1.5);if(S.combat&&S.combat.sxOn)d*=2;const tr=trOf(t);if(tr==='hard'||(tr==='fathom'&&!(t.fp))){d-=3;addFx(t.uid,'','plate')}dealTo(t,Math.max(0,d));if(tr==='heat'&&t.hp>0){t.heat=(t.heat||0)+1;if(t.heat>=6){t.heat=0;addFx(t.uid,'Eruption!','ovl');hurtP(14)}}if(tr==='thorns'&&S.hp>0){addFx('p','Spikes!','st');hurtP(2)}}
-function gainB(n){P().block+=n;addFx('p','+'+n+' Block','blk')}
-function apply(t,k,n){if(t.uid!=='p'){if(k==='glow'&&has('wick'))n+=1;if(k==='rust'&&has('oilcan'))n+=1;if(k==='daz'&&has('sunstone')){n-=1;if(n<=0)return}}if(k==='glow'&&t.uid!=='p'&&P().pw.oil)n+=P().pw.oil;if(k==='rust'&&t.uid!=='p'&&P().pw.oxid)n+=P().pw.oxid;if(k==='venom'&&t.uid!=='p'&&has('fangring'))n+=1;t.st[k]=(t.st[k]||0)+n;addFx(t.uid,'+'+n+' '+SN[k],'st')}
+function hit(t,base){if(!t||t.hp<=0)return;if(S.combat&&S.combat.upOn)base+=3;const p=P();let d=base+(p.st.str||0);if(p.st.weak)d=Math.floor(d*.75);if(t.st.exp)d=Math.floor(d*1.5);if(S.combat&&S.combat.sxOn)d*=2;const tr=trOf(t);if(tr==='hard'||(tr==='fathom'&&!(t.fp))){d-=3;addFx(t.uid,'','plate')}dealTo(t,Math.max(0,d));if(tr==='heat'&&t.hp>0){t.heat=(t.heat||0)+1;if(t.heat>=6){t.heat=0;addFx(t.uid,'Eruption!','ovl');hurtP(14)}}if(tr==='thorns'&&S.hp>0){addFx('p','Spikes!','st');hurtP(2)}}
+function gainB(n){if(S.combat&&S.combat.upOn)n+=3;P().block+=n;addFx('p','+'+n+' Block','blk')}
+function apply(t,k,n){if(t.uid!=='p'&&S.combat&&S.combat.upOn)n+=1;if(t.uid!=='p'){if(k==='glow'&&has('wick'))n+=1;if(k==='rust'&&has('oilcan'))n+=1;if(k==='daz'&&has('sunstone')){n-=1;if(n<=0)return}}if(k==='glow'&&t.uid!=='p'&&P().pw.oil)n+=P().pw.oil;if(k==='rust'&&t.uid!=='p'&&P().pw.oxid)n+=P().pw.oxid;if(k==='venom'&&t.uid!=='p'&&has('fangring'))n+=1;t.st[k]=(t.st[k]||0)+n;addFx(t.uid,'+'+n+' '+SN[k],'st')}
 function heal(n){const b=S.hp;S.hp=Math.min(S.maxHp,S.hp+n);if(S.hp>b)addFx('p','+'+(S.hp-b)+' HP','heal')}
 function draw(n){const k=S.combat;for(let i=0;i<n;i++){if(k.hand.length>=10)break;if(!k.draw.length){if(!k.disc.length)break;k.draw=shuffle(k.disc);k.disc=[];Snd.sfx('shuffle')}k.hand.push(k.draw.pop());if(k.hand[k.hand.length-1].id==='growth')loseHP(2,'Barnacles')}}
 function calcE(e,base){let d=base+(e.st.str||0)+(tideNow()>=3?1:0);if(e.st.weak)d=Math.floor(d*.75);if(P().st.exp)d=Math.floor(d*1.5);return Math.max(0,d)}
@@ -1922,7 +1963,7 @@ function tick(x){for(const k of['weak','exp'])if(x.st[k]){x.st[k]--;if(!x.st[k])
 function givePot(id){const i=S.potions.indexOf(null);if(i<0)return false;S.potions[i]=id;return true}
 function gainRelic(id){S.relics.push(id);R[id].on&&R[id].on();toast(`${R[id].n}: ${R[id].d}${R[id].bad?' Downside: '+R[id].bad:''}`)}
 const STARTERS=['boiler','pvalve','tinder','lantern'];
-function rollCards(n,mode){const ids=Object.keys(C).filter(k=>C[k].r>=0&&C[k].h===hero()&&cardOpen(k)),out=[];let g=0;while(out.length<n&&g++<300){let r;if(mode==='rare')r=2;else{const x=R01()*100,el=mode==='elite';r=x<(el?24:10)?2:x<(el?62:42)?1:0}const pool=ids.filter(k=>C[k].r===r&&!out.includes(k));if(pool.length)out.push(pick(pool))}if(has('sirenp')&&mode!=='rare'&&out.length&&!out.some(k=>C[k].r===2)){const rp=ids.filter(k=>C[k].r===2&&!out.includes(k));if(rp.length)out[out.length-1]=pick(rp)}return out}
+function rollCards(n,mode){const ids=Object.keys(C).filter(k=>C[k].r>=0&&C[k].h===hero()&&cardOpen(k)&&!C[k].up),out=[];let g=0;while(out.length<n&&g++<300){let r;if(mode==='rare')r=2;else{const x=R01()*100,el=mode==='elite';r=x<(el?24:10)?2:x<(el?62:42)?1:0}const pool=ids.filter(k=>C[k].r===r&&!out.includes(k));if(pool.length)out.push(pick(pool))}if(has('sirenp')&&mode!=='rare'&&out.length&&!out.some(k=>C[k].r===2)){const rp=ids.filter(k=>C[k].r===2&&!out.includes(k));if(rp.length)out[out.length-1]=pick(rp)}return out}
 
 const MROWS=15,MCOLS=7,BOSSK=MROWS+',3';
 function genMap(){
@@ -1950,9 +1991,9 @@ function newRun(h='wren',opts={}){
  showTitle=false;hasSave=true;markSeen();render();
 }
 function nextChapter(){const miss=S.maxHp-S.hp,h=Math.ceil(miss*.75);S.hp+=h;S.ch=(S.ch||1)+1;S.map=genMap();S.pos=null;S.path=[];S.stats.depth=0;S.chHeal=h;Object.assign(S,{screen:'chapter',reward:null,event:null,shop:null,chest:null,modal:null});render()}
-function toMap(){if(S.reward&&S.reward.next==='fathom'){S.reward=null;S.stats.depth=17;startFight(['fathom'],'boss');render();return}if(S.reward&&S.reward.next){nextChapter();return}Object.assign(S,{screen:'map',reward:null,event:null,shop:null,chest:null,modal:null});render()}
+function toMap(){if(S.reward&&S.reward.next==='fathom'){S.reward=null;S.stats.depth=17;startFight(['fathom'],'boss');render();return}if(S.reward&&S.reward.next){nextChapter();return}S.back=S.screen==='shop'&&S.shop?{s:'shop',v:S.shop}:S.screen==='reward'&&S.reward&&!S.reward.next&&rewardLeft(S.reward)?{s:'reward',v:S.reward}:null;Object.assign(S,{screen:'map',reward:null,event:null,shop:null,chest:null,modal:null});render()}
 function enterNode(k){
- const n=S.map.nodes[k];S.pos=k;S.path.push(k);S.stats.depth=n.r+1;
+ S.back=null;const n=S.map.nodes[k];S.pos=k;S.path.push(k);S.stats.depth=n.r+1;
  const P2=chap().pools;
  if(n.t==='fight')startFight(pick(n.r<3?P2.easy:P2.hard),'fight',n.r);
  else if(n.t==='elite')startFight(pick(P2.elite),'elite',n.r);
@@ -1974,12 +2015,12 @@ const PERKS=[[2,'Unlocks 2 new cards'],[3,'+4 Max HP'],[4,'Unlocks 2 more cards'
 const cardOpen=k=>!LOCK[k]||lvlOf(hero())>=LOCK[k];
 const TIDES=['No extra danger','Elites are 15% tougher','Bosses are 15% tougher','Every machine hits 1 harder','Air pockets heal 25% less','You start with 1 Seawater in your deck'];
 const tideNow=()=>S&&S.tide||0;
-function markSeen(){if(!S)return;let ch=0;for(const c of S.deck)if(!META.seen.c[c.id]){META.seen.c[c.id]=1;ch=1}for(const r of S.relics)if(!META.seen.r[r]){META.seen.r[r]=1;ch=1}if(ch)saveMeta()}
+function markSeen(){if(!S)return;let ch=0;for(const c of S.deck){const b=baseId(c.id);if(!META.seen.c[b]){META.seen.c[b]=1;ch=1}}for(const r of S.relics)if(!META.seen.r[r]){META.seen.r[r]=1;ch=1}if(ch)saveMeta()}
 function runXP(win){if(S.fathomBeat)return 300+(((S.ch||1)-1)*16+S.stats.depth)*10+150+(S.stats.bosses||0)*40;return (((S.ch||1)-1)*16+S.stats.depth)*10+(win?150:0)+(S.stats.bosses||0)*40}
 function endRun(win){
  if(!S||S.ended)return;S.ended=1;const h=hero(),before=lvlOf(h),xp=runXP(win);
  META.xp[h]=(META.xp[h]||0)+xp;META.runs++;markSeen();
- if(win&&!S.daily){META.wins++;META.maxTide=Math.max(META.maxTide,Math.min(TIDES.length-1,(S.tide||0)+1));if(META.wins%3===0)META.fathom=1}
+ if(win&&!S.daily){META.wins++;META.maxTide=Math.max(META.maxTide,Math.min(TIDES.length-1,(S.tide||0)+1));tideOf(h);META.tideH[h]=Math.max(tideOf(h),Math.min(TIDES.length-1,(S.tide||0)+1));if(META.wins%3===0)META.fathom=1}
  if(S.fathomBeat){META.beatFathom=(META.beatFathom||0)+1}
  if(S.daily){const sc=dailyScore(win);const d=S.daily;if(!META.best[d]||sc>META.best[d])META.best[d]=sc;S.dailyScore=sc}
  META.hist.unshift({h,win:!!win,ch:S.ch||1,d:S.stats.depth,t:Date.now(),tide:S.tide||0});META.hist=META.hist.slice(0,12);
@@ -2048,8 +2089,8 @@ function downed(t){
  return true;
 }
 function banner(t,s){const k=S.combat;if(k)k.banner={t,s,at:performance.now()}}
-function bannerV(k){if(!k.banner)return '';const el=(performance.now()-k.banner.at)/1000;if(el>3)return '';const tn=k.banner.t==='Your turn'||k.banner.t==='Enemy turn';if(tn&&el>1.5)return '';return `<div class="banner ${tn?'turn '+(k.banner.t==='Enemy turn'?'foe':'you'):k.kind}" style="animation-delay:-${el.toFixed(2)}s"><b>${k.banner.t}</b>${k.banner.s?`<span>${k.banner.s}</span>`:''}</div>`}
-function bossBar(k){const b=k.enemies.find(e=>E[e.key].boss);if(!b)return '';const t=TR[trOf(b)];return `<div class="bossbar ${b.phase?'p2':''}"><span class="bn">${E[b.key].n}</span><div class="bh"><i style="width:${Math.max(0,b.hp/b.max*100)}%"></i><span>${b.hp}/${b.max}</span></div>${t?`<button class="bt" data-tip="t:${b.uid}">${t.n} <b>${trCount(b)}</b></button>`:''}</div>`}
+function bannerV(k){if(!k.banner)return '';const el=(performance.now()-k.banner.at)/1000;if(el>3)return '';const tn=k.banner.t==='Your turn'||k.banner.t==='Enemy turn';if(tn&&el>1.5)return '';return `<div class="banner ${tn?'turn '+(k.banner.t==='Enemy turn'?'foe':'you'):k.banner.t==='Victory'?'win':k.kind}" style="animation-delay:-${el.toFixed(2)}s"><b>${k.banner.t}</b>${k.banner.s?`<span>${k.banner.s}</span>`:''}</div>`}
+function bossBar(k){const b=k.enemies.find(e=>E[e.key].boss);if(!b)return '';const t=TR[trOf(b)];return `<div class="bossbar ${b.phase?'p2':''}"><span class="bn">${E[b.key].n}</span><div class="bh"><i style="width:${Math.max(0,b.hp/b.max*100)}%"></i><span>${b.hp}/${b.max}</span></div>${t?`<button class="bt ${(mechInfo(b)||{}).hot?'hot':''}" data-tip="t:${b.uid}">${t.n} <b>${(mechInfo(b)||{}).t||''}</b></button>`:''}</div>`}
 Object.assign(V,{
 moth:`<svg viewBox="-20 -20 40 40"><circle r="16" fill="url(#gGlow)" opacity=".5"/><path d="M0-1C-6-14-17-12-15-2-13 5-5 5 0 2 5 5 13 5 15-2 17-12 6-14 0-1Z" fill="#efe2bd" stroke="#5a4a30" stroke-width="1.3"/><path d="M0 2C-5 8-10 11-8 14-3 14 0 8 0 4 0 8 3 14 8 14 10 11 5 8 0 2Z" fill="#cdb58a" stroke="#5a4a30" stroke-width="1.1"/><path d="M-8-6q2 3 5 2M8-6q-2 3-5 2" stroke="#8a6a3a" stroke-width="1.2" fill="none"/><path d="M0-6v14" stroke="#3a2a18" stroke-width="2.6" stroke-linecap="round"/><path d="M-1-6q-3-6-6-7M1-6q3-6 6-7" stroke="#3a2a18" stroke-width="1" fill="none"/></svg>`
 });
@@ -2172,12 +2213,12 @@ function vHome(){
   <div class="hm-btns">${hasSave&&S&&!S.ended?'<button class="pri big" data-act="cont">Continue run</button>':''}<button class="${hasSave&&S&&!S.ended?'ghost hmb':'pri big'}" data-act="new">New dive</button>
   <button class="ghost" data-act="daily">Daily challenge${META.best[todayKey()]!=null?` <small>best ${META.best[todayKey()]}</small>`:''}</button>
   <div class="hm-row"><button class="ghost" data-act="panel" data-p="library">Card library</button><button class="ghost" data-act="panel" data-p="progress">Progress</button><button class="ghost" data-act="panel" data-p="settings">Settings</button></div></div>
-  <p class="hm-foot">${META.wins} win${META.wins===1?'':'s'} \u00b7 ${META.maxTide?'Tide '+META.maxTide+' unlocked':'Win a run to unlock the Tides'} \u00b7 ${META.fathom?'<b>Fathom waits at the bottom of your next dive</b>':toF+' more win'+(toF>1?'s':'')+' until Fathom rises'}</p>
+  <p class="hm-foot">${META.wins} win${META.wins===1?'':'s'} \u00b7 ${tideFoot()} \u00b7 ${META.fathom?'<b>Fathom waits at the bottom of your next dive</b>':toF+' more win'+(toF>1?'s':'')+' until Fathom rises'}</p>
  </div>${intro}</section>`;
 }
 function vPick(){
  const card=h=>{const H=HEROES[h],L=lvlOf(h),x=META.xp[h]||0,nx=LVLX[L]||null,px=LVLX[L-1]||0;return `<button class="hpick ${pickSel===h?'on':''}" data-act="hero" data-id="${h}" aria-label="Choose ${H.n}" aria-pressed="${pickSel===h}"><span class="hp-art">${idl(h,'pk'+h)}</span><b>${H.n}</b><i>${H.tag} \u00b7 level ${L}</i><span class="xpb"><em style="width:${nx?Math.min(100,(x-px)/(nx-px)*100):100}%"></em></span><span class="hp-bl">${kwify(H.blurb)}${BUILDS[h]?`<ul>${BUILDS[h].map(([n,d])=>`<li><b>${n}:</b> ${d.split('.')[0]}.</li>`).join('')}</ul>`:''}</span><span class="hp-st">${H.hp+hpBonus(h)} HP \u00b7 starts with ${H.relics.map(r=>R[r].n).join(' and ')}</span></button>`};
- const tides=META.maxTide?`<div class="tides"><span>Tide</span>${Array.from({length:META.maxTide+1},(_,i)=>`<button class="${pickTide===i?'on':''}" data-act="tide" data-i="${i}" aria-pressed="${pickTide===i}">${i}</button>`).join('')}<p>${pickTide?TIDES.slice(1,pickTide+1).join('. ')+'.':TIDES[0]+'.'}</p></div>`:'';
+ const tides=tideOf(pickSel)?`<div class="tides"><span>Tide</span>${Array.from({length:tideOf(pickSel)+1},(_,i)=>`<button class="${pickTide===i?'on':''}" data-act="tide" data-i="${i}" aria-pressed="${pickTide===i}">${i}</button>`).join('')}<p>${pickTide?TIDES.slice(1,pickTide+1).join('. ')+'.':TIDES[0]+'.'}</p></div>`:'';
  return `<section class="title pick">${bg('title')}<div class="pk-in"><h1>Choose your diver</h1><div class="hpicks n${HERO_ORDER().length}">${HERO_ORDER().map(card).join('')}</div>${tides}${META.fathom?'<p class="fathom-note">Fathom, the iron leviathan, waits at the bottom of this dive.</p>':''}<div class="row"><button class="ghost" data-act="pickback">Back</button><button class="pri big" data-act="go">Dive as ${HEROES[pickSel].n}</button></div></div></section>`;
 }
 const hpBonus=h=>(lvlOf(h)>=3?4:0)+(lvlOf(h)>=6?4:0);
@@ -2199,14 +2240,14 @@ function vPanel(){
   <div class="setrow"><b>Art detail</b><span>Lighting and shading on fighters and cards. Simple runs faster on older phones</span><div class="seg"><button class="${SET.art?'on':''}" data-act="set" data-k="art" data-v="1">Detailed</button><button class="${SET.art?'':'on'}" data-act="set" data-k="art" data-v="0">Simple</button></div></div>
   <div class="setrow"><b>End-turn warning</b><span>Ask before ending a turn with energy and playable cards left</span><div class="seg"><button class="${SET.warn?'on':''}" data-act="set" data-k="warn" data-v="1">On</button><button class="${SET.warn?'':'on'}" data-act="set" data-k="warn" data-v="0">Off</button></div></div>`;
  }else if(panel==='library'){
-  const cards=Object.keys(C).filter(k=>C[k].r>=-1&&C[k].t!=='J'),seenC=cards.filter(k=>META.seen.c[k]).length,rel=Object.keys(R),seenR=rel.filter(k=>META.seen.r[k]).length;
+  const cards=Object.keys(C).filter(k=>C[k].r>=-1&&C[k].t!=='J'&&!C[k].up),seenC=cards.filter(k=>META.seen.c[k]).length,rel=Object.keys(R),seenR=rel.filter(k=>META.seen.r[k]).length;
   const grp=[['wren','Wren'],['marla','Marla'],...(HEROES.nix?[['nix','Nix']]:[]),['any','Neutral']];
   h=`<h2>Card library</h2><div class="seg tabs"><button class="${libTab==='c'?'on':''}" data-act="libtab" data-v="c">Cards ${seenC}/${cards.length}</button><button class="${libTab==='r'?'on':''}" data-act="libtab" data-v="r">Keepsakes ${seenR}/${rel.length}</button></div>`+
   (libTab==='c'?grp.map(([g,n])=>{const ks=cards.filter(k=>C[k].h===g);return ks.length?`<h3>${n}</h3><div class="lib">${ks.map((k,i)=>META.seen.c[k]?cardV({id:k},'lib',i,'big'):`<div class="card big unk"><span class="cn">???</span><span class="tx long"><span>Find it in a run${LOCK[k]?` (unlocks at ${C[k].h==='wren'?'Wren':C[k].h==='marla'?'Marla':'hero'} level ${LOCK[k]})`:''}</span></span></div>`).join('')}</div>`:''}).join(''):
   `<div class="libr">${rel.map(k=>META.seen.r[k]?`<div class="loot">${relicIcon(k)}<span>${R[k].n}<small><i class="tier t-${R[k].t||'c'}">${relTier(k)}</i>${relD(k,1)}</small></span></div>`:`<div class="loot unk"><span>???<small>Not found yet</small></span></div>`).join('')}</div>`);
  }else if(panel==='progress'){
   h=`<h2>Progress</h2><div class="prog">${HERO_ORDER().map(hh=>{const L=lvlOf(hh);return `<div class="pg"><b>${HEROES[hh].n} \u00b7 level ${L}</b><span>${META.xp[hh]||0} XP${LVLX[L]?' \u00b7 '+(LVLX[L]-(META.xp[hh]||0))+' to the next level':' \u00b7 top level'}</span><ul>${PERKS.map(([l,t])=>`<li class="${L>=l?'got':''}">Level ${l}: ${t}</li>`).join('')}</ul></div>`}).join('')}</div>
-  <h3>The Tides</h3><p class="mute">Win a run to unlock the next Tide. Each Tide adds one danger on top of the last.</p><ol class="tidel">${TIDES.slice(1).map((t,i)=>`<li class="${META.maxTide>=i+1?'got':''}">Tide ${i+1}: ${t}</li>`).join('')}</ol>
+  <h3>The Tides</h3><p class="mute">Each hero unlocks their own Tides: beat all three chapters with a hero to unlock that hero\u2019s next Tide. Each Tide adds one danger on top of the last.</p><p class="mute">${HERO_ORDER().map(h=>HEROES[h].n+': Tide '+tideOf(h)).join(' \u00b7 ')}</p><ol class="tidel">${TIDES.slice(1).map((t,i)=>`<li class="${HERO_ORDER().some(h=>tideOf(h)>=i+1)?'got':''}">Tide ${i+1}: ${t}</li>`).join('')}</ol>
   <h3>Fathom</h3><p class="mute">Every 3rd win, the next dive ends with an extra fight against Fathom, the iron leviathan. ${META.beatFathom?`You have beaten it ${META.beatFathom} time${META.beatFathom>1?'s':''}.`:''}</p>
   <h3>Recent dives</h3><ul class="hist">${META.hist.length?META.hist.map(r=>`<li><b>${HEROES[r.h]?HEROES[r.h].n:r.h}</b> ${r.win?'won':'reached chapter '+r.ch+', depth '+r.d}${r.tide?' \u00b7 Tide '+r.tide:''}</li>`).join(''):'<li class="mute">No dives yet</li>'}</ul>`;
  }
@@ -2371,7 +2412,7 @@ admiral:`<svg class="spr" viewBox="0 0 300 260">${shadow(150,254,120,8)}<path d=
 function startFight(keys,kind,row=0){
  const enemies=keys.map((key,i)=>{const d=E[key],hp=Math.round((d.hp[0]+rnd(d.hp[1]-d.hp[0]+1))*(d.boss?1:1+.05*Math.max(0,row-6))*(kind==='elite'?1.1*(tideNow()>=1?1.15:1):1)*(d.boss&&tideNow()>=2?1.15:1)),mi=d.start??rnd(d.moves.length);return{uid:'e'+i,key,hp,max:hp,block:0,st:{},mi,intent:{...d.moves[mi]}}});
  S.combat={kind,enemies,p:{uid:'p',block:0,st:{},pw:{}},draw:shuffle(S.deck.map(c=>({...c}))),hand:[],disc:[],sunk:[],energy:0,turn:0,sel:-1,look:null,pr:has('pvalve')?2:0,ovl:0};
- S.screen='combat';
+ S.screen='combat';S.combat.fightAt=performance.now();
  if(has('shell'))S.combat.p.block=8;
  if(has('chain'))S.combat.p.st.str=1;
  if(has('lens'))enemies.forEach(e=>e.st.exp=1);
@@ -2451,7 +2492,7 @@ function trySel(ti){
 }
 async function afterAction(){
  if(S.combat&&S.hp<=0&&!busy){S.combat=null;endRun(0);S.screen='over';render();return}
- if(S.combat&&!alive().length&&!busy){busy=true;render();await sleep(S.combat.enemies.some(e=>E[e.key].boss)?2300:1150);busy=false;winFight()}
+ if(S.combat&&!alive().length&&!busy){busy=true;await victoryBeat();busy=false;winFight()}
 }
 async function endTurn(){
  if(busy||!S.combat)return;busy=true;const k=S.combat;k.sel=-1;k.look=null;
@@ -2459,7 +2500,7 @@ async function endTurn(){
  await flyHand();
  if(P().pw.plating)gainB(P().pw.plating);
  if(has('ropecoil')&&!P().block)gainB(5);
- if(P().pw.moth&&alive().length){render();await sleep(200);for(let i=0;i<P().pw.moth;i++){const a=alive();if(!a.length)break;const e=pick(a);addFx(e.uid,'','mothbite');mothHit(e,2);render();await sleep(canFx()?160:0)}if(!alive().length){render();await sleep(1150);busy=false;winFight();return}}
+ if(P().pw.moth&&alive().length){render();await sleep(200);for(let i=0;i<P().pw.moth;i++){const a=alive();if(!a.length)break;const e=pick(a);addFx(e.uid,'','mothbite');mothHit(e,2);render();await sleep(canFx()?160:0)}if(!alive().length){await victoryBeat();busy=false;winFight();return}}
  k.disc.push(...k.hand.filter(c=>c.id!=='hook'));k.hand=[];tick(P());
  k.eturn=1;banner('Enemy turn','');Snd.sfx('turnfoe');
  render();await sleep(760);
@@ -2492,7 +2533,7 @@ async function endTurn(){
  }
  busy=false;
  if(S.hp<=0){S.combat=null;endRun(0);S.screen='over';render();return}
- if(!alive().length){render();await sleep(1150);winFight();return}
+ if(!alive().length){busy=true;await victoryBeat();busy=false;winFight();return}
  startTurn();render();
 }
 function winFight(){
@@ -2509,17 +2550,17 @@ function winFight(){
   endRun(1);S.screen='win';render();return}
  const el=k.kind==='elite';
  let gold=el?25+rnd(11):10+rnd(11);if(has('purse'))gold=Math.round(gold*1.5);if(has('greedcoin'))gold*=2;
- S.reward={title:el?'The elite falls':'You won the fight',gold,cards:rollCards(3,el?'elite':''),potion:(el||R01()<.4)?pick(Object.keys(T)):null,relic:el?rollRelic('elite'):null,got:{}};
+ S.reward={title:el?'The elite falls':'You won the fight',gold,cards:upRoll(rollCards(3,el?'elite':'')),potion:(el||R01()<.4)?pick(Object.keys(T)):null,relic:el?rollRelic('elite'):null,got:{}};
  S.screen='reward';render();
 }
 function genShop(){
  const m=shopMul(),pr=x=>Math.round(x*m);
  const cards=rollCards(4).map(id=>({id,p:pr([45,68,115][C[id].r]+rnd(10)),sold:0}));
- const ncards=shuffle(Object.keys(C).filter(k=>C[k].h==='any')).slice(0,2).map(id=>({id,p:pr([40,60,90][C[id].r]+rnd(10)),sold:0}));
+ const ncards=shuffle(Object.keys(C).filter(k=>C[k].h==='any'&&!C[k].up)).slice(0,2).map(id=>({id,p:pr([40,60,90][C[id].r]+rnd(10)),sold:0}));
  const rs=[];for(let i=0;i<8&&rs.length<2;i++){const r=rollRelic('shop');if(r&&!rs.includes(r))rs.push(r)}
  const relics=rs.map(id=>({id,p:pr(relPrice(id)),sold:0}));
  const pots=shuffle(Object.keys(T)).slice(0,2).map(id=>({id,p:pr(35+rnd(15)),sold:0}));
- S.shop={cards,ncards,relics,pots,rm:has('token')?0:pr(55),rmDone:0};S.screen='shop';
+ S.shop={cards,ncards,relics,pots,rm:has('token')?0:pr(55),rmDone:0,up:pr(75),upDone:0};S.screen='shop';
 }
 function evDone(t){S.event.res=t;S.modal=null;render()}
 
@@ -2549,7 +2590,7 @@ function cardV(c,act,i,cls=''){
  const d=C[c.id],k=S.combat;
  const dim=act==='hand'&&(d.c>k.energy||(busy&&!acting));
  const sel=act==='hand'&&k.sel===i;
- return `<button class="card t${d.t} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}"><span class="cost">${d.c}</span>${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&k.ovl&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art">${CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${kwify(d.d)}</span></span><span class="tx short"><span>${act==='hand'&&d.now?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
+ return `<button class="card t${d.t} ${d.up?'up':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}"><span class="cost">${d.c}</span>${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&k.ovl&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art">${CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${kwify(d.d)}</span></span><span class="tx short"><span>${act==='hand'&&d.now?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
 }
 const STI={
  str:'<path d="M0-8l7 8H3v8h-6V0h-4z" fill="#ff8a5c" stroke="#5a1a08" stroke-width="1"/>',
@@ -2565,7 +2606,6 @@ const chip=(cls,tip,icon,num,label)=>`<span class="st ${cls}" data-tip="${tip}" 
 function prChip(k){const v=k.pr||0,a=-120+v*24;return `<span class="st gauge ${v>=8?'hot':''} ${k.ovl?'ovl':''}" data-tip="s:pressure:${v}" aria-label="Pressure ${v} of 10${k.ovl?', overloaded':''}"><svg viewBox="-10 -10 20 20"><circle r="9" fill="url(#gBrass)" stroke="#2a1a04" stroke-width="1"/><circle r="7" fill="#f6efdc"/><path d="M-4.6 5.4A7 7 0 0 1 0-7" fill="none" stroke="#6fd0b6" stroke-width="2"/><path d="M0-7A7 7 0 0 1 4.6 5.4" fill="none" stroke="#d9341f" stroke-width="2"/><g class="ndl" style="transform:rotate(${a}deg)"><path d="M0 1.5L-1 0L0-6.5L1 0Z" fill="#2a1a04"/></g><circle r="1.4" fill="#7a5418"/></svg><i>${k.ovl?'MAX':v}</i></span>`}
 function stv(st,pw,k,e){
  let h=k?prChip(k):'';
- if(e&&trOf(e)&&!E[e.key].boss)h+=chip('tr',`t:${e.uid}`,STI.trait,trCount(e),TR[trOf(e)].n);
  if(pw){if(pw.moth)h+=chip('pw',`s:moth:${pw.moth}`,STI.moth,pw.moth,'Moths');if(pw.mlamp)h+=chip('pw',`s:mlamp:${pw.mlamp}`,STI.mlamp,'+'+pw.mlamp,'Moth Lantern');if(pw.oxid)h+=chip('pw',`s:oxid:${pw.oxid}`,STI.oxid,'+'+pw.oxid,'Oxidize');if(pw.barb)h+=chip('pw',`s:barb:${pw.barb}`,STI.barb,'+'+pw.barb,'Barbed Hooks');if(pw.brew)h+=chip('pw',`s:brew:${pw.brew}`,STI.brew,'+'+pw.brew,'Venom Still');if(pw.fence)h+=chip('pw',`s:fence:${pw.fence}`,STI.fence,pw.fence,'Fence the Goods')}
  h+=Object.entries(st).filter(([,v])=>v).map(([x,v])=>chip(x,`s:${x}:${v}`,STI[x]||'',v,`${SN[x]} ${v}`)).join('');
  if(pw){if(pw.plating)h+=chip('pw',`s:plating:${pw.plating}`,STI.plating,pw.plating,'Barnacle Plating');if(pw.gauge)h+=chip('pw',`s:gauge:${pw.gauge}`,STI.gauge,'+'+pw.gauge,'Gauge Lock');if(pw.heart)h+=chip('pw',`s:heart:${pw.heart}`,STI.heart,'+'+pw.heart,'Boiler Heart');if(pw.gov)h+=chip('pw',`s:gov:${pw.gov}`,STI.gov,'','Governor');if(pw.oil)h+=chip('pw',`s:oil:${pw.oil}`,STI.oil,'+'+pw.oil,'Lamp Oil');if(pw.beacon)h+=chip('pw',`s:beacon:${pw.beacon}`,STI.beacon,pw.beacon,'Beacon');if(pw.eternal)h+=chip('pw','s:eternal:1',STI.eternal,'','Eternal Flame')}
@@ -2601,14 +2641,14 @@ function intentText(e){
 }
 function stText(st){const k=Object.keys(st).filter(x=>st[x]);return k.length?' '+k.map(x=>`${SN[x]} ${st[x]}: ${SD[x]}.`).join(' '):''}
 function topbar(){
- return `<header class="top"><span class="stat hp">${ic('heart')}${S.hp}/${S.maxHp}</span><span class="stat gold">${ic('coin')}${S.gold}</span><span class="stat">${(S.ch||1)>1?'Ch '+S.ch+' \u00b7 ':''}Depth ${S.stats.depth}/${(S.map.rows||8)+1}</span>
- <button class="deckb" data-act="deck">Deck ${S.deck.length}</button><button class="snd gearb" data-act="panel" data-p="settings" aria-label="Settings"><svg viewBox="-12 -12 24 24"><path d="${gearD(0,0,10,8,3)}" fill="currentColor"/><circle r="3.5" fill="#0b2a30"/></svg></button><button class="snd menub" data-act="menu" aria-label="Run menu: save and quit, or abandon the run"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="snd ${Snd.isOn()?'':'off'}" data-act="snd" aria-label="Sound is ${Snd.isOn()?'on':'off'}. Tap to turn it ${Snd.isOn()?'off':'on'}."><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${Snd.isOn()?'<path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg></button>
+ return `<header class="top"><span class="stat hp">${ic('heart')}${S.hp}/${S.maxHp}</span><span class="stat gold">${ic('coin')}${S.gold}</span><span class="stat">${(S.ch||1)>1?'Ch '+S.ch+' \u00b7 ':''}<span class="dl">Depth </span>${S.stats.depth}/${(S.map.rows||8)+1}</span>
+ ${S.screen!=='map'&&S.map?'<button class="snd mapb" data-act="showmap" aria-label="Look at the map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.6"/></svg></button>':''}<button class="deckb" data-act="deck">Deck ${S.deck.length}</button><button class="snd gearb" data-act="panel" data-p="settings" aria-label="Settings"><svg viewBox="-12 -12 24 24"><path d="${gearD(0,0,10,8,3)}" fill="currentColor"/><circle r="3.5" fill="#0b2a30"/></svg></button><button class="snd menub" data-act="menu" aria-label="Run menu: save and quit, or abandon the run"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="snd ${Snd.isOn()?'':'off'}" data-act="snd" aria-label="Sound is ${Snd.isOn()?'on':'off'}. Tap to turn it ${Snd.isOn()?'off':'on'}."><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${Snd.isOn()?'<path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg></button>
  <span class="pots">${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}">${flask(T[t].col)}</button>`:'<span class="pot empty"></span>').join('')}</span>
  <span class="relics">${S.relics.map(id=>`<button class="relic" data-act="relic" data-id="${id}" data-tip="r:${id}" aria-label="${R[id].n}. Tap to see what it does.">${relicIcon(id)}</button>`).join('')}</span>${!showTitle&&S.screen==='map'?nextBar():''}</header>`;
 }
 function nextBar(){
  const side=c=>((S.map.cols||5)>5?['far left','left','mid-left','middle','mid-right','right','far right']:['far left','left','middle','right','far right'])[c]||'',N=S.map.nodes;
- return `<div class="nextbar"><span>Tap your next stop:</span>${avail().sort((a,b)=>N[a].c-N[b].c).map(k=>{const n=N[k];return `<button class="pri go" data-act="node" data-k="${k}"><svg viewBox="-15 -15 30 30">${NG[n.t]}</svg>${NT[n.t]}${n.t==='boss'?'':` <small>${side(n.c)}</small>`}</button>`}).join('')}</div>`;
+ return `<div class="nextbar">${S.back?`<button class="ghost back" data-act="goback">\u2190 Back to the ${S.back.s==='shop'?'shop':'rewards'}</button>`:''}<span>Tap your next stop:</span>${avail().sort((a,b)=>N[a].c-N[b].c).map(k=>{const n=N[k];return `<button class="pri go" data-act="node" data-k="${k}"><svg viewBox="-15 -15 30 30">${NG[n.t]}</svg>${NT[n.t]}${n.t==='boss'?'':` <small>${side(n.c)}</small>`}</button>`}).join('')}</div>`;
 }
 const vTitle=()=>vHome();
 function vTitleOld(){
@@ -2627,7 +2667,7 @@ function vMap(){
   return `<g class="node ${a?'av':''}" ${a?`data-act="node" data-k="${k}" role="button" tabindex="0" aria-label="${NT[n.t]}"`:'data-act="locked"'} transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" opacity="${!a&&!v&&S.pos&&n.r<=N[S.pos].r?.35:1}"><circle r="${r+14}" fill="transparent"/><circle class="ring" r="${r+4}" fill="none" stroke="${a?'#ff6a4d':cur?'#e0ac45':'none'}" stroke-width="3"/><circle r="${r}" fill="${v?'#3a2c10':'#082a31'}" stroke="${v?'#e0ac45':'#21606b'}" stroke-width="2"/>${NG[n.t]}</g>`}).join('');
  return `<div class="mapwrap"><div class="maphead"><h2>${(S.ch||1)>1?chap().n:'The Drowned Gearworks'}</h2><span class="mute">${S.pos?'Choose where to dive next':'Choose your first stop'}</span></div>
  <div class="key">${['fight','elite','event','shop','rest','chest'].map(t=>`<span><svg viewBox="-15 -15 30 30">${NG[t]}</svg>${NT[t]}</span>`).join('')}</div>
- <svg class="map" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin meet">${mapBack(W,H)}<text x="12" y="24" fill="#a5c7be" font-size="13">${chap().top}</text><text x="12" y="${H-14}" fill="#a5c7be" font-size="13">${chap().bot}</text>${lines}${nodes}<text x="${W/2}" y="${50+MR*rh+80}" text-anchor="middle" fill="#e0ac45" font-size="15" font-weight="800" font-family="Cinzel,serif">The Tide Engine</text></svg></div>`;
+ <svg class="map" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin meet">${mapBack(W,H)}<text x="12" y="24" fill="#a5c7be" font-size="13">${chap().top}</text><text x="12" y="${H-14}" fill="#a5c7be" font-size="13">${chap().bot}</text>${lines}${nodes}<text x="${W/2}" y="${50+MR*rh+80}" text-anchor="middle" fill="#e0ac45" font-size="15" font-weight="800" font-family="Cinzel,serif">${E[chap().boss].n}</text></svg></div>`;
 }
 function vCombat(){
  const k=S.combat,p=k.p,sc=k.sel>=0?k.hand[k.sel]:null,sd=sc&&C[sc.id],aim=!!(sd&&sd.tg&&sd.c<=k.energy&&!busy);
@@ -2637,17 +2677,17 @@ function vCombat(){
  else if(busy)info=alive().length?'The machines are moving…':'The last one sinks.';
  else if(sd){
   const play=!sd.tg||alive().length===1;
-  info=`<span><b>${sd.n}</b> ${sd.d}${sd.sink?' Sunk cards leave this fight.':''}${sd.t==='P'?' Powers last the whole fight.':''}${sd.c>k.energy?' You need more energy.':sd.tg?' Drag it onto an enemy.':' Drag it onto '+HN()+'.'}</span>${play&&sd.c<=k.energy?'<button class="pri" data-act="play">Play</button>':''}`;
+  info=`<span><b>${sd.n}</b> ${sd.d}${sd.sink?' Sunk cards leave this fight.':''}${sd.t==='P'?' Powers last the whole fight.':''}${sd.c>k.energy?' You need more energy.':sd.tg?' Drag it onto an enemy.':' Drag it onto '+HN()+'.'}${mechWarn(sd)}</span>${play&&sd.c<=k.energy?'<button class="pri" data-act="play">Play</button>':''}`;
  }else if(k.look==='p')info=`<span><b>${HN()}</b> has ${p.block} Block${hero()==='wren'?` and ${k.pr||0} Pressure`:''}.${k.ovl?' Overloaded: the next card plays twice.':''}${stText(p.st)}${p.pw.plating?` Gains ${p.pw.plating} Block at the end of each turn.`:''}</span>`;
  else if(k.look!=null&&k.enemies[k.look]){const e=k.enemies[k.look];info=`<span><b>${E[e.key].n}</b> will ${intentText(e)}.${stText(e.st)}</span>`}
  else if(k.ovl)info=`<span><b>Overload!</b> Your next card plays twice. Then the gauge empties and Wren takes ${P().pw.gov||has('scap')?'no':has('overcore')?'8':'4'} damage.</span>`;
- else if(S.stats.depth<=1&&k.turn<=1)info=`<span>Drag a card onto a target. Tap anything to read it.</span>`;
- else info='';
- const tdl=k.turnAt?(performance.now()-k.turnAt)/1000:9,tst=tdl<1.2&&!k.eturn;
- return `<div class="field ${k.eturn?'eturn':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${bossBar(k)}${bannerV(k)}
+ else if(S.stats.depth<=1&&k.turn<=1&&!mechWarn(null))info=`<span>Drag a card onto a target. Tap anything to read it.</span>`;
+ else info=mechWarn(null)?`<span>${mechWarn(null).trim()}</span>`:'';
+ const tdl=k.turnAt?(performance.now()-k.turnAt)/1000:9,tst=tdl<1.2&&!k.eturn&&k.turn>1,fdl=k.fightAt?(performance.now()-k.fightAt)/1000:9;
+ return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${bossBar(k)}${bannerV(k)}
  <div class="belt"><span>Tonics</span>${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}. Drag it to drink it, or tap to read it.">${flask(T[t].col)}</button>`:'<span class="pot empty"></span>').join('')}</div>
  <button class="ent player ${stCls(p.st)} ${tst?'tstart':''}" id="ent-p" data-act="me" aria-label="You">${idl(hero(),'p')}${aura(p.st,p.pw)}<span class="nm">${HN()}</span>${hpv(S.hp,S.maxHp,p.block)}${busy?'':incomingV(k)}${stv(p.st,p.pw,hero()==='wren'?k:null)}</button>
- <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>{const dv=e.hp<=0?deathV(e):null;return `<button class="ent ${E[e.key].boss?'boss':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?(dv?dv.cls:'dead'):''} ${aim&&e.hp>0?'aim':''}" ${dv?`style="${dv.st}"`:''} id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${E[e.key].n}">${e.hp>0?intentV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}${dv?dv.fx:''}</button>`}).join('')}</div></div>
+ <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>{const dv=e.hp<=0?deathV(e):null;return `<button class="ent ${E[e.key].boss?'boss':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?(dv?dv.cls:'dead'):''} ${aim&&e.hp>0?'aim':''}" ${dv?`style="${dv.st}"`:''} id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${E[e.key].n}">${e.hp>0?intentV(e):''}${e.hp>0&&!E[e.key].boss?mechV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}${dv?dv.fx:''}</button>`}).join('')}</div></div>
  <div class="info ${info?'':'quiet'}">${info}</div>
  <div class="hand ${cw<100?'sm':''}" style="--cw:${cw}px;--ov:${ov.toFixed(1)}px">${k.hand.map((c,i)=>cardV(c,'hand',i)).join('')||'<span class="mute">No cards in hand</span>'}</div>
  <div class="ctrl"><div class="orb ${k.energy?'':'zero'} ${tst?'refill':''}" style="--td:-${Math.min(tdl,9).toFixed(2)}s" aria-label="Energy">${k.energy}/${k.emax||3}</div><button class="pile" data-act="pile" data-p="draw">Draw ${k.draw.length}</button><button class="pile" data-act="pile" data-p="disc">Discard ${k.disc.length}</button><button class="pri ${k.eturn?'foe':''}" data-act="end" ${busy?'disabled':''}>${k.eturn?'Enemy turn':'End turn'}</button></div>`;
@@ -2664,14 +2704,14 @@ function vReward(){
 function vRest(){
  return `<section class="scene"><div class="pic wide">${ART.rest()}</div>
  <h1>Air pocket</h1><p class="lead">A dome of trapped air with a lantern still burning. You can do one thing here.</p>
- <div class="choices"><button class="choice" data-act="rheal" ${has('furnace')?'disabled':''}><b>Rest</b><span>${has('furnace')?'Your Furnace Heart won\u2019t let you rest':'Heal '+Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1))+' HP'}</span></button><button class="choice" data-act="rscrap"><b>Scrap a card</b><span>Remove a card from your deck</span></button></div></section>`;
+ <div class="choices"><button class="choice" data-act="rheal" ${has('furnace')?'disabled':''}><b>Rest</b><span>${has('furnace')?'Your Furnace Heart won\u2019t let you rest':'Heal '+Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1))+' HP'}</span></button><button class="choice" data-act="rscrap"><b>Scrap a card</b><span>Remove a card from your deck</span></button><button class="choice" data-act="rup" ${S.deck.some(canUp)?'':'disabled'}><b>Upgrade a card</b><span>Make one card stronger for the rest of this dive</span></button></div></section>`;
 }
 function vShop(){
  const s=S.shop,ware=(arr,kind)=>arr.map((w,i)=>{const icon=kind==='card'||kind==='ncard'?cardV({id:w.id},'buy',i,'big').replace('data-act="buy"',`data-act="buy" data-kind="${kind}"`):`<button class="loot" data-act="buy" data-kind="${kind}" data-i="${i}">${kind==='relic'?relicIcon(w.id):flask(T[w.id].col)}<span>${kind==='relic'?R[w.id].n:T[w.id].n}<small>${kind==='relic'?relD(w.id,1):T[w.id].d}</small></span></button>`;return `<div class="ware ${w.sold?'sold':''}">${icon}<span class="price ${S.gold<w.p?'no':''}">${ic('coin')}${w.p}</span></div>`}).join('');
  return `<section class="scene"><div class="pic wide">${ART.shop()}</div>
  <h1>Ottilie's Salvage</h1><p class="lead">An octopus in a top hat sells what the tide brings in. You have ${S.gold} gold.</p>
  <div class="shopgrid"><h3>${HN()}’s cards</h3>${ware(s.cards,'card')}</div>${s.ncards&&s.ncards.length?`<div class="shopgrid"><h3>Neutral cards, only sold here</h3>${ware(s.ncards,'ncard')}</div>`:''}
- <div class="sect shopgrid">${ware(s.relics,'relic')}${ware(s.pots,'pot')}<div class="ware ${s.rmDone?'sold':''}"><button class="loot" data-act="buyrm">${ic('gear')}<span>Scrap service<small>Remove a card from your deck</small></span></button><span class="price ${S.gold<s.rm?'no':''}">${ic('coin')}${s.rm}</span></div></div>
+ <div class="sect shopgrid">${ware(s.relics,'relic')}${ware(s.pots,'pot')}<div class="ware ${s.rmDone?'sold':''}"><button class="loot" data-act="buyrm">${ic('gear')}<span>Scrap service<small>Remove a card from your deck</small></span></button><span class="price ${S.gold<s.rm?'no':''}">${ic('coin')}${s.rm}</span></div><div class="ware ${s.upDone?'sold':''}"><button class="loot" data-act="buyup">${ic('gear')}<span>Upgrade service<small>Make one card stronger</small></span></button><span class="price ${S.gold<(s.up||75)?'no':''}">${ic('coin')}${s.up||75}</span></div></div>
  <button class="pri big" data-act="tomap">Leave the shop</button></section>`;
 }
 function vEvent(){
@@ -2698,7 +2738,7 @@ function vEnd(win){
  <p class="lead">${win?(S.fathomBeat?'The iron leviathan settles into the trench and the whole sea goes quiet.':(chap().endL||CH[CH.length-1].endL||'The drowned city can rest.')):`The depths keep ${HN()} for now, in ${chap().n}.${st.killer?` ${st.killer} landed the last blow.`:''}`}</p>
  ${S.daily?`<p class="dscore">Daily score <b>${S.dailyScore||0}</b>${META.best[S.daily]!=null?` \u00b7 today\u2019s best ${META.best[S.daily]}`:''}</p>`:''}
  <div class="stats"><div><b>${S.ch||1}</b>Chapter reached</div><div><b>${st.depth}</b>Depth reached</div><div><b>${st.kills}</b>Machines stopped</div><div><b>${st.dmg||0}</b>Damage dealt</div><div><b>${st.big||0}</b>Biggest hit${st.bigc?`<small>${C[st.bigc].n}</small>`:''}</div><div><b>${bc?C[bc[0]].n:'None'}</b>Best card${bc?`<small>${bc[1]} damage</small>`:''}</div><div><b>${st.turns||0}</b>Turns played</div><div><b>${S.deck.length}</b>Cards in deck</div></div>
- <p class="xpline">${HN()} earned <b>${S.xpGain||0} XP</b>${S.lvlUp?` and reached <b>level ${S.lvlUp}</b>: ${(PERKS.find(p=>p[0]===S.lvlUp)||[0,''])[1]}`:` \u00b7 level ${L}`}.${win&&!S.daily&&META.maxTide>(S.tide||0)?` <b>Tide ${META.maxTide}</b> is open.`:''}${win&&META.fathom&&!S.fathomBeat?' <b>Fathom rises on your next dive.</b>':''}</p>
+ <p class="xpline">${HN()} earned <b>${S.xpGain||0} XP</b>${S.lvlUp?` and reached <b>level ${S.lvlUp}</b>: ${(PERKS.find(p=>p[0]===S.lvlUp)||[0,''])[1]}`:` \u00b7 level ${L}`}.${win&&!S.daily&&tideOf(hero())>(S.tide||0)?` <b>Tide ${tideOf(hero())}</b> is open.`:''}${win&&META.fathom&&!S.fathomBeat?' <b>Fathom rises on your next dive.</b>':''}</p>
  <div class="row"><button class="ghost" data-act="home">Home</button><button class="pri big" data-act="new">Dive again</button></div></section>`;
 }
 function vModal(){
@@ -2706,6 +2746,10 @@ function vModal(){
  if(m.k==='deck'||m.k==='pile'){
   const list=m.k==='deck'?S.deck:m.p==='draw'?[...S.combat.draw].sort((a,b)=>C[a.id].n.localeCompare(C[b.id].n)):S.combat.disc;
   h=`<h2>${m.k==='deck'?'Your deck':m.p==='draw'?'Draw pile (shown in A to Z order)':'Discard pile'}</h2><div class="grid">${list.map((c,i)=>cardV(c,'none',i,'big')).join('')||'<p class="mute">Empty.</p>'}</div><button class="ghost" data-act="close">Close</button>`;
+ }else if(m.k==='upgrade'){
+  h=`<h2>Choose a card to upgrade</h2><p class="mute">Each card is shown as it will be after the upgrade.</p><div class="grid">${S.deck.map((c,i)=>canUp(c)?cardV({id:c.id+'+'},'upc',i,'big'):'').join('')}</div><button class="ghost" data-act="close">Cancel</button>`;
+ }else if(m.k==='map'){
+  h=`<div class="mapmodal">${vMap().replace(/data-act="(node|locked)"/g,'data-act="none"').replace('Choose where to dive next','Where you are in this chapter').replace('Choose your first stop','Where you are in this chapter')}</div><button class="ghost" data-act="close">Close</button>`;
  }else if(m.k==='remove'){
   h=`<h2>Choose a card to scrap</h2><p class="mute">It leaves your deck for the rest of this dive.</p><div class="grid">${S.deck.map((c,i)=>cardV(c,'rm',i,'big')).join('')}</div><button class="ghost" data-act="close">Cancel</button>`;
  }else if(m.k==='pot'){
@@ -2734,7 +2778,7 @@ function runFx(){
  try{gaugeFx()}catch(e){}
  const list=fx,seen={},played={};fx=[];let delay=0;
  for(const f of list){
-  if(f.c==='lunge'){const el=document.getElementById('ent-'+f.u);if(el)el.classList.add('lunge');if(!played.wh){played.wh=1;Snd.sfx('whoosh')}delay=170;continue}
+  if(f.c==='lunge'){const el=document.getElementById('ent-'+f.u);if(el)el.classList.add('lunge');if(!played.wh){played.wh=1;Snd.sfx('whoosh')}delay=250;continue}
   if(delay&&canFx())setTimeout(()=>oneFx(f,seen,played),delay);else oneFx(f,seen,played);
  }
 }
@@ -2772,8 +2816,8 @@ function save(){
 function act(a,ds){
  const k=S&&S.combat;
  switch(a){
- case'new':pickHero=true;panel=null;if(!HEROES[pickSel])pickSel='wren';pickTide=Math.min(pickTide,META.maxTide);render();break;
- case'hero':Snd.sfx('ui');pickSel=ds.id;render();break;
+ case'new':pickHero=true;panel=null;if(!HEROES[pickSel])pickSel='wren';pickTide=Math.min(pickTide,tideOf(pickSel));render();break;
+ case'hero':Snd.sfx('ui');pickSel=ds.id;pickTide=Math.min(pickTide,tideOf(pickSel));render();break;
  case'tide':Snd.sfx('ui');pickTide=+ds.i;render();break;
  case'go':pickHero=false;startDive(pickSel,{tide:pickTide});break;
  case'daily':{panel=null;const hs=HERO_ORDER();const sd=seedFrom('tidewound-'+todayKey());startDive(hs[sd%hs.length],{daily:todayKey(),seed:sd});break}
@@ -2817,6 +2861,11 @@ function act(a,ds){
  case'tomap':toMap();scrollMap();break;
  case'rheal':if(has('furnace'))break;heal(Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1)));toast('You rest and heal.');toMap();scrollMap();break;
  case'rscrap':S.modal={k:'remove',from:'rest'};render();break;
+ case'rup':S.modal={k:'upgrade',from:'rest'};render();break;
+ case'upc':{const from=S.modal&&S.modal.from,n=upCard(+ds.i);S.modal=null;if(n)toast(n+' was upgraded.');if(from==='shop'){S.gold-=S.shop.up||75;S.shop.upDone=1;render()}else{toMap();scrollMap()}break}
+ case'buyup':{const s=S.shop;if(s.upDone)return;s.up=s.up||75;if(S.gold<s.up){toast('Not enough gold.');return}if(!S.deck.some(canUp)){toast('Every card in your deck is already upgraded.');return}S.modal={k:'upgrade',from:'shop'};render();break}
+ case'showmap':S.modal={k:'map'};render();break;
+ case'goback':if(S.back){S.screen=S.back.s;S[S.back.s]=S.back.v;S.back=null;render()}break;
  case'rm':{const c=S.deck.splice(+ds.i,1)[0],from=S.modal.from;S.modal=null;toast(`${C[c.id].n} was scrapped.`);
   if(from==='shop'){S.gold-=S.shop.rm;S.shop.rmDone=1;render()}else if(from==='event')evDone(`The tinkerer takes your ${C[c.id].n} apart and hums happily.`);else{toMap();scrollMap()}break}
  case'buy':{const s=S.shop,arr=ds.kind==='card'?s.cards:ds.kind==='ncard'?(s.ncards||[]):ds.kind==='relic'?s.relics:s.pots,w=arr[+ds.i];if(w.sold)return;if(S.gold<w.p){toast('Not enough gold.');return}
@@ -2938,10 +2987,10 @@ SPR.nix=`<svg class="spr" viewBox="0 0 130 160"><g class="bob">${shadow(64,152,3
 <path d="M48 66q16 6 34 0l-4 50H52z" fill="#141e20" opacity=".6"/>
 <path d="M34 76q30 22 62 -2" stroke="#5a3a1a" stroke-width="6" fill="none"/>${[44,54,64,74,84].map((x,i)=>`<rect x="${x-2.6}" y="${80+Math.abs(i-2)*-2+(i===2?4:0)}" width="5.2" height="10" rx="1.6" fill="${i%2?'#c9a2ff':'#7be05a'}" stroke="#0a1012" stroke-width=".8"/><rect x="${x-1.6}" y="${77+Math.abs(i-2)*-2+(i===2?4:0)}" width="3.2" height="3.4" fill="url(#gBrass)"/>`).join('')}
 <path d="M40 104h50" stroke="#2a1a10" stroke-width="4"/><rect x="60" y="101" width="10" height="7" rx="1.5" fill="url(#gBrass)"/>
-<path d="M38 68q-16 12-18 32l9 4q4-14 14-22" fill="url(#gNixCoat)" stroke="#0a1012" stroke-width="2"/>
-<path d="M22 102l-8 6M16 92q-10 6-8 18q4 8 12 4" stroke="url(#gSteel)" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="24" cy="102" r="5" fill="#2a2018" stroke="#0a0604"/>
-<path d="M92 68q16 10 18 30l-9 4q-4-14-12-20" fill="url(#gNixCoat)" stroke="#0a1012" stroke-width="2"/>
-<path d="M106 102l8-4M112 90q12 2 14 14q-2 10-12 8" stroke="url(#gSteel)" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="104" cy="102" r="5" fill="#2a2018" stroke="#0a0604"/>
+<g class="arm armL" style="transform-origin:38px 68px"><path d="M38 68q-16 12-18 32l9 4q4-14 14-22" fill="url(#gNixCoat)" stroke="#0a1012" stroke-width="2"/>
+<path d="M22 102l-8 6M16 92q-10 6-8 18q4 8 12 4" stroke="url(#gSteel)" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="24" cy="102" r="5" fill="#2a2018" stroke="#0a0604"/></g>
+<g class="arm armR" style="transform-origin:92px 68px"><path d="M92 68q16 10 18 30l-9 4q-4-14-12-20" fill="url(#gNixCoat)" stroke="#0a1012" stroke-width="2"/>
+<path d="M106 102l8-4M112 90q12 2 14 14q-2 10-12 8" stroke="url(#gSteel)" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="104" cy="102" r="5" fill="#2a2018" stroke="#0a0604"/></g>
 <path d="M40 54q24-14 50 0l-4 14q-21-8-42 0z" fill="#2a3a3c" stroke="#0a1012" stroke-width="2"/>
 <path d="M44 30q20-26 42 0q6 14 2 28q-22 8-46 0q-4-14 2-28z" fill="url(#gNixCoat)" stroke="#0a1012" stroke-width="2.4"/>
 <path d="M48 36q17-10 34 0v14q-17 6-34 0z" fill="#d9b48a" stroke="#3a2414" stroke-width="1.5"/>
@@ -2956,9 +3005,9 @@ Object.assign(V,{
  vial:`<svg viewBox="-20 -20 40 40"><rect x="-5" y="-12" width="10" height="22" rx="4" fill="#7be05a" stroke="#1c3a10" stroke-width="1.6"/><rect x="-3.5" y="-16" width="7" height="5" fill="#e0ac45"/><circle cx="-1" cy="2" r="2" fill="#e8ffd8"/></svg>`,
  splat:`<svg viewBox="-50 -50 100 100"><path d="M0-30C10-20 30-26 24-8C40 0 26 18 10 14C6 34-12 30-10 14C-30 20-34 0-18-6C-28-22-10-34 0-30Z" fill="#7be05a" opacity=".85"/><circle cx="-26" cy="-26" r="5" fill="#7be05a"/><circle cx="30" cy="22" r="4" fill="#7be05a"/><circle cx="6" cy="-4" r="8" fill="#c8ffa8" opacity=".6"/></svg>`
 });
-async function nixSlash(t,n=1){const b=entC(t);dash(b,420);Snd.sfx('whoosh');await sleep(150);for(let i=0;i<n;i++){Snd.sfx('hit');await pop(V.slash,b,{size:b?Math.max(110,b.h*1.1):130,from:.5,to:1.1,rot:i*70-20,d:230})}}
-async function nixVial(ts){const w=wrenC();Snd.sfx('splash');let last;for(const t of ts){const b=entC(t);if(!b)continue;last=shoot(V.vial,w&&{x:w.x,y:w.y-w.h*.4},b,{size:34,d:340,arc:-60,spin:540,face:false}).then(()=>pop(V.splat,b,{size:Math.max(70,b.h*.8),from:.3,to:1.1,d:380}));await sleep(60)}await last}
-async function nixHooks(t,n){const w=wrenC(),cs=t?[entC(t)]:allC();Snd.sfx('chain');let last;for(let i=0;i<Math.max(1,Math.min(n,5));i++){const b=cs[i%cs.length];last=shoot(V.hook,w&&{x:w.x,y:w.y-w.h*.5},b,{size:36,d:260,spin:360,face:false});await sleep(70)}await last}
+async function nixSlash(t,n=1){const b=entC(t);pose('pose-swing',600);dash(b,420);Snd.sfx('whoosh');await sleep(150);for(let i=0;i<n;i++){Snd.sfx('hit');await pop(V.slash,b,{size:b?Math.max(110,b.h*1.1):130,from:.5,to:1.1,rot:i*70-20,d:230})}}
+async function nixVial(ts){pose('pose-throw',520);const w=wrenC();Snd.sfx('splash');let last;for(const t of ts){const b=entC(t);if(!b)continue;last=shoot(V.vial,w&&{x:w.x,y:w.y-w.h*.4},b,{size:34,d:340,arc:-60,spin:540,face:false}).then(()=>pop(V.splat,b,{size:Math.max(70,b.h*.8),from:.3,to:1.1,d:380}));await sleep(60)}await last}
+async function nixHooks(t,n){pose('pose-throw',520);const w=wrenC(),cs=t?[entC(t)]:allC();Snd.sfx('chain');let last;for(let i=0;i<Math.max(1,Math.min(n,5));i++){const b=cs[i%cs.length];last=shoot(V.hook,w&&{x:w.x,y:w.y-w.h*.5},b,{size:36,d:260,spin:360,face:false});await sleep(70)}await last}
 async function nixDitch(){const w=wrenC();Snd.sfx('shuffle');pose('pose-swing',500);await pop(V.puff,above(w,w?w.h*.3:0),{size:60,from:.5,to:1.2,d:360,dy:-10})}
 Object.assign(MOVES,{
  hslash:t=>nixSlash(t),hook:t=>nixHooks(t,1),castl:t=>nixSlash(t),shank:t=>nixSlash(t,2),reel:async t=>{await nixHooks(t,Math.max(1,hookN()));await nixSlash(t)},
@@ -3029,7 +3078,7 @@ function tipHTML(code){
   if(a==='mlamp')return `<h4>Moth Lantern</h4><p>Gain ${n} Moth${n>1?'s':''} at the start of each turn.</p>`;
   if(a==='oxid')return `<h4>Oxidize</h4><p>Whenever you apply <u class="kw">Rust</u>, apply ${n} more.</p>${gloss('Rust')}`;
   const nm=SN[a];if(!nm)return'';return `<h4>${nm} ${n}</h4><p>${GL[nm]}</p>`}
- if(kind==='t'){const e=S&&S.combat&&S.combat.enemies.find(x=>x.uid===a);const t=e&&TR[trOf(e)];if(!t)return'';const c=trCount(e);return `<h4>${t.n}${c?' · '+c:''}</h4><p class="tk">${E[e.key].boss?'Boss':'Elite'} mechanic</p><p>${kwify(t.d)}</p>`}
+ if(kind==='t'){const e=S&&S.combat&&S.combat.enemies.find(x=>x.uid===a);const t=e&&TR[trOf(e)];if(!t)return'';const c=(mechInfo(e)||{}).t;return `<h4>${t.n}${c?' · '+c:''}</h4><p class="tk">${E[e.key].boss?'Boss':'Elite'} mechanic</p><p>${kwify(t.d)}</p>`}
  if(kind==='i'){const e=S&&S.combat&&S.combat.enemies.find(x=>x.uid===a);if(!e)return'';const m=e.intent,ex=[];if(m.blk)ex.push('Block');if(m.str)ex.push('Strength');if(m.weak)ex.push('Weak');if(m.exp)ex.push('Exposed');
   return `<h4>${E[e.key].n}\u2019s plan</h4><p>Next turn it will ${intentText(e)}.</p>${gloss('',ex)}${m.junk?'<dl class="gl"><dt>Seawater</dt><dd>A Junk card that does nothing. It clogs your hand until you play it.</dd></dl>':''}`}
  return '';
@@ -3366,6 +3415,72 @@ function vRunMenu(){
  return '';
 }
 {const _hf=C.hook.f;C.hook.f=t=>{_hf(t);if(P().pw.taint&&t&&t.hp>0)apply(t,'venom',P().pw.taint)}}
+
+/* ---------- card upgrades: every card can be made stronger once ---------- */
+function mkUp(id){
+ const b=C[id];if(!b||b.r<-1||b.t==='J'||b.up||C[id+'+'])return;
+ const o={...b,n:b.n+'+',up:1,base:id};
+ const nd=b.d.replace(/\bDeal (\d+) damage(?! (?:per|for each))/g,(m,n)=>`Deal ${+n+3} damage`).replace(/\b([Gg]ain) (\d+) Block(?! (?:per|for each))/g,(m,g,n)=>`${g} ${+n+3} Block`).replace(/\b([Aa]pply) (\d+) (Venom|Rust|Weak|Exposed|Glow|Dazzle)/g,(m,a,n,s)=>`${a} ${+n+1} ${s}`);
+ if(nd!==b.d&&b.t!=='P'){
+  o.uk='num';o.d=nd;
+  o.s=(b.s||'').replace(/^(\d+) \+/,(m,n)=>/\bDeal \d+ damage/.test(b.d)?(+n+3)+' +':m).replace(/(\d+) dmg/g,(m,n)=>(+n+3)+' dmg').replace(/(\d+) Block/g,(m,n)=>(+n+3)+' Block').replace(/(\d+)\{([A-Z])\}/g,(m,n,l)=>(+n+1)+'{'+l+'}').replace(/(\d+) (Weak|Exposed)/g,(m,n,s)=>(+n+1)+' '+s);
+  o.f=t=>{const k=S.combat,p=k.upOn;k.upOn=1;try{b.f(t)}finally{k.upOn=p}};
+  if(b.now)o.now=()=>String(b.now()).replace(/(\d+) dmg/,(m,n)=>(+n+3)+' dmg');
+ }else if(b.c>0){o.uk='cost';o.c=b.c-1}
+ else{o.uk='draw';const dm=b.d.match(/^Draw (\d+) cards?\./);o.d=dm?b.d.replace(dm[0],`Draw ${+dm[1]+1} cards.`):b.d.endsWith(' Sink.')?b.d.slice(0,-6)+' Draw 1 card. Sink.':b.d+' Draw 1 card.';o.s=dm?(b.s||'').replace(/[Dd]raw (\d+)/,(m,n)=>'Draw '+(+n+1)):(b.s||'')+', draw 1';o.f=t=>{b.f(t);if(S.combat)draw(1)}}
+ C[id+'+']=o;if(CA[id])CA[id+'+']=CA[id];if(MOVES[id])MOVES[id+'+']=MOVES[id];
+}
+for(const id of Object.keys(C))mkUp(id);
+const canUp=c=>!!C[c.id+'+'];
+const baseId=id=>(C[id]&&C[id].base)||id;
+const upOK=(k,id)=>!C[id].up;
+function upCard(i){const c=S.deck[i];if(!c||!canUp(c))return null;const from=C[c.id].n;c.id=c.id+'+';Snd.sfx('sparkle');return from}
+
+/* ---------- Tides: each hero unlocks their own ---------- */
+function tideOf(h){
+ if(!META.tideH){META.tideH={};for(const r of META.hist||[])if(r.win&&!r.daily)META.tideH[r.h]=Math.max(META.tideH[r.h]||0,Math.min(TIDES.length-1,(r.tide||0)+1));
+  if(META.maxTide&&!Object.keys(META.tideH).length)for(const hh of Object.keys(HEROES))META.tideH[hh]=META.maxTide;saveMeta()}
+ return META.tideH[h]||0;
+}
+function tideFoot(){const hs=HERO_ORDER().filter(h=>tideOf(h));return hs.length?'Tides: '+hs.map(h=>HEROES[h].n.split(' ')[0]+' '+tideOf(h)).join(', '):'Beat all three chapters to unlock that hero\u2019s Tides'}
+
+/* ---------- boss and elite mechanics, shown in plain words ---------- */
+function mechInfo(e){
+ const t=trOf(e),k=S.combat,m=e.intent||{};if(!t||!TR[t])return null;
+ const tn=n=>n<=0?'this turn':n===1?'next turn':'in '+n+' turns';
+ switch(t){
+  case'bellows':{const c=(k&&k.cpt||0)%3,l=3-c;return {t:l===1?'Next card: she blasts you':'Blasts you in '+l+' cards',hot:l===1,p:[c,3]}}
+  case'tide':{const l=m.flood?0:4-(e.tide||0);return {t:'Floods the room '+(l?tn(l):'this turn'),hot:l<=1,p:[m.flood?3:(e.tide||0),3]}}
+  case'cannon':{const l=m.fire?0:4-Math.min(3,e.cn||0);return {t:'Fires its broadside '+(l?tn(l):'this turn'),hot:l<=1,p:[m.fire?3:Math.min(3,e.cn||0),3]}}
+  case'clock':{const l=m.rewind?0:(3-((e.clk||0)%4)+4)%4+1;return {t:'Rewinds '+(l?tn(l):'this turn'),hot:l<=1}}
+  case'toll':{const l=m.nm==='Toll'?0:3-((e.tl||0)%3)+1;return {t:'Bell tolls '+(l?tn(l):'this turn'),hot:l<=1}}
+  case'build':{const l=m.build?0:3-((e.bc||0)%3)+1;return {t:'Builds a drone '+(l?tn(l):'this turn'),hot:l<=1}}
+  case'heat':{const h=e.heat||0;return {t:6-h===1?'Next hit: it erupts for 14':'Erupts in '+(6-h)+' hits',hot:6-h<=1,p:[h,6]}}
+  case'charge':{const n=(e.ct||0)%2;return {t:n?'+3 Strength after this turn':'+3 Strength in 2 turns',hot:!!n}}
+  case'song':{const n=(e.sg||0)%2;return {t:n?'Lulls you after this turn':'Lulls you in 2 turns',hot:!!n}}
+  case'revive':return e.rev?null:{t:'Rises once more'};
+  case'thorns':return {t:'Hits you back for 2'};
+  case'tandem':return {t:e.od?'Overdrive!':'Twin overdrive'};
+  case'enrage':return {t:'+1 Strength every turn'};
+  case'hard':return {t:'Hits deal 3 less'};
+  case'ward':return {t:'Keeps its Block'};
+  case'mend':return {t:'Repairs others 6 HP'};
+  case'boom':return {t:'Explodes for 8'};
+  case'grab':return {t:'Steals a discard'};
+  case'fathom':return {t:'Phase '+((e.fp||0)+1)+' of 3',p:[(e.fp||0)+1,3]};
+ }
+ return {t:TR[t].n};
+}
+function mechV(e){const x=mechInfo(e);if(!x)return '';return `<span class="mech ${x.hot?'hot':''}" data-tip="t:${e.uid}"><svg viewBox="-10 -10 20 20" aria-hidden="true">${STI.trait||''}</svg>${x.t}${x.p?`<em>${Array.from({length:x.p[1]},(_,i)=>`<i class="${i<x.p[0]?'on':''}"></i>`).join('')}</em>`:''}</span>`}
+function mechWarn(sd){
+ const k=S.combat;if(!k)return '';const a=alive(),o=[];
+ const q=a.find(e=>trOf(e)==='bellows');if(q&&(k.cpt||0)%3===2)o.push(sd?'Playing this card makes the Bellows Queen blast you for 4.':'Careful: your next card makes the Bellows Queen blast you for 4.');
+ const s=a.find(e=>trOf(e)==='heat'&&(e.heat||0)===5);if(s&&(!sd||sd.t==='A'))o.push(sd?`Hitting ${E[s.key].n} now makes it erupt for 14.`:`${E[s.key].n} erupts for 14 on your next hit.`);
+ return o.length?` <b class="warn">${o.join(' ')}</b>`:'';
+}
+const upRoll=arr=>arr.map(id=>C[id+'+']&&R01()<((S.ch||1)-1)*.15?id+'+':id);
+const rewardLeft=w=>!!((w.gold&&!w.got.gold)||(w.potion&&!w.got.pot)||(w.relic&&!w.got.relic)||(w.relics&&w.relics.length&&!w.got.relic)||(w.cards&&w.cards.length&&!w.got.card));
+async function victoryBeat(){const k=S.combat;if(!k)return;const bz=k.enemies.some(e=>E[e.key].boss);if(!bz){banner('Victory','');Snd.sfx('sparkle')}render();setTimeout(()=>pose('pose-win',1100),bz?1500:450);await sleep(bz?2500:1500)}
 
 /* ---------- boot ---------- */
 function start(data){
