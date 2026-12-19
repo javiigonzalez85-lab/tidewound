@@ -2392,7 +2392,7 @@ function hit(t,base){if(!t||t.hp<=0)return;if(S.combat&&S.combat.upOn)base+=3;co
 function gainB(n){if(S.combat&&S.combat.upOn)n+=3;P().block+=n;addFx('p','+'+n+' Block','blk')}
 function apply(t,k,n){if(t.uid!=='p'&&S.combat&&S.combat.upOn)n+=1;if(t.uid!=='p'){if(k==='glow'&&has('wick'))n+=1;if(k==='rust'&&has('oilcan'))n+=1;if(k==='daz'&&has('sunstone')){n-=1;if(n<=0)return}}if(k==='glow'&&t.uid!=='p'&&P().pw.oil)n+=P().pw.oil;if(k==='rust'&&t.uid!=='p'&&P().pw.oxid)n+=P().pw.oxid;if(k==='venom'&&t.uid!=='p'&&has('fangring'))n+=1;t.st[k]=(t.st[k]||0)+n;addFx(t.uid,'+'+n+' '+SN[k],'st')}
 function heal(n){const b=S.hp;S.hp=Math.min(S.maxHp,S.hp+n);if(S.hp>b)addFx('p','+'+(S.hp-b)+' HP','heal')}
-function draw(n){const k=S.combat;for(let i=0;i<n;i++){if(k.hand.length>=10)break;if(!k.draw.length){if(!k.disc.length)break;k.draw=shuffle(k.disc);k.disc=[];Snd.sfx('shuffle')}k.hand.push(k.draw.pop());const dc=k.hand[k.hand.length-1];if(dc.id==='growth')loseHP(2,'Barnacles');if(dc.g)graftFx(dc.g,dc,'draw')}}
+function draw(n){const k=S.combat;for(let i=0;i<n;i++){if(k.hand.length>=10)break;if(!k.draw.length){if(!k.disc.length)break;k.draw=shuffle(k.disc);k.disc=[];Snd.sfx('shuffle')}k.hand.push(k.draw.pop());const dc=k.hand[k.hand.length-1];if(dc.id==='growth')loseHP(2,'Barnacles');if(dc.id==='tangle'){const o=k.hand.filter(x=>x!==dc);if(o.length){const v=pick(o);k.hand.splice(k.hand.indexOf(v),1);k.disc.push(v);addFx('p','Tangled: '+C[v.id].n,'st')}}if(dc.g)graftFx(dc.g,dc,'draw')}}
 function calcE(e,base){let d=base+(e.st.str||0)+(tideNow()>=3?1:0);if(e.st.weak)d=Math.floor(d*.75);if(P().st.exp)d=Math.floor(d*1.5);return Math.max(0,d)}
 function hurtP(d){const p=P(),b=Math.min(p.block,d);p.block-=b;d-=b;S.hp=Math.max(0,S.hp-d);if(d>0&&SET.buzz!==0){try{navigator.vibrate&&navigator.vibrate(d>=12?[30,40,30]:20)}catch(_){}}addFx('p',d>0?'-'+d:'Blocked',d>0?'dmg':'blk');if(has('snail')&&S.combat&&!S.combat.snail&&S.hp>0&&S.hp<S.maxHp/2){S.combat.snail=1;gainB(12)}if(S.hp<=0&&has('valveh')&&!S.valveUsed){S.valveUsed=1;S.hp=Math.ceil(S.maxHp*.3);addFx('p','Heart Valve! +'+S.hp+' HP','heal')}}
 function tick(x){for(const k of['weak','exp'])if(x.st[k]){x.st[k]--;if(!x.st[k])delete x.st[k]}}
@@ -2437,7 +2437,7 @@ function enterNode(k){
  else if(n.t==='rest')S.screen='rest';
  else if(n.t==='shop')genShop();
  else if(n.t==='chest'){S.chest={open:0,relic:null};S.screen='chest'}
- else if(n.t==='event'){S.event={k:pick(Object.keys(EV)),res:null};S.screen='event'}
+ else if(n.t==='event'){const ch=Math.min(3,S.ch||1),seen=S.evSeen=S.evSeen||[],all=Object.keys(EV).filter(x=>!EV[x].c||EV[x].c===ch);let pool=all.filter(x=>!seen.includes(x));if(!pool.length)pool=all;const ek=pick(pool);seen.push(ek);S.event={k:ek,res:null};S.screen='event'}
  render();
 }
 /* ---------- progress that lasts between runs ---------- */
@@ -3022,6 +3022,7 @@ async function endTurn(){
  if(P().pw.plating)gainB(P().pw.plating);
  if(has('ropecoil')&&!P().block)gainB(5);
  if(P().pw.moth&&alive().length){render();await sleep(200);for(let i=0;i<P().pw.moth;i++){const a=alive();if(!a.length)break;const e=pick(a);addFx(e.uid,'','mothbite');mothHit(e,2);render();await sleep(canFx()?160:0)}if(!alive().length){await victoryBeat();busy=false;winFight();return}}
+ {const lk=k.hand.filter(c=>c.id==='leak').length;if(lk)loseHP(2*lk,'Leaky Seal')}
  k.disc.push(...k.hand.filter(c=>c.id!=='hook'));k.hand=[];tick(P());
  k.eturn=1;banner('Enemy turn','');Snd.sfx('turnfoe');
  render();await sleep(760);
@@ -3201,7 +3202,7 @@ function vMap(){
  const done=new Set(S.path);
  const lines=S.map.edges.map(([a,b])=>{const[x1,y1]=xy(N[a]),[x2,y2]=xy(N[b]);const on=done.has(a)&&done.has(b)&&S.path.indexOf(b)===S.path.indexOf(a)+1;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on?'#e0ac45':'#6fd0b6'}" stroke-opacity="${on?1:.35}" stroke-width="${on?4:2.5}" stroke-dasharray="${on?'':'5 6'}"/>`}).join('');
  const nodes=Object.entries(N).map(([k,n])=>{const[x,y]=xy(n),a=av.includes(k),v=done.has(k),cur=S.pos===k,r=n.t==='boss'?30:(MC>5?16:18);
-  return `<g class="node ${a?'av':''}" ${a?`data-act="node" data-k="${k}" role="button" tabindex="0" aria-label="${NT[n.t]}"`:'data-act="locked"'} transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" opacity="${!a&&!v&&S.pos&&n.r<=N[S.pos].r?.35:1}"><circle r="${r+14}" fill="transparent"/><circle class="ring" r="${r+4}" fill="none" stroke="${a?'#ff6a4d':cur?'#e0ac45':'none'}" stroke-width="3"/><circle r="${r}" fill="${v?'#3a2c10':'#082a31'}" stroke="${v?'#e0ac45':'#21606b'}" stroke-width="2"/>${NG[n.t]}</g>`}).join('');
+  return `<g class="node ${a?'av':''}" ${a?`data-act="node" data-k="${k}" role="button" tabindex="0" aria-label="${NT[n.t]}"`:'data-act="locked"'} transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" opacity="${!a&&!v&&S.pos&&n.r<=N[S.pos].r?.35:1}"><circle r="${r+14}" fill="transparent"/><circle class="ring" r="${r+4}" fill="none" stroke="${a?'#ff6a4d':cur?'#e0ac45':'none'}" stroke-width="3"/><circle r="${r}" fill="${v?'#3a2c10':'#082a31'}" stroke="${v?'#e0ac45':'#21606b'}" stroke-width="2"/>${n.t==='boss'?bossIcon(chap().boss):NG[n.t]}</g>`}).join('');
  return `<div class="mapwrap"><div class="maphead"><h2>${(S.ch||1)>1?chap().n:'The Drowned Gearworks'}</h2><span class="mute">${S.pos?'Choose where to dive next':'Choose your first stop'}</span></div>
  <div class="key">${['fight','elite','event','shop','rest','chest'].map(t=>`<span><svg viewBox="-15 -15 30 30">${NG[t]}</svg>${NT[t]}</span>`).join('')}</div>
  <svg class="map" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin meet">${mapBack(W,H)}<text x="12" y="24" fill="#a5c7be" font-size="13">${chap().top}</text><text x="12" y="${H-14}" fill="#a5c7be" font-size="13">${chap().bot}</text>${lines}${nodes}<text x="${W/2}" y="${50+MR*rh+80}" text-anchor="middle" fill="#e0ac45" font-size="15" font-weight="800" font-family="Cinzel,serif">${E[chap().boss].n}</text></svg></div>`;
@@ -3542,12 +3543,12 @@ function act(a,ds){
  case'gpick':Snd.sfx('ui');S.reward.gsel=+ds.i;render();break;
  case'gback':S.reward.gsel=null;render();break;
  case'gft':{const c=S.deck[+ds.i],G=rGrafts(S.reward);if(c&&G.length){c.g={...G[S.reward.gsel||0]};S.reward.got.graft=1;Snd.sfx('clank');toast(`The ${c.g.n} is bolted onto ${C[c.id].n}.`)}S.modal=null;render();break}
- case'upc':{const from=S.modal&&S.modal.from,n=upCard(+ds.i);S.modal=null;upView=false;if(n)toast(n+' was upgraded.');if(from==='shop'){S.gold-=S.shop.up||75;S.shop.upDone=1;render()}else{toMap();scrollMap()}break}
+ case'upc':{const from=S.modal&&S.modal.from,msg=S.modal&&S.modal.msg,n=upCard(+ds.i);S.modal=null;upView=false;if(n)toast(n+' was upgraded.');if(from==='shop'){S.gold-=S.shop.up||75;S.shop.upDone=1;render()}else if(from==='event'&&S.event)evDone((msg?msg+' ':'')+(n?'You upgrade '+n+'.':''));else{toMap();scrollMap()}break}
  case'buyup':{const s=S.shop;if(s.upDone)return;s.up=s.up||75;if(S.gold<s.up){toast('Not enough gold.');return}if(!S.deck.some(canUp)){toast('Every card in your deck is already upgraded.');return}upView=true;S.modal={k:'upgrade',from:'shop'};render();break}
  case'showmap':S.modal={k:'map'};render();break;
  case'goback':if(S.back){S.screen=S.back.s;S[S.back.s]=S.back.v;S.back=null;render()}break;
- case'rm':{const c=S.deck.splice(+ds.i,1)[0],from=S.modal.from;S.modal=null;toast(`${C[c.id].n} was scrapped.`);
-  if(from==='shop'){S.gold-=S.shop.rm;S.shop.rmDone=1;render()}else if(from==='event')evDone(`The tinkerer takes your ${C[c.id].n} apart and hums happily.`);else{toMap();scrollMap()}break}
+ case'rm':{const c=S.deck.splice(+ds.i,1)[0],from=S.modal.from,msg=S.modal.msg;S.modal=null;toast(`${C[c.id].n} was scrapped.`);
+  if(from==='shop'){S.gold-=S.shop.rm;S.shop.rmDone=1;render()}else if(from==='event')evDone(msg?`You give up your ${C[c.id].n}. ${msg}`:`The tinkerer takes your ${C[c.id].n} apart and hums happily.`);else{toMap();scrollMap()}break}
  case'buy':{const s=S.shop,arr=ds.kind==='card'?s.cards:ds.kind==='ncard'?(s.ncards||[]):ds.kind==='relic'?s.relics:s.pots,w=arr[+ds.i];if(w.sold)return;if(S.gold<w.p){toast('Not enough gold.');return}
   if(ds.kind==='pot'&&!givePot(w.id)){toast('Your tonic slots are full.');return}
   S.gold-=w.p;w.sold=1;Snd.sfx('coin');if(ds.kind==='card'||ds.kind==='ncard'){S.deck.push(newCard(w.id));toast(`${C[w.id].n} joined your deck.`)}else if(ds.kind==='relic')gainRelic(w.id);render();break}
@@ -4268,6 +4269,170 @@ breath:`<circle cx="22" cy="22" r="14" fill="#bfe8f0" fill-opacity=".35" stroke=
 harpoon:`<path d="M4 34L44 12" stroke="#1a0a04" stroke-width="5" stroke-linecap="round"/><path d="M4 34L44 12" stroke="url(#gWood)" stroke-width="3" stroke-linecap="round"/><path d="M8 31.6L42 13" stroke="#c89a5a" stroke-width=".8" opacity=".6"/><path d="M14 28.6l3 2M20 25.4l3 2" stroke="url(#gBrass)" stroke-width="2.4"/><path d="M42 10l14-7-6 13z" fill="url(#gSteel)" stroke="#1a2628" stroke-width="1"/><path d="M45 14l-2 6 4-3M48 9l6-1-3 3" fill="#cfd8da" stroke="#1a2628" stroke-width=".6"/><path d="M44 11l9-5" stroke="#fff" stroke-width=".8" opacity=".7"/><path d="M4 34q-2 4 2 6" stroke="#e8e0d0" stroke-width="1" fill="none"/>${rivets([[30,20]],1.2,'#c4532f')}`,
 tidepull:`<circle cx="44" cy="9" r="11" fill="url(#gBio)" opacity=".4"/><path d="M44 1a8 8 0 1 0 6 13a6.5 6.5 0 1 1-6-13z" fill="#e8ecff" stroke="#9aa4c8" stroke-width=".7"/><path d="M0 40V30q10-2 16-10q6-8 12 0q6 8 14 6q10-3 18 2V40z" fill="url(#gTeal)" stroke="#0b2a30" stroke-width="1"/><path d="M2 30q10-2 15-10q6-7 11 0" stroke="#bff7e6" stroke-width="1.6" fill="none"/><path d="M22 18q4-8 10-10" stroke="#e8ecff" stroke-width="1.2" fill="none" stroke-dasharray="2 2" opacity=".7"/>${star(8,8,2.4,'#e8ecff')}${star(30,4,1.8,'#e8ecff')}`
 });}
+
+/* ---------- map icons, boss emblems, more events (Javi: better map icons, boss icon tied to the boss, many more events per chapter) ---------- */
+{const {star,lamp,flm,moth,hook,drop,crate,coin,ship}=AR;
+Object.assign(NG,{
+fight:`<g stroke-linecap="round"><path d="M-10 10L9-9" stroke="#141a1c" stroke-width="5.4"/><path d="M-10 10L9-9" stroke="url(#gSteel)" stroke-width="3.2"/><path d="M10 10L-9-9" stroke="#141a1c" stroke-width="5.4"/><path d="M10 10L-9-9" stroke="url(#gSteel)" stroke-width="3.2"/><path d="M-12.5 5.5l7 7M12.5 5.5l-7 7" stroke="#5e3d0e" stroke-width="4"/><path d="M-12.5 5.5l7 7M12.5 5.5l-7 7" stroke="url(#gBrass)" stroke-width="2.4"/></g><path d="M8-8l4.4-4.4-1.2 5.4zM-8-8l-4.4-4.4 1.2 5.4z" fill="#f1f7f3"/>`,
+elite:`<path d="M-10-3q-4-9-1-14q3 6 6 8M10-3q4-9 1-14q-3 6-6 8" fill="#ff6a4d" stroke="#5a1408" stroke-width="1"/><path d="M-10-4q10-9 20 0v8q-2 7-10 8q-8-1-10-8z" fill="url(#gSteel)" stroke="#141a1c" stroke-width="1.3"/><circle cx="-4.4" cy="1" r="4" fill="url(#gRed)"/><circle cx="4.4" cy="1" r="4" fill="url(#gRed)"/><path d="M-6.4 1h4M2.4 1h4" stroke="#ffd0c0" stroke-width="2" stroke-linecap="round"/><path d="M-3.5 7.5h7" stroke="#141a1c" stroke-width="1.4" stroke-dasharray="1.4 1"/>`,
+event:`<circle r="13" fill="url(#gViolet)" opacity=".55"/><circle r="11" fill="#1a1030" fill-opacity=".5" stroke="#c9a2ff" stroke-width="1.3"/><path d="M-4.5-4.5a4.6 4.6 0 1 1 6.6 4.1c-2 1-2.1 2-2.1 4" fill="none" stroke="#f1e4ff" stroke-width="3" stroke-linecap="round"/><circle cy="8" r="1.9" fill="#f1e4ff"/><path d="M-7.5-6.5a9 9 0 0 1 4-3.5" stroke="#fff" stroke-width="1.2" fill="none" opacity=".8"/>`,
+shop:`<path d="M-10-1q-3 12 10 12t10-12q-3-6-10-6t-10 6z" fill="url(#gWood)" stroke="#1a0a04" stroke-width="1.1"/><path d="M-5-7q5 3 10 0l-2-4.5h-6z" fill="#8a5a2a" stroke="#1a0a04" stroke-width="1"/><path d="M-6.5-6.5h13" stroke="url(#gBrass)" stroke-width="1.8"/><path d="M-7 2q-1 4 2 6" stroke="#c89a5a" stroke-width="1" fill="none" opacity=".7"/><circle cx="3" cy="3" r="5.4" fill="url(#gBrassR)" stroke="#5e3d0e" stroke-width=".9"/><path d="M3 0.4v5.6M1 1.6l2-1.2 2 1.2M.8 4.6q2.2 2 4.4 0" stroke="#5e3d0e" stroke-width=".9" fill="none"/>`,
+rest:`<circle cy="-2" r="13" fill="url(#gBio)" opacity=".35"/><path d="M-10 8v-6a10 10 0 0 1 20 0v6z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.1"/><circle r="4.6" fill="url(#gGlass)" stroke="#5e3d0e" stroke-width=".9"/><path d="M-6-4a7 7 0 0 1 4-4" stroke="#fff3c4" stroke-width="1.2" fill="none"/><path d="M-12.5 8.5h25" stroke="#5e3d0e" stroke-width="2.6" stroke-linecap="round"/><circle cx="7.5" cy="-10" r="2.2" fill="none" stroke="#bff7e6" stroke-width="1.1"/><circle cx="11" cy="-14" r="1.4" fill="none" stroke="#bff7e6"/><circle cx="-8.5" cy="-11" r="1.6" fill="none" stroke="#bff7e6"/>`,
+chest:`<circle cy="-6" r="9" fill="url(#gGlow)" opacity=".8"/><rect x="-11" y="-2" width="22" height="12" rx="1.6" fill="url(#gWood)" stroke="#1a0a04" stroke-width="1.1"/><path d="M-11-2q11-11 22 0z" fill="#8a5a2a" stroke="#1a0a04" stroke-width="1.1"/><path d="M-6.5-2v12M6.5-2v12" stroke="url(#gBrass)" stroke-width="2"/><path d="M-9.4-5.4q9.4-6.4 18.8 0" stroke="url(#gBrass)" stroke-width="1.8" fill="none"/><rect x="-2.6" y="-1" width="5.2" height="6" rx="1" fill="url(#gBrassR)" stroke="#5e3d0e" stroke-width=".7"/><circle cy="2" r="1" fill="#2a1a04"/>`
+});
+const BOSSI={
+engine:`<path d="${gearD(0,0,22,12,5)}" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.2"/><circle r="14.5" fill="#0b2a30" stroke="#5e3d0e" stroke-width="1"/><path d="M-13 4q6.5-8 13 0t13 0v6a13 13 0 0 1-26 0z" fill="url(#gTeal)"/><path d="M-13 4q6.5-8 13 0t13 0" stroke="#bff7e6" stroke-width="1.8" fill="none"/><circle cy="-5" r="5" fill="url(#gRed)"/><circle cy="-5" r="2" fill="#ffd0c0"/>`,
+bellringer:`<path d="M-22-6q-3 7 0 14M22-6q3 7 0 14M-26-10q-5 11 0 22M26-10q5 11 0 22" stroke="#6fb7ff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".8"/><path d="M-14 9q2-4 2-10q0-12 12-13q12 1 12 13q0 6 2 10z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.4"/><path d="M-16.5 9.5h33" stroke="#5e3d0e" stroke-width="3.2" stroke-linecap="round"/><circle cy="14" r="4" fill="url(#gBrassR)" stroke="#5e3d0e"/><path d="M-6-8q-3 6-2 14" stroke="#fff3c4" stroke-width="2" fill="none" opacity=".75"/><path d="M-6 2l3 2 3-3 3 3 3-2" stroke="#5e3d0e" stroke-width="1" fill="none"/><rect x="-1.6" y="-20" width="3.2" height="6.4" rx="1" fill="#5e3d0e"/>`,
+krane:`<rect x="-3" y="-23" width="6" height="15" fill="url(#gSteel)" stroke="#141a1c"/><path d="M-3-19l6 4M-3-14l6-4" stroke="#141a1c" stroke-width=".8"/><path d="M-12.5-8h25l-3 6h-19z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.1"/><path d="M-10-2q-7 10 2 19M10-2q7 10-2 19M0-2v15" stroke="#141a1c" stroke-width="6.4" fill="none" stroke-linecap="round"/><path d="M-10-2q-7 10 2 19M10-2q7 10-2 19M0-2v15" stroke="url(#gSteel)" stroke-width="3.8" fill="none" stroke-linecap="round"/><circle cy="-5" r="2" fill="#ff6a4d"/>`,
+bellows:`<circle cy="-2" r="22" fill="url(#gFire)" opacity=".4"/><path d="M-15-5l15-11 15 11-15 19z" fill="#7a4220" stroke="#2a1006" stroke-width="1.3"/>${[-9,-3,3].map(y=>`<path d="M${(-13+Math.abs(y)*.5).toFixed(1)} ${y}h${(26-Math.abs(y)).toFixed(1)}" stroke="#2a1006" stroke-width="1.3"/>`).join('')}<path d="M-12-6l12-8 12 8" stroke="#c88a5a" stroke-width="1" fill="none" opacity=".7"/><path d="M-3 13h6l-1.4 8h-3.2z" fill="url(#gBrass)" stroke="#5e3d0e"/><path d="M-9-15l-6-7M9-15l6-7" stroke="url(#gWood)" stroke-width="3.4" stroke-linecap="round"/>${flm(0,8,.28)}`,
+slag:`<circle r="22" fill="url(#gFire)" opacity=".32"/><path d="M-18 8q-3-14 7-21q11-7 22 0q9 7 7 21q-4 11-18 11t-18-11z" fill="#3a2a24" stroke="#120806" stroke-width="1.5"/><path d="M-11-9l6 8-4 9M4-15l2 10 9 4M-2 1l9 7" stroke="#ff6a1a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-11-9l6 8-4 9M4-15l2 10 9 4" stroke="#ffd75e" stroke-width="1" fill="none"/><circle cx="-6.5" cy="-2" r="3.2" fill="#ffd75e"/><circle cx="7.5" cy="-3" r="3.2" fill="#ffd75e"/>`,
+gearwright:`<path d="${gearD(0,0,19,10,4.5)}" fill="url(#gSteel)" stroke="#141a1c" stroke-width="1.1"/><circle r="7.5" fill="#0b2a30" stroke="#141a1c"/><g transform="rotate(-40)"><rect x="-3.2" y="-18" width="6.4" height="34" rx="2" fill="url(#gBrass)" stroke="#5e3d0e"/><path d="M-7.5-22a7.5 7.5 0 1 0 15 0l-4 2v-6h-7v6z" fill="url(#gBrass)" stroke="#5e3d0e"/><path d="M-1.6-14v26" stroke="#fff3c4" stroke-width="1" opacity=".7"/></g>`,
+clock:`<circle r="23" fill="url(#gHeart)" opacity=".45"/><path d="M0 19C-23 4-21-17-8.5-17C-3-17 0-13 0-11C0-13 3-17 8.5-17C21-17 23 4 0 19z" fill="#8a1a2a" stroke="#3a0810" stroke-width="1.5"/><path d="M-14-12q-4 6-1 12" stroke="#ff8aa0" stroke-width="1.4" fill="none" opacity=".7"/><circle cy="-3" r="10" fill="#f4efe0" stroke="url(#gBrass)" stroke-width="2.6"/>${[0,1,2,3].map(i=>{const a=i*Math.PI/2;return `<circle cx="${(Math.cos(a)*7.4).toFixed(1)}" cy="${(-3+Math.sin(a)*7.4).toFixed(1)}" r=".9" fill="#5e3d0e"/>`}).join('')}<path d="M0-3v-7M0-3l5 3" stroke="#2a1a04" stroke-width="1.9" stroke-linecap="round"/><circle cy="-3" r="1.5" fill="#c23a26"/>`,
+siren:`<path d="M-21-14a15 15 0 0 0 0 18M21-14a15 15 0 0 1 0 18M-25-18a20 20 0 0 0 0 26M25-18a20 20 0 0 1 0 26" stroke="#7ff0ff" stroke-width="1.8" fill="none" opacity=".8"/>${[[-12,-6],[-6,-14],[0,-20],[6,-14],[12,-6]].map(([x,t])=>`<rect x="${x-2.8}" y="${t}" width="5.6" height="${20-t}" rx="1.6" fill="url(#gSteel)" stroke="#141a1c" stroke-width=".9"/><ellipse cx="${x}" cy="${t+4.5}" rx="1.8" ry="1.1" fill="#061416"/>`).join('')}<path d="M-17 20h34" stroke="url(#gBrass)" stroke-width="3.4" stroke-linecap="round"/>`,
+admiral:`<path d="M-21 0q21-26 42 0q-21-7-42 0z" fill="#161c30" stroke="#000" stroke-width="1.3"/><path d="M-19-1q19-6 38 0" stroke="url(#gBrass)" stroke-width="2.2" fill="none"/><circle cy="-9" r="3.2" fill="url(#gBrassR)" stroke="#5e3d0e" stroke-width=".7"/><path d="M0 3v17M-7.5 7h15M-10 13q10 11 20 0" stroke="#141a1c" stroke-width="4.8" fill="none" stroke-linecap="round"/><path d="M0 3v17M-7.5 7h15M-10 13q10 11 20 0" stroke="url(#gBrass)" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cy="3" r="2.4" fill="none" stroke="url(#gBrass)" stroke-width="1.6"/>`
+};
+window.bossIcon=k=>BOSSI[k]||`<path d="${gearD(0,0,20,10,5)}" fill="#e0ac45"/><circle r="9" fill="#34464a"/><circle r="4" fill="#ff6a4d"/>`;
+
+/* two more curses that events can hand out */
+C.tangle={n:'Tangled Line',t:'J',c:1,r:-3,sink:1,d:'Curse. When you draw it, discard a random other card. Playing it does nothing. Sink.',s:'Curse',f:()=>{}};
+C.leak={n:'Leaky Seal',t:'J',c:1,r:-3,sink:1,d:'Curse. If it is still in your hand at the end of your turn, lose 2 HP. Playing it does nothing. Sink.',s:'Curse',f:()=>{}};
+CA.tangle=`<path d="M6 30c10-20 18 8 26-10s14 12 22-6" stroke="#e8e0d0" stroke-width="1.4" fill="none"/><path d="M14 10c12 4 2 16 14 18s10-14 20-8" stroke="#c8b898" stroke-width="1.4" fill="none"/><path d="M20 20c6-10 14-2 10 6s-12 2-10-6z" stroke="#e8e0d0" stroke-width="1.2" fill="none"/>${hook(48,26,.55,30)}`;
+CA.leak=`<rect x="10" y="8" width="40" height="22" rx="4" fill="url(#gSteel)" stroke="#141a1c" stroke-width="1.2"/><circle cx="30" cy="19" r="7" fill="url(#gBrass)" stroke="#5e3d0e"/><path d="M27 15l6 8" stroke="#2a1a04" stroke-width="1.4"/>${[[14,12],[46,12],[14,26],[46,26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#ffe39a"/>`).join('')}<path d="M36 22q4 4 2 9" stroke="#6fb7ff" stroke-width="2" fill="none"/>${drop(38,35,.5).replace('#7be05a','#6fb7ff').replace('#1c3a10','#0b2a40')}`;
+
+/* event helpers */
+const lose=n=>{S.hp=Math.max(1,S.hp-n)};
+const maxHp=n=>{S.maxHp=Math.max(10,S.maxHp+n);S.hp=n>0?S.hp+n:Math.min(S.hp,S.maxHp)};
+const curse=(id,n=1)=>{for(let i=0;i<n;i++)S.deck.push(newCard(id))};
+const keep=()=>{const r=rollRelic();if(r){gainRelic(r);return 'the '+R[r].n}S.gold+=60;return '60 gold'};
+const tonic=()=>{const t=pick(Object.keys(T)),an=(/^[AEIOU]/.test(T[t].n)?'an ':'a ')+T[t].n;return givePot(t)?an:an+', but your tonic slots are full, so it floats away'};
+const upR=n=>{const out=[];for(let i=0;i<n;i++){const ix=S.deck.map((c,j)=>canUp(c)?j:-1).filter(j=>j>=0);if(!ix.length)break;const nm=upCard(pick(ix));if(nm)out.push(nm)}return out.length?out.join(' and '):'nothing, since every card is already upgraded'};
+const morph=n=>{const out=[];for(let i=0;i<n;i++){const ix=S.deck.map((c,j)=>C[c.id].t!=='J'&&C[c.id].r>=-1?j:-1).filter(j=>j>=0);if(!ix.length)break;const j=pick(ix),old=C[S.deck[j].id].n,nw=rollCards(1)[0];if(!nw)break;S.deck[j]={...S.deck[j],id:nw};out.push(old+' into '+C[nw].n)}return out.length?out.join(', and '):'nothing'};
+const pickCards=(title,n,mode)=>{S.reward={title,gold:0,cards:upRoll(rollCards(n,mode)),got:{}};S.screen='reward'};
+const fightE=()=>{S.event=null;startFight(pick(chap().pools.elite),'elite',S.stats.depth||8)};
+const rm=msg=>{S.modal={k:'remove',from:'event',msg}};
+const up1=msg=>{if(!S.deck.some(canUp)){evDone('Every card in your deck is already upgraded.');return}upView=true;S.modal={k:'upgrade',from:'event',msg}};
+const coin50=()=>R01()<.5;
+Object.assign(EV,{
+/* chapter 1, the Sunken Streets */
+post:{c:1,n:'The Drowned Post Office',d:'A clockwork clerk still sorts soggy letters behind the counter. A shelf of parcels waits for owners who never came.',ch:[
+ {l:'Open a parcel',s:'Get a random tonic and 40 gold. Add 1 Seawater to your deck.',f(){S.gold+=40;curse('sea');evDone(`Inside you find ${tonic()} and 40 gold, packed in wet straw. Some of the seawater comes with you.`)}},
+ {l:'Post a letter home',s:'Heal 10 HP.',f(){heal(10);evDone('The clerk stamps your letter with a happy click. You feel lighter. You heal 10 HP.')}}]},
+tram:{c:1,n:'The Stalled Tram',d:'A tram car lies on its side in the street, its cable still humming. Something rattles in the driver\u2019s cabin.',ch:[
+ {l:'Search the cabin',s:'Half the time get a keepsake. Otherwise lose 8 HP.',f(){if(coin50())evDone(`Under the seat you find ${keep()}.`);else{lose(8);evDone('The cabin door slams on your arm. You lose 8 HP.')}}},
+ {l:'Ride the cable down',s:'Upgrade 1 random card.',f(){evDone(`The ride shakes your gear into place. You upgrade ${upR(1)}.`)}}]},
+fountain:{c:1,n:'The Wishing Fountain',d:'A stone fountain stands in a flooded square. Coins glitter at the bottom, left by people who wished for the water to go down.',ch:[
+ {l:'Toss in 25 gold',s:'Upgrade a card of your choice.',need:()=>S.gold>=25,f(){S.gold-=25;up1('The fountain glows and your wish comes true.')}},
+ {l:'Take the coins',s:'Gain 60 gold. Add 1 Barnacle Growth curse.',f(){S.gold+=60;curse('growth');evDone('You scoop up 60 gold. Barnacles creep up your arm as you do.')}},
+ {l:'Leave it',s:'Nothing happens.',f(){toMap()}}]},
+bakery:{c:1,n:'The Sunken Bakery',d:'The ovens of an old bakery still glow faintly. Eels circle the shelves, waiting for crumbs.',ch:[
+ {l:'Eat what is left',s:'Gain 5 max HP.',f(){maxHp(5);evDone('The bread is salty but filling. You gain 5 max HP.')}},
+ {l:'Feed the eels',s:'Remove a card from your deck.',f(){rm('The eels swim off with it, very pleased.')}}]},
+lamp:{c:1,n:'The Last Streetlamp',d:'One streetlamp still stands above the flood, its glass cracked. A ladder leads up to it.',ch:[
+ {l:'Climb up and light it',s:'Lose 6 HP. Upgrade 2 random cards.',f(){lose(6);evDone(`The climb hurts, but the light shows you a better way. You upgrade ${upR(2)}.`)}},
+ {l:'Rest under it',s:'Heal 10 HP.',f(){heal(10);evDone('You rest in the circle of light. You heal 10 HP.')}}]},
+crabbet:{c:1,n:'The Coin-Flip Crab',d:'A crab with a single gold coin clacks its claws. "Heads or tails?" it seems to say.',ch:[
+ {l:'Bet 40 gold',s:'Half the time win 80 gold. Otherwise lose the 40.',need:()=>S.gold>=40,f(){if(coin50()){S.gold+=40;evDone('Heads! The crab grumbles and pays you. You end up 40 gold richer.')}else{S.gold-=40;evDone('Tails. The crab scuttles off with your 40 gold.')}}},
+ {l:'Bet your blood',s:'Lose 8 HP. Half the time get a keepsake.',f(){lose(8);evDone(coin50()?`The crab nips you, then hands over ${keep()}.`:'The crab nips you and keeps its prize. You lose 8 HP.')}},
+ {l:'Walk on',s:'Nothing happens.',f(){toMap()}}]},
+mayor:{c:1,n:'Statue of the Tide Mayor',d:'A brass statue of the city\u2019s last mayor points at the sea. One of its eyes is a large red jewel.',ch:[
+ {l:'Pry out the jewel',s:'Gain 100 gold. Add 1 Tangled Line curse.',f(){S.gold+=100;curse('tangle');evDone('The jewel pops free and is worth 100 gold. Fishing line from the statue\u2019s hand tangles around you.')}},
+ {l:'Polish the plaque',s:'Gain 3 max HP.',f(){maxHp(3);evDone('"Hold fast," the plaque reads. You do. You gain 3 max HP.')}}]},
+school:{c:1,n:'The Glass Schoolhouse',d:'Chalk lessons still cover the blackboard of a glass-walled classroom. Fish drift between the desks.',ch:[
+ {l:'Study the lesson',s:'Choose 1 of 3 cards.',f(){pickCards('Lessons from the blackboard',3)}},
+ {l:'Rewrite the lesson',s:'Change 1 random card into another of your cards.',f(){evDone(`You rub out the old lesson and write a new one. You change ${morph(1)}.`)}}]},
+dog:{c:1,n:'The Clockwork Dog',d:'A brass diving dog limps toward you, one leg bent. Its tail still wags.',ch:[
+ {l:'Fix its leg',s:'Pay 20 gold. Get a keepsake.',need:()=>S.gold>=20,f(){S.gold-=20;evDone(`You buy a spare part from a passing salvager. The dog fetches you ${keep()} in thanks.`)}},
+ {l:'Pat it',s:'Heal 6 HP.',f(){heal(6);evDone('It nuzzles your hand and trots off. You heal 6 HP.')}}]},
+/* chapter 2, the Foundry Deeps */
+anvil:{c:2,n:'The Living Anvil',d:'An anvil the size of a cart glows red. A hammer floats beside it, waiting for a hand.',ch:[
+ {l:'Strike it',s:'Lose 7 HP. Upgrade a card of your choice.',f(){lose(7);up1('Sparks fly and your card comes out stronger.')}},
+ {l:'Strike it hard',s:'Lose 14 HP. Upgrade 3 random cards.',f(){lose(14);evDone(`The hammer jumps in your hands. You upgrade ${upR(3)}.`)}}]},
+crucible:{c:2,n:'The Overflowing Crucible',d:'A crucible of molten brass spills over the floor and cools into shining puddles.',ch:[
+ {l:'Gather the brass',s:'Gain 120 gold. Add 1 Leaky Seal curse.',f(){S.gold+=120;curse('leak');evDone('You fill your bag with 120 gold worth of brass. The heat cracks one of your suit\u2019s seals.')}},
+ {l:'Cool off nearby',s:'Heal 8 HP.',f(){heal(8);evDone('A cold current runs past the crucible. You heal 8 HP.')}}]},
+golem:{c:2,n:'The Scrap Golem',d:'A golem made of spare parts holds out its open hand. "Trade," it rumbles.',ch:[
+ {l:'Trade a card',s:'Remove a card from your deck. Gain 30 gold.',f(){S.gold+=30;rm('The golem bolts it into its chest and pays you 30 gold.')}},
+ {l:'Trade your strength',s:'Lose 6 max HP. Get a keepsake.',f(){maxHp(-6);evDone(`The golem takes a little of your strength and gives you ${keep()}.`)}}]},
+bellowsroom:{c:2,n:'The Bellows Chamber',d:'Huge bellows push hot air through the room. Each breath rattles the walls.',ch:[
+ {l:'Pump the bellows',s:'Lose 5 HP. Gain 4 max HP.',f(){lose(5);maxHp(4);evDone('Your arms burn, then grow stronger. You gain 4 max HP.')}},
+ {l:'Hide from the heat',s:'Heal 8 HP.',f(){heal(8);evDone('You shelter behind a pipe and catch your breath. You heal 8 HP.')}}]},
+smith:{c:2,n:'The Forge Spirit',d:'The ghost of a smith works at an empty forge. It nods at you and holds out its tools.',ch:[
+ {l:'Take its blessing',s:'Upgrade 2 random cards. Add 1 Tangled Line curse.',f(){curse('tangle');evDone(`The spirit works your cards like iron. You upgrade ${upR(2)}, but its chains tangle in your kit.`)}},
+ {l:'Ask for a tool',s:'Lose 10 HP. Choose 1 of 3 rare cards.',f(){lose(10);pickCards('The forge spirit\u2019s tools',3,'rare')}}]},
+slagpool:{c:2,n:'The Slag Pool',d:'Something glints at the bottom of a pool of cooling slag.',ch:[
+ {l:'Reach in',s:'Lose 12 HP. Get a keepsake.',f(){lose(12);evDone(`It burns, but you pull out ${keep()}.`)}},
+ {l:'Fish for it with a chain',s:'Half the time gain 75 gold. Otherwise lose 5 HP.',f(){if(coin50()){S.gold+=75;evDone('The chain snags a bar of gold worth 75.')}else{lose(5);evDone('The chain whips back and hits you. You lose 5 HP.')}}}]},
+toolbox:{c:2,n:'The Foreman\u2019s Toolbox',d:'The foreman\u2019s locker hangs open. Inside are a tool roll and a ledger full of IOUs.',ch:[
+ {l:'Take the tool roll',s:'Get 2 random tonics.',f(){evDone(`You find ${tonic()} and ${tonic()} wrapped in the cloth.`)}},
+ {l:'Cash the ledger',s:'Gain 50 gold.',f(){S.gold+=50;evDone('A clerk machine pays out 50 gold for the old IOUs.')}}]},
+furnace:{c:2,n:'The Sealed Furnace',d:'A furnace door is chained shut. Something big moves behind it, guarding a glow.',ch:[
+ {l:'Break the chains',s:'Fight an elite machine for its treasure.',f(){fightE()}},
+ {l:'Leave it sealed',s:'Nothing happens.',f(){toMap()}}]},
+oil:{c:2,n:'The Oil Rain',d:'Black oil drips from the pipes overhead like rain.',ch:[
+ {l:'Collect the oil',s:'Get a random tonic. Add 1 Seawater to your deck.',f(){curse('sea');evDone(`You bottle ${tonic()}. Some dirty water gets in your kit too.`)}},
+ {l:'Grease your gear',s:'Upgrade 1 random card.',f(){evDone(`Everything moves more smoothly. You upgrade ${upR(1)}.`)}}]},
+/* chapter 3, the Abyssal Heart */
+lure:{c:3,n:'The Angler\u2019s Light',d:'A light bobs in the dark, as gentle as a lantern. Behind it, something with many teeth waits.',ch:[
+ {l:'Follow the light',s:'Choose 1 of 3 rare cards. Then lose 10 HP.',f(){lose(10);pickCards('Treasures under the lure',3,'rare')}},
+ {l:'Look away',s:'Heal 8 HP.',f(){heal(8);evDone('You turn away and rest in the dark. You heal 8 HP.')}}]},
+whale:{c:3,n:'The Whale\u2019s Song',d:'A great whale drifts above you. Its song fills the trench.',ch:[
+ {l:'Listen',s:'Heal 25 HP.',f(){heal(25);evDone('The song washes the ache out of you. You heal 25 HP.')}},
+ {l:'Sing back',s:'Gain 6 max HP. Add 1 Tangled Line curse.',f(){maxHp(6);curse('tangle');evDone('The whale answers and you feel bigger inside. Your air line tangles as it swims away.')}}]},
+idol:{c:3,n:'The Trench Idol',d:'A stone idol with glowing eyes sits in a hollow, surrounded by old offerings.',ch:[
+ {l:'Offer 60 gold',s:'Get a keepsake.',need:()=>S.gold>=60,f(){S.gold-=60;evDone(`The idol\u2019s eyes flare. Where the gold was, you find ${keep()}.`)}},
+ {l:'Take an offering',s:'Gain 45 gold. Add 1 Barnacle Growth curse.',f(){S.gold+=45;curse('growth');evDone('You pocket 45 gold. The idol\u2019s barnacles come with it.')}}]},
+echo:{c:3,n:'The Pool of Echoes',d:'A still pool shows your reflection, but it moves a moment late.',ch:[
+ {l:'Remember',s:'Remove a card from your deck.',f(){rm('Your reflection keeps it, and lets you go.')}},
+ {l:'Forget',s:'Change 2 random cards into other cards of yours.',f(){evDone(`The pool swaps your memories around. You change ${morph(2)}.`)}}]},
+crew:{c:3,n:'The Drowned Crew',d:'Ghost sailors play cards around a sunken table. One of them deals you in.',ch:[
+ {l:'Play a hand for 50 gold',s:'Half the time win 100 gold. Otherwise lose the 50.',need:()=>S.gold>=50,f(){if(coin50()){S.gold+=50;evDone('You win the hand. The crew laughs and pays up. You end up 50 gold richer.')}else{S.gold-=50;evDone('The ghosts win and your 50 gold sinks into the table.')}}},
+ {l:'Join their song',s:'Upgrade 1 random card.',f(){evDone(`You sing a sea shanty with the crew. You upgrade ${upR(1)}.`)}}]},
+garden:{c:3,n:'The Glow Garden',d:'A garden of glowing plants grows in the dark. Their fruit pulses with light.',ch:[
+ {l:'Eat a glowing fruit',s:'Gain 8 max HP. Add 1 Leaky Seal curse.',f(){maxHp(8);curse('leak');evDone('You feel stronger, but the fruit\u2019s juice eats at a seal. You gain 8 max HP.')}},
+ {l:'Pick a flower',s:'Get a random tonic.',f(){evDone(`The flower holds ${tonic()}.`)}}]},
+mirror:{c:3,n:'The Black Mirror',d:'A tall mirror of black glass shows a stronger version of you.',ch:[
+ {l:'Step through',s:'Upgrade 3 random cards. Lose 8 max HP.',f(){maxHp(-8);evDone(`Your reflection takes some of you and gives you its skill. You upgrade ${upR(3)}.`)}},
+ {l:'Break it',s:'Gain 60 gold. Add 1 Tangled Line curse.',f(){S.gold+=60;curse('tangle');evDone('The glass is worth 60 gold, but shards catch in your line.')}}]},
+door:{c:3,n:'The Pressure Door',d:'A round vault door with a wheel lock. Through the glass you see a treasure and its guard.',ch:[
+ {l:'Turn the wheel',s:'Fight an elite machine for its treasure.',f(){fightE()}},
+ {l:'Rest by the door',s:'Heal 12 HP.',f(){heal(12);evDone('The door hums quietly and keeps you warm. You heal 12 HP.')}}]},
+ribs:{c:3,n:'The Leviathan\u2019s Ribs',d:'The ribs of a creature bigger than a ship rise from the mud like pillars.',ch:[
+ {l:'Search between the bones',s:'Choose 1 of 3 rare cards.',f(){pickCards('Found among the bones',3,'rare')}},
+ {l:'Climb through for treasure',s:'Lose 6 HP. Gain 80 gold.',f(){lose(6);S.gold+=80;evDone('You scrape yourself on the bones but find 80 gold.')}}]}
+});
+/* scenes for the new events: a chapter-coloured sea with the event's object in the middle */
+const EVCOL={1:['#165760','#041216'],2:['#5a2a14','#120604'],3:['#2a2560','#080616']};
+const EVI={
+post:`<rect x="14" y="10" width="32" height="24" rx="3" fill="url(#gWood)" stroke="#1a0a04"/><path d="M14 12l16 11 16-11" stroke="#e8dcc0" stroke-width="1.4" fill="none"/><rect x="18" y="4" width="22" height="14" rx="1" fill="#e8dcc0" stroke="#5a4a30" transform="rotate(-10 29 11)"/><circle cx="36" cy="9" r="2.4" fill="#c23a26"/>`,
+tram:`<path d="M2 6L58 2" stroke="#3a3a3a" stroke-width="1"/><g transform="rotate(14 30 24)"><rect x="10" y="14" width="40" height="18" rx="4" fill="url(#gTeal)" stroke="#0b2a30" stroke-width="1.2"/>${[14,23,32,41].map(x=>`<rect x="${x}" y="17" width="6" height="6" rx="1" fill="url(#gGlass)"/>`).join('')}<circle cx="18" cy="33" r="3" fill="#141a1c"/><circle cx="42" cy="33" r="3" fill="#141a1c"/></g>`,
+fountain:`<ellipse cx="30" cy="32" rx="22" ry="5" fill="url(#gStone)" stroke="#1a1a1a"/><rect x="27" y="12" width="6" height="20" fill="url(#gStone)"/><ellipse cx="30" cy="12" rx="10" ry="3" fill="url(#gStone)" stroke="#1a1a1a"/><path d="M30 10q-8-10-14 2M30 10q8-10 14 2" stroke="#bff7e6" stroke-width="1.4" fill="none"/>${coin(22,32,2)}${coin(36,33,2)}${coin(30,31,1.8)}`,
+bakery:`<path d="M10 34V16q20-14 40 0v18z" fill="#6a3a24" stroke="#1a0a04"/><path d="M18 34V22q12-8 24 0v12z" fill="url(#gFire)"/><path d="M22 30q8-6 16 0" stroke="#e8c080" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M48 10q4 2 8-1M4 12q4 3 8 0" stroke="#3a7a6a" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+lamp:`<rect x="28.5" y="14" width="3" height="26" fill="#2a2a36"/>${lamp(30,14,.5)}<path d="M18 40l6-22M24 18l-6 22" stroke="url(#gWood)" stroke-width="1.4"/>`,
+crabbet:`<ellipse cx="30" cy="28" rx="12" ry="7" fill="url(#gRust)" stroke="#3a1408"/><circle cx="25" cy="20" r="2" fill="#f4efe0"/><circle cx="35" cy="20" r="2" fill="#f4efe0"/><path d="M18 26q-8-4-8-12M42 26q8-4 8-12" stroke="#c4532f" stroke-width="3" fill="none" stroke-linecap="round"/>${coin(50,10,4)}`,
+mayor:`<rect x="20" y="30" width="20" height="8" fill="url(#gStone)"/><path d="M24 30V16q6-6 12 0v14z" fill="url(#gBrass)" stroke="#5e3d0e"/><circle cx="30" cy="11" r="5" fill="url(#gBrass)" stroke="#5e3d0e"/><circle cx="32" cy="10" r="1.6" fill="#ff2a3a"/><path d="M36 20l12-8" stroke="url(#gBrass)" stroke-width="3" stroke-linecap="round"/>`,
+school:`<rect x="8" y="6" width="44" height="26" rx="2" fill="#1a3a30" stroke="url(#gWood)" stroke-width="2.4"/><path d="M14 14h14M14 19h20M14 24h10M38 12l6 6-6 6" stroke="#e8e8e0" stroke-width="1.3" fill="none"/>${star(46,26,2.4,'#fff')}`,
+dog:`<ellipse cx="30" cy="22" rx="14" ry="8" fill="url(#gBrass)" stroke="#5e3d0e"/><circle cx="46" cy="16" r="6" fill="url(#gBrass)" stroke="#5e3d0e"/><circle cx="48" cy="15" r="1.4" fill="#2a1a04"/><path d="M20 28v8M26 29v7M36 29v6M40 28l4 6M16 18q-6-6-4-10" stroke="#5e3d0e" stroke-width="2.2" stroke-linecap="round" fill="none"/>`,
+anvil:`<path d="M14 18h32q-2 6-10 8v6h6v4H18v-4h6v-6q-8-2-10-8z" fill="url(#gSteel)" stroke="#141a1c"/><path d="M14 18h32" stroke="#ff6a4d" stroke-width="2"/><g transform="rotate(-30 44 8)"><rect x="40" y="2" width="12" height="7" rx="1" fill="url(#gSteel)" stroke="#141a1c"/><rect x="45" y="8" width="2.4" height="14" fill="url(#gWood)"/></g>${star(30,14,4,'#ffd75e')}`,
+crucible:`<path d="M16 12h28l-4 20H20z" fill="#3a3a3a" stroke="#141a1c"/><ellipse cx="30" cy="12" rx="14" ry="3.4" fill="url(#gFire)"/><path d="M44 12q6 8 4 22" stroke="#ffb347" stroke-width="3" fill="none"/><ellipse cx="48" cy="36" rx="7" ry="2" fill="#ffd75e"/>`,
+golem:`<rect x="20" y="10" width="20" height="20" rx="3" fill="url(#gRust)" stroke="#3a1408"/><circle cx="26" cy="17" r="2" fill="#ffd75e"/><circle cx="34" cy="17" r="2" fill="#ffd75e"/><path d="M20 20l-10 8M40 20l10 6" stroke="url(#gSteel)" stroke-width="4" stroke-linecap="round"/><path d="${gearD(30,25,4,6,1.4)}" fill="url(#gBrass)"/>`,
+bellowsroom:`<path d="M12 22l18-12 18 12-18 14z" fill="#7a4220" stroke="#2a1006"/><path d="M18 22h24M22 17h16M22 27h16" stroke="#2a1006"/><path d="M48 22q6 0 10-4M48 24q6 2 10 6" stroke="#ffb347" stroke-width="1.6" fill="none"/>`,
+smith:`<circle cx="30" cy="16" r="12" fill="url(#gBio)" opacity=".5"/><path d="M22 36q0-14 8-16q8 2 8 16z" fill="#bff7e6" opacity=".45"/><circle cx="30" cy="14" r="5" fill="#bff7e6" opacity=".55"/><path d="M38 18l8-8" stroke="#bff7e6" stroke-width="2" opacity=".7"/><rect x="42" y="6" width="8" height="5" fill="#bff7e6" opacity=".7" transform="rotate(-45 46 8)"/>`,
+slagpool:`<ellipse cx="30" cy="28" rx="24" ry="8" fill="#3a1a10" stroke="#120806"/><ellipse cx="30" cy="27" rx="18" ry="5" fill="url(#gFire)"/>${star(34,26,4,'#fff6c8')}`,
+toolbox:`<rect x="12" y="14" width="36" height="20" rx="2" fill="#a8742a" stroke="#3a2210"/><path d="M24 14v-4h12v4" stroke="url(#gSteel)" stroke-width="2.4" fill="none"/><rect x="14" y="18" width="14" height="10" fill="#e8dcc0" stroke="#5a4a30"/>${coin(40,24,3)}`,
+furnace:`<rect x="14" y="6" width="32" height="30" rx="3" fill="url(#gSteel)" stroke="#141a1c"/><path d="M18 14h24v18H18z" fill="url(#gFire)"/><path d="M14 14L46 32M46 14L14 32" stroke="#5a5a5a" stroke-width="2.6" stroke-dasharray="3 1.4"/><circle cx="25" cy="22" r="1.6" fill="#ffd75e"/><circle cx="35" cy="22" r="1.6" fill="#ffd75e"/>`,
+oil:`<path d="M4 6h52" stroke="url(#gSteel)" stroke-width="4"/>${[12,22,34,46].map((x,i)=>`<path d="M${x} 8q-1 ${6+i*3} 0 ${10+i*4}" stroke="#141418" stroke-width="2"/><circle cx="${x}" cy="${20+i*4}" r="2" fill="#141418"/>`).join('')}<ellipse cx="30" cy="36" rx="18" ry="2" fill="#141418"/>`,
+lure:`<path d="M30 2q12 2 10 16" stroke="#3a4a5a" stroke-width="1.6" fill="none"/><circle cx="40" cy="20" r="9" fill="url(#gGlow)"/><circle cx="40" cy="20" r="3" fill="#fff3b0"/><path d="M6 36q10-10 22-8" stroke="#1a1a30" stroke-width="10" fill="none"/>${[10,15,20,25].map(x=>`<path d="M${x} 30l1.6 3 1.6-3" fill="#e8e8e0"/>`).join('')}`,
+whale:`<path d="M4 22q10-14 34-10q14 2 18 10q-4 10-18 10q-24 0-34-10z" fill="#3a4a7a" stroke="#141a30"/><path d="M4 22l-2-8M4 22l-2 8" stroke="#3a4a7a" stroke-width="3"/><circle cx="46" cy="19" r="1.4" fill="#e8ecff"/><path d="M24 30q10 3 20 0" stroke="#e8ecff" stroke-width="1" opacity=".6" fill="none"/><path d="M50 8q4-4 8-2M52 4q4 0 6 3" stroke="#7ff0ff" stroke-width="1.2" fill="none"/>`,
+idol:`<path d="M20 36V14q10-12 20 0v22z" fill="url(#gStone)" stroke="#141a1c"/><circle cx="26" cy="18" r="2.4" fill="#7ff0ff"/><circle cx="34" cy="18" r="2.4" fill="#7ff0ff"/><path d="M26 26h8" stroke="#141a1c" stroke-width="1.6"/>${coin(14,34,2.4)}${coin(46,34,2.4)}`,
+echo:`<ellipse cx="30" cy="26" rx="24" ry="8" fill="#14112e" stroke="#4a4290"/><ellipse cx="30" cy="25" rx="18" ry="5" fill="url(#gAbyss)"/><circle cx="30" cy="10" r="4" fill="#bfe8f0" fill-opacity=".5"/><circle cx="32" cy="25" r="3" fill="#bfe8f0" fill-opacity=".35"/>`,
+crew:`<ellipse cx="30" cy="30" rx="20" ry="4" fill="url(#gWood)"/>${[14,30,46].map(x=>`<circle cx="${x}" cy="14" r="4.4" fill="#bff7e6" opacity=".4"/><path d="M${x-5} 26q0-8 5-9q5 1 5 9z" fill="#bff7e6" opacity=".35"/>`).join('')}<rect x="24" y="24" width="5" height="7" fill="#e8dcc0" transform="rotate(-12 26 27)"/><rect x="31" y="24" width="5" height="7" fill="#e8dcc0" transform="rotate(10 33 27)"/>`,
+garden:`${[[14,34,10],[30,34,16],[46,34,12]].map(([x,y,h])=>`<path d="M${x} ${y}q-2-${h/2} 0-${h}" stroke="#3a8a6a" stroke-width="1.6" fill="none"/><circle cx="${x}" cy="${y-h-2}" r="3.4" fill="url(#gBio)"/><circle cx="${x}" cy="${y-h-2}" r="1.4" fill="#e8fdff"/>`).join('')}`,
+mirror:`<rect x="18" y="4" width="24" height="32" rx="12" fill="#0a0814" stroke="url(#gBrass)" stroke-width="2.4"/><circle cx="30" cy="16" r="3.4" fill="#c9a2ff" opacity=".6"/><path d="M26 32q0-8 4-9q4 1 4 9" fill="#c9a2ff" opacity=".5"/><path d="M22 10q2-4 6-4" stroke="#fff" stroke-width="1" fill="none" opacity=".6"/>`,
+door:`<circle cx="30" cy="20" r="16" fill="url(#gSteel)" stroke="#141a1c" stroke-width="1.4"/><circle cx="30" cy="20" r="9" fill="url(#gGlass)"/><circle cx="30" cy="20" r="6" fill="none" stroke="url(#gBrass)" stroke-width="2"/><path d="M30 14v12M24 20h12" stroke="url(#gBrass)" stroke-width="1.6"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<circle cx="${(30+Math.cos(a)*13.5).toFixed(1)}" cy="${(20+Math.sin(a)*13.5).toFixed(1)}" r="1" fill="#ffe39a"/>`}).join('')}`,
+ribs:`${[10,20,30,40,50].map((x,i)=>`<path d="M${x} 38q${i<2?-4:4}-18 ${i<2?6:-6}-30" stroke="#e8e0d0" stroke-width="${3-Math.abs(i-2)*.4}" fill="none" stroke-linecap="round"/>`).join('')}<path d="M4 38h52" stroke="#3a3a4a" stroke-width="2"/>`
+};
+for(const k in EVI)ART[k]=()=>{const ch=EV[k].c||1,[a,b]=EVCOL[ch];return scene(360,200,`${SEA(360,200,a,b)}${rays(4,360,200,ch)}<path d="M0 200v-26q180-18 360 0v26z" fill="#000" opacity=".35"/><circle cx="180" cy="96" r="78" fill="url(#gGlow)" opacity=".18"/><g transform="translate(90 34) scale(3)">${EVI[k]}</g>${[[40,60],[320,40],[300,140],[60,150]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${3+i%2*2}" fill="none" stroke="#d6fff4" stroke-opacity=".4"/>`).join('')}`)};
+}
 
 /* card rework: give Wren's and Marla's cards the same kind of links Nix's Venom and Hooks have */
 Object.assign(C.lash,{d:'Deal 5 damage to ALL enemies. Apply 1 Rust to ALL.',s:'5 dmg to all, 1{R}',f:()=>alive().forEach(e=>{hit(e,5);if(e.hp>0)apply(e,'rust',1)})});
