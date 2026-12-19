@@ -736,24 +736,14 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .pk-bar{position:sticky;bottom:0;margin-top:auto;display:flex;gap:10px;justify-content:center;padding:14px 0 calc(14px + max(env(safe-area-inset-bottom),18px));background:linear-gradient(#04141800,#041418 34%);z-index:3}
 .pk-bar .pri{flex:0 1 260px}
 @media(min-width:900px){.title.pick .hpick .hp-art svg{height:clamp(110px,22vh,200px)}.pk-bar{background:none}}
-/* tall phones: bigger fighters, standing just above the hand */
-@media(max-aspect-ratio:7/10){
- .s-combat .field.tallf .player .spr{height:clamp(80px,17vh,210px);max-width:34vw}
- .s-combat .field.tallf .foes.n1 .spr{height:clamp(80px,18vh,220px);max-width:46vw}
- .s-combat .field.tallf .foes.n2 .spr{height:clamp(60px,13vh,170px);max-width:30vw}
- .s-combat .field.tallf .foes.n3 .spr{height:clamp(50px,11vh,130px);max-width:30vw}
- .s-combat .field.tallf .foes.n3>.ent:nth-child(2) .spr{height:clamp(46px,10vh,120px)}
- .s-combat .field.tallf .ent.boss .spr{height:clamp(100px,24vh,280px);max-width:56vw}
- .s-combat .field.tallf .foes.n2>.ent:nth-child(2){margin-bottom:6vh}
-}
 /* intro waits for a tap so the title music can play */
 .intro{animation:none}
 .in-tap{bottom:max(48px,calc(env(safe-area-inset-bottom) + 40px));font-size:17px;font-weight:800;letter-spacing:.08em;color:#ffe39a;opacity:0;animation:inTap 1.8s ease-in-out 2.2s infinite}
 @keyframes inTap{0%,100%{opacity:.35}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.in-tap{animation:none;opacity:.9}}
 /* chapter scene: fills the open water above tall-screen fights */
-.field>.vista{position:absolute;left:0;right:0;top:44px;bottom:calc(var(--cw)*1.56 + 110px);width:100%;height:auto;pointer-events:none;z-index:0;opacity:.9}
-@media (pointer:coarse){.field>.vista{bottom:calc(var(--cw)*1.56 + 124px)}}
+.field>.vista{position:absolute;left:0;right:0;top:40px;bottom:calc(var(--cw)*1.56 + 40px);width:100%;height:auto;pointer-events:none;z-index:0;opacity:.55;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 45%,transparent 92%);mask-image:linear-gradient(transparent,#000 18%,#000 45%,transparent 92%)}
+@media (pointer:coarse){.field>.vista{bottom:calc(var(--cw)*1.56 + 56px)}}
 .vista .vs-hm{transform-box:view-box;transform-origin:200px 118px;animation:spin 60s linear infinite;animation-delay:var(--vt)}
 .vista .vs-gear{animation:spin 40s linear infinite;animation-delay:var(--vt)}.vista .vs-gear.r{animation-direction:reverse;animation-duration:16s}
 .vista .vs-fish{animation:vsFish 26s linear infinite;animation-delay:var(--vt)}@keyframes vsFish{from{transform:translate(-60px,80px)}to{transform:translate(440px,40px)}}
@@ -761,6 +751,15 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .vista .vs-bub{animation:vsBub 6s linear infinite;animation-delay:var(--vt)}@keyframes vsBub{from{transform:translateY(0);opacity:.5}to{transform:translateY(-90px);opacity:0}}
 .lowfx .vista *{animation:none!important}
 @media(prefers-reduced-motion:reduce){.vista *{animation:none!important}}
+/* heroes swim in place: they float, tread water and trail bubbles */
+.i-wren,.i-marla,.i-nix{animation-name:iSwimH!important;transform-origin:50% 60%}
+@keyframes iSwimH{0%,100%{transform:translateY(-5px) rotate(4deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+.i-wren .arm,.i-marla .arm,.i-nix .arm{animation:aPaddle 1.8s ease-in-out infinite}.i-wren .armL,.i-marla .armL,.i-nix .armL{animation-delay:-.9s}
+@keyframes aPaddle{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(10deg)}}
+.hbubs circle{animation:hBub 2.6s ease-in infinite;transform-box:fill-box}.hbubs circle:nth-child(2){animation-delay:-.9s}.hbubs circle:nth-child(3){animation-delay:-1.7s}
+@keyframes hBub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+.lowfx .hbubs{display:none}
+@media(prefers-reduced-motion:reduce){.hbubs{display:none}.i-wren .arm,.i-marla .arm,.i-nix .arm{animation:none}}
 </style>
 </head>
 <body>
@@ -983,7 +982,7 @@ function idl(key,uid){
  const d=IDLE[key]||3;let h=0;for(const ch of String(uid||key))h=(h*31+ch.charCodeAt(0))%997;
  const off=((performance.now()/1000+h*.37)%d).toFixed(2);
  let svg=SPR[key];
- if(key==='wren'||key==='marla'||key==='nix'){const sh=shadow(62,152,40,7);svg=svg.replace('<g class="bob">'+sh,sh+'<g>')}
+ if(key==='wren'||key==='marla'||key==='nix'){const sh=shadow(62,152,40,7);svg=svg.replace('<g class="bob">'+sh,sh+'<g>').replace(/<\/svg>$/,`<g class="hbubs" fill="none" stroke="#d8fbff" stroke-opacity=".6" stroke-width="1.2"><circle cx="${key==='marla'?66:62}" cy="${key==='marla'?4:12}" r="2.6"/><circle cx="${key==='marla'?70:66}" cy="${key==='marla'?4:12}" r="1.8"/><circle cx="${key==='marla'?63:59}" cy="${key==='marla'?4:12}" r="1.4"/></g></svg>`)}
  const lit=SET.art?'<g filter="url(#fLit)">':'<g>';
  return svg.replace(/^(<svg[^>]*>)(<ellipse[^>]*gShade[^>]*\/>)?/,(m,a,b)=>a+(b||'')+`<g class="idl i-${key}" style="animation-duration:${d}s;animation-delay:-${off}s">`+lit).replace(/<\/svg>$/,'</g></g></svg>');
 }
@@ -1908,6 +1907,7 @@ marla:`<svg class="spr" viewBox="0 0 130 160"><g class="bob">${shadow(62,152,40,
 <path d="M52 68q-16 12-22 30l7 3q6-14 18-26z" fill="#a8402a" stroke="#4a160a" stroke-width="1.2"/>
 <path d="M48 124h13l-1 18H49zM66 124h13l-1 18H67z" fill="#2a1a2e" stroke="#12091a" stroke-width="1.5"/>
 <path d="M43 139h19v10q0 3-3 3H43q-3 0-3-3zM64 139h21v10q0 3-3 3H67q-3 0-3-3z" fill="#5a3418" stroke="#2a1408" stroke-width="1.5"/><path d="M44 143h17M65 143h19" stroke="#2a1408" stroke-width="1.2"/>${rivets([[46,147],[58,147],[68,147],[81,147]],1.1,'#e0ac45')}
+<rect x="26" y="76" width="14" height="36" rx="6" fill="url(#gCopper)" stroke="#3a1a0a" stroke-width="1.5"/><path d="M27 86h12M27 102h12" stroke="#3a1a0a" stroke-width="1.5"/><rect x="30" y="72" width="6" height="5" rx="1" fill="url(#gSteel)"/>
 <path d="M44 68q18-9 36 0l11 62q-29 9-58 0z" fill="url(#gCoat)" stroke="#170a1e" stroke-width="2"/>
 <path d="M62 68l-5 62M62 68l8 24" stroke="#170a1e" stroke-width="1.6" fill="none"/><path d="M48 84q-3 22-8 40M80 84q4 22 8 40" stroke="#8a5a9a" stroke-opacity=".35" stroke-width="2.5" fill="none"/>
 ${rivets([[66,80],[67.5,91],[69,102]],1.7,'#e0ac45')}
@@ -1935,6 +1935,10 @@ ${rivets([[66,80],[67.5,91],[69,102]],1.7,'#e0ac45')}
 <path d="M52.5 28q13.5 4 27 0l.5 5q-14 4-28 0z" fill="#c4532f" stroke="#5a1a0a" stroke-width=".8"/>
 <circle cx="61" cy="24" r="4.6" fill="url(#gGlass)" stroke="url(#gBrass)" stroke-width="2.2"/><circle cx="71" cy="24" r="4.6" fill="url(#gGlass)" stroke="url(#gBrass)" stroke-width="2.2"/><path d="M65.6 24h.8" stroke="url(#gBrass)" stroke-width="2"/><circle cx="60" cy="23" r="1.2" fill="#fff" opacity=".8"/><circle cx="70" cy="23" r="1.2" fill="#fff" opacity=".8"/>
 <path d="M80 27q8-6 6-14q-5 5-8 8" fill="#c9a2ff" stroke="#5a3a6a" stroke-width="1"/>
+<circle cx="66" cy="37" r="31" fill="#bff3ff" fill-opacity=".16" stroke="#d8fbff" stroke-opacity=".75" stroke-width="2"/>
+<path d="M44 22q8-14 24-15" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M90 46q-2 8-8 13" stroke="#fff" stroke-opacity=".3" stroke-width="2" fill="none" stroke-linecap="round"/>
+<ellipse cx="66" cy="66" rx="21" ry="5.5" fill="url(#gBrass)" stroke="#4a2e08" stroke-width="1.5"/>${rivets([[50,66],[58,68.5],[66,69],[74,68.5],[82,66]],1.2,'#5e3d0e')}
+<path d="M46 66q-12 4-14 16" stroke="#2a1a08" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M46 66q-12 4-14 16" stroke="#6b7a7d" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="2.5 2"/>
 </g></svg>`
 });
 Object.assign(V,{
