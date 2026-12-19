@@ -756,13 +756,23 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 @keyframes iSwimH{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-4px) rotate(3deg)}}
 /* never clip a fighter, and hold the swim still while an action plays so moves look as before */
 .ent .spr{overflow:visible}
-.ent[class*=pose-] .idl,.ent.guard .idl,.ent.buff .idl{animation-play-state:paused}
 .i-wren .arm,.i-marla .arm,.i-nix .arm{animation:aPaddle 1.8s ease-in-out infinite}.i-wren .armL,.i-marla .armL,.i-nix .armL{animation-delay:-.9s}
 @keyframes aPaddle{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(10deg)}}
 .hbubs circle{animation:hBub 2.6s ease-in infinite;transform-box:fill-box}.hbubs circle:nth-child(2){animation-delay:-.9s}.hbubs circle:nth-child(3){animation-delay:-1.7s}
 @keyframes hBub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
 .lowfx .hbubs{display:none}
 @media(prefers-reduced-motion:reduce){.hbubs{display:none}.i-wren .arm,.i-marla .arm,.i-nix .arm{animation:none}}
+/* smooth moves: the swim keeps going under every move, and each move is added on top of it, so it starts and ends in the idle pose */
+.ent.pose-swing .idl .armR{animation:aPaddle 1.8s ease-in-out infinite,aSwing .6s ease-in-out;animation-composition:replace,add}
+.ent.pose-throw .idl .armR{animation:aPaddle 1.8s ease-in-out infinite,aThrow .52s ease-in-out;animation-composition:replace,add}.ent.pose-throw .idl .armL{animation:aPaddle 1.8s ease-in-out -.9s infinite,aThrowL .52s ease-in-out;animation-composition:replace,add}
+.ent.pose-aim .idl .armR{animation:aPaddle 1.8s ease-in-out infinite,aAim .6s ease-in-out;animation-composition:replace,add}
+.ent.pose-cast .idl .armR{animation:aPaddle 1.8s ease-in-out infinite,aCastR .65s ease-in-out;animation-composition:replace,add}.ent.pose-cast .idl .armL{animation:aPaddle 1.8s ease-in-out -.9s infinite,aCastL .65s ease-in-out;animation-composition:replace,add}
+.ent.pose-glow .idl .armR{animation:aPaddle 1.8s ease-in-out infinite,aCastR .65s ease-in-out;animation-composition:replace,add}.ent.pose-glow .idl .armL{animation:aPaddle 1.8s ease-in-out -.9s infinite,aCastL .65s ease-in-out;animation-composition:replace,add}
+.ent.pose-drink .idl .armR{animation:aPaddle 1.8s ease-in-out infinite,aDrink .62s ease-in-out;animation-composition:replace,add}
+.ent.pose-brace .idl .armR{animation:aPaddle 1.8s ease-in-out infinite,aBraceR .55s ease-in-out;animation-composition:replace,add}.ent.pose-brace .idl .armL{animation:aPaddle 1.8s ease-in-out -.9s infinite,aBraceL .55s ease-in-out;animation-composition:replace,add}
+.ent.pose-leap .idl .armR{animation:aPaddle 1.8s ease-in-out infinite,aLeapR .6s ease-in-out;animation-composition:replace,add}.ent.pose-leap .idl .armL{animation:aPaddle 1.8s ease-in-out -.9s infinite,aLeapL .6s ease-in-out;animation-composition:replace,add}
+.ent.pose-win .idl .armR{animation:aPaddle 1.8s ease-in-out infinite,aWinR 1.1s ease-in-out;animation-composition:replace,add}.ent.pose-win .idl .armL{animation:aPaddle 1.8s ease-in-out -.9s infinite,aWinL 1.1s ease-in-out;animation-composition:replace,add}
+.ent[class*=pose-] .spr,.ent.guard .spr,.ent.buff .spr{animation-timing-function:ease-in-out}
 /* Show upgrades switch */
 .upt{display:inline-flex;align-items:center;gap:8px;margin:0 auto 10px;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--line);background:#0b2a30;color:inherit;font-weight:800;font-size:14px;min-height:36px}
 .upt .sw{position:relative;width:34px;height:20px;border-radius:10px;background:#21434a;transition:background .15s}.upt .sw i{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#cfe3df;transition:transform .15s}
@@ -1154,7 +1164,7 @@ const shadow=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}
 const IDLE={wren:2.8,crab:2.4,eel:2.2,rat:1.7,urchin:3.2,golem:4,sentinel:3.6,pump:1.3,engine:2,cinder:3.4,moth:1.4,hound:1.9,hopper:2.6,crucible:3.4,press:2.2,bellows:3};
 function idl(key,uid){
  const d=IDLE[key]||3;let h=0;for(const ch of String(uid||key))h=(h*31+ch.charCodeAt(0))%997;
- const off=((performance.now()/1000+h*.37)%d).toFixed(2);
+ const off=((h*.37)%d).toFixed(2);
  let svg=SPR[key];
  if(key==='wren'||key==='marla'||key==='nix'){svg=skinSvg(key,svg,uid&&String(uid).startsWith('sk:')?(SKINS[key]||[]).find(x=>x.id===String(uid).slice(3))||null:undefined);const sh=shadow(62,152,40,7);svg=svg.replace('<g class="bob">'+sh,sh+'<g>').replace(/<\/svg>$/,`<g class="hbubs" fill="none" stroke="#d8fbff" stroke-opacity=".6" stroke-width="1.2"><circle cx="${key==='marla'?66:62}" cy="${key==='marla'?4:12}" r="2.6"/><circle cx="${key==='marla'?70:66}" cy="${key==='marla'?4:12}" r="1.8"/><circle cx="${key==='marla'?63:59}" cy="${key==='marla'?4:12}" r="1.4"/></g></svg>`)}
  const lit=SET.art&&!(E[key]&&E[key].boss)?'<g filter="url(#fLit)">':'<g>';
@@ -2093,7 +2103,12 @@ async function shoot(svg,a,b,{size=60,d=360,arc=0,face=true,spin=0}={}){
 async function pop(svg,p,{size=110,d=440,from=.4,to=1.2,rot=0,dy=0,dx=0}={}){if(!p)return;const el=layer(svg,p.x+dx,p.y,size);await anim(el,[{transform:`scale(${from}) rotate(${-rot/2}deg)`,opacity:0},{opacity:1,offset:.25},{opacity:1,offset:.7},{transform:`translateY(${dy}px) scale(${to}) rotate(${rot/2}deg)`,opacity:0}],{duration:d});el.remove()}
 // something that drops from above onto a point
 async function fall(svg,p,{size=120,d=380,h=320}={}){if(!p)return;const el=layer(svg,p.x,p.y,size);await anim(el,[{transform:`translateY(${-h}px)`,opacity:0},{opacity:1,offset:.25},{transform:'translateY(0)',opacity:1,offset:.8},{transform:'translateY(4px) scale(1.04)',opacity:0}],{duration:d,easing:'cubic-bezier(.55,0,.9,.5)'});el.remove()}
-function pose(cls,ms=560){const el=document.getElementById('ent-p');if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>{const e2=document.getElementById('ent-p');if(e2)e2.classList.remove(cls)},ms)}
+const poseTok={},POSEA=/^(a[A-Z]|p(aim|cast|glow|brace|leap|swing|drink|throw|win)$)/;
+function pose(cls,ms=560){const el=document.getElementById('ent-p');if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);const tok=poseTok[cls]=(poseTok[cls]||0)+1,t0=performance.now();
+ /* take the pose off only once its move has played out, so the fighter eases back to the swim instead of jumping */
+ const done=()=>{if(poseTok[cls]!==tok)return;const e2=document.getElementById('ent-p');if(!e2)return;let run=[];try{run=e2.getAnimations({subtree:true}).filter(a=>finA(a)&&a.playState==='running'&&POSEA.test(a.animationName))}catch(e){}
+  if(run.length&&performance.now()-t0<3000){Promise.all(run.map(a=>a.finished.catch(()=>0))).then(()=>setTimeout(done,0));return}e2.classList.remove(cls)};
+ setTimeout(done,ms)}
 function quake(){const f=document.querySelector('.field');if(!f)return;f.classList.remove('quake');void f.offsetWidth;f.classList.add('quake')}
 // a tool that Wren holds out and points at a target; gives back where the shot leaves it
 function hold(svg,to,{size=84,d=560,kick=10}={}){
@@ -3112,7 +3127,7 @@ function cardV(c,act,i,cls=''){
  const dim=act==='hand'&&(d.c>k.energy||(busy&&!acting));
  const sel=act==='hand'&&k.sel===i;
  const tl=d.d.length+(c.g?gCap(c.g).length+3:0);
- return `<button class="card t${d.t} r${Math.max(-1,Math.min(2,d.r??0))} ${d.up?'up':''} ${c.g?'grafted':''} ${tl>95?'lt3':tl>70?'lt2':tl>52?'lt1':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}"><span class="cost">${d.c}</span>${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&k.ovl&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art"><i class="abk" aria-hidden="true"></i>${CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${act==='hand'?liveDmg(c,d,kwify(d.d),1):kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'?liveDmg(c,d,d.now?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s),0):ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
+ return `<button class="card t${d.t} r${Math.max(-1,Math.min(2,d.r??0))} ${d.up?'up':''} ${c.g?'grafted':''} ${tl>95?'lt3':tl>70?'lt2':tl>52?'lt1':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-u="${c.u||''}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}"><span class="cost">${d.c}</span>${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&k.ovl&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art"><i class="abk" aria-hidden="true"></i>${CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${act==='hand'?liveDmg(c,d,kwify(d.d),1):kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'?liveDmg(c,d,d.now?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s),0):ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
 }
 const STI={
  str:'<path d="M0-8l7 8H3v8h-6V0h-4z" fill="#ff8a5c" stroke="#5a1a08" stroke-width="1"/>',
@@ -3398,12 +3413,31 @@ function fitFloor(){if(!SET.lay2||!S||!S.combat||S.screen!=='combat'||showTitle|
   if(top<0)return;const h=Math.round(fr.bottom-top-14);if(h>40&&h<fr.height){FLH[key]=h;fl.style.height=h+'px'}},1300)}
 addEventListener('resize',()=>{if(S&&S.combat)fitFloor()});
 queueMicrotask(()=>{const r0=render;render=function(){const v=r0.apply(this,arguments);try{fitFloor()}catch(e){}return v}});
+/* smooth redraws: a redraw rebuilds the screen, so moves in progress carry on where they were, looping idle motion keeps its place, and hand cards slide to their new spots */
+const FXC=/^(pose-|lunge$|hit$|guard$|buff$|burn$|rot$|roar$|ovlhit$|quake$)/;
+const finA=a=>a.animationName&&a.effect&&isFinite(a.effect.getComputedTiming().endTime);
+function fxSnap(){const out=[];try{if(!document.getAnimations)return out;const els=[...document.querySelectorAll('.field .ent[id]')],f=document.querySelector('.field');if(f)els.push(f);
+ for(const el of els){const run=el.getAnimations({subtree:true}).filter(a=>finA(a)&&a.playState==='running');if(!run.length)continue;
+  out.push({id:el.id||null,cls:[...el.classList].filter(c=>FXC.test(c)),a:run.map(a=>[a.animationName,a.currentTime])})}}catch(e){}return out}
+function fxRest(sn){if(!sn||!sn.length)return;try{for(const s of sn){const el=s.id?document.getElementById(s.id):document.querySelector('.field');if(!el)continue;
+ const pre=new Set(el.getAnimations({subtree:true}));for(const c of s.cls)el.classList.add(c);
+ const used={};for(const a of el.getAnimations({subtree:true})){if(!finA(a))continue;const n=a.animationName,j=used[n]||0;used[n]=j+1;const m=s.a.filter(x=>x[0]===n)[j];if(m)a.currentTime=m[1];else if(!pre.has(a))a.finish()}}}catch(e){}}
+function loopSync(root){try{if(!root.getAnimations)return;for(const a of root.getAnimations({subtree:true})){if(!a.animationName||!a.effect)continue;const it=a.effect.getTiming().iterations;if(it===Infinity&&a.playState==='running')a.startTime=0}}catch(e){}}
+function handRects(){const o={};try{document.querySelectorAll('.hand .card[data-u]').forEach(el=>{if(!el.dataset.u)return;const r=el.getBoundingClientRect();let x=r.left,y=r.top;const sl=el._sl;
+ /* a card still sliding from the last redraw: start from where it really is now */
+ if(sl&&sl.a.playState!=='finished'){const tr=(getComputedStyle(el).translate||'none').split(' ').map(parseFloat),tx=isFinite(tr[0])?tr[0]:0,ty=isFinite(tr[1])?tr[1]:0;let q=sl.a.effect.getComputedTiming().progress;if(q==null)q=0;x=x-tx+sl.dx*(1-q);y=y-ty+sl.dy*(1-q)}
+ o[el.dataset.u]={left:x,top:y}})}catch(e){}return o}
+function handSlide(o){try{if(!o||!Object.keys(o).length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const sp=SET.speed||1;
+ document.querySelectorAll('.hand .card[data-u]').forEach(el=>{const r0=o[el.dataset.u];if(!r0||!el.animate)return;const r=el.getBoundingClientRect(),dx=r0.left-r.left,dy=r0.top-r.top;if(Math.abs(dx)+Math.abs(dy)<1.5)return;
+  el._sl={dx,dy,a:el.animate([{translate:`${dx.toFixed(1)}px ${dy.toFixed(1)}px`},{translate:'0px 0px'}],{duration:280/sp,easing:'cubic-bezier(.2,.8,.3,1)'})}})}catch(e){}}
 function render(){
  hideTip();const app=$('#app');document.body.classList.toggle('lowfx',!SET.art);document.body.classList.toggle('lay2',!!SET.lay2);
  const scr=pickHero?'pick':showTitle||!S?'title':S.screen;
  app.className='s-'+scr;
+ const fxS=fxSnap(),hR=handRects();
  app.innerHTML=(scr==='pick'?vPick():scr==='title'?vTitle():topbar()+'<main>'+VIEWS[scr]()+'</main>'+(S.modal?vModal():'')+(scr==='combat'?vConfirmEnd():''))+vPanel();
  if(scr!==lastScr){app.classList.add('enter');lastScr=scr}
+ fxRest(fxS);loopSync(app);handSlide(hR);
  
  runFx();dealFx();
  Snd.scene(scr==='combat'&&S.combat?fightKind(S.combat):scr==='title'?'home':scr==='pick'?'menu':scr==='shop'?'shop':scr==='rest'?'rest':scr==='win'||scr==='over'?null:['map','event','reward','chest','chapter'].includes(scr)?((S.ch||1)>2?'map3':(S.ch||1)>1?'map2':'map'):null,scr==='combat'&&S.combat&&(S.combat.kind==='boss'||S.combat.kind==='elite')&&S.combat.enemies[0]?`x:${S.combat.enemies[0].key}:${S.combat.kind==='boss'?1:0}:${Math.min(3,S.ch||1)}`:null);
