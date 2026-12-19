@@ -575,6 +575,76 @@ svg.bg *{animation-delay:var(--t,0s)}
 .f-miss{color:#e9ddff;font-size:24px;font-style:italic}
 .intent .a.miss{text-decoration:line-through;opacity:.55}.intent .z{color:#e2d2ff}
 @media(prefers-reduced-motion:reduce){.lampf,.lglow,.mothf{animation:none}}
+/* ---------- turn transitions, deaths, run menu, keepsake tiers ---------- */
+.banner.turn{top:44%;padding:10px 44px;min-width:min(80%,380px);overflow:hidden;animation:turnA 1.5s cubic-bezier(.2,.8,.3,1) forwards;background:linear-gradient(90deg,#0000,#04181cd8 20%,#04181cd8 80%,#0000)}
+.banner.turn b{font-size:clamp(22px,5vw,34px);color:#bff7e6;text-shadow:0 0 16px #6fd0b6aa,0 2px 0 #000}
+.banner.turn span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#9fd8c8}
+.banner.turn.foe{background:linear-gradient(90deg,#0000,#1c0604dd 20%,#1c0604dd 80%,#0000)}.banner.turn.foe b{color:#ff9b80;text-shadow:0 0 18px #ff3a1aaa,0 2px 0 #000}
+.banner.turn::before{content:'';position:absolute;top:0;bottom:0;width:36%;left:-50%;background:linear-gradient(90deg,#0000,#ffffff3a,#0000);transform:skewX(-20deg);animation:sweepA 1.5s ease-out both;animation-delay:inherit}
+.banner.turn::after{content:'';position:absolute;left:10%;right:10%;bottom:2px;height:2px;background:linear-gradient(90deg,#0000,#6fd0b6,#0000);animation:lineA 1.5s ease-out both;animation-delay:inherit}.banner.turn.foe::after{background:linear-gradient(90deg,#0000,#ff6a4d,#0000)}
+@keyframes turnA{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.15)}14%{opacity:1;transform:translate(-50%,-50%) scaleX(1.06)}22%{transform:translate(-50%,-50%) scaleX(1)}78%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%) scaleX(1.25)}}
+@keyframes sweepA{0%,10%{left:-50%}60%,100%{left:120%}}
+@keyframes lineA{0%{transform:scaleX(0)}30%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+.field::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 55%,#0000 35%,#3a0804 100%);opacity:0;transition:opacity .5s}
+.field.eturn::after{opacity:.55}
+.ent.player.tstart .spr{animation:tstartA 1.1s ease-out both;animation-delay:var(--td)}
+@keyframes tstartA{0%{filter:drop-shadow(0 0 0 #6fd0b6)}30%{filter:drop-shadow(0 0 16px #6fd0b6) brightness(1.35)}100%{filter:drop-shadow(0 8px 10px #0008)}}
+.ent.player.tstart::before{content:'';position:absolute;left:50%;bottom:26px;width:110px;height:26px;margin-left:-55px;border-radius:50%;border:2px solid #6fd0b6;pointer-events:none;animation:ringA 1s ease-out both;animation-delay:var(--td)}
+@keyframes ringA{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.9);opacity:0}}
+.orb.refill{animation:orbA .9s ease-out both;animation-delay:var(--td)}
+@keyframes orbA{0%{transform:scale(.5) rotate(-90deg);box-shadow:0 0 0 0 #ffd75e}45%{transform:scale(1.25);box-shadow:0 0 0 12px #ffd75e33}100%{transform:none}}
+.ctrl [data-act="end"].foe{background:linear-gradient(#5a1a10,#2a0806)!important;color:#ff9b80!important;border-color:#ff6a4d66!important}
+/* deaths */
+.ent.dying{pointer-events:none}
+.ent.dying>*:not(.spr):not(.death){animation:fadeO .45s both;animation-delay:var(--dd)}
+@keyframes fadeO{to{opacity:0}}
+.ent.dying .spr{animation-duration:1.3s;animation-fill-mode:both;animation-timing-function:ease-in;animation-delay:var(--dd);transform-origin:50% 88%}
+.ent.dying .spr *{animation-play-state:paused}
+.ent.d-burst .spr{animation-name:dBurst}
+@keyframes dBurst{0%{transform:none}12%{transform:scale(1.06) rotate(-3deg);filter:brightness(2) saturate(.5)}24%{transform:scale(1.1) rotate(3deg);filter:brightness(3)}40%{transform:scale(1.18);opacity:1;filter:brightness(4) blur(1px)}68%{transform:scale(.35) rotate(40deg);opacity:0;filter:brightness(4) blur(4px)}100%{opacity:0;transform:scale(.3)}}
+.ent.d-crumble .spr{animation-name:dCrumble;animation-duration:1.4s}
+@keyframes dCrumble{0%{transform:none;clip-path:inset(0 0 0 0)}10%{transform:translateX(-5px)}20%{transform:translateX(5px) rotate(2deg);filter:grayscale(.6) brightness(.8)}32%{transform:translateY(4px) rotate(-3deg);clip-path:inset(0 0 0 0)}100%{transform:translateY(30%) rotate(-6deg);clip-path:inset(100% 0 0 0);filter:grayscale(1) brightness(.5);opacity:.3}}
+.ent.d-drift .spr{animation-name:dDrift;animation-duration:1.6s;animation-timing-function:ease-out}
+@keyframes dDrift{0%{transform:none}18%{transform:rotate(14deg) translateY(-6px);filter:brightness(1.7)}100%{transform:rotate(170deg) translateY(-45%) scale(.55);opacity:0;filter:grayscale(1) brightness(.4)}}
+.ent.d-melt .spr{animation-name:dMelt;animation-duration:1.5s;transform-origin:50% 100%}
+@keyframes dMelt{0%{transform:none}15%{filter:brightness(1.8) saturate(1.6)}100%{transform:scale(1.5,.04);opacity:.1;filter:brightness(.6) sepia(1)}}
+.ent.d-sink .spr{animation-name:dSink;animation-duration:1.6s}
+@keyframes dSink{0%{transform:none}15%{transform:rotate(-7deg)}100%{transform:translateY(55%) rotate(14deg);opacity:0;filter:brightness(.3) blur(2px)}}
+.ent.d-boss .spr{animation-name:dBoss;animation-duration:2.6s}
+@keyframes dBoss{0%{transform:none}4%,12%,20%,28%,36%,44%,52%{transform:translate(-6px,2px) rotate(-1deg);filter:brightness(1.6)}8%,16%,24%,32%,40%,48%,56%{transform:translate(6px,-2px) rotate(1deg);filter:brightness(2.4)}62%{transform:scale(1.06);filter:brightness(5) saturate(0)}100%{transform:translateY(40%) scale(.7);opacity:0;filter:brightness(.2) blur(6px)}}
+.death{position:absolute;left:50%;top:48%;width:0;height:0;pointer-events:none;z-index:4}
+.death i{position:absolute;left:0;top:0;display:block;opacity:0;animation-fill-mode:both;animation-delay:calc(var(--dd) + var(--dl,0s))}
+.death .pg{width:18px;height:18px;margin:-9px;animation:pGear 1s cubic-bezier(.2,.7,.4,1);animation-delay:calc(var(--dd) + var(--dl,.35s))}.death .pg.big{width:28px;height:28px;margin:-14px;animation-duration:1.6s;animation-delay:calc(var(--dd) + 1.55s)}.death .pg svg{width:100%;height:100%;display:block}
+@keyframes pGear{0%{transform:translate(0,0) rotate(0) scale(.4);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 80px)) rotate(var(--rt)) scale(1);opacity:0}}
+.death .flash{width:160px;height:160px;margin:-80px;border-radius:50%;background:radial-gradient(#fff6c8,#ffb34788 35%,#0000 70%);animation:pFlash .7s ease-out;animation-delay:calc(var(--dd) + .3s)}
+.death .flash.big{width:340px;height:340px;margin:-170px;animation-duration:1.1s;animation-delay:calc(var(--dd) + 1.5s)}
+@keyframes pFlash{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(1.4);opacity:0}}
+.death .ring{width:200px;height:200px;margin:-100px;border-radius:50%;border:4px solid #ffd75e;animation:pRing 1s ease-out;animation-delay:calc(var(--dd) + 1.6s)}.death .ring.r2{border-color:#ff6a4d;animation-delay:calc(var(--dd) + 1.85s)}
+@keyframes pRing{0%{transform:scale(.1);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.death .pr{width:12px;height:10px;margin:-5px;background:linear-gradient(#7f9693,#26393b);border-radius:3px 6px 2px 5px;animation:pRock 1.1s cubic-bezier(.5,0,.8,.6);animation-delay:calc(var(--dd) + .35s)}
+@keyframes pRock{0%{transform:translate(0,0) rotate(0) scale(var(--s));opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rt)) scale(var(--s));opacity:0}}
+.death .dust{width:180px;height:60px;margin:20px -90px 0;border-radius:50%;background:radial-gradient(#a7b8b688,#0000 70%);animation:pFlash 1.2s ease-out;animation-delay:calc(var(--dd) + .5s)}
+.death .pb{width:12px;height:12px;margin:-6px;border-radius:50%;border:2px solid #bff7e6cc;background:#bff7e622;animation:pBub 1.3s ease-out}
+@keyframes pBub{0%{transform:translate(0,20px) scale(var(--s));opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(var(--s));opacity:0}}
+.death .pm{width:10px;height:16px;margin:22px -5px 0;border-radius:50%/60% 60% 40% 40%;background:#ff8a3c;animation:pDrip 1.2s ease-in}
+@keyframes pDrip{0%{transform:translate(var(--dx),0) scaleY(.4);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),70px) scaleY(1.4);opacity:0}}
+.death .pool{width:150px;height:22px;margin:60px -75px 0;border-radius:50%;background:radial-gradient(#ff8a3c99,#5a140855 60%,#0000 72%);animation:pPool 1.5s ease-out}
+@keyframes pPool{0%{transform:scaleX(.1);opacity:0}40%{opacity:1}100%{transform:scaleX(1);opacity:0}}
+.death .ripple{width:140px;height:26px;margin:62px -70px 0;border-radius:50%;border:2px solid #bff7e699;animation:pRip 1.4s ease-out;animation-delay:calc(var(--dd) + .5s)}
+@keyframes pRip{0%{transform:scale(.2);opacity:0}30%{opacity:1}100%{transform:scale(1.6);opacity:0}}
+.ent.dead{opacity:0!important;filter:none;visibility:hidden}
+@media(prefers-reduced-motion:reduce){.ent.dying .spr,.death i,.banner.turn::before,.ent.player.tstart .spr,.ent.player.tstart::before,.orb.refill{animation:none!important}.ent.dying{opacity:0}}
+/* run menu */
+.runmenu .mbtns{display:flex;flex-direction:column;gap:8px;margin:14px auto 10px;max-width:260px}.runmenu .mbtns button{width:100%}
+.runmenu .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ghost.danger{border-color:#ff6a4d99!important;color:#ff9b80!important}.pri.danger{background:linear-gradient(#c23a26,#7a1a0a)!important;color:#fff!important;border-color:#ff6a4d!important}
+.mute.small{font-size:12px}
+/* keepsake tiers and downsides */
+em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
+.loot.boss{border-color:#e0ac45aa;background:linear-gradient(#2a1a08,#0b1a1c)}
+.bossk{flex-wrap:wrap;justify-content:center}
+.tier{display:inline-block;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:6px;margin-right:4px;background:#ffffff14;color:#bff7e6}.tier.t-r{color:#c9a2ff}.tier.t-b{color:#ffd75e;background:#e0ac4522}.tier.t-s{color:#6fb7ff}.tier.t-st{color:#9aa7a9}
+.intent.hid span{font-weight:900;font-size:15px;color:#cfd8da;padding:0 6px}
 </style>
 </head>
 <body>
@@ -1475,6 +1545,10 @@ const Snd=(()=>{
   gear:t=>{for(let i=0;i<4;i++)tone('square',2000,0,t+i*.07,.001,.04,.02)},
   press:t=>{tone('sine',420,980,t,.01,.08,.22);tone('triangle',210,490,t,.01,.04,.22);hush(t,.16,.1,'highpass',3200,.8,6500,1)},
   vent:t=>{hush(t,.8,.42,'highpass',900,.6,5200,1);hush(t,.55,.3,'lowpass',700,1,160);tone('sine',300,90,t,.01,.08,.5)},
+  death:t=>{hush(t,.35,.4,'lowpass',1800,1,200);tone('square',300,60,t,.005,.08,.35);for(let i=0;i<4;i++)tone('square',1400+i*300,0,t+.12+i*.05,.002,.03,.05)},
+  bigdeath:t=>{tone('sine',70,28,t,.01,.9,1.6);hush(t,1.4,.6,'lowpass',900,1,80);for(let i=0;i<8;i++)tone('square',900+i*220,0,t+.5+i*.07,.002,.04,.06);tone('sawtooth',220,40,t+1.5,.02,.12,.9)},
+  turnyou:t=>{[523,659,784].forEach((f,i)=>tone('triangle',f,0,t+i*.06,.004,.07,.25));hush(t,.3,.06,'bandpass',3000,1,6000,1)},
+  turnfoe:t=>{tone('sawtooth',98,92,t,.05,.07,.6);tone('sawtooth',147,138,t+.02,.05,.05,.6);hush(t,.5,.12,'lowpass',400,1,150)},
   alarm:t=>{for(let i=0;i<3;i++){tone('square',880,0,t+i*.22,.005,.07,.1);tone('square',622,0,t+i*.22+.11,.005,.07,.1)}tone('sine',160,50,t,.01,.3,.7);hush(t,.9,.3,'highpass',1500,.7,6000,1)}
  };
  function sfx(n){if(!ctx||!on||ctx.state!=='running'||!SFX[n])return;try{SFX[n](ctx.currentTime+.01)}catch(e){}}
@@ -1832,24 +1906,23 @@ function addFx(u,t,c){if(S.combat)fx.push({u,t,c})}
 /* ---------- Pressure: the gauge on Wren's suit ---------- */
 const PMAX=10;
 const prNow=()=>S&&S.combat?(S.combat.pr||0):0;
-function addPr(n){const k=S.combat;if(!k||n<=0||k.dbl)return;const b=k.pr||0;k.pr=Math.min(PMAX,b+n);if(k.pr>b)addFx('p','+'+(k.pr-b)+' Pressure','pr');if(k.pr>=PMAX&&!k.ovl)overload()}
-function overload(){const k=S.combat;k.ovl=1;addFx('p','Overload!','ovl');if(has('whistle'))alive().forEach(e=>dealTo(e,8));const g=P().pw.gov;if(g)gainB(8*g)}
+function addPr(n){const k=S.combat;if(!k||n<=0||k.dbl)return;if(P().pw.safety)n+=P().pw.safety;const b=k.pr||0;k.pr=Math.min(PMAX,b+n);if(k.pr>b)addFx('p','+'+(k.pr-b)+' Pressure','pr');if(k.pr>=PMAX&&!k.ovl)overload()}
+function overload(){const k=S.combat;k.ovl=1;addFx('p','Overload!','ovl');if(has('gauntlet'))apply(P(),'str',1);if(has('whistle'))alive().forEach(e=>dealTo(e,8));const g=P().pw.gov;if(g)gainB(8*g)}
 function ventPr(){const k=S.combat,n=k.pr||0;if(k.dbl)return n;k.pr=0;if(n)addFx('p','Vented '+n,'vent');return n}
-function endOverload(){const k=S.combat;k.dbl=0;k.ovl=0;k.pr=0;addFx('p','Gauge empties','vent');if(!P().pw.gov)hurtP(4)}
+function endOverload(){const k=S.combat;k.dbl=0;k.ovl=0;k.pr=0;addFx('p','Gauge empties','vent');if(!P().pw.gov&&!has('scap'))hurtP(has('overcore')?8:4)}
 function dealTo(t,d){const b=Math.min(t.block,d);t.block-=b;d-=b;t.hp=Math.max(0,t.hp-d);addFx(t.uid,d>0?'-'+d:'Blocked',d>0?'dmg':'blk');if(t.hp>0&&trOf(t)==='fathom')fathomPhase(t);if(t.hp<=0&&downed(t))S.stats.kills++}
-function hit(t,base){if(!t||t.hp<=0)return;const p=P();let d=base+(p.st.str||0);if(p.st.weak)d=Math.floor(d*.75);if(t.st.exp)d=Math.floor(d*1.5);const tr=trOf(t);if(tr==='hard'||(tr==='fathom'&&!(t.fp))){d-=3;addFx(t.uid,'','plate')}dealTo(t,Math.max(0,d));if(tr==='heat'&&t.hp>0){t.heat=(t.heat||0)+1;if(t.heat>=6){t.heat=0;addFx(t.uid,'Eruption!','ovl');hurtP(14)}}if(tr==='thorns'&&S.hp>0){addFx('p','Spikes!','st');hurtP(2)}}
+function hit(t,base){if(!t||t.hp<=0)return;const p=P();let d=base+(p.st.str||0);if(p.st.weak)d=Math.floor(d*.75);if(t.st.exp)d=Math.floor(d*1.5);if(S.combat&&S.combat.sxOn)d*=2;const tr=trOf(t);if(tr==='hard'||(tr==='fathom'&&!(t.fp))){d-=3;addFx(t.uid,'','plate')}dealTo(t,Math.max(0,d));if(tr==='heat'&&t.hp>0){t.heat=(t.heat||0)+1;if(t.heat>=6){t.heat=0;addFx(t.uid,'Eruption!','ovl');hurtP(14)}}if(tr==='thorns'&&S.hp>0){addFx('p','Spikes!','st');hurtP(2)}}
 function gainB(n){P().block+=n;addFx('p','+'+n+' Block','blk')}
-function apply(t,k,n){if(k==='glow'&&t.uid!=='p'&&P().pw.oil)n+=P().pw.oil;if(k==='rust'&&t.uid!=='p'&&P().pw.oxid)n+=P().pw.oxid;if(k==='venom'&&t.uid!=='p'&&has('fangring'))n+=1;t.st[k]=(t.st[k]||0)+n;addFx(t.uid,'+'+n+' '+SN[k],'st')}
+function apply(t,k,n){if(t.uid!=='p'){if(k==='glow'&&has('wick'))n+=1;if(k==='rust'&&has('oilcan'))n+=1;if(k==='daz'&&has('sunstone')){n-=1;if(n<=0)return}}if(k==='glow'&&t.uid!=='p'&&P().pw.oil)n+=P().pw.oil;if(k==='rust'&&t.uid!=='p'&&P().pw.oxid)n+=P().pw.oxid;if(k==='venom'&&t.uid!=='p'&&has('fangring'))n+=1;t.st[k]=(t.st[k]||0)+n;addFx(t.uid,'+'+n+' '+SN[k],'st')}
 function heal(n){const b=S.hp;S.hp=Math.min(S.maxHp,S.hp+n);if(S.hp>b)addFx('p','+'+(S.hp-b)+' HP','heal')}
-function draw(n){const k=S.combat;for(let i=0;i<n;i++){if(k.hand.length>=10)break;if(!k.draw.length){if(!k.disc.length)break;k.draw=shuffle(k.disc);k.disc=[];Snd.sfx('shuffle')}k.hand.push(k.draw.pop())}}
+function draw(n){const k=S.combat;for(let i=0;i<n;i++){if(k.hand.length>=10)break;if(!k.draw.length){if(!k.disc.length)break;k.draw=shuffle(k.disc);k.disc=[];Snd.sfx('shuffle')}k.hand.push(k.draw.pop());if(k.hand[k.hand.length-1].id==='growth')loseHP(2,'Barnacles')}}
 function calcE(e,base){let d=base+(e.st.str||0)+(tideNow()>=3?1:0);if(e.st.weak)d=Math.floor(d*.75);if(P().st.exp)d=Math.floor(d*1.5);return Math.max(0,d)}
-function hurtP(d){const p=P(),b=Math.min(p.block,d);p.block-=b;d-=b;S.hp=Math.max(0,S.hp-d);if(d>0&&SET.buzz!==0){try{navigator.vibrate&&navigator.vibrate(d>=12?[30,40,30]:20)}catch(_){}}addFx('p',d>0?'-'+d:'Blocked',d>0?'dmg':'blk')}
+function hurtP(d){const p=P(),b=Math.min(p.block,d);p.block-=b;d-=b;S.hp=Math.max(0,S.hp-d);if(d>0&&SET.buzz!==0){try{navigator.vibrate&&navigator.vibrate(d>=12?[30,40,30]:20)}catch(_){}}addFx('p',d>0?'-'+d:'Blocked',d>0?'dmg':'blk');if(has('snail')&&S.combat&&!S.combat.snail&&S.hp>0&&S.hp<S.maxHp/2){S.combat.snail=1;gainB(12)}if(S.hp<=0&&has('valveh')&&!S.valveUsed){S.valveUsed=1;S.hp=Math.ceil(S.maxHp*.3);addFx('p','Heart Valve! +'+S.hp+' HP','heal')}}
 function tick(x){for(const k of['weak','exp'])if(x.st[k]){x.st[k]--;if(!x.st[k])delete x.st[k]}}
 function givePot(id){const i=S.potions.indexOf(null);if(i<0)return false;S.potions[i]=id;return true}
-function gainRelic(id){S.relics.push(id);R[id].on&&R[id].on();toast(`${R[id].n}: ${R[id].d}`)}
+function gainRelic(id){S.relics.push(id);R[id].on&&R[id].on();toast(`${R[id].n}: ${R[id].d}${R[id].bad?' Downside: '+R[id].bad:''}`)}
 const STARTERS=['boiler','pvalve','tinder','lantern'];
-function rollRelic(){const pool=Object.keys(R).filter(relicOK);return pool.length?pick(pool):null}
-function rollCards(n,mode){const ids=Object.keys(C).filter(k=>C[k].r>=0&&C[k].h===hero()&&cardOpen(k)),out=[];let g=0;while(out.length<n&&g++<300){let r;if(mode==='rare')r=2;else{const x=R01()*100,el=mode==='elite';r=x<(el?20:8)?2:x<(el?60:40)?1:0}const pool=ids.filter(k=>C[k].r===r&&!out.includes(k));if(pool.length)out.push(pick(pool))}return out}
+function rollCards(n,mode){const ids=Object.keys(C).filter(k=>C[k].r>=0&&C[k].h===hero()&&cardOpen(k)),out=[];let g=0;while(out.length<n&&g++<300){let r;if(mode==='rare')r=2;else{const x=R01()*100,el=mode==='elite';r=x<(el?24:10)?2:x<(el?62:42)?1:0}const pool=ids.filter(k=>C[k].r===r&&!out.includes(k));if(pool.length)out.push(pick(pool))}if(has('sirenp')&&mode!=='rare'&&out.length&&!out.some(k=>C[k].r===2)){const rp=ids.filter(k=>C[k].r===2&&!out.includes(k));if(rp.length)out[out.length-1]=pick(rp)}return out}
 
 const MROWS=15,MCOLS=7,BOSSK=MROWS+',3';
 function genMap(){
@@ -1927,7 +2000,7 @@ function saveSet(){try{localStorage.setItem(SETK,JSON.stringify(SET))}catch(e){}
 ['salvage','valve','floodg','patch','gauge','fullsteam'].forEach(k=>C[k].h='any');
 const mothN=()=>S&&S.combat?(S.combat.p.pw.moth||0):0;
 function addMoth(n){const p=P();const b=p.pw.moth||0;p.pw.moth=Math.min(12,b+n);if(p.pw.moth>b)addFx('p','+'+(p.pw.moth-b)+' Moth'+(p.pw.moth-b>1?'s':''),'st')}
-function mothHit(e,n){if(!e||e.hp<=0)return;dealTo(e,e.st.exp?Math.floor(n*1.5):n)}
+function mothHit(e,n){if(!e||e.hp<=0)return;n+=P().pw.mq||0;dealTo(e,e.st.exp?Math.floor(n*1.5):n)}
 Object.assign(C,{
 brine:{n:'Brine Bolt',t:'A',c:1,tg:1,r:0,h:'wren',d:'Deal 5 damage. Apply 3 Rust.',s:'5 dmg, 3{R}',f:t=>{hit(t,5);if(t.hp>0)apply(t,'rust',3)}},
 scrapb:{n:'Scrap Bite',t:'A',c:1,tg:1,r:1,h:'wren',d:'Deal 4 damage, plus 2 for each Rust on the enemy.',s:'4 +2 per {R}',f:t=>hit(t,4+2*(t.st.rust||0))},
@@ -1971,10 +2044,11 @@ function downed(t){
  if(tr==='revive'&&!t.rev){t.rev=1;t.hp=Math.ceil(t.max/2);t.st={};t.block=0;addFx(t.uid,'Rises again!','ovl');return false}
  if(tr==='boom'&&!t.boomed){t.boomed=1;addFx(t.uid,'Boom!','ovl');hurtP(8)}
  if(tr==='tandem')S.combat.enemies.forEach(o=>{if(o!==t&&o.hp>0&&trOf(o)==='tandem'&&!o.od){o.od=1;apply(o,'str',4);o.block+=10;addFx(o.uid,'Overdrive!','ovl')}});
+ markDeath(t);try{relicKill(t)}catch(e){}
  return true;
 }
 function banner(t,s){const k=S.combat;if(k)k.banner={t,s,at:performance.now()}}
-function bannerV(k){if(!k.banner)return '';const el=(performance.now()-k.banner.at)/1000;if(el>3)return '';const tn=k.banner.t==='Your turn';if(tn&&el>1.3)return '';return `<div class="banner ${tn?'turn':k.kind}" style="animation-delay:-${el.toFixed(2)}s"><b>${k.banner.t}</b>${k.banner.s?`<span>${k.banner.s}</span>`:''}</div>`}
+function bannerV(k){if(!k.banner)return '';const el=(performance.now()-k.banner.at)/1000;if(el>3)return '';const tn=k.banner.t==='Your turn'||k.banner.t==='Enemy turn';if(tn&&el>1.5)return '';return `<div class="banner ${tn?'turn '+(k.banner.t==='Enemy turn'?'foe':'you'):k.kind}" style="animation-delay:-${el.toFixed(2)}s"><b>${k.banner.t}</b>${k.banner.s?`<span>${k.banner.s}</span>`:''}</div>`}
 function bossBar(k){const b=k.enemies.find(e=>E[e.key].boss);if(!b)return '';const t=TR[trOf(b)];return `<div class="bossbar ${b.phase?'p2':''}"><span class="bn">${E[b.key].n}</span><div class="bh"><i style="width:${Math.max(0,b.hp/b.max*100)}%"></i><span>${b.hp}/${b.max}</span></div>${t?`<button class="bt" data-tip="t:${b.uid}">${t.n} <b>${trCount(b)}</b></button>`:''}</div>`}
 Object.assign(V,{
 moth:`<svg viewBox="-20 -20 40 40"><circle r="16" fill="url(#gGlow)" opacity=".5"/><path d="M0-1C-6-14-17-12-15-2-13 5-5 5 0 2 5 5 13 5 15-2 17-12 6-14 0-1Z" fill="#efe2bd" stroke="#5a4a30" stroke-width="1.3"/><path d="M0 2C-5 8-10 11-8 14-3 14 0 8 0 4 0 8 3 14 8 14 10 11 5 8 0 2Z" fill="#cdb58a" stroke="#5a4a30" stroke-width="1.1"/><path d="M-8-6q2 3 5 2M8-6q-2 3-5 2" stroke="#8a6a3a" stroke-width="1.2" fill="none"/><path d="M0-6v14" stroke="#3a2a18" stroke-width="2.6" stroke-linecap="round"/><path d="M-1-6q-3-6-6-7M1-6q3-6 6-7" stroke="#3a2a18" stroke-width="1" fill="none"/></svg>`
@@ -2114,7 +2188,7 @@ function startDive(h,opts={}){
  setTimeout(go,700/SET.speed);setTimeout(()=>o.remove(),1500/SET.speed);
 }
 function vPanel(){
- if(!panel)return '';let h='';
+ if(!panel)return '';if(panel==='menu'||panel==='abandon')return S?vRunMenu():'';let h='';
  if(panel==='settings'){
   const sp=[[1,'Normal'],[1.6,'Fast'],[2.4,'Very fast']];
   h=`<h2>Settings</h2>
@@ -2129,7 +2203,7 @@ function vPanel(){
   const grp=[['wren','Wren'],['marla','Marla'],...(HEROES.nix?[['nix','Nix']]:[]),['any','Neutral']];
   h=`<h2>Card library</h2><div class="seg tabs"><button class="${libTab==='c'?'on':''}" data-act="libtab" data-v="c">Cards ${seenC}/${cards.length}</button><button class="${libTab==='r'?'on':''}" data-act="libtab" data-v="r">Keepsakes ${seenR}/${rel.length}</button></div>`+
   (libTab==='c'?grp.map(([g,n])=>{const ks=cards.filter(k=>C[k].h===g);return ks.length?`<h3>${n}</h3><div class="lib">${ks.map((k,i)=>META.seen.c[k]?cardV({id:k},'lib',i,'big'):`<div class="card big unk"><span class="cn">???</span><span class="tx long"><span>Find it in a run${LOCK[k]?` (unlocks at ${C[k].h==='wren'?'Wren':C[k].h==='marla'?'Marla':'hero'} level ${LOCK[k]})`:''}</span></span></div>`).join('')}</div>`:''}).join(''):
-  `<div class="libr">${rel.map(k=>META.seen.r[k]?`<div class="loot">${relicIcon(k)}<span>${R[k].n}<small>${R[k].d}</small></span></div>`:`<div class="loot unk"><span>???<small>Not found yet</small></span></div>`).join('')}</div>`);
+  `<div class="libr">${rel.map(k=>META.seen.r[k]?`<div class="loot">${relicIcon(k)}<span>${R[k].n}<small><i class="tier t-${R[k].t||'c'}">${relTier(k)}</i>${relD(k,1)}</small></span></div>`:`<div class="loot unk"><span>???<small>Not found yet</small></span></div>`).join('')}</div>`);
  }else if(panel==='progress'){
   h=`<h2>Progress</h2><div class="prog">${HERO_ORDER().map(hh=>{const L=lvlOf(hh);return `<div class="pg"><b>${HEROES[hh].n} \u00b7 level ${L}</b><span>${META.xp[hh]||0} XP${LVLX[L]?' \u00b7 '+(LVLX[L]-(META.xp[hh]||0))+' to the next level':' \u00b7 top level'}</span><ul>${PERKS.map(([l,t])=>`<li class="${L>=l?'got':''}">Level ${l}: ${t}</li>`).join('')}</ul></div>`}).join('')}</div>
   <h3>The Tides</h3><p class="mute">Win a run to unlock the next Tide. Each Tide adds one danger on top of the last.</p><ol class="tidel">${TIDES.slice(1).map((t,i)=>`<li class="${META.maxTide>=i+1?'got':''}">Tide ${i+1}: ${t}</li>`).join('')}</ol>
@@ -2138,7 +2212,7 @@ function vPanel(){
  }
  return `<div class="panelbg" data-act="panelx"></div><div class="panel" role="dialog" aria-label="${panel}">${h}<button class="pri" data-act="panelx">Done</button></div>`;
 }
-function incomingV(k){
+function incomingV(k){if(has('eyepatch'))return '';
  let tot=0;for(const e of k.enemies){if(e.hp<=0||!e.intent||!e.intent.atk)continue;const n=e.intent.hits||1,miss=Math.min(e.st.daz||0,n);tot+=calcE(e,e.intent.atk)*(n-miss)}
  if(!tot)return '';const net=Math.max(0,tot-k.p.block);
  return `<span class="incoming ${net?'':'safe'}" data-tip="s:incoming:${tot}">${ic('atk')}${net}${k.p.block&&tot!==net?`<s>${tot}</s>`:''}</span>`;
@@ -2304,18 +2378,24 @@ function startFight(keys,kind,row=0){
  if(has('lantern'))enemies.forEach(e=>e.st.glow=3);
  if(has('mcharm'))enemies.forEach(e=>e.st.daz=1);
  if(has('vialbelt')){const e=pick(enemies);e.st.venom=(e.st.venom||0)+3}
+ if(has('seaglass'))enemies.forEach(e=>e.st.weak=(e.st.weak||0)+1);
+ if(has('fhorn')&&(kind==='elite'||kind==='boss'))enemies.forEach(e=>{e.st.exp=(e.st.exp||0)+2;e.st.weak=(e.st.weak||0)+1});
+ if(has('ltooth')){S.combat.p.st.str=(S.combat.p.st.str||0)+3;S.hp=Math.max(1,S.hp-4)}
+ if(has('leech'))S.combat.p.st.weak=(S.combat.p.st.weak||0)+2;
+ if(has('overcore'))S.combat.pr=8;
+ if(has('mothjar'))S.combat.p.pw.moth=(S.combat.p.pw.moth||0)+1;
  if(kind==='elite')S.combat.enemies.forEach(e=>{if(!trOf(e))e.etr=S.combat.enemies.length>1?'tandem':'charge'});
  S.combat.enemies.forEach(e=>{if(trOf(e)==='ward')e.block=12});
  fightIntro();
  startTurn();if(has('dblbot'))addHooks(2);fx=[];
 }
 function startTurn(){
- const k=S.combat,p=k.p;if(k.turn>0)p.block=0;k.turn++;S.stats.turns=(S.stats.turns||0)+1;if(k.turn>1)banner('Your turn','');
- k.energy=3+(k.turn===1&&has('cog')?1:0)+(has('clock')&&k.turn%3===0?1:0);if(k.lull){k.energy=Math.max(0,k.energy-1);k.lull=0;addFx('p','Lulled: -1 energy','st')}
- draw(5+(p.pw.gauge||0)+(k.turn===1&&has('spring')?2:0));
+ const k=S.combat,p=k.p;if(k.turn>0)p.block=has('lodestone')?Math.min(6,p.block):0;k.turn++;S.stats.turns=(S.stats.turns||0)+1;k.eturn=0;k.turnAt=performance.now();if(k.turn>1){banner('Your turn','Turn '+k.turn);Snd.sfx('turnyou')}
+ k.emax=3+(has('furnace')?1:0)+(has('eyepatch')?1:0);k.energy=k.emax+(k.turn===1&&has('cog')?1:0)+(has('clock')&&k.turn%3===0?1:0);if(k.lull){k.energy=Math.max(0,k.energy-1);k.lull=0;addFx('p','Lulled: -1 energy','st')}
+ draw(5+(p.pw.gauge||0)+(k.turn===1&&has('spring')?2:0)+(has('hourglass')?2:0)+(k.turn===2&&has('tidechart')?2:0));
  if(p.pw.heart)addPr(p.pw.heart);
  if(p.pw.beacon)alive().forEach(e=>apply(e,'glow',p.pw.beacon));
- k.cpt=0;k.hooks=0;if(p.pw.mlamp)addMoth(p.pw.mlamp);if(p.pw.brew)alive().forEach(e=>apply(e,'venom',p.pw.brew));
+ k.cpt=0;k.hooks=0;k.apt=0;k.npt=0;k.sx1=0;k.gr=0;if(has('lockbox'))addHooks(1);if(p.pw.ring)addHooks(p.pw.ring);if(p.pw.rbloom)alive().forEach(e=>apply(e,'rust',p.pw.rbloom));if(has('bloodcoral')){loseHP(2,'Blood Coral');apply(p,'str',1)}if(has('satchel')&&k.hand.length){k.gr=1;slipDiscard(1);k.gr=0}if(p.pw.mlamp)addMoth(p.pw.mlamp);if(p.pw.brew)alive().forEach(e=>apply(e,'venom',p.pw.brew));
 }
 async function playCard(i,t){
  const k=S.combat,c=k.hand[i],d=C[c.id];
@@ -2331,7 +2411,9 @@ async function playCard(i,t){
  try{
   if(twice)k.dbl=1;
   const hp0=k.enemies.reduce((a,e)=>a+Math.max(0,e.hp),0);
-  d.f(t);
+  if(d.t==='A'&&has('sextant')&&!k.sx1){k.sx1=1;k.sxOn=1}
+  try{d.f(t)}finally{k.sxOn=0}
+  k.npt=(k.npt||0)+1;if(d.t==='A'){k.apt=(k.apt||0)+1;if(k.apt===3&&has('pearlb'))gainB(4)}if(k.npt===5&&has('orrery')){k.energy++;draw(1);addFx('p','Orrery: +1 energy','st')}if(has('idol')){const a=alive();if(a.length)dealTo(pick(a),2)}
   const dd=hp0-k.enemies.reduce((a,e)=>a+Math.max(0,e.hp),0);if(dd>0){S.stats.dmg=(S.stats.dmg||0)+dd;S.stats.cd=S.stats.cd||{};S.stats.cd[c.id]=(S.stats.cd[c.id]||0)+dd;if(dd>(S.stats.big||0)){S.stats.big=dd;S.stats.bigc=c.id}if(dd>=20&&canFx()){quake();try{navigator.vibrate&&navigator.vibrate(25)}catch(_){}}}
   if(twice&&S.combat===k){
    if(alive().length){
@@ -2369,26 +2451,30 @@ function trySel(ti){
 }
 async function afterAction(){
  if(S.combat&&S.hp<=0&&!busy){S.combat=null;endRun(0);S.screen='over';render();return}
- if(S.combat&&!alive().length&&!busy){busy=true;render();await sleep(700);busy=false;winFight()}
+ if(S.combat&&!alive().length&&!busy){busy=true;render();await sleep(S.combat.enemies.some(e=>E[e.key].boss)?2300:1150);busy=false;winFight()}
 }
 async function endTurn(){
  if(busy||!S.combat)return;busy=true;const k=S.combat;k.sel=-1;k.look=null;
+ if(has('idol')&&k.energy>0)loseHP(3,'Idol');
  await flyHand();
  if(P().pw.plating)gainB(P().pw.plating);
- if(P().pw.moth&&alive().length){render();await sleep(200);for(let i=0;i<P().pw.moth;i++){const a=alive();if(!a.length)break;const e=pick(a);addFx(e.uid,'','mothbite');mothHit(e,2);render();await sleep(canFx()?160:0)}if(!alive().length){busy=false;winFight();return}}
+ if(has('ropecoil')&&!P().block)gainB(5);
+ if(P().pw.moth&&alive().length){render();await sleep(200);for(let i=0;i<P().pw.moth;i++){const a=alive();if(!a.length)break;const e=pick(a);addFx(e.uid,'','mothbite');mothHit(e,2);render();await sleep(canFx()?160:0)}if(!alive().length){render();await sleep(1150);busy=false;winFight();return}}
  k.disc.push(...k.hand.filter(c=>c.id!=='hook'));k.hand=[];tick(P());
- render();await sleep(380);
+ k.eturn=1;banner('Enemy turn','');Snd.sfx('turnfoe');
+ render();await sleep(760);
  for(const e of k.enemies){
   if(e.hp<=0)continue;
   if(trOf(e)!=='ward')e.block=0;
-  if(e.st.venom){const v=e.st.venom;e.hp=Math.max(0,e.hp-v);addFx(e.uid,'-'+v+' Venom','venomtick');if(e.hp<=0&&downed(e))S.stats.kills++;render();await sleep(320);if(e.hp<=0)continue}
-  if(e.st.glow){const g=e.st.glow;e.hp=Math.max(0,e.hp-g);addFx(e.uid,'-'+g+' Glow','burn');if(e.hp<=0&&downed(e))S.stats.kills++;if(!P().pw.eternal){e.st.glow=Math.floor(g/2);if(!e.st.glow)delete e.st.glow}render();await sleep(320);if(e.hp<=0)continue}
+  if(e.st.venom){const v=e.st.venom*(has('satchel')?2:1);e.hp=Math.max(0,e.hp-v);addFx(e.uid,'-'+v+' Venom','venomtick');if(e.hp<=0&&downed(e))S.stats.kills++;render();await sleep(320);if(e.hp<=0)continue}
+  if(e.st.glow){const g=e.st.glow;e.hp=Math.max(0,e.hp-g);addFx(e.uid,'-'+g+' Glow','burn');if(e.hp<=0&&downed(e))S.stats.kills++;if(!P().pw.eternal&&!has('sunstone')){e.st.glow=Math.floor(g/2);if(!e.st.glow)delete e.st.glow}render();await sleep(320);if(e.hp<=0)continue}
   if(e.st.rust){e.hp=Math.max(0,e.hp-e.st.rust);addFx(e.uid,'-'+e.st.rust+' Rust','rot');if(e.hp<=0&&downed(e))S.stats.kills++;e.st.rust--;if(!e.st.rust)delete e.st.rust;render();await sleep(320);if(e.hp<=0)continue}
   const m=e.intent;S.stats.killer=E[e.key].n;
   if(m.atk)addFx(e.uid,'','lunge');
   if(m.blk){e.block+=m.blk;addFx(e.uid,'+'+m.blk+' Block','blk')}
   if(m.str)apply(e,'str',m.str);
-  if(m.atk){for(let h=0;h<(m.hits||1);h++){if(e.st.daz){e.st.daz--;if(!e.st.daz)delete e.st.daz;addFx('p','Miss!','miss');if(has('prism'))apply(e,'glow',2)}else hurtP(calcE(e,m.atk));if(m.hits>1&&h<m.hits-1){render();await sleep(200)}if(S.hp<=0)break}}
+  if(m.atk){for(let h=0;h<(m.hits||1);h++){if(e.st.daz){e.st.daz--;if(!e.st.daz)delete e.st.daz;addFx('p','Miss!','miss');if(has('prism'))apply(e,'glow',2);if(has('mshard'))dealTo(e,4)}else hurtP(calcE(e,m.atk));if(m.hits>1&&h<m.hits-1){render();await sleep(200)}if(S.hp<=0||e.hp<=0)break}}
+  if(e.hp<=0){render();await sleep(300);continue}
   if(m.weak)apply(P(),'weak',m.weak);
   if(m.exp)apply(P(),'exp',m.exp);
   if(m.junk){for(let j=0;j<m.junk;j++)k.disc.push(newCard('sea'));addFx('p','+'+m.junk+' Seawater','st')}
@@ -2406,31 +2492,34 @@ async function endTurn(){
  }
  busy=false;
  if(S.hp<=0){S.combat=null;endRun(0);S.screen='over';render();return}
- if(!alive().length){winFight();return}
+ if(!alive().length){render();await sleep(1150);winFight();return}
  startTurn();render();
 }
 function winFight(){
  const k=S.combat;if(!k)return;
  if(has('boiler')||has('tinder'))S.hp=Math.min(S.maxHp,S.hp+6);
+ if(has('greedcoin')){S.maxHp=Math.max(10,S.maxHp-1);S.hp=Math.min(S.hp,S.maxHp)}
  S.combat=null;fx=[];
  if(k.kind==='boss'){
   S.stats.bosses=(S.stats.bosses||0)+1;
-  if((S.ch||1)<CH.length-1){const b=E[k.enemies[0].key].n;let gold=70+rnd(21);if(has('purse'))gold=Math.round(gold*1.5);
-   S.reward={title:b+' falls silent',gold,cards:rollCards(3,'elite'),potion:pick(Object.keys(T)),relic:rollRelic(),got:{},next:1};S.screen='reward';render();return}
+  if((S.ch||1)<CH.length-1){const b=E[k.enemies[0].key].n;let gold=70+rnd(21);if(has('purse'))gold=Math.round(gold*1.5);if(has('greedcoin'))gold*=2;
+   S.reward={title:b+' falls silent',gold,cards:rollCards(3,'elite'),potion:pick(Object.keys(T)),relic:null,relics:bossTrio(),got:{},next:1};S.screen='reward';render();return}
   if(S.fathom&&!S.fathomBeat&&k.enemies[0].key!=='fathom'){let gold=60;S.reward={title:E[k.enemies[0].key].n+' falls silent',gold,cards:rollCards(3,'rare'),potion:pick(Object.keys(T)),relic:null,got:{},next:'fathom'};S.screen='reward';render();return}
   if(k.enemies[0].key==='fathom'){S.fathomBeat=1;META.fathom=0}
   endRun(1);S.screen='win';render();return}
  const el=k.kind==='elite';
- let gold=el?25+rnd(11):10+rnd(11);if(has('purse'))gold=Math.round(gold*1.5);
- S.reward={title:el?'The elite falls':'You won the fight',gold,cards:rollCards(3,el?'elite':''),potion:(el||R01()<.4)?pick(Object.keys(T)):null,relic:el?rollRelic():null,got:{}};
+ let gold=el?25+rnd(11):10+rnd(11);if(has('purse'))gold=Math.round(gold*1.5);if(has('greedcoin'))gold*=2;
+ S.reward={title:el?'The elite falls':'You won the fight',gold,cards:rollCards(3,el?'elite':''),potion:(el||R01()<.4)?pick(Object.keys(T)):null,relic:el?rollRelic('elite'):null,got:{}};
  S.screen='reward';render();
 }
 function genShop(){
- const cards=rollCards(4).map(id=>({id,p:[45,68,115][C[id].r]+rnd(10),sold:0}));
- const ncards=shuffle(Object.keys(C).filter(k=>C[k].h==='any')).slice(0,2).map(id=>({id,p:[40,60,90][C[id].r]+rnd(10),sold:0}));
- const relics=shuffle(Object.keys(R).filter(relicOK)).slice(0,2).map(id=>({id,p:105+rnd(30),sold:0}));
- const pots=shuffle(Object.keys(T)).slice(0,2).map(id=>({id,p:35+rnd(15),sold:0}));
- S.shop={cards,ncards,relics,pots,rm:55,rmDone:0};S.screen='shop';
+ const m=shopMul(),pr=x=>Math.round(x*m);
+ const cards=rollCards(4).map(id=>({id,p:pr([45,68,115][C[id].r]+rnd(10)),sold:0}));
+ const ncards=shuffle(Object.keys(C).filter(k=>C[k].h==='any')).slice(0,2).map(id=>({id,p:pr([40,60,90][C[id].r]+rnd(10)),sold:0}));
+ const rs=[];for(let i=0;i<8&&rs.length<2;i++){const r=rollRelic('shop');if(r&&!rs.includes(r))rs.push(r)}
+ const relics=rs.map(id=>({id,p:pr(relPrice(id)),sold:0}));
+ const pots=shuffle(Object.keys(T)).slice(0,2).map(id=>({id,p:pr(35+rnd(15)),sold:0}));
+ S.shop={cards,ncards,relics,pots,rm:has('token')?0:pr(55),rmDone:0};S.screen='shop';
 }
 function evDone(t){S.event.res=t;S.modal=null;render()}
 
@@ -2484,6 +2573,7 @@ function stv(st,pw,k,e){
 }
 const hpv=(hp,max,b)=>`<div class="hp"><i style="width:${Math.max(0,hp/max*100)}%"></i><span>${hp}/${max}</span>${b?`<b class="blk" data-tip="s:block:${b}">${b}</b>`:''}</div>`;
 function intentV(e){
+ if(has('eyepatch'))return `<div class="intent hid" data-tip="i:${e.uid}"><span>?</span></div>`;
  const m=e.intent,o=[];
  const mz=m.atk?Math.min(e.st.daz||0,m.hits||1):0;
  if(m.atk)o.push(`<span class="a${mz>=(m.hits||1)?' miss':''}">${ic('atk')}${calcE(e,m.atk)}${m.hits>1?'×'+m.hits:''}</span>`);
@@ -2496,6 +2586,7 @@ function intentV(e){
  return `<div class="intent ${m.nm?'named':''}" data-tip="i:${e.uid}">${o.join('')}</div>`;
 }
 function intentText(e){
+ if(has('eyepatch'))return 'do something. Your Barnacled Eyepatch hides its plan';
  const m=e.intent,o=[];
  if(m.atk)o.push(`attack for ${calcE(e,m.atk)}${m.hits>1?' damage '+m.hits+' times':' damage'}`);
  if(m.blk)o.push(`gain ${m.blk} Block`);
@@ -2511,7 +2602,7 @@ function intentText(e){
 function stText(st){const k=Object.keys(st).filter(x=>st[x]);return k.length?' '+k.map(x=>`${SN[x]} ${st[x]}: ${SD[x]}.`).join(' '):''}
 function topbar(){
  return `<header class="top"><span class="stat hp">${ic('heart')}${S.hp}/${S.maxHp}</span><span class="stat gold">${ic('coin')}${S.gold}</span><span class="stat">${(S.ch||1)>1?'Ch '+S.ch+' \u00b7 ':''}Depth ${S.stats.depth}/${(S.map.rows||8)+1}</span>
- <button class="deckb" data-act="deck">Deck ${S.deck.length}</button><button class="snd gearb" data-act="panel" data-p="settings" aria-label="Settings"><svg viewBox="-12 -12 24 24"><path d="${gearD(0,0,10,8,3)}" fill="currentColor"/><circle r="3.5" fill="#0b2a30"/></svg></button><button class="snd" data-act="home" aria-label="Home screen"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z" fill="currentColor"/></svg></button><button class="snd ${Snd.isOn()?'':'off'}" data-act="snd" aria-label="Sound is ${Snd.isOn()?'on':'off'}. Tap to turn it ${Snd.isOn()?'off':'on'}."><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${Snd.isOn()?'<path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg></button>
+ <button class="deckb" data-act="deck">Deck ${S.deck.length}</button><button class="snd gearb" data-act="panel" data-p="settings" aria-label="Settings"><svg viewBox="-12 -12 24 24"><path d="${gearD(0,0,10,8,3)}" fill="currentColor"/><circle r="3.5" fill="#0b2a30"/></svg></button><button class="snd menub" data-act="menu" aria-label="Run menu: save and quit, or abandon the run"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="snd ${Snd.isOn()?'':'off'}" data-act="snd" aria-label="Sound is ${Snd.isOn()?'on':'off'}. Tap to turn it ${Snd.isOn()?'off':'on'}."><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${Snd.isOn()?'<path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg></button>
  <span class="pots">${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}">${flask(T[t].col)}</button>`:'<span class="pot empty"></span>').join('')}</span>
  <span class="relics">${S.relics.map(id=>`<button class="relic" data-act="relic" data-id="${id}" data-tip="r:${id}" aria-label="${R[id].n}. Tap to see what it does.">${relicIcon(id)}</button>`).join('')}</span>${!showTitle&&S.screen==='map'?nextBar():''}</header>`;
 }
@@ -2549,32 +2640,34 @@ function vCombat(){
   info=`<span><b>${sd.n}</b> ${sd.d}${sd.sink?' Sunk cards leave this fight.':''}${sd.t==='P'?' Powers last the whole fight.':''}${sd.c>k.energy?' You need more energy.':sd.tg?' Drag it onto an enemy.':' Drag it onto '+HN()+'.'}</span>${play&&sd.c<=k.energy?'<button class="pri" data-act="play">Play</button>':''}`;
  }else if(k.look==='p')info=`<span><b>${HN()}</b> has ${p.block} Block${hero()==='wren'?` and ${k.pr||0} Pressure`:''}.${k.ovl?' Overloaded: the next card plays twice.':''}${stText(p.st)}${p.pw.plating?` Gains ${p.pw.plating} Block at the end of each turn.`:''}</span>`;
  else if(k.look!=null&&k.enemies[k.look]){const e=k.enemies[k.look];info=`<span><b>${E[e.key].n}</b> will ${intentText(e)}.${stText(e.st)}</span>`}
- else if(k.ovl)info=`<span><b>Overload!</b> Your next card plays twice. Then the gauge empties and Wren takes ${P().pw.gov?'no':'4'} damage.</span>`;
+ else if(k.ovl)info=`<span><b>Overload!</b> Your next card plays twice. Then the gauge empties and Wren takes ${P().pw.gov||has('scap')?'no':has('overcore')?'8':'4'} damage.</span>`;
  else if(S.stats.depth<=1&&k.turn<=1)info=`<span>Drag a card onto a target. Tap anything to read it.</span>`;
  else info='';
- return `<div class="field" style="--cw:${cw}px">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${bossBar(k)}${bannerV(k)}
+ const tdl=k.turnAt?(performance.now()-k.turnAt)/1000:9,tst=tdl<1.2&&!k.eturn;
+ return `<div class="field ${k.eturn?'eturn':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${bossBar(k)}${bannerV(k)}
  <div class="belt"><span>Tonics</span>${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}. Drag it to drink it, or tap to read it.">${flask(T[t].col)}</button>`:'<span class="pot empty"></span>').join('')}</div>
- <button class="ent player ${stCls(p.st)}" id="ent-p" data-act="me" aria-label="You">${idl(hero(),'p')}${aura(p.st,p.pw)}<span class="nm">${HN()}</span>${hpv(S.hp,S.maxHp,p.block)}${busy?'':incomingV(k)}${stv(p.st,p.pw,hero()==='wren'?k:null)}</button>
- <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>`<button class="ent ${E[e.key].boss?'boss':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?'dead':''} ${aim&&e.hp>0?'aim':''}" id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${E[e.key].n}">${e.hp>0?intentV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}</button>`).join('')}</div></div>
+ <button class="ent player ${stCls(p.st)} ${tst?'tstart':''}" id="ent-p" data-act="me" aria-label="You">${idl(hero(),'p')}${aura(p.st,p.pw)}<span class="nm">${HN()}</span>${hpv(S.hp,S.maxHp,p.block)}${busy?'':incomingV(k)}${stv(p.st,p.pw,hero()==='wren'?k:null)}</button>
+ <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>{const dv=e.hp<=0?deathV(e):null;return `<button class="ent ${E[e.key].boss?'boss':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?(dv?dv.cls:'dead'):''} ${aim&&e.hp>0?'aim':''}" ${dv?`style="${dv.st}"`:''} id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${E[e.key].n}">${e.hp>0?intentV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}${dv?dv.fx:''}</button>`}).join('')}</div></div>
  <div class="info ${info?'':'quiet'}">${info}</div>
  <div class="hand ${cw<100?'sm':''}" style="--cw:${cw}px;--ov:${ov.toFixed(1)}px">${k.hand.map((c,i)=>cardV(c,'hand',i)).join('')||'<span class="mute">No cards in hand</span>'}</div>
- <div class="ctrl"><div class="orb ${k.energy?'':'zero'}" aria-label="Energy">${k.energy}/3</div><button class="pile" data-act="pile" data-p="draw">Draw ${k.draw.length}</button><button class="pile" data-act="pile" data-p="disc">Discard ${k.disc.length}</button><button class="pri" data-act="end" ${busy?'disabled':''}>End turn</button></div>`;
+ <div class="ctrl"><div class="orb ${k.energy?'':'zero'} ${tst?'refill':''}" style="--td:-${Math.min(tdl,9).toFixed(2)}s" aria-label="Energy">${k.energy}/${k.emax||3}</div><button class="pile" data-act="pile" data-p="draw">Draw ${k.draw.length}</button><button class="pile" data-act="pile" data-p="disc">Discard ${k.disc.length}</button><button class="pri ${k.eturn?'foe':''}" data-act="end" ${busy?'disabled':''}>${k.eturn?'Enemy turn':'End turn'}</button></div>`;
 }
 function vReward(){
  const w=S.reward,o=[];
  if(w.gold&&!w.got.gold)o.push(`<button class="loot" data-act="rgold">${ic('coin')}<span>${w.gold} gold</span></button>`);
  if(w.potion&&!w.got.pot)o.push(`<button class="loot" data-act="rpot">${flask(T[w.potion].col)}<span>${T[w.potion].n}<small>${T[w.potion].d}</small></span></button>`);
- if(w.relic&&!w.got.relic)o.push(`<button class="loot" data-act="rrelic">${relicIcon(w.relic)}<span>${R[w.relic].n}<small>${R[w.relic].d}</small></span></button>`);
+ if(w.relic&&!w.got.relic)o.push(`<button class="loot" data-act="rrelic">${relicIcon(w.relic)}<span>${R[w.relic].n}<small>${relD(w.relic,1)}</small></span></button>`);
+ const bossk=w.relics&&w.relics.length&&!w.got.relic?`<h2>Choose a boss keepsake</h2><p class="mute">Each one is strong, but comes with a downside.</p><div class="loots bossk">${w.relics.map((id,i)=>`<button class="loot boss" data-act="rboss" data-i="${i}">${relicIcon(id)}<span>${R[id].n}<small>${relD(id,1)}</small></span></button>`).join('')}</div><button class="ghost" data-act="rbskip">Take none</button>`:'';
  const cards=w.cards&&w.cards.length&&!w.got.card?`<h2>Add a card to your deck</h2><div class="pick">${w.cards.map((id,i)=>cardV({id},'rcard',i,'big')).join('')}</div><button class="ghost" data-act="rskip">Skip the card</button>`:'';
- return `<section class="scene"><h1>${w.title}</h1>${o.length?`<div class="loots">${o.join('')}</div>`:''}${cards}<button class="pri big" data-act="tomap">Dive on</button></section>`;
+ return `<section class="scene"><h1>${w.title}</h1>${o.length?`<div class="loots">${o.join('')}</div>`:''}${bossk}${cards}<button class="pri big" data-act="tomap">Dive on</button></section>`;
 }
 function vRest(){
  return `<section class="scene"><div class="pic wide">${ART.rest()}</div>
  <h1>Air pocket</h1><p class="lead">A dome of trapped air with a lantern still burning. You can do one thing here.</p>
- <div class="choices"><button class="choice" data-act="rheal"><b>Rest</b><span>Heal ${Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1))} HP</span></button><button class="choice" data-act="rscrap"><b>Scrap a card</b><span>Remove a card from your deck</span></button></div></section>`;
+ <div class="choices"><button class="choice" data-act="rheal" ${has('furnace')?'disabled':''}><b>Rest</b><span>${has('furnace')?'Your Furnace Heart won\u2019t let you rest':'Heal '+Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1))+' HP'}</span></button><button class="choice" data-act="rscrap"><b>Scrap a card</b><span>Remove a card from your deck</span></button></div></section>`;
 }
 function vShop(){
- const s=S.shop,ware=(arr,kind)=>arr.map((w,i)=>{const icon=kind==='card'||kind==='ncard'?cardV({id:w.id},'buy',i,'big').replace('data-act="buy"',`data-act="buy" data-kind="${kind}"`):`<button class="loot" data-act="buy" data-kind="${kind}" data-i="${i}">${kind==='relic'?relicIcon(w.id):flask(T[w.id].col)}<span>${kind==='relic'?R[w.id].n:T[w.id].n}<small>${kind==='relic'?R[w.id].d:T[w.id].d}</small></span></button>`;return `<div class="ware ${w.sold?'sold':''}">${icon}<span class="price ${S.gold<w.p?'no':''}">${ic('coin')}${w.p}</span></div>`}).join('');
+ const s=S.shop,ware=(arr,kind)=>arr.map((w,i)=>{const icon=kind==='card'||kind==='ncard'?cardV({id:w.id},'buy',i,'big').replace('data-act="buy"',`data-act="buy" data-kind="${kind}"`):`<button class="loot" data-act="buy" data-kind="${kind}" data-i="${i}">${kind==='relic'?relicIcon(w.id):flask(T[w.id].col)}<span>${kind==='relic'?R[w.id].n:T[w.id].n}<small>${kind==='relic'?relD(w.id,1):T[w.id].d}</small></span></button>`;return `<div class="ware ${w.sold?'sold':''}">${icon}<span class="price ${S.gold<w.p?'no':''}">${ic('coin')}${w.p}</span></div>`}).join('');
  return `<section class="scene"><div class="pic wide">${ART.shop()}</div>
  <h1>Ottilie's Salvage</h1><p class="lead">An octopus in a top hat sells what the tide brings in. You have ${S.gold} gold.</p>
  <div class="shopgrid"><h3>${HN()}’s cards</h3>${ware(s.cards,'card')}</div>${s.ncards&&s.ncards.length?`<div class="shopgrid"><h3>Neutral cards, only sold here</h3>${ware(s.ncards,'ncard')}</div>`:''}
@@ -2589,7 +2682,7 @@ function vEvent(){
 function vChest(){
  const c=S.chest;
  return `<section class="scene"><div class="pic wide">${ART.chest(c.open)}</div>
- <h1>A sealed cache</h1>${c.open?(c.relic?`<div class="loots"><div class="loot">${relicIcon(c.relic)}<span>${R[c.relic].n}<small>${R[c.relic].d}</small></span></div></div>`:'<p class="lead">Inside are 60 gold coins.</p>')+'<button class="pri big" data-act="tomap">Dive on</button>':'<p class="lead">A brass strongbox is wedged between two pipes.</p><button class="pri big" data-act="open">Open it</button>'}</section>`;
+ <h1>A sealed cache</h1>${c.open?(c.relic?`<div class="loots"><div class="loot">${relicIcon(c.relic)}<span>${R[c.relic].n}<small>${relD(c.relic,1)}</small></span></div></div>`:'<p class="lead">Inside are 60 gold coins.</p>')+'<button class="pri big" data-act="tomap">Dive on</button>':'<p class="lead">A brass strongbox is wedged between two pipes.</p><button class="pri big" data-act="open">Open it</button>'}</section>`;
 }
 function vChapter(){
  const c=chap(),n=S.ch||1;
@@ -2714,10 +2807,15 @@ function act(a,ds){
  case'rgold':Snd.sfx('coin');S.gold+=S.reward.gold;S.reward.got.gold=1;render();break;
  case'rpot':if(givePot(S.reward.potion)){S.reward.got.pot=1;render()}else toast('Your tonic slots are full. Tap a tonic at the top to pour one out.');break;
  case'rrelic':gainRelic(S.reward.relic);S.reward.got.relic=1;render();break;
+ case'rboss':gainRelic(S.reward.relics[+ds.i]);S.reward.got.relic=1;render();break;
+ case'rbskip':S.reward.got.relic=1;render();break;
+ case'menu':if(S&&(S.screen==='win'||S.screen==='over')){act('home',ds);break}if(busy){toast('Wait a moment for the machines to finish moving.');break}Snd.sfx('ui');panel='menu';render();break;
+ case'savequit':panel=null;save();showTitle=true;pickHero=false;render();toast('Run saved. Tap Continue run to pick it back up.');break;
+ case'abandon':if(busy)break;panel=null;S.abandoned=1;S.combat=null;endRun(0);try{localStorage.removeItem(KEY)}catch(e){}S=null;saved=null;hasSave=false;showTitle=false;pickHero=true;render();toast('Run abandoned. Pick a hero for a new dive.');break;
  case'rcard':{const id=S.reward.cards[+ds.i];S.deck.push(newCard(id));S.reward.got.card=1;toast(`${C[id].n} joined your deck.`);render();break}
  case'rskip':S.reward.got.card=1;render();break;
  case'tomap':toMap();scrollMap();break;
- case'rheal':heal(Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1)));toast('You rest and heal.');toMap();scrollMap();break;
+ case'rheal':if(has('furnace'))break;heal(Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1)));toast('You rest and heal.');toMap();scrollMap();break;
  case'rscrap':S.modal={k:'remove',from:'rest'};render();break;
  case'rm':{const c=S.deck.splice(+ds.i,1)[0],from=S.modal.from;S.modal=null;toast(`${C[c.id].n} was scrapped.`);
   if(from==='shop'){S.gold-=S.shop.rm;S.shop.rmDone=1;render()}else if(from==='event')evDone(`The tinkerer takes your ${C[c.id].n} apart and hums happily.`);else{toMap();scrollMap()}break}
@@ -2726,7 +2824,7 @@ function act(a,ds){
   S.gold-=w.p;w.sold=1;Snd.sfx('coin');if(ds.kind==='card'||ds.kind==='ncard'){S.deck.push(newCard(w.id));toast(`${C[w.id].n} joined your deck.`)}else if(ds.kind==='relic')gainRelic(w.id);render();break}
  case'buyrm':if(S.shop.rmDone)return;if(S.gold<S.shop.rm){toast('Not enough gold.');return}S.modal={k:'remove',from:'shop'};render();break;
  case'ev':EV[S.event.k].ch[+ds.i].f();render();break;
- case'open':S.chest.open=1;S.chest.relic=rollRelic();if(S.chest.relic)gainRelic(S.chest.relic);else S.gold+=60;render();break;
+ case'open':S.chest.open=1;S.chest.relic=rollRelic('chest');if(S.chest.relic)gainRelic(S.chest.relic);else S.gold+=60;render();break;
  }
 }
 function scrollMap(){if(!S||S.screen!=='map')return;requestAnimationFrame(()=>{try{const el=S.pos&&document.querySelector('.node.av');if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'});else window.scrollTo(0,0)}catch(e){}})}
@@ -2800,6 +2898,7 @@ function addHooks(n){const k=S.combat;for(let i=0;i<n;i++){if(k.hand.length>=10)
 function slipDiscard(n){
  const k=S.combat;let got=0;
  for(let i=0;i<n;i++){const ids=k.hand.map((c,j)=>j).filter(j=>!k.hand[j].keep);if(!ids.length)break;const j=pick(ids),c=k.hand.splice(j,1)[0];k.disc.push(c);got++;const d=C[c.id];if(d.slip){addFx('p','Slip: '+d.n,'st');d.slip()}}
+ if(got&&has('grease')&&!k.gr){k.gr=1;draw(1)}
  if(got){if(has('oilcloth'))gainB(3*got);if(P().pw.fence)for(let i=0;i<got;i++){const a=alive();if(a.length)dealTo(pick(a),P().pw.fence)}}
  return got;
 }
@@ -2910,7 +3009,7 @@ function gloss(t,extra=[]){const ks=[...new Set([...extra,...kwsIn(t)])];return 
 function tipHTML(code){
  const [kind,a,b]=code.split(':');
  if(kind==='c'){const d=C[a];if(!d)return'';const ex=d.t==='P'?['Power']:d.t==='J'?['Junk']:[];if(d.k)ex.push(PKN[d.k]);const live=d.now&&S&&S.combat&&S.screen==='combat'?`<p class="tk">Right now: ${d.now()}${S.combat.ovl?', and it plays twice':''}</p>`:'';return `<h4>${d.n}</h4><p class="tk">${TN[d.t]} \u00b7 costs ${d.c} energy${d.k?' \u00b7 '+PKN[d.k]:''}</p><p>${kwify(d.d)}</p>${live}${gloss(d.d,ex)}`}
- if(kind==='r'){const r=R[a];if(!r)return'';return `<h4>${r.n}</h4><p class="tk">Keepsake \u00b7 always working</p><p>${kwify(r.d)}</p>${gloss(r.d)}`}
+ if(kind==='r'){const r=R[a];if(!r)return'';return `<h4>${r.n}</h4><p class="tk">${relTier(a)} keepsake \u00b7 always working</p><p>${kwify(r.d)}${a==='valveh'&&S&&S.valveUsed?' Used up this run.':''}</p>${r.bad?`<p class="bad">Downside: ${kwify(r.bad)}</p>`:''}${gloss(r.d+' '+(r.bad||''))}`}
  if(kind==='p'){const t=T[a];if(!t)return'';return `<h4>${t.n}</h4><p class="tk">Tonic \u00b7 used up when you drink it</p><p>${kwify(t.d)}</p>${gloss(t.d)}<p class="tk">${S&&S.screen==='combat'?`Drag it onto ${t.tg?'the machines':HN()}, or tap it to drink.`:t.any?'You can drink this now or in a fight.':'You can drink this during a fight.'}</p>`}
  if(kind==='s'){const n=+b;
   if(a==='block')return `<h4>Block ${n}</h4><p>${GL.Block}</p>`;
@@ -3061,6 +3160,212 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='Escape'){k.sel=-1;k.look=null;render()}
 });
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S&&!showTitle&&(S.screen==='combat'||S.screen==='map'))render()},150)});
+
+/* ---------- keepsake depth: tiers, trade-offs and many new keepsakes ---------- */
+const RTN={c:'Common',r:'Rare',b:'Boss',s:'Shop',st:'Starter'};
+Object.assign(R.shell,{t:'c'});Object.assign(R.cog,{t:'c'});Object.assign(R.lens,{t:'c'});Object.assign(R.chain,{t:'c'});Object.assign(R.kelp,{t:'c'});
+Object.assign(R.clock,{t:'r'});Object.assign(R.rivetg,{t:'c'});Object.assign(R.purse,{t:'s'});Object.assign(R.spring,{t:'c'});Object.assign(R.whistle,{t:'r'});
+Object.assign(R.prism,{t:'r'});Object.assign(R.mcharm,{t:'c'});Object.assign(R.fangring,{t:'c'});Object.assign(R.oilcloth,{t:'r'});
+for(const k of['boiler','pvalve','tinder','lantern','vialbelt','dblbot'])R[k].t='st';
+Object.assign(R,{
+ /* common, any hero */
+ pearlb:{n:'Pearl Button',t:'c',col:'#f4efe0',d:'The 3rd Attack you play each turn gives you 4 Block.'},
+ snail:{n:'Snail Shell Locket',t:'c',col:'#e7a35a',d:'The first time each fight you drop below half HP, gain 12 Block.'},
+ goldtooth:{n:'Gold Tooth',t:'c',col:'#ffd75e',d:'Whenever an enemy dies, gain 5 gold.'},
+ tidechart:{n:'Tide Chart',t:'c',col:'#bff7e6',d:'At the start of your 2nd turn, draw 2 extra cards.'},
+ ropecoil:{n:'Coil of Rope',t:'c',col:'#bfae8a',d:'At the end of your turn, if you have no Block, gain 5 Block.'},
+ seaglass:{n:'Sea Glass Marble',t:'c',col:'#6fd0b6',d:'At the start of each fight, apply 1 Weak to ALL enemies.'},
+ inkpot:{n:'Squid Ink Pot',t:'c',col:'#5a4a8a',d:'Whenever an enemy dies on your turn, draw 1 card.'},
+ /* rare, any hero */
+ valveh:{n:'Spare Heart Valve',t:'r',col:'#ff6a4d',d:'Once per run, when you would run out of air, heal to 30% of your max HP instead.'},
+ sextant:{n:'Brass Sextant',t:'r',col:'#e0ac45',d:'The first Attack you play each turn deals double damage.'},
+ orrery:{n:'Little Orrery',t:'r',col:'#c9a2ff',d:'Whenever you play your 5th card in a turn, gain 1 energy and draw 1 card.'},
+ fhorn:{n:'Fog Horn',t:'r',col:'#cfd8da',d:'At the start of elite and boss fights, apply 2 Exposed and 1 Weak to ALL enemies.'},
+ lodestone:{n:'Lodestone',t:'r',col:'#8c9c9f',d:'At the start of your turn, keep up to 6 of your Block instead of losing it all.'},
+ bloodcoral:{n:'Blood Coral',t:'r',col:'#d9341f',d:'At the start of each turn, gain 1 Strength.',bad:'You also lose 2 HP at the start of each turn.'},
+ /* shop */
+ ledger:{n:'Merchant\u2019s Ledger',t:'s',col:'#e8dcc0',d:'Everything in shops costs 25% less.'},
+ bottle:{n:'Message in a Bottle',t:'s',col:'#6fb7ff',d:'Gain 1 more tonic slot.',on:()=>{S.potions.push(null)}},
+ token:{n:'Ottilie\u2019s Token',t:'s',col:'#e0ac45',d:'The scrap service at shops is free.'},
+ greedcoin:{n:'Gill-Purse of Greed',t:'s',col:'#7be05a',d:'Get double gold from fights.',bad:'Your max HP drops by 1 after every fight.'},
+ /* hero keepsakes */
+ gauntlet:{n:'Riveted Gauntlet',t:'r',h:'wren',col:'#b8643a',d:'Each time you Overload, gain 1 Strength.'},
+ oilcan:{n:'Oil Can',t:'c',h:'wren',col:'#c4532f',d:'Whenever you apply Rust, apply 1 more.'},
+ scap:{n:'Safety Cap',t:'c',h:'wren',col:'#6fd0b6',d:'Overload no longer hurts you.'},
+ wick:{n:'Wick Trimmer',t:'c',h:'marla',col:'#ffb347',d:'Whenever you apply Glow, apply 1 more.'},
+ mothjar:{n:'Moth Jar',t:'c',h:'marla',col:'#e8d7b0',d:'Start each fight with 1 Moth.'},
+ mshard:{n:'Mirror Shard',t:'r',h:'marla',col:'#c9e8ff',d:'Whenever an enemy\u2019s hit misses you, deal 4 damage to it.'},
+ lockbox:{n:'Smuggler\u2019s Lockbox',t:'r',h:'nix',col:'#a8742a',d:'At the start of each turn, add 1 Hook to your hand.'},
+ leaky:{n:'Leaky Flask',t:'c',h:'nix',col:'#7be05a',d:'Whenever an enemy with Venom dies, its Venom spreads to a random enemy.'},
+ grease:{n:'Greased Palm',t:'c',h:'nix',col:'#4a6a6a',d:'The first time a card makes you discard each turn, draw 1 card.'},
+ /* boss keepsakes: strong, with a real downside */
+ furnace:{n:'Furnace Heart',t:'b',col:'#ff8a3c',d:'Gain 1 extra energy every turn.',bad:'You can\u2019t rest at air pockets anymore.'},
+ eyepatch:{n:'Barnacled Eyepatch',t:'b',col:'#5a4a30',d:'Gain 1 extra energy every turn.',bad:'You can\u2019t see what enemies plan to do.'},
+ doubloon:{n:'Cursed Doubloon',t:'b',col:'#ffd75e',d:'Gain 250 gold right now.',bad:'Adds 3 Barnacle Growth curses to your deck. Each one costs you 2 HP when you draw it.',on:()=>{S.gold+=250;for(let i=0;i<3;i++)S.deck.push(newCard('growth'))}},
+ ltooth:{n:'Leviathan Tooth',t:'b',col:'#efe8d8',d:'Start each fight with 3 Strength.',bad:'Lose 4 HP at the start of each fight.'},
+ hourglass:{n:'Sand Hourglass',t:'b',col:'#e8cf8a',d:'Draw 2 extra cards every turn.',bad:'Your max HP drops by 12.',on:()=>{S.maxHp=Math.max(10,S.maxHp-12);S.hp=Math.min(S.hp,S.maxHp)}},
+ sirenp:{n:'Siren\u2019s Pearl',t:'b',col:'#f1e4ff',d:'Every card reward includes a rare card.',bad:'Shops charge 50% more.'},
+ idol:{n:'Black Tide Idol',t:'b',col:'#3a2a4a',d:'Whenever you play a card, deal 2 damage to a random enemy.',bad:'If you end your turn with energy left, lose 3 HP.'},
+ leech:{n:'Leech Jar',t:'b',col:'#a8402a',d:'Heal 4 HP whenever an enemy dies.',bad:'Start each fight with 2 Weak.'},
+ overcore:{n:'Overclock Core',t:'b',h:'wren',col:'#ff6a4d',d:'Start each fight at 8 Pressure.',bad:'Overload hurts you for 8 instead of 4.'},
+ sunstone:{n:'Sunstone',t:'b',h:'marla',col:'#ffb347',d:'Enemies\u2019 Glow never fades after it burns.',bad:'You apply 1 less Dazzle each time.'},
+ satchel:{n:'Black Market Satchel',t:'b',h:'nix',col:'#2a3a3c',d:'Venom bites twice each turn.',bad:'At the start of each turn, discard 1 random card.'}
+});
+const relD=(id,sm)=>{const r=R[id];return `${r.d}${r.bad?(sm?` <em class="bad">Downside: ${r.bad}</em>`:''):''}`};
+const relTier=id=>RTN[R[id].t||'c'];
+function rollRelic(src){
+ const pool=Object.keys(R).filter(k=>relicOK(k)&&R[k].t!=='b'&&R[k].t!=='st');
+ const x=R01();let want=src==='chest'?(x<.45?'r':'c'):src==='shop'?(x<.35?'s':x<.7?'r':'c'):(x<.28?'r':'c');
+ let p=pool.filter(k=>(R[k].t||'c')===want);if(!p.length)p=pool.filter(k=>R[k].t!=='s');if(!p.length)p=pool;
+ return p.length?pick(p):null;
+}
+function bossTrio(){const pool=shuffle(Object.keys(R).filter(k=>relicOK(k)&&R[k].t==='b'));return pool.slice(0,3)}
+const relPrice=id=>{const b={c:110,r:160,s:135}[R[id].t||'c']||120;return b+rnd(25)};
+const shopMul=()=>(has('ledger')?.75:1)*(has('sirenp')?1.5:1);
+function loseHP(n,why){if(!S||n<=0)return;S.hp=Math.max(S.combat?1:1,S.hp-n);if(S.combat)addFx('p','-'+n+(why?' '+why:''),'dmg')}
+function relicKill(t){
+ const k=S.combat;if(!k)return;
+ if(has('goldtooth')){S.gold+=5;addFx(t.uid,'+5 gold','st')}
+ if(has('leech'))heal(4);
+ if(has('inkpot')&&!k.eturn)draw(1);
+ if(has('leaky')&&t.st&&t.st.venom){const o=k.enemies.filter(x=>x!==t&&x.hp>0);if(o.length){const e=pick(o);e.st.venom=(e.st.venom||0)+t.st.venom;addFx(e.uid,'+'+t.st.venom+' Venom','st')}}
+ if(P().pw.plague&&t.st&&t.st.venom){const v=t.st.venom;k.enemies.filter(x=>x!==t&&x.hp>0).forEach(e=>{e.st.venom=(e.st.venom||0)+v;addFx(e.uid,'+'+v+' Venom','st')})}
+}
+C.growth={n:'Barnacle Growth',t:'J',c:1,r:-3,sink:1,d:'Curse. When you draw it, lose 2 HP. Playing it does nothing. Sink.',s:'Curse',f:()=>{}};
+CA.growth=`<path d="M6 36q24-10 48 0" stroke="#3a4a40" stroke-width="3" fill="none"/>${[[14,30,6],[26,26,8],[40,29,7],[33,18,5],[20,19,4],[46,20,4]].map(([x,y,r])=>`<path d="M${x-r} ${y+r*.6}q${r} ${-r*2.2} ${r*2} 0z" fill="url(#gStone)" stroke="#1b2a2b" stroke-width="1"/><ellipse cx="${x}" cy="${y-r*.55}" rx="${r*.35}" ry="${r*.18}" fill="#0b1a1c"/>`).join('')}<circle cx="30" cy="12" r="10" fill="url(#gRed)" opacity=".35"/>`;
+MOVES.growth=async()=>{const w=wrenC();Snd.sfx('hurt');await pop(V.drops?V.drops('#c4532f'):V.puff,w,{size:70,d:320})};
+Object.assign(RI,{
+ pearlb:`<circle r="15" fill="#f4efe0" stroke="#8a7a5a" stroke-width="1.8"/><circle r="11" fill="none" stroke="#d8cfb8" stroke-width="1.4"/>${[[-4,-4],[4,-4],[-4,4],[4,4]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#8a7a5a"/>`).join('')}<ellipse cx="-6" cy="-9" rx="5" ry="2.4" fill="#fff" opacity=".8" transform="rotate(-30 -6 -9)"/>`,
+ snail:`<path d="M-15 12h30" stroke="#5a3a1a" stroke-width="2"/><path d="M-4 12a12 12 0 1 1 14-10" fill="url(#gCopper)" stroke="#3a1a08" stroke-width="1.6"/><path d="M8 0a7 7 0 1 0-8 7a3 3 0 0 0 3-4" fill="none" stroke="#ffd0a0" stroke-width="1.6"/><path d="M-6-17q6-4 12 0" stroke="url(#gBrass)" stroke-width="2" fill="none"/><circle cy="-13" r="2" fill="url(#gBrass)"/>`,
+ goldtooth:`<path d="M-11-12q11-7 22 0q2 10-2 18l-3 8q-2 3-4-1l-2-7l-2 7q-2 4-4 1l-3-8q-4-8-2-18z" fill="url(#gBrassR)" stroke="#5e3d0e" stroke-width="1.6"/><path d="M-6-9q3-2 6 0" stroke="#fff6c0" stroke-width="1.6" fill="none"/>`,
+ tidechart:`<rect x="-15" y="-12" width="30" height="24" rx="2" fill="#e8dcc0" stroke="#5a4a30" stroke-width="1.6"/><path d="M-12 2q4-8 8 0t8 0t8 0" stroke="#2a6c6e" stroke-width="2" fill="none"/><path d="M-12 8q4-5 8 0t8 0t8 0" stroke="#4fa3a0" stroke-width="1.4" fill="none"/><path d="M8-8l4 4-4 4" stroke="#c4532f" stroke-width="1.6" fill="none"/><circle cx="-8" cy="-6" r="2.4" fill="#c4532f"/>`,
+ ropecoil:`<ellipse rx="15" ry="12" fill="none" stroke="#8a7050" stroke-width="5"/><ellipse rx="15" ry="12" fill="none" stroke="#bfae8a" stroke-width="2.4" stroke-dasharray="3 2"/><ellipse rx="8" ry="6" fill="none" stroke="#8a7050" stroke-width="4"/><path d="M8 6q8 6 6 12" stroke="#bfae8a" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ seaglass:`<circle r="14" fill="url(#gGlass)" stroke="#0b2a30" stroke-width="1.6"/><path d="M-8-2q8-10 16 0q-8 10-16 0z" fill="#6fd0b6" opacity=".55"/><ellipse cx="-5" cy="-7" rx="4" ry="2" fill="#fff" opacity=".75" transform="rotate(-30 -5 -7)"/>`,
+ inkpot:`<path d="M-11-4h22v14q0 6-6 6h-10q-6 0-6-6z" fill="#2a2440" stroke="#0a0814" stroke-width="1.8"/><rect x="-6" y="-10" width="12" height="7" rx="1.5" fill="url(#gBrass)" stroke="#5e3d0e"/><path d="M-6 4q3-4 6 0t6 0" stroke="#8a7aca" stroke-width="1.6" fill="none"/><path d="M8-12q8-6 10 2" stroke="#e8dcc0" stroke-width="2" fill="none"/><path d="M18-10l-6 2" stroke="#5a4a30" stroke-width="1.4"/>`,
+ valveh:`<path d="M0 14C-18 2-16-14-6-14C-2-14 0-10 0-8C0-10 2-14 6-14C16-14 18 2 0 14Z" fill="url(#gRed)" stroke="#5a1408" stroke-width="1.8"/><path d="M0 14C-18 2-16-14-6-14C-2-14 0-10 0-8C0-10 2-14 6-14C16-14 18 2 0 14Z" fill="#c23a26" opacity=".7"/><rect x="-3" y="-18" width="6" height="8" rx="1.4" fill="url(#gBrass)" stroke="#5e3d0e"/><circle r="4.5" fill="url(#gBrassR)" stroke="#5e3d0e"/><path d="M-3 0h6M0-3v6" stroke="#5e3d0e" stroke-width="1.4"/>`,
+ sextant:`<path d="M-14 10L0-14L14 10" fill="none" stroke="url(#gBrass)" stroke-width="3"/><path d="M-14 10a16 16 0 0 0 28 0" fill="none" stroke="url(#gBrass)" stroke-width="3.4"/>${[-10,-5,0,5,10].map(x=>`<path d="M${x} ${14-Math.abs(x)*.3}v-3" stroke="#5e3d0e" stroke-width="1"/>`).join('')}<path d="M0-14L8 12" stroke="url(#gSteel)" stroke-width="2"/><circle cy="-14" r="3" fill="url(#gBrassR)" stroke="#5e3d0e"/><circle cx="-7" cy="-2" r="3" fill="#bff7e6" stroke="#0b2a30"/>`,
+ orrery:`<ellipse rx="16" ry="6" fill="none" stroke="url(#gBrass)" stroke-width="1.6"/><ellipse rx="10" ry="15" fill="none" stroke="url(#gBrass)" stroke-width="1.4" transform="rotate(30)"/><circle r="5.5" fill="url(#gFire)"/><circle cx="15" cy="-3" r="3" fill="#6fb7ff" stroke="#0b2a30"/><circle cx="-6" cy="12" r="2.5" fill="#c9a2ff" stroke="#2a1634"/><path d="M0 16v4M-6 20h12" stroke="url(#gBrass)" stroke-width="2"/>`,
+ fhorn:`<path d="M-16-3h8l16-10v26L-8 3h-8z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.6"/><ellipse cx="8" rx="3" ry="13" fill="#7a4f17"/><path d="M12-8q6 8 0 16M15-12q9 12 0 24" stroke="#cfd8da" stroke-width="1.6" fill="none" opacity=".8"/>`,
+ lodestone:`<path d="M-14 4l4-14l12-4l12 8l-2 12l-12 8l-12-4z" fill="url(#gStone)" stroke="#1b2a2b" stroke-width="1.8"/><path d="M-8-6l6 4l8-6M-2-2v12" stroke="#a7b8b6" stroke-width="1" opacity=".6"/>${[[-17,-8],[17,-12],[16,12],[-15,13]].map(([x,y])=>`<path d="M${x} ${y}l${x>0?-3:3} ${y>0?-3:3}" stroke="#ff6a4d" stroke-width="1.6"/>`).join('')}`,
+ bloodcoral:`<path d="M0 16V2M0 6l-8-8V-12M0 2l7-6V-14M-8-4l-6-4M7-4l6-2M0 16" stroke="#d9341f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 16V2M0 6l-8-8V-12M0 2l7-6V-14" stroke="#ff8a70" stroke-width="1.2" fill="none" stroke-linecap="round"/>${[[-8,-13],[7,-15],[-14,-8],[13,-6]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#ff6a4d"/>`).join('')}<path d="M-10 17h20" stroke="#5a3a1a" stroke-width="2.4"/>`,
+ ledger:`<rect x="-13" y="-15" width="26" height="30" rx="2" fill="#5a2a1a" stroke="#2a0a04" stroke-width="1.6"/><rect x="-10" y="-13" width="21" height="26" rx="1" fill="#e8dcc0"/>${[-8,-4,0,4,8].map(y=>`<path d="M-7 ${y}h${8+(y%8?4:8)}" stroke="#5a4a30" stroke-width="1"/>`).join('')}<path d="M-13-15v30" stroke="url(#gBrass)" stroke-width="3"/><text x="7" y="11" font-size="7" font-weight="900" fill="#2a6c6e" font-family="sans-serif">-%</text>`,
+ bottle:`<path d="M-4-16h8v6q8 4 8 12v10q0 5-5 5H-9q-5 0-5-5V2q0-8 8-12z" fill="#bff7e6" fill-opacity=".35" stroke="#e8fdff" stroke-width="1.6"/><rect x="-4" y="-19" width="8" height="5" rx="1" fill="url(#gWood)"/><path d="M-6 4h12v8H-6z" fill="#e8dcc0" stroke="#5a4a30" stroke-width=".8" transform="rotate(-10)"/><path d="M-4 7h8M-4 10h6" stroke="#5a4a30" stroke-width=".8" transform="rotate(-10)"/>`,
+ token:`<circle r="15" fill="url(#gBrassR)" stroke="#5e3d0e" stroke-width="1.8"/><circle r="11" fill="none" stroke="#7a4f17" stroke-width="1"/><path d="M-7 0q0-8 7-8t7 8q0 4-3 6M-7 0q0 4 3 6M-4 6q-2 4-5 4M0 6v5M4 6q2 4 5 4" stroke="#5e3d0e" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="-3" cy="-2" r="1.4" fill="#5e3d0e"/><circle cx="3" cy="-2" r="1.4" fill="#5e3d0e"/><path d="M-6-9h12l-2-5h-8z" fill="#1a1a20"/>`,
+ greedcoin:`<path d="M-12-6q12-12 24 0v14q-12 8-24 0z" fill="#2a4a20" stroke="#0e1c08" stroke-width="1.6"/><path d="M-12-6q12 6 24 0" stroke="#7be05a" stroke-width="1.4" fill="none"/><path d="M-8-9l-3-6M8-9l3-6" stroke="#7be05a" stroke-width="2"/><circle cy="4" r="5" fill="url(#gBrassR)" stroke="#5e3d0e"/><circle cx="-5" cy="-1" r="1.8" fill="#ff6a4d"/><circle cx="5" cy="-1" r="1.8" fill="#ff6a4d"/>`,
+ gauntlet:`<path d="M-10 16v-14q-4-4-2-10l4-6h4v10h3v-12h4v12h3v-10h4v14q0 6-4 10v6z" fill="url(#gCopper)" stroke="#3a1a08" stroke-width="1.6"/>${[[-6,6],[0,6],[6,6],[-4,12],[4,12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="url(#gBrass)"/>`).join('')}<path d="M-10 16h18" stroke="url(#gBrass)" stroke-width="3"/>`,
+ oilcan:`<path d="M-12-2h18v16H-12z" fill="url(#gRust)" stroke="#3a1a08" stroke-width="1.6" rx="2"/><path d="M6 0l12-12" stroke="url(#gSteel)" stroke-width="3" stroke-linecap="round"/><path d="M-6-2v-6h6v6" fill="url(#gSteel)" stroke="#2c3739"/><path d="M18-12c1 3 2 4 2 5a2 2 0 0 1-4 0c0-1 1-2 2-5z" fill="#c4532f"/><path d="M-12 4h18" stroke="#3a1a08" stroke-width="1.2"/>`,
+ scap:`<circle r="14" fill="url(#gSteel)" stroke="#20292a" stroke-width="1.8"/><circle r="9" fill="#0b2a30" stroke="#6fd0b6" stroke-width="2"/><path d="M-4 0l3 4 6-8" stroke="#6fd0b6" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-4-17h8v4h-8z" fill="url(#gBrass)"/>`,
+ wick:`<path d="M-14 10l10-10M-14 10l12 2" stroke="url(#gSteel)" stroke-width="2.4" stroke-linecap="round"/><circle cx="-4" cy="0" r="3" fill="none" stroke="url(#gSteel)" stroke-width="1.6"/><circle cx="-2" cy="12" r="3" fill="none" stroke="url(#gSteel)" stroke-width="1.6"/><path d="M6 14v-10" stroke="#3a2a1a" stroke-width="2"/><circle cx="6" cy="-6" r="10" fill="url(#gGlow)"/><path d="M6 4c-4 0-5-4-2-8c1 2 2 2 2 0c0-3 1-5 2-6c1 4 3 5 3 8c0 3-2 6-5 6z" fill="#ffb347"/>`,
+ mothjar:`<path d="M-11-10h22v22q0 4-4 4h-14q-4 0-4-4z" fill="#e8fdff" fill-opacity=".25" stroke="#e8fdff" stroke-width="1.6"/><rect x="-13" y="-15" width="26" height="6" rx="1.6" fill="url(#gBrass)" stroke="#5e3d0e"/><circle cy="3" r="8" fill="url(#gGlow)" opacity=".6"/><g transform="translate(0 3) scale(.32)">${V.moth?V.moth.replace(/<\/?svg[^>]*>/g,''):''}</g>`,
+ mshard:`<path d="M-10-14L12-8L6 16L-12 8z" fill="#c9e8ff" fill-opacity=".55" stroke="#e8f6ff" stroke-width="1.8"/><path d="M-6-8l14 4M-2 4l8 2" stroke="#fff" stroke-width="1.2" opacity=".7"/><path d="M14-14l-6 6M16-6l-6 2" stroke="#ff9b80" stroke-width="1.6"/>`,
+ lockbox:`<rect x="-15" y="-6" width="30" height="20" rx="2" fill="url(#gWood)" stroke="#2a1a04" stroke-width="1.8"/><path d="M-15 0h30" stroke="#2a1a04" stroke-width="1.4"/><rect x="-15" y="-6" width="30" height="20" rx="2" fill="none" stroke="url(#gBrass)" stroke-width="1.2" stroke-dasharray="2 4"/><path d="M-5-6v-6a5 5 0 0 1 10 0v6" stroke="url(#gSteel)" stroke-width="2.4" fill="none"/><rect x="-3" y="2" width="6" height="7" rx="1" fill="url(#gBrass)"/><path d="M8 6v-4a3 3 0 0 1 6 0" stroke="#cfd8da" stroke-width="1.6" fill="none" transform="translate(-2 14)"/>`,
+ leaky:`<path d="M-4-16h8v8l8 14a5 5 0 0 1-4 8h-16a5 5 0 0 1-4-8l8-14z" fill="#2a4a20" stroke="#7be05a" stroke-width="1.6"/><path d="M-10 6h20" stroke="#7be05a" stroke-width="1.4"/><path d="M-1 2l4 4-3 3" stroke="#0e1c08" stroke-width="1.6" fill="none"/><path d="M10 12c1 3 2 4 2 5a2 2 0 0 1-4 0c0-1 1-2 2-5zM14 4c1 2 2 3 2 4a2 2 0 0 1-4 0c0-1 1-2 2-4z" fill="#7be05a"/>`,
+ grease:`<path d="M-12 14v-12q0-4 4-4h2v-8q0-3 3-3t3 3v8h2v-6q0-3 3-3t3 3v8q4 2 4 8v6z" fill="#d9b48a" stroke="#3a2414" stroke-width="1.6"/><path d="M-12 14h20" stroke="#3a2414" stroke-width="1.6"/><ellipse cx="4" cy="2" rx="6" ry="3" fill="#2c4a4a" opacity=".8"/><path d="M6 6c1 3 2 4 2 5a2 2 0 0 1-4 0c0-1 1-2 2-5z" fill="#2c4a4a"/>`,
+ furnace:`<path d="M0 15C-17 3-15-13-6-13C-2-13 0-9 0-7C0-9 2-13 6-13C15-13 17 3 0 15Z" fill="url(#gSteel)" stroke="#20292a" stroke-width="1.8"/><path d="M-6 4h12v6h-12z" fill="#2a1006"/><path d="M-6 10c0-4 2-6 3-7c0 2 1 3 2 2c1-2 2-4 3-5c2 3 4 6 4 10z" fill="url(#gFire)"/>${rivets?rivets([[-9,-6],[9,-6],[-6,-2],[6,-2]],1.2,'#e0ac45'):''}<circle cy="5" r="11" fill="url(#gRed)" opacity=".35"/>`,
+ eyepatch:`<path d="M-17-8q17-8 34 0" stroke="#2a1a10" stroke-width="2.4" fill="none"/><path d="M-9-6q9-4 18 0q2 10-9 14q-11-4-9-14z" fill="#2a1a10" stroke="#0a0604" stroke-width="1.6"/>${[[-4,-2,3],[4,0,2.4],[0,5,2]].map(([x,y,r])=>`<path d="M${x-r} ${y+r*.6}q${r} ${-r*2.2} ${r*2} 0z" fill="url(#gStone)" stroke="#1b2a2b" stroke-width=".6"/>`).join('')}<path d="M12 6l2 6M16 4l4 4" stroke="#ffd75e" stroke-width="1.6"/><text x="14" y="-8" font-size="9" font-weight="900" fill="#ffd75e" font-family="sans-serif">+</text>`,
+ doubloon:`<circle r="15" fill="url(#gBrassR)" stroke="#5e3d0e" stroke-width="1.8"/><circle r="11" fill="none" stroke="#7a4f17" stroke-width="1.2"/><path d="M-5-6q5-4 10 0v6q-5 4-10 0z" fill="#7a4f17"/><circle cx="-2" cy="-3" r="1.4" fill="#ffe39a"/><circle cx="2.4" cy="-3" r="1.4" fill="#ffe39a"/><path d="M-4 4l1 3M0 4v3M4 4l-1 3" stroke="#7a4f17" stroke-width="1.4"/>${[[-12,10,4],[10,12,3.4],[13,-9,3]].map(([x,y,r])=>`<path d="M${x-r} ${y+r*.6}q${r} ${-r*2.2} ${r*2} 0z" fill="url(#gStone)" stroke="#1b2a2b" stroke-width=".8"/>`).join('')}<circle r="17" fill="url(#gViolet)" opacity=".25"/>`,
+ ltooth:`<path d="M-8-16q8-4 16 0q2 16-8 34q-10-18-8-34z" fill="#efe8d8" stroke="#5a4a30" stroke-width="1.8"/><path d="M-4-12q2 14 4 24" stroke="#c9bfa8" stroke-width="1.4" fill="none"/><path d="M-8-16q8 3 16 0" stroke="#5a3a1a" stroke-width="3" fill="none"/><circle cy="-17" r="2" fill="url(#gBrass)"/><path d="M-16-18q16-6 32 0" stroke="#5a3a1a" stroke-width="1.4" fill="none"/>`,
+ hourglass:`<path d="M-11-16h22M-11 16h22" stroke="url(#gWood)" stroke-width="4" stroke-linecap="round"/><path d="M-8-14q0 10 8 14q-8 4-8 14h16q0-10-8-14q8-4 8-14z" fill="#e8fdff" fill-opacity=".25" stroke="#e8fdff" stroke-width="1.4"/><path d="M-5-8h10l-5 7z" fill="#e8cf8a"/><path d="M-6 13q6-6 12 0z" fill="#e8cf8a"/><path d="M0 0v8" stroke="#e8cf8a" stroke-width="1" stroke-dasharray="1 1.4"/><path d="M-12-16v32M12-16v32" stroke="url(#gBrass)" stroke-width="1.6"/>`,
+ sirenp:`<path d="M-15 6q15-22 30 0q-15 10-30 0z" fill="#3a2a4a" stroke="#120a1a" stroke-width="1.6"/><path d="M-15 6q15 16 30 0" fill="#2a1a34" stroke="#120a1a" stroke-width="1.6"/><circle cy="2" r="7" fill="#f1e4ff" stroke="#c9a2ff" stroke-width="1.4"/><circle cy="2" r="12" fill="url(#gViolet)" opacity=".7"/><ellipse cx="-2" cy="-1" rx="2.4" ry="1.4" fill="#fff"/>`,
+ idol:`<path d="M-9 16l2-10q-6-4-4-14q3-8 11-8t11 8q2 10-4 14l2 10z" fill="#2a2034" stroke="#0a0614" stroke-width="1.8"/><circle cx="-4" cy="-4" r="2.4" fill="#7be05a"/><circle cx="4" cy="-4" r="2.4" fill="#7be05a"/><path d="M-5 4q5 3 10 0" stroke="#7be05a" stroke-width="1.4" fill="none"/><path d="M-11-6l-5-4M11-6l5-4M-8-14l-3-5M8-14l3-5" stroke="#3a2a4a" stroke-width="2.4" stroke-linecap="round"/><circle cy="-2" r="14" fill="url(#gViolet)" opacity=".25"/>`,
+ leech:`<path d="M-11-10h22v20q0 6-6 6h-10q-6 0-6-6z" fill="#e8fdff" fill-opacity=".2" stroke="#e8fdff" stroke-width="1.6"/><rect x="-13" y="-15" width="26" height="6" rx="1.6" fill="url(#gWood)" stroke="#2a1a04"/><path d="M-6 8q-2-8 4-10q6 0 8 6q2 6-4 6" stroke="#a8402a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="4" cy="10" r="1" fill="#ff9b80"/><path d="M-11 4h22" stroke="#c23a26" stroke-opacity=".4" stroke-width="5"/>`,
+ overcore:`<circle r="15" fill="url(#gSteel)" stroke="#20292a" stroke-width="1.8"/><circle r="11" fill="#f6efdc" stroke="#7a5418" stroke-width="1"/><path d="M-8 6a10 10 0 0 1 16-12" stroke="#d9341f" stroke-width="3.2" fill="none"/><path d="M0 0l8-6" stroke="#2a1a04" stroke-width="2.2" stroke-linecap="round"/><circle r="2" fill="#5e3d0e"/><circle r="17" fill="url(#gRed)" opacity=".35"/><path d="M-4-19l2 4M4-19l-2 4" stroke="#e8f3ff" stroke-width="1.6"/>`,
+ sunstone:`<circle r="17" fill="url(#gGlow)"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0-17L2-11H-2z" fill="#ffb347" transform="rotate(${a})"/>`).join('')}<path d="M0-10L9-3L6 9H-6L-9-3z" fill="#ffb347" stroke="#7a3a08" stroke-width="1.6"/><path d="M0-10L0 9M-9-3L9-3" stroke="#fff3b0" stroke-width="1" opacity=".7"/>`,
+ satchel:`<path d="M-15-4h30l-2 18h-26z" fill="#2a3a3c" stroke="#0a1012" stroke-width="1.8"/><path d="M-15-4q15 10 30 0" fill="#1a2628" stroke="#0a1012" stroke-width="1.6"/><path d="M-10-4q0-10 10-10t10 10" stroke="#5a3a1a" stroke-width="2.6" fill="none"/><rect x="-3" y="1" width="6" height="5" rx="1" fill="url(#gBrass)"/>${[-9,9].map(x=>`<rect x="${x-2}" y="4" width="4" height="8" rx="1.4" fill="#7be05a" stroke="#0e1c08" stroke-width=".8"/>`).join('')}`
+});
+
+/* ---------- more rare cards, most for Nix ---------- */
+Object.assign(C,{
+ plague:{n:'Plague Barge',t:'P',c:2,r:2,h:'nix',d:'When an enemy dies, its Venom spreads to ALL others.',s:'Dead enemies spread {V}',f:()=>{P().pw.plague=1;addFx('p','Plague Barge','st')}},
+ vcut:{n:'Venom Cutter',t:'A',c:2,tg:1,r:2,h:'nix',d:'Deal 9 damage, plus the enemy\u2019s Venom.',s:'9 + its {V}',now:()=>'',f:t=>hit(t,9+(t&&t.st.venom||0))},
+ frenzy:{n:'Fishing Frenzy',t:'S',c:0,r:2,h:'nix',d:'Throw every Hook in your hand at random enemies.',s:'Throw all Hooks',f:()=>{const k=S.combat;const hs=k.hand.filter(c=>c.id==='hook');k.hand=k.hand.filter(c=>c.id!=='hook');hs.forEach(c=>{const a=alive();if(a.length){const e=pick(a);hit(e,4+(P().pw.barb||0));if(P().pw.taint&&e.hp>0)apply(e,'venom',P().pw.taint)}k.hooks=(k.hooks||0)+1;k.sunk.push(c)})}},
+ ring:{n:'Smuggling Ring',t:'P',c:2,r:2,h:'nix',d:'At the start of each turn, add 2 Hooks to your hand.',s:'+2 Hooks each turn',f:()=>{P().pw.ring=(P().pw.ring||0)+2;addFx('p','Smuggling Ring','st')}},
+ taint:{n:'Tainted Barbs',t:'P',c:1,r:2,h:'nix',d:'Whenever you play a Hook, apply 1 Venom to its target.',s:'Hooks apply 1{V}',f:()=>{P().pw.taint=(P().pw.taint||0)+1;addFx('p','Tainted Barbs','st')}},
+ vanish:{n:'Vanishing Act',t:'S',c:1,r:2,h:'nix',d:'Discard your hand. Gain 4 Block per card discarded.',s:'Ditch hand, 4 Block each',f:()=>{const n=slipDiscard(S.combat.hand.length);if(n)gainB(4*n)}},
+ blacksail:{n:'Black Sails',t:'S',c:2,r:2,sink:1,h:'nix',d:'Apply 4 Venom to ALL enemies. Add 3 Hooks. Draw 1. Sink.',s:'4{V} all, +3 Hooks, draw 1',f:()=>{alive().forEach(e=>apply(e,'venom',4));addHooks(3);draw(1)}},
+ fatal:{n:'Fatal Dose',t:'A',c:2,tg:1,r:2,sink:1,h:'nix',d:'The enemy loses 3 times its Venom in HP. Sink.',s:'{V} bites 3 times',f:t=>{const v=t.st.venom||0;if(v)dealTo(t,v*3)}},
+ pickp:{n:'Pickpocket',t:'A',c:0,tg:1,r:2,h:'nix',d:'Deal 5 damage. On a kill, gain 15 gold. Slip: gain 8 gold.',s:'5 dmg, gold on kill',f:t=>{hit(t,5);if(t.hp<=0){S.gold+=15;addFx('p','+15 gold','st')}},slip:()=>{S.gold+=8;addFx('p','+8 gold','st')}},
+ shammer:{n:'Steam Hammer',t:'A',c:2,tg:1,r:2,h:'wren',k:'v',d:'Vent all Pressure. Deal 10 damage. Apply 1 Rust per Pressure vented.',s:'10 dmg, {R} per {P}',now:()=>'10 dmg',f:t=>{const n=ventPr();hit(t,10);if(n&&t.hp>0)apply(t,'rust',n)}},
+ pstorm:{n:'Piston Storm',t:'A',c:1,r:2,h:'wren',k:'r',d:'Deal 3 damage to a random enemy 3 times. +1 time per 2 Pressure.',s:'3 dmg x(3 + {P}/2)',now:()=>(3+Math.floor(prNow()/2))+' hits',f:()=>{const n=3+Math.floor(prNow()/2);for(let i=0;i<n;i++){const a=alive();if(!a.length)break;hit(pick(a),3)}}},
+ rbloom:{n:'Rust Bloom',t:'P',c:1,r:2,h:'wren',d:'At the start of each turn, apply 2 Rust to ALL enemies.',s:'2{R} to all each turn',f:()=>{P().pw.rbloom=(P().pw.rbloom||0)+2;addFx('p','Rust Bloom','st')}},
+ safety:{n:'Safety Off',t:'P',c:1,r:2,h:'wren',k:'b',d:'Whenever you gain Pressure, gain 1 more.',s:'+1 on each {P} gain',f:()=>{P().pw.safety=(P().pw.safety||0)+1;addFx('p','Safety Off','st')}},
+ breach:{n:'Hull Breach',t:'A',c:2,tg:1,r:2,h:'wren',d:'Deal 14 damage. Apply 2 Exposed.',s:'14 dmg, 2 Exposed',f:t=>{hit(t,14);if(t.hp>0)apply(t,'exp',2)}},
+ solar:{n:'Solar Flare',t:'A',c:2,r:2,h:'marla',d:'Each enemy loses HP equal to twice its Glow.',s:'2x {G} on all',f:()=>alive().forEach(e=>{const g=e.st.glow||0;if(g)dealTo(e,g*2)})},
+ mqueen:{n:'Moth Queen',t:'P',c:2,r:2,h:'marla',d:'Your Moths deal 2 more damage. Gain 2 Moths.',s:'{M} +2 dmg, +2{M}',f:()=>{P().pw.mq=(P().pw.mq||0)+2;addMoth(2);addFx('p','Moth Queen','st')}},
+ eclipse:{n:'Eclipse',t:'S',c:2,r:2,sink:1,h:'marla',d:'Apply 4 Dazzle to ALL enemies. Gain 10 Block. Sink.',s:'4{D} all, 10 Block',f:()=>{alive().forEach(e=>apply(e,'daz',4));gainB(10)}},
+ afterb:{n:'Afterburn',t:'A',c:1,tg:1,r:2,h:'marla',d:'Deal 6 damage. Its Glow burns once more right now.',s:'6 dmg, {G} burns now',f:t=>{hit(t,6);const g=t.st.glow||0;if(g&&t.hp>0)dealTo(t,g)}},
+ tidepull:{n:'Tide Pull',t:'S',c:1,r:2,sink:1,h:'any',d:'Gain 1 energy. Draw 3 cards. Sink.',s:'+1 energy, draw 3',f:()=>{S.combat.energy++;draw(3)}}
+});
+Object.assign(LOCK,{plague:3,ring:3,fatal:2,shammer:2,solar:2,mqueen:3});
+Object.assign(CA,{
+ plague:`<path d="M4 30q26-10 52 0l-6 8H10z" fill="url(#gWood)" stroke="#2a1a04" stroke-width="1.4"/><path d="M30 28V4" stroke="#2a1a04" stroke-width="2"/><path d="M30 6q16 4 18 18H30z" fill="#2a3a20" stroke="#0e1c08"/><circle cx="38" cy="16" r="4" fill="#7be05a"/><path d="M36 15l4 2M40 15l-4 2" stroke="#0e1c08" stroke-width="1"/>${[[12,22],[18,16],[50,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#7be05a" opacity=".6"/>`).join('')}`,
+ vcut:`<path d="M8 34L48 6" stroke="url(#gSteel)" stroke-width="5" stroke-linecap="round"/><path d="M48 6l8-4-3 8z" fill="#e8fdff"/><path d="M14 30L42 10" stroke="#7be05a" stroke-width="2"/><path d="M44 26c1 3 2 4 2 5a2 2 0 0 1-4 0c0-1 1-2 2-5zM50 18c1 3 2 4 2 5a2 2 0 0 1-4 0c0-1 1-2 2-5z" fill="#7be05a"/>`,
+ frenzy:`${[[10,10,-30],[24,6,-10],[38,8,15],[50,14,35],[18,22,-20],[42,24,20]].map(([x,y,r])=>`<path d="M${x} ${y}v10a4 4 0 0 0 8 0v-2" stroke="url(#gSteel)" stroke-width="2.2" fill="none" transform="rotate(${r} ${x} ${y+8})"/>`).join('')}<path d="M4 36q26-8 52 0" stroke="#6fb7ff" stroke-width="2" fill="none"/>`,
+ ring:`<circle cx="30" cy="20" r="14" fill="none" stroke="url(#gBrass)" stroke-width="3"/>${[0,72,144,216,288].map(a=>`<g transform="rotate(${a} 30 20)"><path d="M30 2v6a3 3 0 0 0 6 0" stroke="url(#gSteel)" stroke-width="2" fill="none"/></g>`).join('')}<circle cx="30" cy="20" r="5" fill="#2a3a3c" stroke="#0a1012"/>`,
+ taint:`<path d="M26 4v20a8 8 0 0 0 16 0v-5" stroke="url(#gSteel)" stroke-width="3.6" fill="none"/><path d="M42 19l3 6-6-2z" fill="#cfd8da"/><path d="M26 10c-6 0-8 6-4 10" stroke="#7be05a" stroke-width="3" fill="none"/><path d="M20 26c1 3 2 4 2 5a2 2 0 0 1-4 0c0-1 1-2 2-5z" fill="#7be05a"/>`,
+ vanish:`<path d="M12 34q18-30 36 0" fill="#2a3a3c" opacity=".6"/>${[0,1,2,3].map(i=>`<rect x="${14+i*8}" y="${10-i*2}" width="10" height="14" rx="1.5" fill="#e8dcc0" opacity="${.9-i*.2}" stroke="#5a4a30" stroke-width=".8" transform="rotate(${-20+i*14} ${19+i*8} ${17-i*2})"/>`).join('')}<circle cx="30" cy="22" r="14" fill="#e8fdff" opacity=".15"/>`,
+ blacksail:`<path d="M30 36V2" stroke="#2a1a04" stroke-width="2.4"/><path d="M30 4q22 6 20 26H30z" fill="#14181a" stroke="#0a0a0a"/><path d="M30 8q-18 6-16 20H30z" fill="#1e2426" stroke="#0a0a0a"/><circle cx="40" cy="16" r="4" fill="#efe8d8"/><path d="M37 21l6 0M38 19l4 4M42 19l-4 4" stroke="#efe8d8" stroke-width="1"/><path d="M4 36q26-8 52 0" stroke="#7be05a" stroke-width="2" fill="none"/>`,
+ fatal:`<path d="M22 4h16v6l8 16a5 5 0 0 1-4 8H18a5 5 0 0 1-4-8l8-16z" fill="#1c3a10" stroke="#7be05a" stroke-width="1.8"/><circle cx="26" cy="20" r="3" fill="#efe8d8"/><circle cx="34" cy="20" r="3" fill="#efe8d8"/><path d="M24 28h12M26 26v4M30 26v4M34 26v4" stroke="#efe8d8" stroke-width="1.2"/><circle cx="30" cy="22" r="18" fill="url(#gRed)" opacity=".2"/>`,
+ pickp:`<path d="M10 30q8-14 20-14t20 14z" fill="#5a3a1a" stroke="#2a1a04" stroke-width="1.4"/><path d="M22 16q8-8 16 0" stroke="#2a1a04" stroke-width="2" fill="none"/>${[[24,10],[34,8],[44,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="url(#gBrassR)" stroke="#5e3d0e" stroke-width=".8"/>`).join('')}<path d="M6 36L20 22" stroke="url(#gSteel)" stroke-width="2.4"/>`,
+ shammer:`<rect x="10" y="6" width="26" height="16" rx="3" fill="url(#gSteel)" stroke="#1d2729" stroke-width="1.5"/><path d="M36 14h18" stroke="url(#gWood)" stroke-width="5" stroke-linecap="round"/><rect x="6" y="9" width="6" height="10" rx="1.5" fill="url(#gCopper)"/><g fill="#e8f3ff" opacity=".8"><circle cx="18" cy="30" r="5"/><circle cx="28" cy="33" r="4"/><circle cx="10" cy="33" r="3"/></g>${[[16,10],[26,10],[16,18],[26,18]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="url(#gBrass)"/>`).join('')}<path d="M44 26c1 3 2 4 2 5a2 2 0 0 1-4 0c0-1 1-2 2-5z" fill="#c4532f"/>`,
+ pstorm:`${[[10,8],[26,4],[42,10],[18,22],[36,24],[50,20]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="8" height="12" rx="1.5" fill="url(#gSteel)" stroke="#1d2729" stroke-width=".8" transform="rotate(${i*25-50} ${x+4} ${y+6})"/><circle cx="${x+4}" cy="${y-2}" r="2" fill="#ff8a3c" opacity=".8"/>`).join('')}`,
+ rbloom:`<circle cx="30" cy="22" r="6" fill="url(#gRust)"/>${[0,60,120,180,240,300].map(a=>`<ellipse cx="30" cy="10" rx="5" ry="10" fill="#c4532f" opacity=".7" transform="rotate(${a} 30 22)"/>`).join('')}${[[12,8],[48,34],[50,8]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#e7a35a"/>`).join('')}`,
+ safety:`<circle cx="30" cy="20" r="15" fill="#f4efe0" stroke="url(#gBrass)" stroke-width="3"/><path d="M19 26a12 12 0 0 1 22-12" stroke="#d9341f" stroke-width="3" fill="none"/><path d="M30 20l10-8" stroke="#2a1a04" stroke-width="2.4" stroke-linecap="round"/><path d="M12 4l36 32" stroke="#ff6a4d" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="20" r="2.4" fill="#5e3d0e"/>`,
+ breach:`<path d="M6 6h48v28H6z" fill="url(#gSteel)" stroke="#1d2729" stroke-width="1.5"/>${[[10,10],[50,10],[10,30],[50,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="url(#gBrass)"/>`).join('')}<path d="M24 8l6 8-4 4 8 6-4 6 6 4" stroke="#0a1418" stroke-width="3" fill="none"/><path d="M24 8l6 8-4 4 8 6-4 6 6 4" stroke="#ff6a4d" stroke-width="1" fill="none"/><path d="M36 20q10 0 16-6" stroke="#6fb7ff" stroke-width="2.4" fill="none"/>`,
+ solar:`<circle cx="30" cy="20" r="11" fill="url(#gFire)"/><circle cx="30" cy="20" r="18" fill="url(#gGlow)"/>${[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<path d="M30 0l2 6h-4z" fill="#ffb347" transform="rotate(${a} 30 20)"/>`).join('')}<path d="M18 20q12-8 24 0" stroke="#fff3b0" stroke-width="1.4" fill="none"/>`,
+ mqueen:`<circle cx="30" cy="20" r="16" fill="url(#gGlow)" opacity=".7"/><g transform="translate(30 22) scale(.6)">${V.moth?V.moth.replace(/<\/?svg[^>]*>/g,''):''}</g><path d="M22 6l3 4 5-6 5 6 3-4-1 7H23z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width=".8"/>${[[10,30],[50,30]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.22)">${V.moth?V.moth.replace(/<\/?svg[^>]*>/g,''):''}</g>`).join('')}`,
+ eclipse:`<circle cx="30" cy="20" r="16" fill="url(#gGlow)"/><circle cx="30" cy="20" r="12" fill="#ffd75e"/><circle cx="35" cy="17" r="12" fill="#05060a"/><path d="M14 36q16-6 32 0" stroke="#c9a2ff" stroke-width="2" fill="none"/>`,
+ afterb:`<path d="M6 30L38 12" stroke="#ffd75e" stroke-width="3" stroke-linecap="round"/><path d="M40 30c-8 0-10-8-4-14c1 4 3 4 3 1c0-6 3-10 5-13c1 7 7 9 6 16c0 6-4 10-10 10z" fill="#ff6a4d"/><path d="M40 28c-3 0-5-4-2-7c1 2 2 2 2 0c2 2 3 7 0 7z" fill="#fff3b0"/>`,
+ tidepull:`<path d="M4 30q10-12 20 0t20 0t12-4" stroke="#6fb7ff" stroke-width="3" fill="none"/><path d="M8 20q10-12 20 0t20 0" stroke="#bff7e6" stroke-width="2" fill="none" opacity=".7"/>${[0,1,2].map(i=>`<rect x="${20+i*7}" y="${4+i}" width="9" height="12" rx="1.4" fill="#e8dcc0" stroke="#5a4a30" stroke-width=".8" transform="rotate(${-10+i*10} ${24+i*7} ${10+i})"/>`).join('')}`
+});
+Object.assign(MOVES,{
+ plague:async()=>{await raise2();await nixVial(alive())},vcut:async t=>{await nixSlash(t,2);await nixVial([t])},
+ frenzy:async()=>{await nixHooks(null,Math.max(2,S.combat.hand.filter(c=>c.id==='hook').length))},ring:async()=>{await raise2();await nixHooks(null,2)},
+ taint:async()=>{const w=wrenC();pose('pose-glow',600);await pop(V.vial,above(w,w?w.h*.6:0),{size:50,from:.4,to:1.2,d:380})},
+ vanish:()=>nixDitch(),blacksail:async()=>{await nixVial(alive());await nixHooks(null,3)},fatal:async t=>{await nixVial([t]);await nixSlash(t)},pickp:t=>nixSlash(t),
+ shammer:t=>MOVES.ppunch?MOVES.ppunch(t):MOVES.knuckle(t),pstorm:t=>MOVES.twin?MOVES.twin(alive()[0]):null,rbloom:()=>MOVES.corrode?MOVES.corrode():null,safety:()=>MOVES.governor?MOVES.governor():null,breach:t=>MOVES.anchor?MOVES.anchor(t):null,
+ solar:()=>MOVES.lighthouse?MOVES.lighthouse():null,mqueen:()=>MOVES.mlamp?MOVES.mlamp():null,eclipse:()=>MOVES.blackout?MOVES.blackout():null,afterb:t=>MOVES.searing?MOVES.searing(t):null,
+ tidepull:()=>MOVES.breath?MOVES.breath():null
+});
+
+/* ---------- death animations: each kind of machine goes down its own way ---------- */
+const DIEK={};
+for(const k of['crab','ccrab','urchin','golem','gargoyle','anvil','sentinel','shellk','warden','tongs','crucible'])DIEK[k]='crumble';
+for(const k of['eel','oeel','lamprey','jelly','squid','moth','gull','rat','spinner','wisp','lure'])DIEK[k]='drift';
+for(const k of['cinder','imp','smelter','hopper','cart'])DIEK[k]='melt';
+for(const k of['diver','ediver','diver2','deckhand','verger','cantor','bosun','stevedore','tug'])DIEK[k]='sink';
+const dieKind=key=>E[key]&&E[key].boss?'boss':DIEK[key]||'burst';
+const DEATH_P={
+ burst:()=>[...Array(9)].map((_,i)=>{const a=i/9*6.283,r=60+(i%3)*22;return `<i class="pg" style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r-20).toFixed(0)}px;--rt:${i*140}deg"><svg viewBox="-10 -10 20 20"><path d="${gearD(0,0,8,5,2.4)}" fill="${i%2?'#e0ac45':'#8c9c9f'}"/></svg></i>`}).join('')+'<i class="flash"></i>',
+ crumble:()=>[...Array(8)].map((_,i)=>`<i class="pr" style="--dx:${(i-3.5)*14}px;--dy:${50+(i%3)*18}px;--rt:${i*70-200}deg;--s:${.6+(i%3)*.3}"></i>`).join('')+'<i class="dust"></i>',
+ drift:()=>[...Array(7)].map((_,i)=>`<i class="pb" style="--dx:${(i-3)*12}px;--dy:${-60-(i%3)*30}px;--dl:${i*.08}s;--s:${.5+(i%3)*.35}"></i>`).join(''),
+ melt:()=>[...Array(6)].map((_,i)=>`<i class="pm" style="--dx:${(i-2.5)*16}px;--dl:${i*.07}s"></i>`).join('')+'<i class="pool"></i>',
+ sink:()=>[...Array(8)].map((_,i)=>`<i class="pb" style="--dx:${(i-3.5)*10}px;--dy:${-50-(i%4)*22}px;--dl:${.15+i*.09}s;--s:${.4+(i%3)*.3}"></i>`).join('')+'<i class="ripple"></i>',
+ boss:()=>[...Array(14)].map((_,i)=>{const a=i/14*6.283,r=90+(i%4)*30;return `<i class="pg big" style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r-30).toFixed(0)}px;--rt:${i*120}deg;--dl:.7s"><svg viewBox="-10 -10 20 20"><path d="${gearD(0,0,8,5,2.4)}" fill="${['#e0ac45','#8c9c9f','#b8643a'][i%3]}"/></svg></i>`}).join('')+'<i class="flash big"></i><i class="ring"></i><i class="ring r2"></i>'
+};
+const DIE_T={burst:1.3,crumble:1.4,drift:1.6,melt:1.5,sink:1.6,boss:2.6};
+function deathV(e){
+ if(!e.dieAt)return null;const el=(performance.now()-e.dieAt)/1000,dk=e.dk||'burst';
+ if(el>DIE_T[dk]+.2)return null;
+ return {cls:`dying d-${dk}`,st:`--dd:-${el.toFixed(2)}s`,fx:`<span class="death" aria-hidden="true">${DEATH_P[dk]()}</span>`};
+}
+function markDeath(t){if(!t||t.uid==='p'||t.dieAt)return;t.dieAt=performance.now();t.dk=dieKind(t.key);
+ if(canFx()){Snd.sfx(t.dk==='boss'?'bigdeath':'death');if(t.dk==='boss'){quake();setTimeout(quake,700)}}
+ const k=S.combat;if(k&&t.dk==='boss')banner(E[t.key].n+' falls','');
+}
+
+/* ---------- the run menu: save and quit, or abandon the run ---------- */
+function vRunMenu(){
+ if(panel==='menu')return `<div class="panelbg" data-act="panelx"></div><div class="panel small runmenu" role="dialog" aria-label="Run menu"><h2>Run paused</h2>
+ <p class="mute">${HN()} \u00b7 ${(S.ch||1)>1?'chapter '+S.ch+', ':''}depth ${S.stats.depth}${S.tide?' \u00b7 Tide '+S.tide:''}${S.daily?' \u00b7 daily challenge':''}</p>
+ <div class="mbtns"><button class="pri" data-act="panelx">Resume</button><button class="ghost" data-act="panel" data-p="settings">Settings</button><button class="ghost" data-act="savequit">Save and quit</button><button class="ghost danger" data-act="panel" data-p="abandon">Abandon run</button></div>
+ <p class="mute small">Save and quit takes you to the home screen. Tap Continue run there to pick up right where you left off.</p></div>`;
+ if(panel==='abandon')return `<div class="panelbg" data-act="panelx"></div><div class="panel small runmenu" role="dialog" aria-label="Abandon run"><h2>Abandon this run?</h2>
+ <p>Your dive ends here and counts as a loss. You still keep the XP for how deep you got (${runXP(0)} XP).</p>
+ <div class="row"><button class="ghost" data-act="panel" data-p="menu">Keep diving</button><button class="pri danger" data-act="abandon">Abandon run</button></div></div>`;
+ return '';
+}
+{const _hf=C.hook.f;C.hook.f=t=>{_hf(t);if(P().pw.taint&&t&&t.hp>0)apply(t,'venom',P().pw.taint)}}
 
 /* ---------- boot ---------- */
 function start(data){
