@@ -2689,7 +2689,7 @@ function aura(st,pw){
  let h='';
  if(st.daz)h+='<span class="stars"><i></i><i></i><i></i></span>';
  if(st.exp)h+='<span class="sweat"></span><span class="sweat"></span><span class="zz">z</span>';
- if(st.weak)h+='<span class="crack"></span>';
+ /* Weak shows only as its badge under health: the crack lines drawn over the body read as stray marks */
  if(st.glow)h+='<span class="emb"></span><span class="emb"></span><span class="emb"></span>';
  if(st.rust)h+='<span class="flake"></span><span class="flake"></span>';
  if(st.venom)h+='<span class="vb"></span><span class="vb"></span><span class="vb"></span>';
