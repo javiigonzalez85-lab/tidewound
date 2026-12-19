@@ -753,7 +753,10 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 @media(prefers-reduced-motion:reduce){.vista *{animation:none!important}}
 /* heroes swim in place: they float, tread water and trail bubbles */
 .i-wren,.i-marla,.i-nix{animation-name:iSwimH!important;transform-origin:50% 60%}
-@keyframes iSwimH{0%,100%{transform:translateY(-5px) rotate(4deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes iSwimH{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+/* never clip a fighter, and hold the swim still while an action plays so moves look as before */
+.ent .spr{overflow:visible}
+.ent[class*=pose-] .idl,.ent.guard .idl,.ent.buff .idl{animation-play-state:paused}
 .i-wren .arm,.i-marla .arm,.i-nix .arm{animation:aPaddle 1.8s ease-in-out infinite}.i-wren .armL,.i-marla .armL,.i-nix .armL{animation-delay:-.9s}
 @keyframes aPaddle{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(10deg)}}
 .hbubs circle{animation:hBub 2.6s ease-in infinite;transform-box:fill-box}.hbubs circle:nth-child(2){animation-delay:-.9s}.hbubs circle:nth-child(3){animation-delay:-1.7s}
