@@ -927,6 +927,13 @@ body.lowfx .ul-rays{animation:none}
 .hand .card .ty{font-size:9.5px;letter-spacing:.1em}
 .card .cost{background:radial-gradient(circle at 35% 30%,#fff2c4,#e0ac45 55%,#7a5210)!important;box-shadow:0 0 0 2px #2a1a04,0 0 0 3px #e0ac4588,0 2px 6px #000a}
 .card.sel,.card.lifted{box-shadow:0 0 0 2px var(--fr2),0 0 18px var(--fr),0 10px 22px #000c}
+
+.hbeat{animation:hBeat 1.6s ease-in-out infinite}@keyframes hBeat{0%,100%{opacity:.22}12%{opacity:.34}24%{opacity:.26}36%{opacity:.3}}
+.ent.boss .spr{will-change:transform}
+/* cost orb stays on top of the name ribbon */
+.card .cost{z-index:3}.card .pk,.card .gft,.card .x2{z-index:3}
+
+.i-clock .cbeat{animation:none}.i-clock .cbeat>circle:first-child{animation:hBeat 1.6s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -1150,7 +1157,7 @@ function idl(key,uid){
  const off=((performance.now()/1000+h*.37)%d).toFixed(2);
  let svg=SPR[key];
  if(key==='wren'||key==='marla'||key==='nix'){svg=skinSvg(key,svg,uid&&String(uid).startsWith('sk:')?(SKINS[key]||[]).find(x=>x.id===String(uid).slice(3))||null:undefined);const sh=shadow(62,152,40,7);svg=svg.replace('<g class="bob">'+sh,sh+'<g>').replace(/<\/svg>$/,`<g class="hbubs" fill="none" stroke="#d8fbff" stroke-opacity=".6" stroke-width="1.2"><circle cx="${key==='marla'?66:62}" cy="${key==='marla'?4:12}" r="2.6"/><circle cx="${key==='marla'?70:66}" cy="${key==='marla'?4:12}" r="1.8"/><circle cx="${key==='marla'?63:59}" cy="${key==='marla'?4:12}" r="1.4"/></g></svg>`)}
- const lit=SET.art?'<g filter="url(#fLit)">':'<g>';
+ const lit=SET.art&&!(E[key]&&E[key].boss)?'<g filter="url(#fLit)">':'<g>';
  return svg.replace(/^(<svg[^>]*>)(<ellipse[^>]*gShade[^>]*\/>)?/,(m,a,b)=>a+(b||'')+`<g class="idl i-${key}" style="animation-duration:${d}s;animation-delay:-${off}s">`+lit).replace(/<\/svg>$/,'</g></g></svg>');
 }
 const barn=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 3L-3-3h6l2 6z" fill="#d9d2bf"/><path d="M-2-3l2-3 2 3" fill="#a89f88"/><path d="M-1 0h2" stroke="#7d7462" stroke-width="1"/></g>`;
@@ -1658,8 +1665,8 @@ function bgBase(kind='fight'){
  }else if(kind==='maw'){
   mid=`<circle class="beat" cx="560" cy="230" r="300" fill="url(#gFire)" opacity=".22"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${-40+i*120} 0q${40+i%3*20} 120 ${-10+i%2*30} 260" stroke="#1a0610" stroke-width="${26-i%3*6}" fill="none"/>`).join('')}<path d="M0 0h800v70q-80 40-160 10t-160 20-160-14-160 18-160-10z" fill="#120408"/>${Array.from({length:14},(_,i)=>`<path d="M${i*60} ${60+i%2*14}l14 ${40+i%3*14} 14-${40+i%3*14}z" fill="#d8ccb0" opacity=".55"/>`).join('')}<path d="M0 400V300q100-30 200-6t200 0 200 8 200-10v108z" fill="#1a0610"/>${Array.from({length:12},(_,i)=>`<path d="M${i*70+20} 300l16-${36+i%3*12} 16 ${36+i%3*12}z" fill="#d8ccb0" opacity=".45"/>`).join('')}`;
  }else if(kind==='heart'){
-  const art=(d,w)=>`<path d="${d}" stroke="#2a0c22" stroke-width="${w+8}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#6a2a3a" stroke-width="${w}" fill="none" stroke-linecap="round"/><path class="flow" d="${d}" stroke="#ff7a8e" stroke-width="2.5" fill="none" stroke-dasharray="14 22" opacity=".8"/>`;
-  mid=`<circle class="beat" cx="400" cy="200" r="230" fill="url(#gHeart)" opacity=".28"/>
+  const art=(d,w)=>`<path d="${d}" stroke="#2a0c22" stroke-width="${w+8}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#6a2a3a" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#ff7a8e" stroke-width="2.5" fill="none" stroke-dasharray="14 22" opacity=".55"/>`;
+  mid=`<circle class="hbeat" cx="400" cy="200" r="230" fill="url(#gHeart)" opacity=".28"/>
   ${[120,260,540,680].map((x,i)=>`<path d="M${x} 400V${170-i%2*30}q0-${90+i*10} ${x<400?120:-120}-${130+i*8}" stroke="#1a0612" stroke-width="22" fill="none"/>`).join('')}
   ${art('M-20 120q200 40 300-40t240-60 300 40',14)}${art('M-20 260q160-60 300-10t260 10 280-60',10)}${art('M120 0q40 120-20 220',8)}${art('M690 0q-40 140 30 250',8)}
   <path class="spin" d="${gearD(120,80,60,14,10)}" fill="#2a0c22" style="animation-duration:40s"/><circle cx="120" cy="80" r="20" fill="${pal[1]}"/>
@@ -1938,21 +1945,42 @@ const Snd=(()=>{
   open:t=>{tone('sine',73,36,t,.02,.32,2.6);hush(t,2.2,.2,'lowpass',700,1,120);[50,57,62,65,69,74].forEach((m,i)=>{tone('triangle',NT(m),0,t+.25+i*.13,.01,.07,1.6);tone('sine',NT(m+12),0,t+.25+i*.13,.004,.03,1.2)});tone('sine',NT(86),0,t+1.2,.003,.06,2.2);tone('sine',NT(93),0,t+1.25,.003,.03,1.8)},
   alarm:t=>{for(let i=0;i<3;i++){tone('square',880,0,t+i*.22,.005,.07,.1);tone('square',622,0,t+i*.22+.11,.005,.07,.1)}tone('sine',160,50,t,.01,.3,.7);hush(t,.9,.3,'highpass',1500,.7,6000,1)}
  };
+ /* each boss and elite has its own cry: a voice type plus a seeded pitch and colour */
+ const VOICE={engine:'horn',bellows:'steam',clock:'clang',bellringer:'clang',krane:'grind',slag:'beast',gearwright:'grind',siren:'whale',admiral:'horn',fathom:'whale',
+  sentinel:'beast',pump:'steam',crucible:'beast',press:'grind',warden:'moan',diver:'gurgle',verger:'clang',gargoyle:'screech',tug:'horn',stevedore:'grind',smelter:'steam',cart:'grind',anvil:'clang',spring:'screech',cantor:'whale',shellk:'gurgle',bosun:'horn',ccrab:'beast',
+  lampwatch:'steam',drainmaw:'gurgle',choir:'whale',weathercock:'screech',minelayer:'horn',hauler:'beast',alphahound:'beast',stoker:'steam',cauldron:'gurgle',pyre:'grind',matriarch:'screech',pendulum:'clang',angler:'moan',matron:'whale',echoshell:'clang',wraith:'moan',figurehead:'moan',quartermaster:'horn'};
+ const VT=['beast','screech','horn','clang','steam','gurgle','whale','grind','moan'];
  function growl(key,boss){if(!ctx||!on||ctx.state!=='running')return;try{busses();
   let h=7;for(const c of String(key))h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;const R=()=>{h=(h+0x6D2B79F5)>>>0;let z=h;z=Math.imul(z^z>>>15,z|1);z^=z+Math.imul(z^z>>>7,z|61);return((z^z>>>14)>>>0)/4294967296};
-  const t=ctx.currentTime+.03,dur=boss?2.2:1.5,f=(boss?30:44)+R()*(boss?20:30),out=ctx.createGain();out.gain.value=boss?1.1:.85;
-  const dl=ctx.createDelay(1),fb=ctx.createGain(),dlp=ctx.createBiquadFilter();dl.delayTime.value=.19+R()*.12;fb.gain.value=.32;dlp.type='lowpass';dlp.frequency.value=700;out.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(fxB||master);out.connect(fxB||master);
-  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.Q.value=5+R()*9;lp.frequency.setValueAtTime(160,t);lp.frequency.exponentialRampToValueAtTime(650+R()*900,t+dur*.32);lp.frequency.exponentialRampToValueAtTime(140,t+dur);
-  const am=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.type=R()<.5?'square':'triangle';lfo.frequency.setValueAtTime(12+R()*20,t);lfo.frequency.linearRampToValueAtTime(7+R()*8,t+dur);lg.gain.value=.42;am.gain.value=.58;lfo.connect(lg);lg.connect(am.gain);
-  const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+.22);g.gain.setValueAtTime(.6,t+dur*.55);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  [1,1.01+R()*.025,.5,1.5+R()*.06].forEach((m,i)=>{const o=ctx.createOscillator();o.type=i===2?'sine':i===3?'square':'sawtooth';const og=ctx.createGain();og.gain.value=i===3?.25:1;o.frequency.setValueAtTime(f*m*1.3,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.32);o.frequency.exponentialRampToValueAtTime(f*m*.68,t+dur);o.connect(og);og.connect(lp);o.start(t);o.stop(t+dur+.05)});
-  lp.connect(am);am.connect(g);g.connect(out);lfo.start(t);lfo.stop(t+dur+.05);
-  hush(t,dur*.85,.4,'bandpass',260+R()*380,1.3,110,0,out);
-  const kind=R();
-  if(kind<.4){const o=ctx.createOscillator(),og=ctx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(1500+R()*1100,t+.12);o.frequency.exponentialRampToValueAtTime(420+R()*200,t+dur*.8);env(og,t+.12,.12,.05,dur*.65);const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=3;o.connect(bp);bp.connect(og);og.connect(out);o.start(t+.12);o.stop(t+dur)}
-  else if(kind<.7){for(let i=0;i<3;i++){tone('sine',(330+R()*200)*(1+i*.5),0,t+.05+i*.02,.003,.06/(i+1),1.6,out)}}
-  else{for(let i=0;i<5;i++)hush(t+.1+i*.16+R()*.05,.09,.18,'bandpass',900+R()*1600,5,0,1,out)}
-  if(boss){tone('sine',f*.5,f*.36,t,.08,.7,dur+.4,out);tone('sawtooth',f*2.02,f*1.5,t+.5,.6,.05,1.2,out)}
+  const type=VOICE[key]||VT[Math.floor(R()*VT.length)];
+  const t=ctx.currentTime+.03,dur=(boss?2:1.4)*(type==='whale'||type==='moan'?1.4:1),out=ctx.createGain();out.gain.value=boss?.42:.32;
+  const dl=ctx.createDelay(1),fb=ctx.createGain(),dlp=ctx.createBiquadFilter();dl.delayTime.value=.18+R()*.14;fb.gain.value=.28;dlp.type='lowpass';dlp.frequency.value=900;out.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(fxB||master);out.connect(fxB||master);
+  const osc=(tp,f0,f1,t0,d,g,dest,f2)=>{const o=ctx.createOscillator(),gg=ctx.createGain();o.type=tp;o.frequency.setValueAtTime(f0,t0);if(f2){o.frequency.exponentialRampToValueAtTime(f2,t0+d*.35);o.frequency.exponentialRampToValueAtTime(f1,t0+d)}else o.frequency.exponentialRampToValueAtTime(f1,t0+d);gg.gain.setValueAtTime(.0001,t0);gg.gain.exponentialRampToValueAtTime(g,t0+Math.min(.25,d*.2));gg.gain.setValueAtTime(g,t0+d*.6);gg.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(gg);gg.connect(dest);o.start(t0);o.stop(t0+d+.05);return o};
+  const lpf=(f,q)=>{const l=ctx.createBiquadFilter();l.type='lowpass';l.frequency.value=f;l.Q.value=q||1;l.connect(out);return l};
+  const vib=(o,rate,depth,t0,d)=>{const l=ctx.createOscillator(),g=ctx.createGain();l.frequency.value=rate;g.gain.value=depth;l.connect(g);g.connect(o.frequency);l.start(t0);l.stop(t0+d+.05)};
+  const base=(boss?.7:1)*(1+R()*.6);
+  if(type==='beast'){// throaty growl with rasp
+   const f=(36+R()*24)*base,lp=lpf(500+R()*500,7),am=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain();am.gain.value=.6;lfo.type='square';lfo.frequency.value=14+R()*16;lg.gain.value=.4;lfo.connect(lg);lg.connect(am.gain);am.connect(lp);lfo.start(t);lfo.stop(t+dur+.05);
+   [1,1.015,.5].forEach((m,i)=>osc(i===2?'sine':'sawtooth',f*m*1.3,f*m*.7,t,dur,.5,am,f*m));hush(t,dur*.8,.3,'bandpass',300+R()*300,1.3,120,0,out)}
+  else if(type==='screech'){// metal squeal that bends down
+   const f=(700+R()*700)*base,bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*1.5;bp.Q.value=4;bp.connect(out);
+   const o=osc('sawtooth',f*1.5,f*.55,t,dur*.8,.35,bp,f*1.7);vib(o,18+R()*10,f*.03,t,dur);osc('square',f*.25,f*.2,t,dur*.6,.08,lpf(900));hush(t,dur*.5,.12,'highpass',3000,1,0,1,out)}
+  else if(type==='horn'){// deep foghorn bellow
+   const f=(42+R()*20)*base,lp=lpf(380+R()*260,3);[1,2,3.01].forEach((m,i)=>osc(i?'square':'sawtooth',f*m,f*m*.92,t,dur*1.1,[.5,.16,.08][i],lp));osc('sine',f*.5,f*.46,t,dur*1.1,.4,out)}
+  else if(type==='clang'){// struck iron with a groaning tail
+   const f=(90+R()*80)*base;[1,2.76,5.4,8.9].forEach((m,i)=>osc('sine',f*m,f*m*.98,t,dur*(1.2-i*.2),.3/(i+1),out));hush(t,.25,.4,'bandpass',2400,3,0,1,out);
+   const lp=lpf(400,6);osc('sawtooth',f*.5,f*.35,t+.15,dur,.25,lp)}
+  else if(type==='steam'){// hissing whistle shriek
+   const f=(500+R()*600)*base,o=osc('sine',f,f*1.25,t,dur*.9,.25,out,f*1.4);vib(o,6+R()*4,f*.04,t,dur);osc('sine',f*1.5,f*1.8,t,dur*.9,.08,out);hush(t,dur,.35,'bandpass',2600+R()*1500,1.5,1800,1,out);osc('sawtooth',60*base,40*base,t,dur*.6,.15,lpf(300))}
+  else if(type==='gurgle'){// bubbling croak
+   const f=(70+R()*50)*base,lp=lpf(260+R()*300,10),am=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain();am.gain.value=.5;lfo.type='sine';lfo.frequency.value=8+R()*7;lg.gain.value=.5;lfo.connect(lg);lg.connect(am.gain);am.connect(lp);lfo.start(t);lfo.stop(t+dur+.05);
+   osc('sawtooth',f,f*.6,t,dur,.5,am,f*1.3);for(let i=0;i<6;i++)osc('sine',(200+R()*400)*base,(120+R()*100)*base,t+i*dur/7,.12,.12,out)}
+  else if(type==='whale'){// long eerie moan that rises and falls
+   const f=(110+R()*90)*base,o=osc('sine',f*.8,f*.6,t,dur,.35,out,f*1.3);vib(o,4+R()*3,f*.03,t,dur);const o2=osc('triangle',f*1.6,f*1.2,t+.1,dur,.12,out,f*2.6);vib(o2,5,f*.05,t,dur);hush(t,dur,.12,'lowpass',500,1,200,0,out)}
+  else if(type==='grind'){// grinding gears and a low snarl
+   const f=(50+R()*25)*base;osc('sawtooth',f,f*.8,t,dur,.35,lpf(700,4));const n=12+Math.floor(R()*10);for(let i=0;i<n;i++)hush(t+i*dur/n,.05,.25,'bandpass',900+R()*1800,6,0,1,out)}
+  else{// moan: hollow wind through a wreck
+   const f=(80+R()*60)*base;hush(t,dur,.35,'bandpass',f*4,8,f*2.5,1,out);osc('triangle',f,f*.75,t,dur,.25,out,f*1.2);osc('sine',f*1.5,f*1.1,t+.2,dur*.9,.12,out)}
  }catch(e){}}
  function sfx(n){if(!ctx||!on||ctx.state!=='running'||!SFX[n])return;try{SFX[n](ctx.currentTime+.01)}catch(e){}}
  // background sound for fights: a low hum, slow water, clock ticks, drips and the odd creak of metal
@@ -2778,11 +2806,11 @@ Object.assign(TR,{
  song:{n:'Siren Song',d:'Every 2nd turn its song lulls you: you start your next turn with 1 less energy.'},
  cannon:{n:'Broadside',d:'It loads a cannon each turn. When it has 3 shots loaded, it fires a broadside for 30 damage, then reloads from 0.'}
 });
-const POOLS1B={easy:[['gull','gull'],['lamprey'],['gargoyle']],hard:[['gargoyle','gull'],['lamprey','gull'],['lamprey','lamprey'],['gull','gull','gull'],['gargoyle','lamprey']],elite:[['verger'],['gargoyle','gargoyle']]};
+const POOLS1B={easy:[['gull','gull'],['lamprey'],['gargoyle']],hard:[['gargoyle','gull'],['lamprey','gull'],['lamprey','lamprey'],['gull','gull','gull'],['gargoyle','lamprey']],elite:[['verger','gull','gull'],['gargoyle','gargoyle']]};
 const POOLS1C={easy:[['stevedore'],['buoy','buoy'],['diver2']],hard:[['stevedore','buoy'],['diver2','buoy'],['diver2','diver2'],['buoy','buoy','buoy'],['stevedore','diver2']],elite:[['tug'],['stevedore','stevedore']]};
-const POOLS2B={easy:[['imp','imp'],['cart'],['tongs']],hard:[['cart','imp'],['tongs','imp'],['imp','imp','imp'],['tongs','tongs'],['cart','tongs']],elite:[['smelter'],['cart','cart']]};
+const POOLS2B={easy:[['imp','imp'],['cart'],['tongs']],hard:[['cart','imp'],['tongs','imp'],['imp','imp','imp'],['tongs','tongs'],['cart','tongs']],elite:[['smelter','imp','imp'],['cart','cart']]};
 const POOLS2C={easy:[['cogd','cogd'],['saw'],['spring']],hard:[['saw','cogd'],['spring','cogd'],['cogd','cogd','cogd'],['saw','spring'],['saw','saw']],elite:[['anvil'],['spring','spring']]};
-const POOLS3B={easy:[['oeel'],['wisp','wisp'],['shellk']],hard:[['oeel','wisp'],['shellk','wisp'],['wisp','wisp','wisp'],['oeel','oeel'],['shellk','oeel']],elite:[['cantor'],['shellk','shellk']]};
+const POOLS3B={easy:[['oeel'],['wisp','wisp'],['shellk']],hard:[['oeel','wisp'],['shellk','wisp'],['wisp','wisp','wisp'],['oeel','oeel'],['shellk','oeel']],elite:[['cantor','wisp','wisp'],['shellk','shellk']]};
 const POOLS3C={easy:[['deckhand'],['ccrab'],['rigspider','rigspider']],hard:[['deckhand','rigspider'],['ccrab','rigspider'],['rigspider','rigspider','rigspider'],['deckhand','ccrab'],['deckhand','deckhand']],elite:[['bosun'],['ccrab','ccrab']]};
 CH[1].sets=[{boss:'engine',pools:POOLS},{boss:'bellringer',pools:POOLS1B,bot:'The bell tower',tint:'#6fb7ff'},{boss:'krane',pools:POOLS1C,bot:'The harbor',tint:'#e0ac45'}];
 CH[2].sets=[{boss:'bellows',pools:POOLS2},{boss:'slag',pools:POOLS2B,bot:'The slag pits',tint:'#ff6a1a'},{boss:'gearwright',pools:POOLS2C,bot:'The workshop',tint:'#c9d2d4'}];
@@ -2900,7 +2928,7 @@ function startFight(keys,kind,row=0){
  if(has('leech'))S.combat.p.st.weak=(S.combat.p.st.weak||0)+2;
  if(has('overcore'))S.combat.pr=8;
  if(has('mothjar'))S.combat.p.pw.moth=(S.combat.p.pw.moth||0)+1;
- if(kind==='elite')S.combat.enemies.forEach(e=>{if(!trOf(e))e.etr=S.combat.enemies.length>1?'tandem':'charge'});
+ if(kind==='elite'){const lead=S.combat.enemies.some(e=>trOf(e));S.combat.enemies.forEach(e=>{if(!trOf(e)&&!lead)e.etr=S.combat.enemies.length>1?'tandem':'charge'})}
  S.combat.enemies.forEach(e=>{const d=E[e.key],c=Math.min(3,S.ch||1);if(d.boss&&e.key!=='fathom'){e.hp=e.max=Math.round(e.max*1.2);e.st.str=(e.st.str||0)+c}else if(kind==='elite'){e.hp=e.max=Math.round(e.max*1.1);if(c>1)e.st.str=(e.st.str||0)+c-1}});
  S.combat.enemies.forEach(e=>{if(trOf(e)==='ward')e.block=12});
  fightIntro();
