@@ -774,6 +774,8 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .ent.pose-win .idl .armR{animation:aPaddle 1.8s ease-in-out infinite,aWinR 1.1s ease-in-out;animation-composition:replace,add}.ent.pose-win .idl .armL{animation:aPaddle 1.8s ease-in-out -.9s infinite,aWinL 1.1s ease-in-out;animation-composition:replace,add}
 .ent[class*=pose-] .spr,.ent.guard .spr,.ent.buff .spr{animation-timing-function:ease-in-out}
 .setrow.cloud .csf{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.setrow.cloud .csf input{flex:1 1 160px;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#041418;color:inherit;font:inherit;font-size:16px}.setrow.cloud.signin .seg{grid-column:1/-1;grid-row:auto;margin-top:8px;justify-self:start}.setrow.cloud .csv{grid-column:1/-1;margin:6px 0 0;font-size:11px;opacity:.5}.setrow.cloud .csm{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:#ffe39a}
+.choice .evx{display:block;margin-top:6px;padding:6px 8px;border-radius:8px;background:#1a0f22;border:1px solid #c9a2ff44;font-size:12px;line-height:1.35;color:#e8dcf4;text-align:left}.choice .evx b{color:#c9a2ff;font-size:12px}
+.egots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 16px;max-width:520px}.egots p{width:100%;text-align:center;margin:0 0 2px;font-size:12px;opacity:.7}.egot{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;background:#0b2a30;border:1px solid #e0ac4588;color:var(--ink,#f1f7f3);font:inherit;font-weight:700;font-size:14px}.egot .eg-i{width:40px;height:40px;display:grid;place-items:center}.egot .eg-i svg{width:40px;height:40px}
 /* Show upgrades switch */
 .upt{display:inline-flex;align-items:center;gap:8px;margin:0 auto 10px;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--line);background:#0b2a30;color:inherit;font-weight:800;font-size:14px;min-height:36px}
 .upt .sw{position:relative;width:34px;height:20px;border-radius:10px;background:#21434a;transition:background .15s}.upt .sw i{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#cfe3df;transition:transform .15s}
@@ -3258,10 +3260,20 @@ function vShop(){
  <div class="sect shopgrid">${ware(s.relics,'relic')}${ware(s.pots,'pot')}<div class="ware ${s.rmDone?'sold':''}"><button class="loot" data-act="buyrm">${ic('gear')}<span>Scrap service<small>Remove a card from your deck</small></span></button><span class="price ${S.gold<s.rm?'no':''}">${ic('coin')}${s.rm}</span></div><div class="ware ${s.upDone?'sold':''}"><button class="loot" data-act="buyup">${ic('gear')}<span>Upgrade service<small>Make one card stronger</small></span></button><span class="price ${S.gold<(s.up||75)?'no':''}">${ic('coin')}${s.up||75}</span></div></div>
  <button class="pri big" data-act="tomap">Leave the shop</button></section>`;
 }
+/* a choice that hands out a curse or junk card says what that card does, so the player knows the cost */
+function evExplain(t){const out=[];for(const k in C){const d=C[k];if(d.t!=='J'||d.up||!d.n||out.some(x=>x[0]===d.n))continue;if(t.includes(d.n))out.push([d.n,d.d])}
+ for(const k in R){const d=R[k];if(d.n&&t.includes(d.n)&&!out.some(x=>x[0]===d.n))out.push([d.n,d.d+(d.bad?' Downside: '+d.bad:'')])}
+ for(const k in T){const d=T[k];if(d.n&&t.includes(d.n)&&!out.some(x=>x[0]===d.n))out.push([d.n,d.d])}
+ return out.map(([n,dd])=>`<small class="evx"><b>${n}:</b> ${dd.replace(/ Sink\.$/,' Once played, it sinks and leaves that fight.')}</small>`).join('')}
+/* what an event just gave you, each one tap or hold to read */
+function evGotV(g){if(!g)return '';const it=[...(g.r||[]).filter(id=>R[id]).map(id=>`<button class="egot" data-act="none" data-tip="r:${id}" aria-label="${R[id].n}. Tap to read what it does."><span class="eg-i">${relicIcon(id)}</span><span>${R[id].n}</span></button>`),
+ ...(g.p||[]).filter(id=>T[id]).map(id=>`<button class="egot" data-act="none" data-tip="p:${id}" aria-label="${T[id].n}. Tap to read what it does."><span class="eg-i">${flask(T[id].col)}</span><span>${T[id].n}</span></button>`),
+ ...(g.c||[]).filter(id=>C[id]).map(id=>`<button class="egot" data-act="none" data-tip="c:${id}" aria-label="${C[id].n}. Tap to read what it does."><span class="eg-i">${CA[id]?`<svg viewBox="0 0 60 40">${CA[id]}</svg>`:''}</span><span>${C[id].n}</span></button>`)];
+ return it.length?`<div class="egots"><p>Tap or hold to read what you got.</p>${it.join('')}</div>`:''}
 function vEvent(){
  const ev=S.event,d=EV[ev.k];
- return `<section class="scene"><div class="pic wide">${(ART[ev.k]||ART.pocket)()}</div><h1>${d.n}</h1><p class="lead">${ev.res||d.d}</p>
- ${ev.res?'<button class="pri big" data-act="tomap">Dive on</button>':`<div class="choices">${d.ch.map((c,i)=>`<button class="choice" data-act="ev" data-i="${i}" ${c.need&&!c.need()?'disabled':''}><b>${c.l}</b><span>${c.s}</span></button>`).join('')}</div>`}</section>`;
+ return `<section class="scene"><div class="pic wide">${(ART[ev.k]||ART.pocket)()}</div><h1>${d.n}</h1><p class="lead">${ev.res||d.d}</p>${ev.res?evGotV(ev.got):''}
+ ${ev.res?'<button class="pri big" data-act="tomap">Dive on</button>':`<div class="choices">${d.ch.map((c,i)=>`<button class="choice" data-act="ev" data-i="${i}" ${c.need&&!c.need()?'disabled':''}><b>${c.l}</b><span>${c.s}</span>${evExplain(c.s)}</button>`).join('')}</div>`}</section>`;
 }
 function vChest(){
  const c=S.chest;
@@ -3556,7 +3568,7 @@ function act(a,ds){
   if(ds.kind==='pot'&&!givePot(w.id)){toast('Your tonic slots are full.');return}
   S.gold-=w.p;w.sold=1;Snd.sfx('coin');if(ds.kind==='card'||ds.kind==='ncard'){S.deck.push(newCard(w.id));toast(`${C[w.id].n} joined your deck.`)}else if(ds.kind==='relic')gainRelic(w.id);render();break}
  case'buyrm':if(S.shop.rmDone)return;if(S.gold<S.shop.rm){toast('Not enough gold.');return}S.modal={k:'remove',from:'shop'};render();break;
- case'ev':EV[S.event.k].ch[+ds.i].f();render();break;
+ case'ev':{const b0={r:S.relics.slice(),p:S.potions.slice(),d:S.deck.map(c=>c.u)};EV[S.event.k].ch[+ds.i].f();if(S.event&&S.screen==='event')S.event.got={r:S.relics.filter(x=>!b0.r.includes(x)),p:S.potions.filter((x,i)=>x&&x!==b0.p[i]),c:S.deck.filter(c=>!b0.d.includes(c.u)).map(c=>c.id)};render();break}
  case'open':S.chest.open=1;S.chest.relic=rollRelic('chest');if(S.chest.relic)gainRelic(S.chest.relic);else S.gold+=60;render();break;
  }
 }
@@ -3797,6 +3809,7 @@ document.addEventListener('contextmenu',e=>{if(e.target&&e.target.closest&&e.tar
 // a plain tap shows the box for keepsakes, status effects, enemy plans and cards in your hand
 function tapTip(el){
  if(!el)return;const code=el.dataset.tip;if(!code)return;const k=S&&S.combat;
+ if(el.classList.contains('egot'))return{code,r:rectOf(el)};
  if(code[0]==='r'||code[0]==='s'||code[0]==='i'){if(k&&k.sel>=0&&C[k.hand[k.sel].id].tg&&code[0]!=='r')return null;return{code,r:rectOf(el)}}
  if(code[0]==='c'&&el.closest('.hand'))return{code,r:rectOf(el),hand:+el.dataset.i};
  return null;
@@ -4809,7 +4822,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 36</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 37</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
