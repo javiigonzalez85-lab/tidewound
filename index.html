@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tidewound</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a3039">
@@ -703,6 +703,39 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .lowfx .ent .spr,.lowfx .hm-art svg{filter:none!important}
 .lowfx .idl *,.lowfx svg.bg *,.lowfx .aura *{animation:none!important}
 .hm-art{max-width:100%}.hm-art svg{max-width:31vw}
+/* home clock */
+.hm-art.clockart{height:clamp(170px,32vh,290px);width:100%}.hm-art.clockart svg{height:100%;width:auto;max-width:94vw;filter:drop-shadow(0 10px 16px #000a)}
+.hmscene .hg{transform-box:fill-box;transform-origin:center;animation:hspin 22s linear infinite}.hmscene .hg.r{animation-direction:reverse;animation-duration:15s}
+.hmscene .hmn{transform-box:fill-box;transform-origin:center;animation:hspin 40s linear infinite}.hmscene .hhr{transform-box:fill-box;transform-origin:center;animation:hspin 480s linear infinite}
+.hmscene .hwave{animation:hwave 3.5s ease-in-out infinite alternate}.hmscene .hbub{animation:hbub 5s linear infinite}
+.hmscene .hweed{transform-box:fill-box;transform-origin:50% 100%;animation:hweed 4s ease-in-out infinite alternate}
+@keyframes hspin{to{transform:rotate(360deg)}}@keyframes hwave{to{transform:translateX(-48px)}}@keyframes hweed{to{transform:rotate(6deg)}}
+@keyframes hbub{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-150px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hmscene *{animation:none!important}}
+/* keep the fight buttons and hand off the phone's bottom edge */
+@media (pointer:coarse){.s-combat main>.ctrl{padding-bottom:calc(10px + max(env(safe-area-inset-bottom),22px))}.s-combat main>.field{padding-bottom:calc(var(--cw)*1.56 + 124px)}.s-combat main>.hand{padding-bottom:6px}}
+/* character select: small hero tabs, one detail panel, buttons kept above the bottom edge */
+.title.pick{display:block;overflow:visible}
+.title.pick>svg.bg{position:fixed}
+.pick .pk-in{min-height:100dvh;display:flex;flex-direction:column;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 12px 0}
+.pick h1{margin:4px 0 10px}
+.title.pick .hpicks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;overflow:visible;gap:10px;margin:0 0 12px;padding:4px 0 0}
+.title.pick .hpick{overflow:hidden;padding:8px 4px 10px;gap:2px;transform:none}
+.title.pick .hpick.on{transform:translateY(-3px)}
+.title.pick .hpick .hp-art{display:flex;justify-content:center;width:100%;overflow:hidden}
+.title.pick .hpick .hp-art svg{height:clamp(84px,17vh,150px);width:auto;max-width:100%}
+.title.pick .hpick b{font-size:clamp(17px,4.6vw,22px)}.title.pick .hpick i{font-size:13px}
+.title.pick .hpick .xpb{width:70%}
+.hp-det{background:linear-gradient(#0b2a30cc,#041418ee);border:1px solid #e0ac4555;border-radius:16px;padding:12px 14px;text-align:left;margin-bottom:12px}
+.hp-det .hp-tag{margin:0 0 4px;color:var(--ver);font-weight:800;font-size:14px}
+.hp-det .hp-bl{margin:0 0 8px;font-size:15px;line-height:1.4;color:#e8e0cc}
+.hp-bu{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
+.hp-bu li{font-size:14px;line-height:1.35;padding:7px 10px;border-radius:10px;background:#ffffff0a;border-left:3px solid var(--brass)}
+.hp-bu li b{display:block;color:var(--brass);font-size:14px}
+.hp-det .hp-st{margin:0;font-size:13px;color:var(--mute)}.hp-det .hp-st b{color:#e8e0cc}
+.pk-bar{position:sticky;bottom:0;margin-top:auto;display:flex;gap:10px;justify-content:center;padding:14px 0 calc(14px + max(env(safe-area-inset-bottom),18px));background:linear-gradient(#04141800,#041418 34%);z-index:3}
+.pk-bar .pri{flex:0 1 260px}
+@media(min-width:900px){.title.pick .hpick .hp-art svg{height:clamp(110px,22vh,200px)}.pk-bar{background:none}}
 </style>
 </head>
 <body>
@@ -2225,7 +2258,7 @@ function vHome(){
  const intro=!introDone?`<div class="intro" id="intro" data-act="skipintro"><div class="in-sea"></div><div class="in-logo"><svg viewBox="-60 -60 120 120" class="in-gear"><path d="${gearD(0,0,52,14,10)}" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/><circle r="22" fill="#062228" stroke="#5e3d0e" stroke-width="3"/><path d="M-12 4q12-18 24 0" stroke="#6fd0b6" stroke-width="4" fill="none"/></svg><h1>Tidewound</h1><p>A descent into the drowned clockwork city</p></div><span class="in-tap">Tap to skip</span></div>`:'';
  const toF=3-(META.wins%3);
  return `<section class="title home">${bg('title')}<div class="hm">
-  <div class="hm-art">${idl('wren','h1')}${idl('nix','h3')}${idl('marla','h2')}</div>
+  <div class="hm-art clockart">${homeClock()}</div>
   <h1 class="logo">Tidewound</h1><p class="sub">A deckbuilding descent into the drowned clockwork city</p>
   <div class="hm-btns">${hasSave&&S&&!S.ended?'<button class="pri big" data-act="cont">Continue run</button>':''}<button class="${hasSave&&S&&!S.ended?'ghost hmb':'pri big'}" data-act="new">New dive</button>
   <button class="ghost" data-act="daily">Daily challenge${META.best[todayKey()]!=null?` <small>best ${META.best[todayKey()]}</small>`:''}</button>
@@ -2234,9 +2267,11 @@ function vHome(){
  </div>${intro}</section>`;
 }
 function vPick(){
- const card=h=>{const H=HEROES[h],L=lvlOf(h),x=META.xp[h]||0,nx=LVLX[L]||null,px=LVLX[L-1]||0;return `<button class="hpick ${pickSel===h?'on':''}" data-act="hero" data-id="${h}" aria-label="Choose ${H.n}" aria-pressed="${pickSel===h}"><span class="hp-art">${idl(h,'pk'+h)}</span><b>${H.n}</b><i>${H.tag} \u00b7 level ${L}</i><span class="xpb"><em style="width:${nx?Math.min(100,(x-px)/(nx-px)*100):100}%"></em></span><span class="hp-bl">${kwify(H.blurb)}${BUILDS[h]?`<ul>${BUILDS[h].map(([n,d])=>`<li><b>${n}:</b> ${d.split('.')[0]}.</li>`).join('')}</ul>`:''}</span><span class="hp-st">${H.hp+hpBonus(h)} HP \u00b7 starts with ${H.relics.map(r=>R[r].n).join(' and ')}</span></button>`};
+ const tab=h=>{const H=HEROES[h],L=lvlOf(h),x=META.xp[h]||0,nx=LVLX[L]||null,px=LVLX[L-1]||0;return `<button class="hpick ${pickSel===h?'on':''}" data-act="hero" data-id="${h}" aria-label="Choose ${H.n}" aria-pressed="${pickSel===h}"><span class="hp-art">${idl(h,'pk'+h)}</span><b>${H.n}</b><i>Level ${L}</i><span class="xpb"><em style="width:${nx?Math.min(100,(x-px)/(nx-px)*100):100}%"></em></span></button>`};
+ const H=HEROES[pickSel];
+ const det=`<div class="hp-det" aria-live="polite"><p class="hp-tag">${H.tag}</p><p class="hp-bl">${kwify(H.blurb)}</p>${BUILDS[pickSel]?`<ul class="hp-bu">${BUILDS[pickSel].map(([n,d])=>`<li><b>${n}</b>${d.split('.')[0]}.</li>`).join('')}</ul>`:''}<p class="hp-st"><b>${H.hp+hpBonus(pickSel)} HP</b> \u00b7 starts with ${H.relics.map(r=>R[r].n).join(' and ')}</p></div>`;
  const tides=tideOf(pickSel)?`<div class="tides"><span>Tide</span>${Array.from({length:tideOf(pickSel)+1},(_,i)=>`<button class="${pickTide===i?'on':''}" data-act="tide" data-i="${i}" aria-pressed="${pickTide===i}">${i}</button>`).join('')}<p>${pickTide?TIDES.slice(1,pickTide+1).join('. ')+'.':TIDES[0]+'.'}</p></div>`:'';
- return `<section class="title pick">${bg('title')}<div class="pk-in"><h1>Choose your diver</h1><div class="hpicks n${HERO_ORDER().length}">${HERO_ORDER().map(card).join('')}</div>${tides}${META.fathom?'<p class="fathom-note">Fathom, the iron leviathan, waits at the bottom of this dive.</p>':''}<div class="row"><button class="ghost" data-act="pickback">Back</button><button class="pri big" data-act="go">Dive as ${HEROES[pickSel].n}</button></div></div></section>`;
+ return `<section class="title pick">${bg('title')}<div class="pk-in"><h1>Choose your diver</h1><div class="hpicks n${HERO_ORDER().length}">${HERO_ORDER().map(tab).join('')}</div>${det}${tides}${META.fathom?'<p class="fathom-note">Fathom, the iron leviathan, waits at the bottom of this dive.</p>':''}<div class="pk-bar"><button class="ghost" data-act="pickback">Back</button><button class="pri big" data-act="go">Dive as ${H.n}</button></div></div></section>`;
 }
 const hpBonus=h=>(lvlOf(h)>=3?4:0)+(lvlOf(h)>=6?4:0);
 function startDive(h,opts={}){
@@ -3537,6 +3572,32 @@ function graftModal(){const g=S.reward&&S.reward.graft;if(!g)return '';
  return `<h2>Bolt on the ${g.n}</h2><p class="mute">When you play the card, it also ${gText3(g)}. Each card holds one part, and a new part replaces the old one.</p><div class="grid">${S.deck.map((c,i)=>canGraft(c)?cardV({...c,g},'gft',i,'big'):'').join('')}</div><button class="ghost" data-act="close">Cancel</button>`}
 
 try{if(!SET.perf1){SET.perf1=1;if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)SET.art=0;saveSet()}}catch(e){}
+/* ---------- home screen: the giant drowned clock ---------- */
+function homeClock(){
+ const weed=(x,y,hh,c)=>`<path class="hweed" d="M${x} ${y}q-10 ${-hh*.3} 0 ${-hh*.55}t0 ${-hh*.45}" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${x+6} ${y}q12 ${-hh*.3} 2 ${-hh*.6}" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>`;
+ const ticks=[...Array(60)].map((_,i)=>{const a=i/60*Math.PI*2,o=i%5?74:68;return `<path d="M${(Math.sin(a)*o).toFixed(1)} ${(-Math.cos(a)*o).toFixed(1)}L${(Math.sin(a)*78).toFixed(1)} ${(-Math.cos(a)*78).toFixed(1)}" stroke="#2a1a04" stroke-width="${i%15?(i%5?.8:2):4}"/>`}).join('');
+ const nums=['XII','III','VI','IX'].map((t,i)=>{const a=i*Math.PI/2;return `<text x="${(Math.sin(a)*56).toFixed(1)}" y="${(-Math.cos(a)*56+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#5e3d0e" font-family="Cinzel,serif">${t}</text>`}).join('');
+ const bubs=[[150,240,0],[262,236,1.6],[205,220,3.1],[120,250,2.2],[300,246,.8]].map(([x,y,d])=>`<circle class="hbub" cx="${x}" cy="${y}" r="${2+((x/7)|0)%3}" fill="none" stroke="#bff7e6" stroke-opacity=".7" style="animation-delay:-${d}s"/>`).join('');
+ return `<svg viewBox="0 0 400 270" class="hmscene" aria-hidden="true"><defs><radialGradient id="hKg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bff7e6" stop-opacity=".45"/><stop offset="1" stop-color="#bff7e6" stop-opacity="0"/></radialGradient><clipPath id="hKc"><circle cx="200" cy="150" r="80"/></clipPath></defs>
+<path d="M200 0v40" stroke="url(#gSteel)" stroke-width="6" stroke-dasharray="10 4"/>
+<g class="hg" ><path d="${gearD(300,96,46,12,9)}" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/><circle cx="300" cy="96" r="14" fill="#062228"/></g>
+<g class="hg r"><path d="${gearD(96,112,36,10,8)}" fill="url(#gCopper)" stroke="#3a1a0a" stroke-width="2"/><circle cx="96" cy="112" r="10" fill="#062228"/></g>
+<g class="hg r"><path d="${gearD(338,160,22,8,6)}" fill="url(#gSteel)" stroke="#20292a" stroke-width="1.6"/><circle cx="338" cy="160" r="6" fill="#062228"/></g>
+<circle cx="200" cy="150" r="106" fill="url(#hKg)"/>
+<circle cx="200" cy="150" r="92" fill="url(#gBrassR)" stroke="#5e3d0e" stroke-width="4"/>
+<circle cx="200" cy="150" r="80" fill="#f6efdc" stroke="#7a5418" stroke-width="2"/>
+<g transform="translate(200 150)">${ticks}${nums}</g>
+<g clip-path="url(#hKc)"><g class="hwave"><path d="M100 176q25-8 50 0t50 0t50 0t50 0t50 0V240H100z" fill="#0e4a52" opacity=".55"/><path d="M100 176q25-8 50 0t50 0t50 0t50 0t50 0" stroke="#bff7e6" stroke-opacity=".6" fill="none" stroke-width="2"/></g></g>
+<g class="hhr"><circle cx="200" cy="150" r="60" fill="none"/><path d="M200 150L184 118" stroke="#2a1a04" stroke-width="6" stroke-linecap="round"/></g>
+<g class="hmn"><circle cx="200" cy="150" r="70" fill="none"/><path d="M200 150L254 172" stroke="#2a1a04" stroke-width="4" stroke-linecap="round"/><path d="M200 150l-12-5" stroke="#2a1a04" stroke-width="4" stroke-linecap="round"/></g>
+<circle cx="200" cy="150" r="8" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/>
+<path d="M176 128l14 10 10-16 18 12M226 126l8 8" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" fill="none"/>
+<path d="M146 92a72 72 0 0 1 40-24" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none" stroke-linecap="round"/>
+<ellipse cx="200" cy="258" rx="175" ry="16" fill="#1d3a38" opacity=".85"/><path d="M60 258q40-14 80-6l20 6zM250 256q30-12 70-4l10 6z" fill="url(#gStone)" opacity=".8"/>
+${weed(110,256,90,'#2f6e54')}${weed(290,256,100,'#2a6050')}${weed(70,258,70,'#3a7a5a')}${weed(332,258,80,'#2f6e54')}
+${bubs}</svg>`;
+}
+
 /* ---------- boot ---------- */
 function start(data){
  if(!document.getElementById('artdefs'))document.body.insertAdjacentHTML('afterbegin',DEFS.replace('<svg ','<svg id="artdefs" '));
