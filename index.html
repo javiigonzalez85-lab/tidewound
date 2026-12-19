@@ -4755,7 +4755,7 @@ ${bubs}</svg>`;
 
 /* ---------- cloud save: sign in with email to keep levels, looks, settings and the current dive on every device (Supabase, same project as the reading shelf) ---------- */
 /* the game's own Supabase project, kept apart from the reading shelf (filled in once it exists) */
-const CS={url:'',key:'',keys:[KEY,METAK,SETK,'tidewound-sound'],sk:'tidewound-cloud'};
+const CS={url:'https://hczuqjsrbxosjdhjyxlr.supabase.co',key:'sb_publishable_5ABFtZLZVeDkUWOQnEU6Mw_niCD88d1',keys:[KEY,METAK,SETK,'tidewound-sound'],sk:'tidewound-cloud'};
 const csOn=()=>!!(CS.url&&CS.key)&&(/(^|\.)github\.io$/.test(location.hostname)||/^(localhost|127\.)/.test(location.hostname)||!!window.__csTest);
 let CSY={};try{CSY=JSON.parse(localStorage.getItem(CS.sk))||{}}catch(e){}CSY.t=CSY.t||{};
 const csRaw=Storage.prototype.setItem,csRm=Storage.prototype.removeItem;
