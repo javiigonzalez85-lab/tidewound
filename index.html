@@ -769,6 +769,36 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .upt.on{border-color:#7cf29a99;color:#bfffcf}.upt.on .sw{background:#3fae66}.upt.on .sw i{transform:translateX(14px);background:#fff}
 .sheet .upt,.scene>.upt{display:flex;width:max-content}
 .rwc{position:relative;display:inline-flex}.uptag{position:absolute;z-index:3;left:50%;top:-11px;transform:translateX(-50%);padding:2px 9px;border-radius:999px;background:#3fae66;color:#fff;font-size:11px;font-weight:900;letter-spacing:.04em;box-shadow:0 2px 6px #0008;white-space:nowrap;pointer-events:none}
+/* ---------- Arena fight layout (Settings > Fight layout) ---------- */
+.floor,.vign{display:none}
+.pile .pico{display:none}
+.lay2 .field>.floor{display:block;position:absolute;left:0;right:0;bottom:0;height:calc(var(--cw)*1.56 + 150px);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
+.lay2 .field>.floor.ch1{background:linear-gradient(#0d3a3f00,#0b3036 30%,#061c20)}
+.lay2 .field>.floor.ch2{background:linear-gradient(#3a241400,#2e1c10 30%,#140b06)}
+.lay2 .field>.floor.ch3{background:linear-gradient(#1c143000,#171028 30%,#08060f)}
+.lay2 .field>.floor svg{position:absolute;inset:0;width:100%;height:100%}
+.lay2 .field>.vign{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 55% at 50% 38%,#fff2c60f,transparent 60%),radial-gradient(120% 90% at 50% 45%,transparent 55%,#000a 100%)}
+@media (pointer:coarse){.lay2 .field>.floor{height:calc(var(--cw)*1.56 + 180px)}}
+/* hand fans out along the bottom */
+.lay2 .s-combat main>.hand{padding:14px 52px calc(16px + max(env(safe-area-inset-bottom),18px));align-items:flex-end}
+.lay2 .hand .card{transform-origin:50% 130%;transform:translateY(var(--fy,0px)) rotate(var(--fr,0deg))}
+.lay2 .hand .card+.card{margin-left:var(--ov2)}
+.lay2 .hand .card.sel{transform:translateY(-18px) scale(1.06);z-index:5}
+.lay2 .hand .card.pop,.lay2 .hand .card.pop.sel{transform:translateY(calc(var(--cw)*-.34)) scale(1.22);z-index:7}
+.lay2 .hand .card.lifted,.lay2 .hand .card.lifted.sel{transform:translateY(-30px) scale(1.1);z-index:6}
+.lay2 .hand .card.nb-l{transform:translateX(-9px) translateY(var(--fy,0px)) rotate(calc(var(--fr,0deg) - 2deg))}
+.lay2 .hand .card.nb-r{transform:translateX(9px) translateY(var(--fy,0px)) rotate(calc(var(--fr,0deg) + 2deg))}
+@media(hover:hover) and (pointer:fine){.lay2 .hand .card:not(.lifted):not(.pop):hover{transform:translateY(-14px) scale(1.06);z-index:6}}
+/* energy and End turn float above the hand's ends, piles sit in the bottom corners */
+.lay2 .s-combat main>.ctrl{position:absolute;left:0;right:0;bottom:0;height:0;padding:0;z-index:6;pointer-events:none;--hb:calc(16px + max(env(safe-area-inset-bottom),18px));--hh:calc(var(--cw)*1.56 + 14px + var(--hb))}
+.lay2 .s-combat main>.ctrl>*{position:absolute;pointer-events:auto;margin:0}
+.lay2 .ctrl .orb{left:10px;bottom:calc(var(--hh) - 8px);width:58px;height:58px;font-size:18px}
+.lay2 .ctrl [data-act=end]{right:10px;bottom:calc(var(--hh) - 2px);min-height:40px;padding:6px 16px}
+.lay2 .ctrl .pile{bottom:var(--hb);width:48px;height:auto;min-height:0;padding:0;background:none;border:0;display:flex;flex-direction:column;align-items:center}
+.lay2 .ctrl .pile[data-p=draw]{left:6px}.lay2 .ctrl .pile[data-p=disc]{right:6px}
+.lay2 .ctrl .pile .pico{display:block;width:36px;height:44px}.lay2 .ctrl .pile .pico svg{width:100%;height:100%}
+.lay2 .ctrl .pile .ptx{display:none}
+.lay2 .ctrl .pile b{position:absolute;right:0;bottom:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#c23a26;color:#fff;font-size:12px;line-height:20px;text-align:center;box-shadow:0 1px 3px #000a}
 </style>
 </head>
 <body>
@@ -942,7 +972,7 @@ vend:{n:'Sunken Tonic Machine',d:'An old tonic dispenser still glows on the seab
 
 /* ---------- art (all original) ---------- */
 const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="gCoat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e4682"/><stop offset=".5" stop-color="#47285a"/><stop offset="1" stop-color="#22122e"/></linearGradient><linearGradient id="gBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe39a"/><stop offset=".45" stop-color="#e0ac45"/><stop offset="1" stop-color="#7a4f17"/></linearGradient>
+<linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".18" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></linearGradient><linearGradient id="gCoat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e4682"/><stop offset=".5" stop-color="#47285a"/><stop offset="1" stop-color="#22122e"/></linearGradient><linearGradient id="gBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe39a"/><stop offset=".45" stop-color="#e0ac45"/><stop offset="1" stop-color="#7a4f17"/></linearGradient>
 <radialGradient id="gBrassR" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#e8b650"/><stop offset=".8" stop-color="#a26a22"/><stop offset="1" stop-color="#5e3d0e"/></radialGradient>
 <linearGradient id="gCopper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a070"/><stop offset=".5" stop-color="#b8643a"/><stop offset="1" stop-color="#5e2c16"/></linearGradient>
 <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fa3a0"/><stop offset=".55" stop-color="#2a6c6e"/><stop offset="1" stop-color="#173f42"/></linearGradient>
@@ -2333,6 +2363,7 @@ function vPanel(){
   <div class="setrow"><b>Sound</b><span>Fight music and effects</span><div class="seg"><button class="${Snd.isOn()?'on':''}" data-act="set" data-k="snd" data-v="1">On</button><button class="${Snd.isOn()?'':'on'}" data-act="set" data-k="snd" data-v="0">Off</button></div></div>
   <div class="setrow"><b>Music volume</b><span>Generated soundtrack for each place</span><input type="range" min="0" max="1" step="0.05" value="${SET.mus??.7}" data-vol="mus" aria-label="Music volume"></div>
   <div class="setrow"><b>Effects volume</b><span>Hits, cards, coins and creaks</span><input type="range" min="0" max="1" step="0.05" value="${SET.fx??.9}" data-vol="fx" aria-label="Effects volume"></div>
+  <div class="setrow"><b>Fight layout</b><span>Arena fans your hand along the bottom, with the piles in the corners and a lit floor under the fighters</span><div class="seg"><button class="${SET.lay2?'on':''}" data-act="set" data-k="lay2" data-v="1">Arena</button><button class="${SET.lay2?'':'on'}" data-act="set" data-k="lay2" data-v="0">Classic</button></div></div>
   <div class="setrow"><b>Art detail</b><span>Lighting and shading on fighters and cards, plus moving backgrounds. Detailed can stutter or flicker on phones, so phones start on Simple</span><div class="seg"><button class="${SET.art?'on':''}" data-act="set" data-k="art" data-v="1">Detailed</button><button class="${SET.art?'':'on'}" data-act="set" data-k="art" data-v="0">Simple</button></div></div>
   <div class="setrow"><b>End-turn warning</b><span>Ask before ending a turn with energy and playable cards left</span><div class="seg"><button class="${SET.warn?'on':''}" data-act="set" data-k="warn" data-v="1">On</button><button class="${SET.warn?'':'on'}" data-act="set" data-k="warn" data-v="0">Off</button></div></div>`;
  }else if(panel==='library'){
@@ -2781,13 +2812,13 @@ function vCombat(){
  else if(S.stats.depth<=1&&k.turn<=1&&!mechWarn(null))info=`<span>Drag a card onto a target. Tap anything to read it.</span>`;
  else info=mechWarn(null)?`<span>${mechWarn(null).trim()}</span>`:'';
  const tdl=Math.min(9,ago(k.turnAt)),tst=tdl<1.2&&!k.eturn&&k.turn>1,fdl=Math.min(9,ago(k.fightAt));
- return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${tall?vista(k):''}${bannerV(k)}
+ return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${tall?vista(k):''}<div class="floor ch${Math.min(3,S.ch||1)}" aria-hidden="true"><svg viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 0H400V100H0Z" fill="url(#gFloor)"/>${[8,20,36,58,86].map(y=>`<path d="M0 ${y}H400" stroke="#fff" stroke-opacity=".06" stroke-width="1"/>`).join('')}${[-260,-150,-60,20,100,180,260,340,430,560,660].map(x=>`<path d="M${200+(x-200)*.25} 0L${x} 100" stroke="#fff" stroke-opacity=".05" stroke-width="1"/>`).join('')}<ellipse cx="200" cy="22" rx="150" ry="20" fill="#fff" opacity=".07"/></svg></div><div class="vign" aria-hidden="true"></div>${bannerV(k)}
  <div class="belt"><span>Tonics</span>${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}. Drag it to drink it, or tap to read it.">${flask(T[t].col)}</button>`:'<span class="pot empty"></span>').join('')}</div>
  <button class="ent player ${stCls(p.st)} ${tst?'tstart':''}" id="ent-p" data-act="me" aria-label="You">${idl(hero(),'p')}${aura(p.st,p.pw)}<span class="nm">${HN()}</span>${hpv(S.hp,S.maxHp,p.block)}${busy?'':incomingV(k)}${stv(p.st,p.pw,hero()==='wren'?k:null)}</button>
  <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>{const dv=e.hp<=0?deathV(e):null;return `<button class="ent ${E[e.key].boss?'boss':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?(dv?dv.cls:'dead'):''} ${aim&&e.hp>0?'aim':''}" ${dv?`style="${dv.st}"`:''} id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${E[e.key].n}">${e.hp>0?intentV(e):''}${e.hp>0?mechV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}${dv?dv.fx:''}</button>`}).join('')}</div></div>
  <div class="info ${info?'':'quiet'}">${info}</div>
- <div class="hand ${cw<100?'sm':''}" style="--cw:${cw}px;--ov:${ov.toFixed(1)}px">${k.hand.map((c,i)=>cardV(c,'hand',i)).join('')||'<span class="mute">No cards in hand</span>'}</div>
- <div class="ctrl"><div class="orb ${k.energy?'':'zero'} ${tst?'refill':''}" style="--td:-${Math.min(tdl,9).toFixed(2)}s" aria-label="Energy">${k.energy}/${k.emax||3}</div><button class="pile" data-act="pile" data-p="draw">Draw ${k.draw.length}</button><button class="pile" data-act="pile" data-p="disc">Discard ${k.disc.length}</button><button class="pri ${k.eturn?'foe':''}" data-act="end" ${busy?'disabled':''}>${k.eturn?'Enemy turn':'End turn'}</button></div>`;
+ <div class="hand ${cw<100?'sm':''}" style="--cw:${cw}px;--ov:${ov.toFixed(1)}px;--ov2:${(n>1?Math.min(-cw*.2,(W-120-n*cw)/(n-1)):0).toFixed(1)}px">${k.hand.map((c,i)=>{const t=i-(n-1)/2,st=Math.min(5,26/Math.max(n,1));return cardV(c,'hand',i).replace('<button class="card',`<button style="--fr:${(t*st).toFixed(2)}deg;--fy:${(t*t*cw*.014).toFixed(1)}px" class="card`)}).join('')||'<span class="mute">No cards in hand</span>'}</div>
+ <div class="ctrl" style="--cw:${cw}px"><div class="orb ${k.energy?'':'zero'} ${tst?'refill':''}" style="--td:-${Math.min(tdl,9).toFixed(2)}s" aria-label="Energy">${k.energy}/${k.emax||3}</div><button class="pile" data-act="pile" data-p="draw" aria-label="Draw pile, ${k.draw.length} cards"><span class="pico"><svg viewBox="0 0 30 36" aria-hidden="true"><rect x="7" y="2" width="20" height="28" rx="3" fill="#0e3a40" stroke="#6fd0b6" stroke-width="1.5"/><rect x="4" y="5" width="20" height="28" rx="3" fill="#124850" stroke="#6fd0b6" stroke-width="1.5"/><rect x="1" y="8" width="20" height="27" rx="3" fill="#1a5a62" stroke="#bff3e6" stroke-width="1.6"/><path d="M6 21l5-6 5 6-5 6z" fill="#e0ac45"/></svg></span><span class="ptx">Draw</span> <b>${k.draw.length}</b></button><button class="pile" data-act="pile" data-p="disc" aria-label="Discard pile, ${k.disc.length} cards"><span class="pico"><svg viewBox="0 0 30 36" aria-hidden="true"><rect x="5" y="6" width="20" height="27" rx="3" fill="#3a1a16" stroke="#ff8a6a" stroke-width="1.5" transform="rotate(-12 15 20)"/><rect x="5" y="6" width="20" height="27" rx="3" fill="#4a2018" stroke="#ffb49a" stroke-width="1.6" transform="rotate(8 15 20)"/><path d="M11 16l8 8M19 16l-8 8" stroke="#ffcf9a" stroke-width="2" stroke-linecap="round"/></svg></span><span class="ptx">Discard</span> <b>${k.disc.length}</b></button><button class="pri ${k.eturn?'foe':''}" data-act="end" ${busy?'disabled':''}>${k.eturn?'Enemy turn':'End turn'}</button></div>`;
 }
 /* Show upgrades: a switch that shows each card as its upgraded (+) version, only for looking */
 let upView=false;
@@ -2901,7 +2932,7 @@ const VIEWS={chapter:vChapter,map:vMap,combat:vCombat,reward:vReward,rest:vRest,
 
 let lastScr=null,introT=0,lastSting=null;
 function render(){
- hideTip();const app=$('#app');document.body.classList.toggle('lowfx',!SET.art);
+ hideTip();const app=$('#app');document.body.classList.toggle('lowfx',!SET.art);document.body.classList.toggle('lay2',!!SET.lay2);
  const scr=pickHero?'pick':showTitle||!S?'title':S.screen;
  app.className='s-'+scr;
  app.innerHTML=(scr==='pick'?vPick():scr==='title'?vTitle():topbar()+'<main>'+VIEWS[scr]()+'</main>'+(S.modal?vModal():'')+(scr==='combat'?vConfirmEnd():''))+vPanel();
