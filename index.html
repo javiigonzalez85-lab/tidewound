@@ -857,6 +857,37 @@ body.lowfx .field.bintro .foes .ent .spr{animation-name:entRoarL}
 .field.bintro .foes{animation:entShake .55s linear both;animation-delay:calc(var(--fd) + .5s)}
 @keyframes entShake{0%,100%{transform:none}15%{transform:translate(-5px,2px)}30%{transform:translate(5px,-2px)}45%{transform:translate(-4px,1px)}60%{transform:translate(3px,-1px)}80%{transform:translate(-2px,0)}}
 @media(prefers-reduced-motion:reduce){.entr,.entr *,.field.bintro .foes,.field.bintro .foes .ent .spr{animation:none!important}.entr{display:none}}
+
+/* progression: skins and unlock reveals */
+.skins{margin-top:8px}.sk-h{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9fc8c0}.sk-h small{text-transform:none;letter-spacing:0;color:#7fa39c;margin-left:6px}
+.sk-row{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.sk{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px 5px;border-radius:10px;border:1px solid #ffffff1f;background:#0a1c20aa;color:#e8f3ef;font:inherit;cursor:pointer}
+.sk.on{border-color:#ffd75e;box-shadow:0 0 0 1px #ffd75e66,0 0 12px #ffd75e33}
+.sk .sk-art{height:52px;display:flex;align-items:center}.sk .sk-art svg{height:52px;width:auto}
+.sk b{font-size:10.5px;line-height:1.1;text-align:center}.sk i{font-style:normal;font-size:9.5px;color:#9fb5b0;text-align:center;line-height:1.1}
+.sk.lk .sk-art{filter:brightness(0) drop-shadow(0 0 1px #6fd0b688);opacity:.75}.sk.lk{background:#05100f99}
+.spr.sk-abyss{filter:drop-shadow(0 0 8px #a878e6aa) drop-shadow(0 8px 10px #0008)}.spr.sk-gild{filter:drop-shadow(0 0 6px #ffd75e88) drop-shadow(0 8px 10px #0008)}
+.xpbar{margin:10px auto 4px;max-width:360px;text-align:center}.xpbar span{font-size:12px;color:#bfe0d8}.xpbar small{display:block;margin-top:4px;font-size:11.5px;color:#ffe39a}
+.xpbar i{display:block;height:9px;margin-top:4px;border-radius:6px;background:#06161a;border:1px solid #ffffff22;overflow:hidden}
+.xpbar em{display:block;height:100%;width:var(--b);background:linear-gradient(90deg,#3f9e88,#bff7e6);animation:xpFill 1.6s .4s cubic-bezier(.2,.8,.3,1) both}
+@keyframes xpFill{from{width:var(--a)}to{width:var(--b)}}
+.unlk{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:#010608d9;padding:16px;animation:ulBg .4s ease-out both}
+.ul-in{position:relative;width:min(92vw,380px);text-align:center;padding:18px 16px 16px;border-radius:16px;background:linear-gradient(#0c2428,#061214);border:1px solid #ffd75e55;box-shadow:0 0 40px #ffd75e22;overflow:hidden;animation:ulPop .55s cubic-bezier(.2,1.3,.4,1) both}
+.ul-rays{position:absolute;left:50%;top:40%;width:560px;height:560px;margin:-280px 0 0 -280px;background:repeating-conic-gradient(#ffd75e14 0 8deg,#0000 8deg 24deg);animation:ulSpin 14s linear infinite;pointer-events:none}
+.ul-k{position:relative;margin:0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#ffd75e}
+.ul-pic{position:relative;display:grid;place-items:center;min-height:150px;margin:8px 0}
+.ul-pic .card.big{animation:ulCard .7s .15s cubic-bezier(.2,1.2,.4,1) both}
+.ul-sk svg{height:150px;width:auto;max-width:80vw}.ul-sk{animation:ulCard .7s .15s cubic-bezier(.2,1.2,.4,1) both}
+.ul-lv{width:110px;height:110px;border-radius:50%;display:grid;place-content:center;background:radial-gradient(#ffe39a,#c08a12 70%,#5a3a04);box-shadow:0 0 30px #ffd75e88;color:#2a1a04;animation:ulCard .7s .15s cubic-bezier(.2,1.2,.4,1) both}
+.ul-lv span{font-size:11px;letter-spacing:.2em;text-transform:uppercase}.ul-lv b{font-family:Cinzel,serif;font-size:44px;line-height:1}
+.ul-lv.tide{background:radial-gradient(#bff7e6,#2a8a7a 70%,#0a3a34);box-shadow:0 0 30px #6fd0b688}
+.ul-in h2{position:relative;margin:6px 0 4px;font-family:Cinzel,serif;font-size:21px;color:#ffe39a}
+.ul-in p{position:relative;margin:0 0 12px;color:#d8ece6;font-size:14px}
+.ul-in .row{position:relative;justify-content:center;gap:8px}.ul-skip{position:relative;margin-top:10px;background:none;border:0;color:#9fc8c0;font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
+@keyframes ulBg{from{opacity:0}}@keyframes ulPop{from{opacity:0;transform:scale(.8)}}@keyframes ulSpin{to{transform:rotate(360deg)}}
+@keyframes ulCard{0%{opacity:0;transform:scale(.4) rotate(-8deg)}60%{opacity:1;transform:scale(1.08) rotate(2deg)}100%{transform:none}}
+body.lowfx .ul-rays{animation:none}
+@media(prefers-reduced-motion:reduce){.unlk,.ul-in,.ul-rays,.ul-pic *,.ul-sk,.ul-lv,.xpbar em{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1079,7 +1110,7 @@ function idl(key,uid){
  const d=IDLE[key]||3;let h=0;for(const ch of String(uid||key))h=(h*31+ch.charCodeAt(0))%997;
  const off=((performance.now()/1000+h*.37)%d).toFixed(2);
  let svg=SPR[key];
- if(key==='wren'||key==='marla'||key==='nix'){const sh=shadow(62,152,40,7);svg=svg.replace('<g class="bob">'+sh,sh+'<g>').replace(/<\/svg>$/,`<g class="hbubs" fill="none" stroke="#d8fbff" stroke-opacity=".6" stroke-width="1.2"><circle cx="${key==='marla'?66:62}" cy="${key==='marla'?4:12}" r="2.6"/><circle cx="${key==='marla'?70:66}" cy="${key==='marla'?4:12}" r="1.8"/><circle cx="${key==='marla'?63:59}" cy="${key==='marla'?4:12}" r="1.4"/></g></svg>`)}
+ if(key==='wren'||key==='marla'||key==='nix'){svg=skinSvg(key,svg,uid&&String(uid).startsWith('sk:')?(SKINS[key]||[]).find(x=>x.id===String(uid).slice(3))||null:undefined);const sh=shadow(62,152,40,7);svg=svg.replace('<g class="bob">'+sh,sh+'<g>').replace(/<\/svg>$/,`<g class="hbubs" fill="none" stroke="#d8fbff" stroke-opacity=".6" stroke-width="1.2"><circle cx="${key==='marla'?66:62}" cy="${key==='marla'?4:12}" r="2.6"/><circle cx="${key==='marla'?70:66}" cy="${key==='marla'?4:12}" r="1.8"/><circle cx="${key==='marla'?63:59}" cy="${key==='marla'?4:12}" r="1.4"/></g></svg>`)}
  const lit=SET.art?'<g filter="url(#fLit)">':'<g>';
  return svg.replace(/^(<svg[^>]*>)(<ellipse[^>]*gShade[^>]*\/>)?/,(m,a,b)=>a+(b||'')+`<g class="idl i-${key}" style="animation-duration:${d}s;animation-delay:-${off}s">`+lit).replace(/<\/svg>$/,'</g></g></svg>');
 }
@@ -2309,7 +2340,7 @@ function newRun(h='wren',opts={}){
  S={rs:opts.seed!=null?opts.seed:null,daily:opts.daily||null,tide:opts.daily?0:(opts.tide||0),screen:'map',hero:HEROES[h]?h:'wren',hp:H.hp,maxHp:H.hp,gold:99,deck:[],relics:H.relics.slice(),potions:[null,null],ch:1,map:genMap(),pos:null,path:[],stats:{depth:0,kills:0},combat:null,reward:null,shop:null,event:null,chest:null,modal:null,uid:0};
  S.sets={1:rnd(3),2:rnd(3),3:rnd(3)};S.map=genMap();
  H.deck.forEach(id=>S.deck.push(newCard(id)));
- const L=S.daily?1:lvlOf(S.hero);S.maxHp+=S.daily?0:hpBonus(S.hero);S.hp=S.maxHp;if(L>=5)S.potions[0]=pick(Object.keys(T));if(L>=7)S.gold+=50;if(S.tide>=5)S.deck.push(newCard('sea'));
+ const L=S.daily?1:lvlOf(S.hero);S.maxHp+=S.daily?0:hpBonus(S.hero);S.hp=S.maxHp;if(L>=5)S.potions[0]=pick(Object.keys(T));if(L>=7)S.gold+=50;if(L>=8){const p=Object.keys(R).filter(k=>relicOK(k)&&(R[k].t||'c')==='c');if(p.length){const r=pick(p);S.relics.push(r);R[r].on&&R[r].on()}}if(L>=10){const ix=S.deck.map((c,i)=>i).filter(i=>canUp(S.deck[i]));if(ix.length)upCard(pick(ix))}if(S.tide>=5)S.deck.push(newCard('sea'));
  S.fathom=!S.daily&&!!META.fathom;S.stats.dmg=0;S.stats.big=0;S.stats.cd={};S.stats.turns=0;S.stats.bosses=0;
  showTitle=false;hasSave=true;markSeen();render();
 }
@@ -2331,23 +2362,58 @@ function enterNode(k){
 const METAK='tidewound-meta';
 const META=Object.assign({xp:{},wins:0,runs:0,maxTide:0,fathom:0,beatFathom:0,seen:{c:{},r:{}},best:{},hist:[]},(()=>{try{return JSON.parse(localStorage.getItem(METAK))||{}}catch(e){return{}}})());
 function saveMeta(){try{localStorage.setItem(METAK,JSON.stringify(META))}catch(e){}}
-const LVLX=[0,100,250,450,700,1000,1400,1900];
+const LVLX=[0,100,250,450,700,1000,1400,1900,2500,3200];
 const lvlOf=h=>{const x=META.xp[h]||0;let l=1;for(let i=1;i<LVLX.length;i++)if(x>=LVLX[i])l=i+1;return l};
 const LOCK={seize:2,oxid:2,boilover:4,governor:4,wingst:2,mlamp:2,eternal:4,wildfire:4};
-const PERKS=[[2,'Unlocks 2 new cards'],[3,'+4 Max HP'],[4,'Unlocks 2 more cards'],[5,'Start every run with a random tonic'],[6,'+4 more Max HP'],[7,'Start every run with 50 more gold']];
+const PERKS=[[2,'Unlocks 2 new cards'],[3,'+4 Max HP'],[4,'Unlocks 2 more cards'],[5,'Start every run with a random tonic'],[6,'+4 more Max HP'],[7,'Start every run with 50 more gold'],[8,'Start every run with a random common keepsake'],[9,'+4 more Max HP'],[10,'Start every run with one card already upgraded']];
+/* ---------- skins: palette swaps of each diver, earned through play ---------- */
+const SKM={silver:{l:['#f4f8f9','#b7c3c6','#4f5d60'],r:['#ffffff','#cfd8da','#7f8e91','#3c484b'],d:'#2e383a'},
+ verd:{l:['#c8f0d8','#5fae8a','#1f4a3a'],r:['#e2fff0','#7cc6a2','#357a5c','#1a3a2c'],d:'#16342a'},
+ iron:{l:['#9aa2a4','#454d50','#14181a'],r:['#b8c0c2','#5c6466','#2a3032','#0c1012'],d:'#0a0e10'},
+ gold:{l:['#fff7c8','#ffd24a','#9a6a08'],r:['#fffbe0','#ffd75e','#c08a12','#6a4806'],d:'#5a3a04'},
+ copper:{l:['#ffc6a0','#c8703e','#5a2a12'],r:['#ffe0c8','#e08a52','#9a4a22','#4a1c0a'],d:'#3e1808'},
+ abyss:{l:['#d9b8ff','#6a3a9e','#1e0c34'],r:['#f2e6ff','#a878e6','#522690','#18082e'],d:'#14061f'}};
+const SKC={navy:['#5a78a8','#2e4470','#141e3a'],olive:['#8a9a5a','#4e5a2e','#232a12'],crimson:['#c0504e','#7a2228','#36080e'],bone:['#efe8d6','#b0a790','#545040'],
+ black:['#50555c','#26292e','#0a0b0d'],teal:['#4fa3a0','#2a6c6e','#173f42'],violet:['#9a6ab8','#552e78','#200e32'],rust:['#d08a50','#8a4a22','#3a1a0a']};
+const SKDEFS=Object.entries(SKM).map(([k,m])=>`<linearGradient id="gSkM_${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m.l[0]}"/><stop offset=".45" stop-color="${m.l[1]}"/><stop offset="1" stop-color="${m.l[2]}"/></linearGradient><radialGradient id="gSkMR_${k}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${m.r[0]}"/><stop offset=".35" stop-color="${m.r[1]}"/><stop offset=".8" stop-color="${m.r[2]}"/><stop offset="1" stop-color="${m.r[3]}"/></radialGradient>`).join('')+
+ Object.entries(SKC).map(([k,c])=>`<linearGradient id="gSkC_${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`).join('');
+/* how each diver's cloth is drawn: its gradient and the flat colours that go with it */
+const SKCLOTH={wren:{g:'gTeal',hx:['#1f4f51','#1b4a4c','#0e2a2c']},marla:{g:'gCoat',hx:['#8a5a9a','#170a1e','#120818']},nix:{g:'gNixCoat',hx:['#2a3a3c','#3a4a4c','#0a1012']}};
+const SKINS={
+ wren:[{id:'',n:'Classic diver'},{id:'iron',n:'Ironclad',m:'silver',c:'navy',lv:3},{id:'verd',n:'Verdigris',m:'verd',c:'olive',lv:6},{id:'black',n:'Black Tide',m:'iron',c:'crimson',lv:9},{id:'gild',n:'Gilded',m:'gold',c:'bone',win:1},{id:'abyss',n:'Abyssal',m:'abyss',c:'black',fat:1}],
+ marla:[{id:'',n:'Classic lamplighter'},{id:'ember',n:'Ember',m:'copper',c:'crimson',lv:3},{id:'glass',n:'Sea Glass',m:'silver',c:'teal',lv:6},{id:'night',n:'Night Lamp',m:'iron',c:'navy',lv:9},{id:'gild',n:'Gilded',m:'gold',c:'bone',win:1},{id:'abyss',n:'Abyssal',m:'abyss',c:'black',fat:1}],
+ nix:[{id:'',n:'Classic smuggler'},{id:'rust',n:'Rust Runner',m:'copper',c:'rust',lv:3},{id:'kelp',n:'Deep Kelp',m:'verd',c:'olive',lv:6},{id:'ghost',n:'Ghost Hook',m:'silver',c:'bone',lv:9},{id:'gild',n:'Gilded',m:'gold',c:'violet',win:1},{id:'abyss',n:'Abyssal',m:'abyss',c:'black',fat:1}]};
+META.skin=META.skin||{};META.winH=META.winH||null;META.fatH=META.fatH||{};
+if(!META.winH){META.winH={};for(const r of META.hist||[])if(r.win&&!r.daily)META.winH[r.h]=(META.winH[r.h]||0)+1;for(const h in (META.tideH||{}))if(META.tideH[h]>0&&!META.winH[h])META.winH[h]=1}
+const skinOpen=(h,s)=>!s.lv&&!s.win&&!s.fat||(s.lv&&lvlOf(h)>=s.lv)||(s.win&&(META.winH[h]||0)>0)||(s.fat&&(META.fatH[h]||0)>0);
+const skinHow=s=>s.lv?'Reach level '+s.lv:s.win?'Win a dive':s.fat?'Beat Fathom':'';
+const skinOf=h=>{const id=META.skin[h]||'';const s=(SKINS[h]||[]).find(x=>x.id===id);return s&&skinOpen(h,s)?s:null};
+function skinSvg(h,svg,s){s=s===undefined?skinOf(h):s;if(!s||!s.id)return svg;const m=SKM[s.m],cl=SKCLOTH[h],c=SKC[s.c];
+ svg=svg.split('url(#gBrass)').join(`url(#gSkM_${s.m})`).split('url(#gBrassR)').join(`url(#gSkMR_${s.m})`).split('#5e3d0e').join(m.d);
+ if(cl&&c){svg=svg.split(`url(#${cl.g})`).join(`url(#gSkC_${s.c})`);cl.hx.forEach((x,i)=>{svg=svg.split(x).join(i===0?c[1]:c[2])})}
+ if(s.id==='abyss')svg=svg.split('#d6fff4').join('#e6b8ff');
+ return svg.replace('<svg class="spr"',`<svg class="spr sk-${s.id}"`)}
+
 const cardOpen=k=>!LOCK[k]||lvlOf(hero())>=LOCK[k];
 const TIDES=['No extra danger','Elites are 15% tougher','Bosses are 15% tougher','Every machine hits 1 harder','Air pockets heal 25% less','You start with 1 Seawater in your deck'];
 const tideNow=()=>S&&S.tide||0;
 function markSeen(){if(!S)return;let ch=0;for(const c of S.deck){const b=baseId(c.id);if(!META.seen.c[b]){META.seen.c[b]=1;ch=1}}for(const r of S.relics)if(!META.seen.r[r]){META.seen.r[r]=1;ch=1}if(ch)saveMeta()}
 function runXP(win){if(S.fathomBeat)return 300+(((S.ch||1)-1)*16+S.stats.depth)*10+150+(S.stats.bosses||0)*40;return (((S.ch||1)-1)*16+S.stats.depth)*10+(win?150:0)+(S.stats.bosses||0)*40}
 function endRun(win){
- if(!S||S.ended)return;S.ended=1;const h=hero(),before=lvlOf(h),xp=runXP(win);
+ if(!S||S.ended)return;S.ended=1;const h=hero(),before=lvlOf(h),xp=runXP(win),xp0=META.xp[h]||0,skB=(SKINS[h]||[]).filter(x=>skinOpen(h,x)).map(x=>x.id),tdB=tideOf(h),fB=META.fathom;
  META.xp[h]=(META.xp[h]||0)+xp;META.runs++;markSeen();
  if(win&&!S.daily){META.wins++;META.maxTide=Math.max(META.maxTide,Math.min(TIDES.length-1,(S.tide||0)+1));tideOf(h);META.tideH[h]=Math.max(tideOf(h),Math.min(TIDES.length-1,(S.tide||0)+1));if(META.wins%3===0)META.fathom=1}
- if(S.fathomBeat){META.beatFathom=(META.beatFathom||0)+1}
+ if(win&&!S.daily)META.winH[h]=(META.winH[h]||0)+1;
+ if(S.fathomBeat){META.beatFathom=(META.beatFathom||0)+1;META.fatH[h]=(META.fatH[h]||0)+1}
  if(S.daily){const sc=dailyScore(win);const d=S.daily;if(!META.best[d]||sc>META.best[d])META.best[d]=sc;S.dailyScore=sc}
  META.hist.unshift({h,win:!!win,ch:S.ch||1,d:S.stats.depth,t:Date.now(),tide:S.tide||0});META.hist=META.hist.slice(0,12);
- S.xpGain=xp;S.lvlUp=lvlOf(h)>before?lvlOf(h):0;saveMeta();
+ S.xpGain=xp;S.xp0=xp0;S.lvlUp=lvlOf(h)>before?lvlOf(h):0;saveMeta();
+ const U=[],L1=lvlOf(h);
+ for(let l=before+1;l<=L1;l++){U.push({k:'lvl',l});Object.keys(LOCK).filter(c=>LOCK[c]===l&&C[c]&&(C[c].h===h||!C[c].h)).forEach(c=>U.push({k:'card',id:c}))}
+ (SKINS[h]||[]).forEach(x=>{if(x.id&&!skB.includes(x.id)&&skinOpen(h,x))U.push({k:'skin',id:x.id})});
+ if(!S.daily&&tideOf(h)>tdB)U.push({k:'tide',l:tideOf(h)});
+ if(!fB&&META.fathom)U.push({k:'fathom'});
+ S.unl=U;S.unlI=0;if(U.length)setTimeout(()=>Snd.sfx('sparkle'),700);
 }
 function dailyScore(win){return ((S.ch||1)-1)*160+S.stats.depth*10+S.stats.kills*5+(win?500:0)+Math.max(0,S.hp)}
 /* ---------- seeded runs for the daily challenge ---------- */
@@ -2544,14 +2610,16 @@ function vHome(){
   <p class="hm-foot">${META.wins} win${META.wins===1?'':'s'} \u00b7 ${tideFoot()} \u00b7 ${META.fathom?'<b>Fathom waits at the bottom of your next dive</b>':toF+' more win'+(toF>1?'s':'')+' until Fathom rises'}</p>
  </div>${intro}</section>`;
 }
+function skinRow(h){const L=SKINS[h]||[];if(!L.length)return '';const cur=(skinOf(h)||{id:''}).id,n=L.filter(x=>skinOpen(h,x)).length;
+ return `<div class="skins"><p class="sk-h">Looks <small>${n} of ${L.length} unlocked</small></p><div class="sk-row">${L.map(x=>{const o=skinOpen(h,x);return `<button class="sk ${o?'':'lk'} ${cur===x.id?'on':''}" ${o?`data-act="skin" data-id="${x.id}"`:'data-act="sklock" data-id="'+x.id+'"'} aria-pressed="${cur===x.id}" aria-label="${x.n}${o?'':', locked: '+skinHow(x)}"><span class="sk-art">${skinSvg(h,SPR[h],x)}</span><b>${x.n}</b>${o?'':`<i>${skinHow(x)}</i>`}</button>`}).join('')}</div></div>`}
 function vPick(){
  const tab=h=>{const H=HEROES[h],L=lvlOf(h),x=META.xp[h]||0,nx=LVLX[L]||null,px=LVLX[L-1]||0;return `<button class="hpick ${pickSel===h?'on':''}" data-act="hero" data-id="${h}" aria-label="Choose ${H.n}" aria-pressed="${pickSel===h}"><span class="hp-art">${idl(h,'pk'+h)}</span><b>${H.n}</b><i>Level ${L}</i><span class="xpb"><em style="width:${nx?Math.min(100,(x-px)/(nx-px)*100):100}%"></em></span></button>`};
  const H=HEROES[pickSel];
- const det=`<div class="hp-det" aria-live="polite"><p class="hp-tag">${H.tag}</p><p class="hp-bl">${kwify(H.blurb)}</p>${BUILDS[pickSel]?`<ul class="hp-bu">${BUILDS[pickSel].map(([n,d])=>`<li><b>${n}</b>${d.split('.')[0]}.</li>`).join('')}</ul>`:''}<p class="hp-st"><b>${H.hp+hpBonus(pickSel)} HP</b> \u00b7 starts with ${H.relics.map(r=>R[r].n).join(' and ')}</p></div>`;
+ const det=`<div class="hp-det" aria-live="polite"><p class="hp-tag">${H.tag}</p><p class="hp-bl">${kwify(H.blurb)}</p>${BUILDS[pickSel]?`<ul class="hp-bu">${BUILDS[pickSel].map(([n,d])=>`<li><b>${n}</b>${d.split('.')[0]}.</li>`).join('')}</ul>`:''}<p class="hp-st"><b>${H.hp+hpBonus(pickSel)} HP</b> \u00b7 starts with ${H.relics.map(r=>R[r].n).join(' and ')}</p>${skinRow(pickSel)}</div>`;
  const tides=tideOf(pickSel)?`<div class="tides"><span>Tide</span>${Array.from({length:tideOf(pickSel)+1},(_,i)=>`<button class="${pickTide===i?'on':''}" data-act="tide" data-i="${i}" aria-pressed="${pickTide===i}">${i}</button>`).join('')}<p>${pickTide?TIDES.slice(1,pickTide+1).join('. ')+'.':TIDES[0]+'.'}</p></div>`:'';
  return `<section class="title pick">${bg('title')}<div class="pk-in"><h1>Choose your diver</h1><div class="hpicks n${HERO_ORDER().length}">${HERO_ORDER().map(tab).join('')}</div>${det}${tides}${META.fathom?'<p class="fathom-note">Fathom, the iron leviathan, waits at the bottom of this dive.</p>':''}<div class="pk-bar"><button class="ghost" data-act="pickback">Back</button><button class="pri big" data-act="go">Dive as ${H.n}</button></div></div></section>`;
 }
-const hpBonus=h=>(lvlOf(h)>=3?4:0)+(lvlOf(h)>=6?4:0);
+const hpBonus=h=>(lvlOf(h)>=3?4:0)+(lvlOf(h)>=6?4:0)+(lvlOf(h)>=9?4:0);
 function startDive(h,opts={}){
  const go=()=>{newRun(h,opts);scrollMap()};
  if(!canFx()){go();return}
@@ -2577,7 +2645,7 @@ function vPanel(){
   (libTab==='c'?grp.map(([g,n])=>{const ks=cards.filter(k=>C[k].h===g);return ks.length?`<h3>${n}</h3><div class="lib">${ks.map((k,i)=>META.seen.c[k]?cardV({id:k},'lib',i,'big'):`<div class="card big unk"><span class="cn">???</span><span class="tx long"><span>Find it in a run${LOCK[k]?` (unlocks at ${C[k].h==='wren'?'Wren':C[k].h==='marla'?'Marla':'hero'} level ${LOCK[k]})`:''}</span></span></div>`).join('')}</div>`:''}).join(''):
   `<div class="libr">${rel.map(k=>META.seen.r[k]?`<div class="loot">${relicIcon(k)}<span>${R[k].n}<small><i class="tier t-${R[k].t||'c'}">${relTier(k)}</i>${relD(k,1)}</small></span></div>`:`<div class="loot unk"><span>???<small>Not found yet</small></span></div>`).join('')}</div>`);
  }else if(panel==='progress'){
-  h=`<h2>Progress</h2><div class="prog">${HERO_ORDER().map(hh=>{const L=lvlOf(hh);return `<div class="pg"><b>${HEROES[hh].n} \u00b7 level ${L}</b><span>${META.xp[hh]||0} XP${LVLX[L]?' \u00b7 '+(LVLX[L]-(META.xp[hh]||0))+' to the next level':' \u00b7 top level'}</span><ul>${PERKS.map(([l,t])=>`<li class="${L>=l?'got':''}">Level ${l}: ${t}</li>`).join('')}</ul></div>`}).join('')}</div>
+  h=`<h2>Progress</h2><div class="prog">${HERO_ORDER().map(hh=>{const L=lvlOf(hh);return `<div class="pg"><b>${HEROES[hh].n} \u00b7 level ${L} \u00b7 ${(SKINS[hh]||[]).filter(x=>skinOpen(hh,x)).length} of ${(SKINS[hh]||[]).length} looks</b><span>${META.xp[hh]||0} XP${LVLX[L]?' \u00b7 '+(LVLX[L]-(META.xp[hh]||0))+' to the next level':' \u00b7 top level'}</span><ul>${PERKS.map(([l,t])=>`<li class="${L>=l?'got':''}">Level ${l}: ${t}</li>`).join('')}</ul></div>`}).join('')}</div>
   <h3>The Tides</h3><p class="mute">Each hero unlocks their own Tides: beat all three chapters with a hero to unlock that hero\u2019s next Tide. Each Tide adds one danger on top of the last.</p><p class="mute">${HERO_ORDER().map(h=>HEROES[h].n+': Tide '+tideOf(h)).join(' \u00b7 ')}</p><ol class="tidel">${TIDES.slice(1).map((t,i)=>`<li class="${HERO_ORDER().some(h=>tideOf(h)>=i+1)?'got':''}">Tide ${i+1}: ${t}</li>`).join('')}</ol>
   <h3>Fathom</h3><p class="mute">Every 3rd win, the next dive ends with an extra fight against Fathom, the iron leviathan. ${META.beatFathom?`You have beaten it ${META.beatFathom} time${META.beatFathom>1?'s':''}.`:''}</p>
   <h3>Recent dives</h3><ul class="hist">${META.hist.length?META.hist.map(r=>`<li><b>${HEROES[r.h]?HEROES[r.h].n:r.h}</b> ${r.win?'won':'reached chapter '+r.ch+', depth '+r.d}${r.tide?' \u00b7 Tide '+r.tide:''}</li>`).join(''):'<li class="mute">No dives yet</li>'}</ul>`;
@@ -3081,15 +3149,26 @@ function vChapter(){
  <p class="lead small">${S.chHeal?`You catch your breath on the way down and heal ${S.chHeal} HP.`:'You catch your breath on the way down.'} New machines wait below, and ${E[c.boss].n} waits at the bottom.</p>
  <button class="pri big" data-act="tomap">Dive on</button></section>`;
 }
+function xpBarV(){if(S.daily||S.xp0==null)return '';const h=hero(),x1=META.xp[h]||0,x0=S.xp0,L=lvlOf(h),lo=LVLX[L-1]||0,hi=LVLX[L];if(!hi)return `<div class="xpbar max"><span>Level ${L} \u00b7 top level</span><i><em style="--a:100%;--b:100%"></em></i></div>`;
+ const a=Math.max(0,(x0-lo)/(hi-lo)*100),b=Math.min(100,(x1-lo)/(hi-lo)*100);return `<div class="xpbar"><span>Level ${L} \u00b7 ${hi-x1} XP to level ${L+1}</span><i><em style="--a:${S.lvlUp?0:a.toFixed(1)}%;--b:${b.toFixed(1)}%"></em></i>${nextPrize(h,L+1)}</div>`}
+function nextPrize(h,l){const p=PERKS.find(q=>q[0]===l),sk=(SKINS[h]||[]).find(x=>x.lv===l);const t=[sk?'the '+sk.n+' look':'',p?p[1].charAt(0).toLowerCase()+p[1].slice(1):''].filter(Boolean).join(', and ');return t?`<small>Next: ${t}</small>`:''}
+function unlockV(){const U=S.unl||[],i=S.unlI||0;if(i>=U.length)return '';const u=U[i],h=hero(),last=i===U.length-1;let pic='',t='',d='',extra='';
+ if(u.k==='lvl'){const p=PERKS.find(q=>q[0]===u.l);pic=`<div class="ul-lv"><span>Level</span><b>${u.l}</b></div>`;t=HEROES[h].n+' reached level '+u.l;d=p?p[1]+'.':'A new level.'}
+ else if(u.k==='card'){pic=cardV({id:u.id},'none',0,'big');t='New card: '+C[u.id].n;d='It can now show up in '+HEROES[h].n+'\u2019s card rewards and shops.'}
+ else if(u.k==='skin'){const x=SKINS[h].find(y=>y.id===u.id);pic=`<div class="ul-sk">${idl(h,'sk:'+u.id)}</div>`;t='New look: '+x.n;d='Wear it from Choose your diver, or put it on now.';extra=`<button class="ghost" data-act="uwear" data-id="${u.id}">Wear it now</button>`}
+ else if(u.k==='tide'){pic=`<div class="ul-lv tide"><span>Tide</span><b>${u.l}</b></div>`;t='Tide '+u.l+' is open';d=TIDES.slice(1,u.l+1).slice(-1)[0]+'. Pick it on Choose your diver when you want a harder dive.'}
+ else if(u.k==='fathom'){pic=`<div class="ul-sk">${SPR.fathom||''}</div>`;t='Fathom rises';d='The iron leviathan waits at the bottom of your next dive.'}
+ return `<div class="unlk" role="dialog" aria-label="Unlocked"><div class="ul-in" style="--n:${i}"><div class="ul-rays"></div><p class="ul-k">Unlocked${U.length>1?` \u00b7 ${i+1} of ${U.length}`:''}</p><div class="ul-pic">${pic}</div><h2>${t}</h2><p>${d}</p><div class="row">${extra}<button class="pri" data-act="unext">${last?'Done':'Next'}</button></div>${U.length-i>2?'<button class="ul-skip" data-act="uskip">Skip the rest</button>':''}</div></div>`}
 function vEnd(win){
  const st=S.stats,bc=st.cd&&Object.entries(st.cd).sort((a,b)=>b[1]-a[1])[0],L=lvlOf(hero());
- const art=win?(S.fathomBeat&&SPR.fathom?SPR.fathom:SPR[chap().boss]):SPR[hero()];
+ const art=win?(S.fathomBeat&&SPR.fathom?SPR.fathom:SPR[chap().boss]):skinSvg(hero(),SPR[hero()]);
  return `<section class="scene end"><div class="pic">${art.replace('class="spin"','').replace('class="bob"','')}</div><h1>${win?(S.fathomBeat?'Fathom sinks for good':(chap().endT||CH[CH.length-1].endT||'The last boss goes cold')):'Your air ran out'}</h1>
  <p class="lead">${win?(S.fathomBeat?'The iron leviathan settles into the trench and the whole sea goes quiet.':(chap().endL||CH[CH.length-1].endL||'The drowned city can rest.')):`The depths keep ${HN()} for now, in ${chap().n}.${st.killer?` ${st.killer} landed the last blow.`:''}`}</p>
  ${S.daily?`<p class="dscore">Daily score <b>${S.dailyScore||0}</b>${META.best[S.daily]!=null?` \u00b7 today\u2019s best ${META.best[S.daily]}`:''}</p>`:''}
  <div class="stats"><div><b>${S.ch||1}</b>Chapter reached</div><div><b>${st.depth}</b>Depth reached</div><div><b>${st.kills}</b>Machines stopped</div><div><b>${st.dmg||0}</b>Damage dealt</div><div><b>${st.big||0}</b>Biggest hit${st.bigc?`<small>${C[st.bigc].n}</small>`:''}</div><div><b>${bc?C[bc[0]].n:'None'}</b>Best card${bc?`<small>${bc[1]} damage</small>`:''}</div><div><b>${st.turns||0}</b>Turns played</div><div><b>${S.deck.length}</b>Cards in deck</div></div>
  <p class="xpline">${HN()} earned <b>${S.xpGain||0} XP</b>${S.lvlUp?` and reached <b>level ${S.lvlUp}</b>: ${(PERKS.find(p=>p[0]===S.lvlUp)||[0,''])[1]}`:` \u00b7 level ${L}`}.${win&&!S.daily&&tideOf(hero())>(S.tide||0)?` <b>Tide ${tideOf(hero())}</b> is open.`:''}${win&&META.fathom&&!S.fathomBeat?' <b>Fathom rises on your next dive.</b>':''}</p>
- <div class="row"><button class="ghost" data-act="home">Home</button><button class="pri big" data-act="new">Dive again</button></div></section>`;
+ ${xpBarV()}
+ <div class="row"><button class="ghost" data-act="home">Home</button><button class="pri big" data-act="new">Dive again</button></div>${unlockV()}</section>`;
 }
 function vModal(){
  const m=S.modal;let h='';
@@ -3269,6 +3348,11 @@ function act(a,ds){
  case'endyes':confirmEnd=false;render();endTurn();break;
  case'home':if(S&&(S.screen==='win'||S.screen==='over')){S=null;hasSave=false}showTitle=true;pickHero=false;render();break;
  case'pickback':pickHero=false;render();break;
+ case'skin':Snd.sfx('ui');META.skin[pickSel]=ds.id;saveMeta();render();break;
+ case'sklock':{const x=(SKINS[pickSel]||[]).find(y=>y.id===ds.id);if(x)toast(x.n+': '+skinHow(x)+' with '+HEROES[pickSel].n+' to unlock this look.');break}
+ case'unext':Snd.sfx('ui');S.unlI=(S.unlI||0)+1;render();if(S.unl&&S.unlI<S.unl.length)setTimeout(()=>Snd.sfx('sparkle'),120);break;
+ case'uskip':S.unlI=(S.unl||[]).length;render();break;
+ case'uwear':META.skin[hero()]=ds.id;saveMeta();Snd.sfx('sparkle');S.unlI=(S.unlI||0)+1;render();break;
  case'cont':showTitle=false;render();if(S.screen==='map')scrollMap();break;
  case'node':if(avail().includes(ds.k))enterNode(ds.k);break;
  case'hand':{if(busy)return;const i=+ds.i;if(k.sel===i)trySel();else{k.sel=i;k.look=null;render()}break}
@@ -3985,7 +4069,7 @@ ${bubs}</svg>`;
 
 /* ---------- boot ---------- */
 function start(data){
- if(!document.getElementById('artdefs'))document.body.insertAdjacentHTML('afterbegin',DEFS.replace('<svg ','<svg id="artdefs" '));
+ if(!document.getElementById('artdefs'))document.body.insertAdjacentHTML('afterbegin',DEFS.replace('<svg ','<svg id="artdefs" ').replace('<defs>','<defs>'+SKDEFS));
  if(data&&data.S&&data.S.screen){S=data.S;showTitle=!!data.title;hasSave=true}
  else{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.screen&&s.map){const k=s.combat;if(k){delete k.fightAt;delete k.turnAt;delete k.banner;delete k.intro;(k.enemies||[]).forEach(e=>{delete e.dieAt})}S=s;hasSave=true}}catch(e){}}
  if(S&&S.combat){S.combat.sel=-1}
