@@ -888,6 +888,13 @@ body.lowfx .field.bintro .foes .ent .spr{animation-name:entRoarL}
 @keyframes ulCard{0%{opacity:0;transform:scale(.4) rotate(-8deg)}60%{opacity:1;transform:scale(1.08) rotate(2deg)}100%{transform:none}}
 body.lowfx .ul-rays{animation:none}
 @media(prefers-reduced-motion:reduce){.unlk,.ul-in,.ul-rays,.ul-pic *,.ul-sk,.ul-lv,.xpbar em{animation:none!important}}
+
+/* seabed floor under the fighters */
+.lay2 .field>.floor{-webkit-mask-image:linear-gradient(transparent,#000 9%);mask-image:linear-gradient(transparent,#000 9%)}
+.lay2 .field>.floor{transition:height .45s ease}.lay2 .field>.floor svg.sbed{position:absolute;left:0;right:0;top:14px;bottom:0;inset:14px 0 0 0;width:100%;height:calc(100% - 14px)}
+.sbkelp{animation:sbK 4.5s ease-in-out infinite alternate}@keyframes sbK{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+.sbember{animation:sbE 2.6s ease-in-out infinite alternate}@keyframes sbE{from{opacity:.25}to{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.sbkelp,.sbember{animation:none}}
 </style>
 </head>
 <body>
@@ -2425,6 +2432,7 @@ const R01=()=>S&&S.rs!=null?srand():Math.random();
 const SETK='tidewound-settings';
 const SET=Object.assign({speed:1,art:1,warn:1},(()=>{try{return JSON.parse(localStorage.getItem(SETK))||{}}catch(e){return{}}})());
 function saveSet(){try{localStorage.setItem(SETK,JSON.stringify(SET))}catch(e){}}
+if(!SET.lay2v){SET.lay2=1;SET.lay2v=1;saveSet()}
 /* ---------- polish pass: every card belongs to one hero; neutral cards are sold only in shops ---------- */
 ['rivet','brace','lash','undertow','spray','bell','knuckle','corrode','plating','windup','anchor'].forEach(k=>C[k].h='wren');
 ['salvage','valve','floodg','patch','gauge','fullsteam'].forEach(k=>C[k].h='any');
@@ -2564,6 +2572,39 @@ function fightIntro(){
  banner(bz?E[e.key].n:'Elite: '+E[e.key].n,t?t.n+': '+t.d.split('.')[0]+'.':'');k.banner.dl=2.1;
  setTimeout(()=>{if(S.combat===k)Snd.growl(e.key,bz)},420);
 }
+/* arena floor: a seabed the fighters stand on, drawn per chapter and arena */
+const FLOORC={};
+function seabed(ch,a){const key=ch+'-'+a+(SET.art?'':'l');if(FLOORC[key])return FLOORC[key];
+ let sd=ch*97+a*31+7;const r=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
+ const P=[null,{t:'#4a7a72',m:'#1a3c3e',b:'#05171a',hi:'#bff7e6',rk:'#2a4648',rk2:'#3c5e5e',pl:'#3f8a5e'},{t:'#6a4428',m:'#2e1c10',b:'#0c0704',hi:'#ffb46a',rk:'#3a2618',rk2:'#54361e',pl:'#ff8a3c'},{t:'#3a2e5a',m:'#161026',b:'#05040a',hi:'#c9a2ff',rk:'#221a34',rk2:'#33284a',pl:'#7be0d0'}][Math.min(3,ch||1)];
+ // ground surface: gentle bumps, flat in the middle where the fighters stand
+ let d='M0 40';for(let x=0;x<=800;x+=40){const mid=Math.abs(x-400)<260;const y=(mid?22:14)+r()*(mid?6:18);d+=` Q${x+20} ${y-4} ${x+40} ${y}`}d+=' V220 H0Z';
+ let o=`<defs><linearGradient id="sbG${key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.t}"/><stop offset=".22" stop-color="${P.m}"/><stop offset="1" stop-color="${P.b}"/></linearGradient></defs>`;
+ o+=`<path d="${d}" fill="url(#sbG${key})"/><path d="${d.split(' V220')[0]}" fill="none" stroke="${P.hi}" stroke-opacity=".22" stroke-width="2"/>`;
+ // light pool where the fighters stand
+ o+=`<ellipse cx="400" cy="34" rx="330" ry="22" fill="${P.hi}" opacity=".07"/>`;
+ // ripples in the silt
+ for(let i=0;i<9;i++){const x=r()*760+20,y=48+r()*120,w=30+r()*60;o+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}q${(w/2).toFixed(0)} -5 ${w.toFixed(0)} 0" stroke="${P.hi}" stroke-opacity=".08" stroke-width="2" fill="none"/>`}
+ // pebbles and stones scattered, bigger ones at the sides
+ for(let i=0;i<18;i++){const side=r()<.5,x=side?r()*170+5:625+r()*170,y=34+r()*150,s=4+r()*(y/10);o+=`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(s*1.5).toFixed(1)}" ry="${s.toFixed(1)}" fill="${r()<.5?P.rk:P.rk2}"/><ellipse cx="${(x-s*.4).toFixed(0)}" cy="${(y-s*.4).toFixed(0)}" rx="${(s*.7).toFixed(1)}" ry="${(s*.3).toFixed(1)}" fill="${P.hi}" opacity=".1"/>`}
+ for(let i=0;i<10;i++){const x=200+r()*400,y=40+r()*40;o+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1+r()*2).toFixed(1)}" fill="${P.rk2}"/>`}
+ const props=[];
+ if(ch===1){// sunken street: broken cobbles, a fallen lamp post, kelp
+  for(let i=0;i<7;i++){const x=(i<4?20+i*38:560+i*30)+r()*14,y=40+r()*30;props.push(`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${(22+r()*12).toFixed(0)}" height="9" rx="3" fill="${P.rk2}" stroke="${P.b}" stroke-width="1.5" transform="rotate(${(r()*20-10).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`)}
+  props.push(`<g transform="translate(${(640+r()*60).toFixed(0)} 52) rotate(-8)"><rect x="0" y="-4" width="120" height="7" rx="3" fill="#24383a"/><circle cx="124" cy="0" r="9" fill="#2c4446"/><circle cx="124" cy="0" r="5" fill="#ffd75e" opacity=".25"/></g>`);
+ }else if(ch===2){// foundry floor: riveted plates, slag lumps with embers, a pipe
+  for(let i=0;i<4;i++){const x=i<2?30+i*90:560+(i-2)*100,y=30+r()*16;props.push(`<path d="M${x} ${y}l70 -4l8 18l-74 6z" fill="#3a2a1c" stroke="#120a04" stroke-width="2"/><circle cx="${x+8}" cy="${y+4}" r="2" fill="#7a5a3a"/><circle cx="${x+66}" cy="${y}" r="2" fill="#7a5a3a"/>`)}
+  for(let i=0;i<6;i++){const x=r()<.5?r()*190:610+r()*180,y=60+r()*90,s=6+r()*10;props.push(`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(s*1.6).toFixed(0)}" ry="${s.toFixed(0)}" fill="#24160c"/><ellipse class="${SET.art?'sbember':''}" cx="${x.toFixed(0)}" cy="${(y-s*.2).toFixed(0)}" rx="${(s*.5).toFixed(0)}" ry="${(s*.25).toFixed(0)}" fill="${P.pl}" opacity=".55"/>`)}
+  props.push(`<path d="M-10 ${(70+r()*20).toFixed(0)}h190" stroke="#4a3220" stroke-width="16" stroke-linecap="round"/><path d="M-10 ${(66+r()*20).toFixed(0)}h190" stroke="#7a5a3a" stroke-opacity=".4" stroke-width="3"/>`);
+ }else{// abyss: glowing coral, ribs of an old wreck, vent
+  for(let i=0;i<5;i++){const x=i<3?40+i*60+r()*20:600+(i-3)*110+r()*30,y=36+r()*24,h=26+r()*30,c=r()<.5?P.pl:'#c9a2ff';props.push(`<g opacity=".85"><path d="M${x.toFixed(0)} ${y.toFixed(0)}q-6 -${(h*.6).toFixed(0)} -14 -${h.toFixed(0)}M${x.toFixed(0)} ${y.toFixed(0)}q2 -${(h*.5).toFixed(0)} 10 -${(h*.8).toFixed(0)}M${x.toFixed(0)} ${y.toFixed(0)}q8 -${(h*.3).toFixed(0)} 18 -${(h*.45).toFixed(0)}" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="${(x-14).toFixed(0)}" cy="${(y-h).toFixed(0)}" r="3" fill="${c}"/><circle cx="${(x+10).toFixed(0)}" cy="${(y-h*.8).toFixed(0)}" r="2.5" fill="${c}"/></g>`)}
+  props.push(`<g fill="none" stroke="#cfc6b0" stroke-opacity=".35" stroke-width="5" stroke-linecap="round">${[0,1,2,3].map(i=>`<path d="M${660+i*30} 62q-10 -40 10 -70"/>`).join('')}</g>`);
+ }
+ // kelp tufts at the edges in every chapter
+ for(let i=0;i<5;i++){const x=i<3?r()*150:650+r()*140,y=34+r()*20,h=30+r()*40;props.push(`<path class="${SET.art?'sbkelp':''}" d="M${x.toFixed(0)} ${y.toFixed(0)}q-8 -${(h/2).toFixed(0)} 4 -${h.toFixed(0)}M${(x+6).toFixed(0)} ${y.toFixed(0)}q10 -${(h/3).toFixed(0)} 2 -${(h*.7).toFixed(0)}" stroke="${ch===2?'#5a4a2a':'#2f6b4a'}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8" style="transform-origin:${x.toFixed(0)}px ${y.toFixed(0)}px;animation-delay:-${(r()*4).toFixed(1)}s"/>`)}
+ o+=props.join('');
+ return FLOORC[key]=`<svg class="sbed" viewBox="0 0 800 220" preserveAspectRatio="xMidYMin slice">${o}</svg>`}
+
 function introV(k){if(!k.intro)return '';const el=ago(k.intro.at);if(el>2.6)return '';return `<div class="entr ${k.kind}" style="--id:-${el.toFixed(2)}s"><i class="lb t"></i><i class="lb b"></i><div class="et"><span>${k.intro.s}</span><b>${k.intro.n}</b><em></em></div></div>`}
 const stCls=st=>['weak','exp','daz','glow','rust','str','venom'].filter(x=>st[x]).map(x=>'st-'+x).join(' ');
 function aura(st,pw){
@@ -3097,7 +3138,7 @@ function vCombat(){
  else if(S.stats.depth<=1&&k.turn<=1&&!mechWarn(null))info=`<span>Drag a card onto a target. Tap anything to read it.</span>`;
  else info=mechWarn(null)?`<span>${mechWarn(null).trim()}</span>`:'';
  const tdl=Math.min(9,ago(k.turnAt)),tst=tdl<1.2&&!k.eturn&&k.turn>1,fdl=Math.min(9,ago(k.fightAt));
- return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''} ${k.intro&&ago(k.intro.at)<2?'bintro':''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${tall?vista(k):''}<div class="floor ch${arenaOf(k)[0]} a${arenaOf(k)[1]}" aria-hidden="true"><svg viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 0H400V100H0Z" fill="url(#gFloor)"/>${[8,20,36,58,86].map(y=>`<path d="M0 ${y}H400" stroke="#fff" stroke-opacity=".06" stroke-width="1"/>`).join('')}${[-260,-150,-60,20,100,180,260,340,430,560,660].map(x=>`<path d="M${200+(x-200)*.25} 0L${x} 100" stroke="#fff" stroke-opacity=".05" stroke-width="1"/>`).join('')}<ellipse cx="200" cy="22" rx="150" ry="20" fill="#fff" opacity=".07"/></svg></div><div class="vign" aria-hidden="true"></div><div class="atint t${arenaOf(k)[0]}${arenaOf(k)[1]}" aria-hidden="true"></div>${fdl<2.6&&k.kind!=='boss'&&!k.intro?`<div class="aname" style="--fd:-${Math.min(fdl,9).toFixed(2)}s">${ARENAS[arenaOf(k)[0]][arenaOf(k)[1]]}</div>`:''}${introV(k)}${bannerV(k)}
+ return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''} ${k.intro&&ago(k.intro.at)<2?'bintro':''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${tall?vista(k):''}<div class="floor ch${arenaOf(k)[0]} a${arenaOf(k)[1]}" aria-hidden="true">${seabed(arenaOf(k)[0],arenaOf(k)[1])}</div><div class="vign" aria-hidden="true"></div><div class="atint t${arenaOf(k)[0]}${arenaOf(k)[1]}" aria-hidden="true"></div>${fdl<2.6&&k.kind!=='boss'&&!k.intro?`<div class="aname" style="--fd:-${Math.min(fdl,9).toFixed(2)}s">${ARENAS[arenaOf(k)[0]][arenaOf(k)[1]]}</div>`:''}${introV(k)}${bannerV(k)}
  <div class="belt"><span>Tonics</span>${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}. Drag it to drink it, or tap to read it.">${flask(T[t].col)}</button>`:'<span class="pot empty"></span>').join('')}</div>
  <button class="ent player ${stCls(p.st)} ${tst?'tstart':''}" id="ent-p" data-act="me" aria-label="You">${idl(hero(),'p')}${aura(p.st,p.pw)}<span class="nm">${HN()}</span>${hpv(S.hp,S.maxHp,p.block)}${busy?'':incomingV(k)}${stv(p.st,p.pw,hero()==='wren'?k:null)}</button>
  <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>{const dv=e.hp<=0?deathV(e):null;return `<button class="ent ${E[e.key].boss?'boss':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?(dv?dv.cls:'dead'):''} ${aim&&e.hp>0?'aim':''}" ${dv?`style="${dv.st}"`:''} id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${E[e.key].n}">${e.hp>0?intentV(e):''}${e.hp>0?mechV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}${dv?dv.fx:''}</button>`}).join('')}</div></div>
@@ -3280,6 +3321,15 @@ function fightKind(k){const c=(S.ch||1);if(k.enemies&&k.enemies[0]&&k.enemies[0]
 const VIEWS={chapter:vChapter,map:vMap,combat:vCombat,reward:vReward,rest:vRest,shop:vShop,event:vEvent,chest:vChest,win:()=>vEnd(1),over:()=>vEnd(0)};
 
 let lastScr=null,introT=0,lastSting=null;
+const FLH={};let flT=0;
+function fitFloor(){if(!SET.lay2||!S||!S.combat||S.screen!=='combat'||showTitle||pickHero)return;const f=document.querySelector('.field'),fl=f&&f.querySelector('.floor');if(!fl)return;
+ const k=S.combat,key=innerWidth+'x'+innerHeight+':'+k.enemies.length+':'+k.kind+':'+hero()+':'+k.enemies.map(e=>e.key).join(',');
+ if(FLH[key]){fl.style.height=FLH[key]+'px';return}
+ clearTimeout(flT);flT=setTimeout(()=>{const f=document.querySelector('.field'),fl=f&&f.querySelector('.floor');if(!fl||!S||!S.combat)return;const fr=f.getBoundingClientRect();let top=1e9;
+  f.querySelectorAll('.ent .spr').forEach(sp=>{const r=sp.getBoundingClientRect();if(r.height>8&&r.width>8)top=Math.min(top,r.bottom-r.height*.05)});
+  if(top>1e8)return;const h=Math.round(fr.bottom-top+34);if(h>60&&h<fr.height){FLH[key]=h;fl.style.height=h+'px'}},1300)}
+addEventListener('resize',()=>{if(S&&S.combat)fitFloor()});
+queueMicrotask(()=>{const r0=render;render=function(){const v=r0.apply(this,arguments);try{fitFloor()}catch(e){}return v}});
 function render(){
  hideTip();const app=$('#app');document.body.classList.toggle('lowfx',!SET.art);document.body.classList.toggle('lay2',!!SET.lay2);
  const scr=pickHero?'pick':showTitle||!S?'title':S.screen;
