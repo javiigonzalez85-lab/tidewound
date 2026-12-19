@@ -768,6 +768,7 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .upt .sw{position:relative;width:34px;height:20px;border-radius:10px;background:#21434a;transition:background .15s}.upt .sw i{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#cfe3df;transition:transform .15s}
 .upt.on{border-color:#7cf29a99;color:#bfffcf}.upt.on .sw{background:#3fae66}.upt.on .sw i{transform:translateX(14px);background:#fff}
 .sheet .upt,.scene>.upt{display:flex;width:max-content}
+.rwc{position:relative;display:inline-flex}.uptag{position:absolute;z-index:3;left:50%;top:-11px;transform:translateX(-50%);padding:2px 9px;border-radius:999px;background:#3fae66;color:#fff;font-size:11px;font-weight:900;letter-spacing:.04em;box-shadow:0 2px 6px #0008;white-space:nowrap;pointer-events:none}
 </style>
 </head>
 <body>
@@ -926,7 +927,7 @@ boss:`<path d="${gearD(0,0,20,10,5)}" fill="#e0ac45"/><circle r="9" fill="#34464
 };
 const EV={
 chapel:{n:'The Flooded Chapel',d:'A bell tolls somewhere under the water. Whatever lives in the chapel answers prayers, for a price.',ch:[
- {l:'Pray',s:'Lose 8 HP. Choose 1 of 3 rare cards.',f(){S.hp=Math.max(1,S.hp-8);S.reward={title:'The bell answers',gold:0,cards:rollCards(3,'rare'),got:{}};S.screen='reward'}},
+ {l:'Pray',s:'Lose 8 HP. Choose 1 of 3 rare cards.',f(){S.hp=Math.max(1,S.hp-8);S.reward={title:'The bell answers',gold:0,cards:upRoll(rollCards(3,'rare')),got:{}};S.screen='reward'}},
  {l:'Walk on',s:'Nothing happens.',f(){toMap()}}]},
 tinker:{n:'The Hermit Tinkerer',d:'A hermit crab with a jeweller\'s loupe waves you into its shell. "I take apart what you don\'t need," it clicks.',ch:[
  {l:'Let it tinker',s:'Remove a card from your deck.',f(){S.modal={k:'remove',from:'event'}}},
@@ -2640,13 +2641,13 @@ function winFight(){
  if(k.kind==='boss'){
   S.stats.bosses=(S.stats.bosses||0)+1;
   if((S.ch||1)<CH.length-1){const b=E[k.enemies[0].key].n;let gold=70+rnd(21);if(has('purse'))gold=Math.round(gold*1.5);if(has('greedcoin'))gold*=2;
-   S.reward={title:b+' falls silent',gold,cards:rollCards(3,'elite'),potion:pick(Object.keys(T)),relic:null,relics:bossTrio(),graft:salvageFor(k),got:{},next:1};S.screen='reward';render();return}
-  if(S.fathom&&!S.fathomBeat&&k.enemies[0].key!=='fathom'){let gold=60;S.reward={title:E[k.enemies[0].key].n+' falls silent',gold,cards:rollCards(3,'rare'),potion:pick(Object.keys(T)),relic:null,got:{},next:'fathom'};S.screen='reward';render();return}
+   S.reward={title:b+' falls silent',gold,cards:upRoll(rollCards(3,'elite'),1),potion:pick(Object.keys(T)),relic:null,relics:bossTrio(),graft:salvageFor(k),got:{},next:1};S.screen='reward';render();return}
+  if(S.fathom&&!S.fathomBeat&&k.enemies[0].key!=='fathom'){let gold=60;S.reward={title:E[k.enemies[0].key].n+' falls silent',gold,cards:upRoll(rollCards(3,'rare'),1),potion:pick(Object.keys(T)),relic:null,got:{},next:'fathom'};S.screen='reward';render();return}
   if(k.enemies[0].key==='fathom'){S.fathomBeat=1;META.fathom=0}
   endRun(1);S.screen='win';render();return}
  const el=k.kind==='elite';
  let gold=el?25+rnd(11):10+rnd(11);if(has('purse'))gold=Math.round(gold*1.5);if(has('greedcoin'))gold*=2;
- S.reward={title:el?'The elite falls':'You won the fight',gold,cards:upRoll(rollCards(3,el?'elite':'')),potion:(el||R01()<.4)?pick(Object.keys(T)):null,relic:el?rollRelic('elite'):null,graft:salvageFor(k),got:{}};
+ S.reward={title:el?'The elite falls':'You won the fight',gold,cards:upRoll(rollCards(3,el?'elite':''),el),potion:(el||R01()<.4)?pick(Object.keys(T)):null,relic:el?rollRelic('elite'):null,graft:salvageFor(k),got:{}};
  S.screen='reward';render();
 }
 function genShop(){
@@ -2799,7 +2800,7 @@ function vReward(){
  if(w.relic&&!w.got.relic)o.push(`<button class="loot" data-act="rrelic">${relicIcon(w.relic)}<span>${R[w.relic].n}<small>${relD(w.relic,1)}</small></span></button>`);
  if(w.graft&&!w.got.graft)o.push(`<button class="loot salv" data-act="rgraft"><span class="sp">${SPR[w.graft.key]||''}<span class="gb">${gIcon(w.graft)}</span></span><span>Salvage the ${w.graft.n}<small>Bolt it onto one of your cards. When you play that card, it also ${gText3(w.graft)}.</small></span></button>`);
  const bossk=w.relics&&w.relics.length&&!w.got.relic?`<h2>Choose a boss keepsake</h2><p class="mute">Each one is strong, but comes with a downside.</p><div class="loots bossk">${w.relics.map((id,i)=>`<button class="loot boss" data-act="rboss" data-i="${i}">${relicIcon(id)}<span>${R[id].n}<small>${relD(id,1)}</small></span></button>`).join('')}</div><button class="ghost" data-act="rbskip">Take none</button>`:'';
- const cards=w.cards&&w.cards.length&&!w.got.card?`<h2>Add a card to your deck</h2>${upToggle()}<div class="pick">${w.cards.map((id,i)=>cardV(pv({id}),'rcard',i,'big')).join('')}</div><button class="ghost" data-act="rskip">Skip the card</button>`:'';
+ const cards=w.cards&&w.cards.length&&!w.got.card?`<h2>Add a card to your deck</h2>${upToggle()}<div class="pick">${w.cards.map((id,i)=>`<div class="rwc">${C[id].up?'<span class="uptag">Upgraded</span>':''}${cardV(pv({id}),'rcard',i,'big')}</div>`).join('')}</div><button class="ghost" data-act="rskip">Skip the card</button>`:'';
  return `<section class="scene"><h1>${w.title}</h1>${o.length?`<div class="loots">${o.join('')}</div>`:''}${bossk}${cards}<button class="pri big" data-act="tomap">Dive on</button></section>`;
 }
 function vRest(){
@@ -3618,7 +3619,8 @@ function mechWarn(sd){
  const s=a.find(e=>trOf(e)==='heat'&&(e.heat||0)===5);if(s&&(!sd||sd.t==='A'))o.push(sd?`Hitting ${E[s.key].n} now makes it erupt for 14.`:`${E[s.key].n} erupts for 14 on your next hit.`);
  return o.length?` <b class="warn">${o.join(' ')}</b>`:'';
 }
-const upRoll=arr=>arr.map(id=>C[id+'+']&&R01()<((S.ch||1)-1)*.15?id+'+':id);
+/* chance that a reward card comes already upgraded: 10% in chapter 1, 22% in chapter 2, 35% in chapter 3, plus 10 points after elites and bosses */
+const UPCH=[0,.10,.22,.35],upRoll=(arr,big)=>arr.map(id=>C[id+'+']&&R01()<UPCH[Math.min(3,S.ch||1)]+(big?.10:0)?id+'+':id);
 const rewardLeft=w=>!!((w.graft&&!w.got.graft)||(w.gold&&!w.got.gold)||(w.potion&&!w.got.pot)||(w.relic&&!w.got.relic)||(w.relics&&w.relics.length&&!w.got.relic)||(w.cards&&w.cards.length&&!w.got.card));
 async function victoryBeat(){const k=S.combat;if(!k)return;const bz=k.enemies.some(e=>E[e.key].boss);if(!bz){banner('Victory','');Snd.sfx('sparkle')}render();setTimeout(()=>pose('pose-win',1100),bz?1500:450);await sleep(bz?2500:1500)}
 
