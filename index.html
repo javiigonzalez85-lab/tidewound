@@ -736,20 +736,14 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .pk-bar{position:sticky;bottom:0;margin-top:auto;display:flex;gap:10px;justify-content:center;padding:14px 0 calc(14px + max(env(safe-area-inset-bottom),18px));background:linear-gradient(#04141800,#041418 34%);z-index:3}
 .pk-bar .pri{flex:0 1 260px}
 @media(min-width:900px){.title.pick .hpick .hp-art svg{height:clamp(110px,22vh,200px)}.pk-bar{background:none}}
-/* tall phones: two rows of cards, bigger fighters sitting higher */
-.hand.hr2{flex-direction:column;align-items:center;gap:6px}
-.hand.hr2 .hrow{display:flex;justify-content:center;align-items:flex-end;gap:6px}
-.hand.hr2 .card+.card{margin-left:0}
-.s-combat main>.hand.hr2 .hrow{pointer-events:none}
-.s-combat main>.field.hr2{padding-bottom:calc(var(--cw)*3.12 + 112px)}
-@media (pointer:coarse){.s-combat main>.field.hr2{padding-bottom:calc(var(--cw)*3.12 + 140px)}}
+/* tall phones: bigger fighters, standing just above the hand */
 @media(max-aspect-ratio:7/10){
- .s-combat .field.tallf .player .spr{height:clamp(70px,14vh,190px);max-width:30vw}
- .s-combat .field.tallf .foes.n1 .spr{height:clamp(70px,15vh,200px);max-width:40vw}
- .s-combat .field.tallf .foes.n2 .spr{height:clamp(56px,11vh,150px);max-width:28vw}
- .s-combat .field.tallf .foes.n3 .spr{height:clamp(46px,9.5vh,120px);max-width:30vw}
- .s-combat .field.tallf .foes.n3>.ent:nth-child(2) .spr{height:clamp(42px,8.5vh,110px)}
- .s-combat .field.tallf .ent.boss .spr{height:clamp(90px,19vh,250px);max-width:50vw}
+ .s-combat .field.tallf .player .spr{height:clamp(80px,17vh,210px);max-width:34vw}
+ .s-combat .field.tallf .foes.n1 .spr{height:clamp(80px,18vh,220px);max-width:46vw}
+ .s-combat .field.tallf .foes.n2 .spr{height:clamp(60px,13vh,170px);max-width:30vw}
+ .s-combat .field.tallf .foes.n3 .spr{height:clamp(50px,11vh,130px);max-width:30vw}
+ .s-combat .field.tallf .foes.n3>.ent:nth-child(2) .spr{height:clamp(46px,10vh,120px)}
+ .s-combat .field.tallf .ent.boss .spr{height:clamp(100px,24vh,280px);max-width:56vw}
  .s-combat .field.tallf .foes.n2>.ent:nth-child(2){margin-bottom:6vh}
 }
 /* intro waits for a tap so the title music can play */
@@ -757,6 +751,16 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .in-tap{bottom:max(48px,calc(env(safe-area-inset-bottom) + 40px));font-size:17px;font-weight:800;letter-spacing:.08em;color:#ffe39a;opacity:0;animation:inTap 1.8s ease-in-out 2.2s infinite}
 @keyframes inTap{0%,100%{opacity:.35}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.in-tap{animation:none;opacity:.9}}
+/* chapter scene: fills the open water above tall-screen fights */
+.field>.vista{position:absolute;left:0;right:0;top:44px;bottom:calc(var(--cw)*1.56 + 110px);width:100%;height:auto;pointer-events:none;z-index:0;opacity:.9}
+@media (pointer:coarse){.field>.vista{bottom:calc(var(--cw)*1.56 + 124px)}}
+.vista .vs-hm{transform-box:view-box;transform-origin:200px 118px;animation:spin 60s linear infinite;animation-delay:var(--vt)}
+.vista .vs-gear{animation:spin 40s linear infinite;animation-delay:var(--vt)}.vista .vs-gear.r{animation-direction:reverse;animation-duration:16s}
+.vista .vs-fish{animation:vsFish 26s linear infinite;animation-delay:var(--vt)}@keyframes vsFish{from{transform:translate(-60px,80px)}to{transform:translate(440px,40px)}}
+.vista .vs-whale{animation:vsWhale 48s linear infinite;animation-delay:var(--vt)}@keyframes vsWhale{from{transform:translate(430px,70px) scale(-1,1)}to{transform:translate(-30px,50px) scale(-1,1)}}
+.vista .vs-bub{animation:vsBub 6s linear infinite;animation-delay:var(--vt)}@keyframes vsBub{from{transform:translateY(0);opacity:.5}to{transform:translateY(-90px);opacity:0}}
+.lowfx .vista *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.vista *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2749,11 +2753,7 @@ function vMap(){
 }
 function vCombat(){
  const k=S.combat,p=k.p,sc=k.sel>=0?k.hand[k.sel]:null,sd=sc&&C[sc.id],aim=!!(sd&&sd.tg&&sd.c<=k.energy&&!busy);
- const W=clamp(vw(),320,1240),n=k.hand.length,IH=innerHeight||800,tall=IH/W>1.45,hr=tall&&n>=5?2:1,per=Math.ceil(n/hr);
- let cw=clamp(Math.round(Math.min(W*.18,IH*.13)),60,108);
- /* tall phones: use the height. 5+ cards go on two rows so names fit, fewer cards get bigger */
- if(tall&&n)cw=clamp(Math.floor(Math.min((W-24-(per-1)*6)/per,IH*(hr>1?.105:.14))),60,108);
- const ov=hr>1?6:n>1?Math.min(tall?6:8,(W-30-n*cw)/(n-1)):0;
+ const W=clamp(vw(),320,1240),IH=innerHeight||800,tall=IH/W>1.45,cw=clamp(Math.round(Math.min(W*.18,IH*.13)),60,108),n=k.hand.length,ov=n>1?Math.min(8,(W-30-n*cw)/(n-1)):0;
  let info;
  if(acting)info=`<span><b>${acting}</b></span>`;
  else if(busy)info=alive().length?'The machines are moving…':'The last one sinks.';
@@ -2766,12 +2766,12 @@ function vCombat(){
  else if(S.stats.depth<=1&&k.turn<=1&&!mechWarn(null))info=`<span>Drag a card onto a target. Tap anything to read it.</span>`;
  else info=mechWarn(null)?`<span>${mechWarn(null).trim()}</span>`:'';
  const tdl=k.turnAt?(performance.now()-k.turnAt)/1000:9,tst=tdl<1.2&&!k.eturn&&k.turn>1,fdl=k.fightAt?(performance.now()-k.fightAt)/1000:9;
- return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''} ${hr>1?'hr2':''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${bannerV(k)}
+ return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${tall?vista(k):''}${bannerV(k)}
  <div class="belt"><span>Tonics</span>${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}. Drag it to drink it, or tap to read it.">${flask(T[t].col)}</button>`:'<span class="pot empty"></span>').join('')}</div>
  <button class="ent player ${stCls(p.st)} ${tst?'tstart':''}" id="ent-p" data-act="me" aria-label="You">${idl(hero(),'p')}${aura(p.st,p.pw)}<span class="nm">${HN()}</span>${hpv(S.hp,S.maxHp,p.block)}${busy?'':incomingV(k)}${stv(p.st,p.pw,hero()==='wren'?k:null)}</button>
  <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>{const dv=e.hp<=0?deathV(e):null;return `<button class="ent ${E[e.key].boss?'boss':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?(dv?dv.cls:'dead'):''} ${aim&&e.hp>0?'aim':''}" ${dv?`style="${dv.st}"`:''} id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${E[e.key].n}">${e.hp>0?intentV(e):''}${e.hp>0?mechV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}${dv?dv.fx:''}</button>`}).join('')}</div></div>
  <div class="info ${info?'':'quiet'}">${info}</div>
- <div class="hand ${cw<100?'sm':''} ${hr>1?'hr2':''}" style="--cw:${cw}px;--ov:${ov.toFixed(1)}px">${hr>1?[0,1].map(r=>`<div class="hrow">${k.hand.slice(r*per,(r+1)*per).map((c,j)=>cardV(c,'hand',r*per+j)).join('')}</div>`).join(''):k.hand.map((c,i)=>cardV(c,'hand',i)).join('')||'<span class="mute">No cards in hand</span>'}</div>
+ <div class="hand ${cw<100?'sm':''}" style="--cw:${cw}px;--ov:${ov.toFixed(1)}px">${k.hand.map((c,i)=>cardV(c,'hand',i)).join('')||'<span class="mute">No cards in hand</span>'}</div>
  <div class="ctrl"><div class="orb ${k.energy?'':'zero'} ${tst?'refill':''}" style="--td:-${Math.min(tdl,9).toFixed(2)}s" aria-label="Energy">${k.energy}/${k.emax||3}</div><button class="pile" data-act="pile" data-p="draw">Draw ${k.draw.length}</button><button class="pile" data-act="pile" data-p="disc">Discard ${k.disc.length}</button><button class="pri ${k.eturn?'foe':''}" data-act="end" ${busy?'disabled':''}>${k.eturn?'Enemy turn':'End turn'}</button></div>`;
 }
 function vReward(){
@@ -2843,6 +2843,40 @@ function vModal(){
  }
  return `<div class="modal" data-act="close"><div class="sheet" data-act="none" role="dialog" aria-modal="true">${h}</div></div>`;
 }
+/* ---------- chapter scene above the fight on tall screens ---------- */
+const VISTA={
+ 1:`<defs><radialGradient id="vg1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+ <path d="M0 300V222l14-10 14 10v-26h22v16l16-14 16 14v34h14v-58l20-18 20 18v46h12V300Z" fill="#0a3036" opacity=".75"/>
+ <path d="M400 300V214l-16-12-16 12v-22h-20v28l-14-10-14 10v-40l-18-16-18 16v120Z" fill="#0a3036" opacity=".75"/>
+ <g transform="rotate(-5 200 300)">
+  <circle cx="200" cy="118" r="52" fill="url(#vg1)"/>
+  <path d="M168 300V146l8-10V112l24-34 24 34v24l8 10v154Z" fill="#072429"/>
+  <path d="M196 82l4-14 4 14" fill="#072429"/>
+  <circle cx="200" cy="118" r="19" fill="#123f44" stroke="#2c6a6a" stroke-width="3"/>
+  ${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<rect x="199" y="101" width="2" height="4" fill="#7fb8a8" transform="rotate(${i*30} 200 118)"/>`).join('')}
+  <path class="vs-hm" d="M200 118V104" stroke="#e0ac45" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M200 118l8 5" stroke="#e0ac45" stroke-width="3" stroke-linecap="round"/>
+  <rect x="186" y="168" width="10" height="16" rx="5" fill="#ffd98a" opacity=".35"/><rect x="204" y="168" width="10" height="16" rx="5" fill="#ffd98a" opacity=".2"/>
+  <rect x="186" y="208" width="10" height="16" rx="5" fill="#ffd98a" opacity=".15"/><rect x="204" y="208" width="10" height="16" rx="5" fill="#ffd98a" opacity=".3"/>
+  <path d="M176 136h48" stroke="#0e3a40" stroke-width="3"/>
+ </g>
+ <g class="vs-fish" fill="#9fd8cc" opacity=".35">${[[0,0],[14,6],[26,-4],[38,8],[8,14],[30,18]].map(([x,y])=>`<path d="M${x} ${y}l8-3v6zM${x+8} ${y}l3-2v4z"/>`).join('')}</g>`,
+ 2:`<defs><radialGradient id="vg2"><stop offset="0" stop-color="#ff9a4a" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></radialGradient></defs>
+ <ellipse cx="120" cy="250" rx="120" ry="60" fill="url(#vg2)"/>
+ <path d="M40 300V110h22v190ZM78 300V140h18v160Z" fill="#1d1612"/>
+ <path d="M36 110h30v-8H36zM74 140h26v-8H74z" fill="#2a1d14"/>
+ <path d="M0 300V230h130v-30l30-18v118Z" fill="#1d1612"/>
+ ${[0,1,2].map(i=>`<rect x="${14+i*34}" y="246" width="16" height="22" rx="3" fill="#ff9a4a" opacity="${.5-i*.12}"/>`).join('')}
+ <g transform="translate(290 170)"><g class="vs-gear"><path d="${gearD(0,0,78,16,14)}" fill="#20180f" stroke="#3a2a18" stroke-width="3"/><circle r="40" fill="none" stroke="#3a2a18" stroke-width="5"/>${[0,1,2,3,4,5].map(i=>`<rect x="-3" y="-38" width="6" height="38" fill="#3a2a18" transform="rotate(${i*60})"/>`).join('')}<circle r="12" fill="#3a2a18"/></g></g>
+ <g transform="translate(192 232)"><g class="vs-gear r"><path d="${gearD(0,0,30,10,8)}" fill="#20180f" stroke="#3a2a18" stroke-width="2"/><circle r="8" fill="#3a2a18"/></g></g>
+ <g class="vs-bub" fill="none" stroke="#ffd2a8" stroke-width="1.5" opacity=".4"><circle cx="51" cy="96" r="4"/><circle cx="58" cy="80" r="3"/><circle cx="86" cy="124" r="3"/></g>`,
+ 3:`<defs><radialGradient id="vg3"><stop offset="0" stop-color="#8fe9ff" stop-opacity=".6"/><stop offset="1" stop-color="#8fe9ff" stop-opacity="0"/></radialGradient></defs>
+ ${[0,1,2,3,4].map(i=>`<path d="M${40+i*80} 300Q${30+i*80} ${190-i%2*20} ${90+i*80} ${150+i%2*10}" fill="none" stroke="#0a1f2a" stroke-width="${10-i%2*3}" stroke-linecap="round" opacity=".85"/>`).join('')}
+ <path d="M0 300Q200 238 400 300Z" fill="#0a1f2a" opacity=".85"/>
+ <g class="vs-whale" opacity=".55"><path d="M0 0q40-34 120-22 50 8 78 30l22-16-6 26 8 22-24-14q-30 22-84 24-70 2-114-26Z" fill="#06141c"/><path d="M30 6h120" stroke="#0d2633" stroke-width="3" stroke-dasharray="6 8"/><circle cx="28" cy="0" r="4" fill="#8fe9ff" opacity=".7"/>${[0,1,2,3].map(i=>`<circle cx="${60+i*26}" cy="14" r="3" fill="#8fe9ff" opacity=".35"/>`).join('')}</g>
+ <circle cx="330" cy="120" r="26" fill="url(#vg3)"/><path d="M330 120q-20-40-48-44" stroke="#0a1f2a" stroke-width="2" fill="none"/><circle cx="330" cy="120" r="4" fill="#c8f6ff"/>`
+};
+function vista(k){const c=(k.enemies&&k.enemies[0]&&k.enemies[0].key==='fathom')?3:Math.min(3,S.ch||1);return `<svg class="vista ch${c}" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="--vt:-${(performance.now()/1000).toFixed(2)}s">${VISTA[c]}</svg>`}
 function fightKind(k){const c=(S.ch||1);if(k.enemies&&k.enemies[0]&&k.enemies[0].key==='fathom')return 'maw';if(c>2)return k.kind==='boss'?'heart':k.kind==='elite'?'abyssE':'abyss';if(k.kind==='boss')return c>1?'queen':'boss';if(c>1)return k.kind==='elite'?'forgeE':'forge';return k.kind==='fight'?(S.stats.depth>6?'deep':'fight'):k.kind}
 const VIEWS={chapter:vChapter,map:vMap,combat:vCombat,reward:vReward,rest:vRest,shop:vShop,event:vEvent,chest:vChest,win:()=>vEnd(1),over:()=>vEnd(0)};
 
@@ -3239,7 +3273,7 @@ function endDrag(){clearPop();if(!drag)return;if(drag.raf)cancelAnimationFrame(d
 /* finger slide: pop the card under the finger, push up to play it */
 function clearPop(){document.querySelectorAll('.hand .card.pop,.hand .card.nb-l,.hand .card.nb-r').forEach(x=>x.classList.remove('pop','nb-l','nb-r'))}
 function popAt(i){if(!drag||!drag.cards)return;if(drag.pop===i)return;clearPop();const cs=drag.cards;if(!cs[i])return;drag.pop=i;cs[i].classList.add('pop');if(cs[i-1])cs[i-1].classList.add('nb-l');if(cs[i+1])cs[i+1].classList.add('nb-r');drag.ax=drag.last?drag.last[0]:drag.x;drag.ay=drag.last?drag.last[1]:drag.y;if(drag.scrub)Snd.sfx('tick')}
-function cardUnder(x){const R=drag.rects,rt=R[drag.i]?R[drag.i].top:0;let j=-1;for(let i=0;i<R.length;i++){if(Math.abs(R[i].top-rt)>24)continue;if(j<0||x>=R[i].left)j=i}return j<0?drag.i:j}
+function cardUnder(x){const R=drag.rects;let j=0;for(let i=0;i<R.length;i++)if(x>=R[i].left)j=i;return j}
 function beginPlay(e){
  const k=S.combat;let tg,no=false;
  if(drag.kind==='pot'){const t=T[S.potions[drag.i]];if(!t){drag=null;return false}tg=!!t.tg}
