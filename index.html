@@ -3101,7 +3101,7 @@ function act(a,ds){
  case'menu':if(S&&(S.screen==='win'||S.screen==='over')){act('home',ds);break}if(busy){toast('Wait a moment for the machines to finish moving.');break}Snd.sfx('ui');panel='menu';render();break;
  case'savequit':panel=null;save();showTitle=true;pickHero=false;render();toast('Run saved. Tap Continue run to pick it back up.');break;
  case'abandon':if(busy)break;panel=null;S.abandoned=1;S.combat=null;endRun(0);try{localStorage.removeItem(KEY)}catch(e){}S=null;saved=null;hasSave=false;showTitle=false;pickHero=true;render();toast('Run abandoned. Pick a hero for a new dive.');break;
- case'upview':upView=!upView;render();break;
+ case'upview':{const sel=['.sheet','main','#app'],keep=sel.map(q=>{const e=document.querySelector(q);return e?e.scrollTop:0}),wy=window.scrollY||0;upView=!upView;render();sel.forEach((q,i)=>{const e=document.querySelector(q);if(e){if(q==='.sheet')e.style.animation='none';e.scrollTop=keep[i]}});window.scrollTo(0,wy);break}
  case'rcard':{const id=S.reward.cards[+ds.i];S.deck.push(newCard(id));S.reward.got.card=1;toast(`${C[id].n} joined your deck.`);render();break}
  case'rskip':S.reward.got.card=1;render();break;
  case'tomap':toMap();scrollMap();break;
