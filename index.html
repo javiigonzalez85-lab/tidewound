@@ -776,6 +776,7 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .setrow.cloud .csf{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.setrow.cloud .csf input{flex:1 1 160px;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#041418;color:inherit;font:inherit;font-size:16px}.setrow.cloud.signin .seg{grid-column:1/-1;grid-row:auto;margin-top:8px;justify-self:start}.setrow.cloud .csv{grid-column:1/-1;margin:6px 0 0;font-size:11px;opacity:.5}.setrow.cloud .csm{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:#ffe39a}
 .choice .evx{display:block;margin-top:6px;padding:6px 8px;border-radius:8px;background:#1a0f22;border:1px solid #c9a2ff44;font-size:12px;line-height:1.35;color:#e8dcf4;text-align:left}.choice .evx b{color:#c9a2ff;font-size:12px}
 .egots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 16px;max-width:520px}.egots p{width:100%;text-align:center;margin:0 0 2px;font-size:12px;opacity:.7}.egot{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;background:#0b2a30;border:1px solid #e0ac4588;color:var(--ink,#f1f7f3);font:inherit;font-weight:700;font-size:14px}.egot .eg-i{width:40px;height:40px;display:grid;place-items:center}.egot .eg-i svg{width:40px;height:40px}
+.cswel{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(2,14,18,.82);backdrop-filter:blur(3px)}.cw-box{width:min(420px,100%);background:#0b2a30;border:1px solid #e0ac4566;border-radius:18px;padding:20px 18px 14px;text-align:center;box-shadow:0 12px 40px #000a}.cw-box h2{margin:0 0 6px;color:#e0ac45;font-size:24px}.cw-sub{margin:0 0 14px;font-size:14px;line-height:1.4;opacity:.85}.cw-box .csf{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.cw-box .csf input{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border-radius:10px;border:1px solid #3c6a6a;background:#062228;color:#f1f7f3}.cw-btns{display:flex;flex-direction:column;gap:8px}.cw-btns button{width:100%}.cw-box .csm{font-size:13px;margin:10px 0 0;color:#ffd58a}.cw-skip{margin-top:12px;background:none;border:0;color:#9fc7c0;text-decoration:underline;font:inherit;font-size:13px;padding:8px}.cw-open{margin-top:4px}
 /* Show upgrades switch */
 .upt{display:inline-flex;align-items:center;gap:8px;margin:0 auto 10px;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--line);background:#0b2a30;color:inherit;font-weight:800;font-size:14px;min-height:36px}
 .upt .sw{position:relative;width:34px;height:20px;border-radius:10px;background:#21434a;transition:background .15s}.upt .sw i{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#cfe3df;transition:transform .15s}
@@ -2728,9 +2729,9 @@ function vHome(){
   <h1 class="logo">Tidewound</h1><p class="sub">A deckbuilding descent into the drowned clockwork city</p>
   <div class="hm-btns">${hasSave&&S&&!S.ended?'<button class="pri big" data-act="cont">Continue run</button>':''}<button class="${hasSave&&S&&!S.ended?'ghost hmb':'pri big'}" data-act="new">New dive</button>
   <button class="ghost" data-act="daily">Daily challenge${META.best[todayKey()]!=null?` <small>best ${META.best[todayKey()]}</small>`:''}</button>
-  <div class="hm-row"><button class="ghost" data-act="panel" data-p="library">Card library</button><button class="ghost" data-act="panel" data-p="progress">Progress</button><button class="ghost" data-act="panel" data-p="settings">Settings</button></div></div>
+  <div class="hm-row"><button class="ghost" data-act="panel" data-p="library">Card library</button><button class="ghost" data-act="panel" data-p="progress">Progress</button><button class="ghost" data-act="panel" data-p="settings">Settings</button></div>${csOn()&&!CSY.uid?'<button class="ghost cw-open" data-act="cs-open">Sign in or create account</button>':''}</div>
   <p class="hm-foot">${META.wins} win${META.wins===1?'':'s'} \u00b7 ${tideFoot()} \u00b7 ${META.fathom?'<b>Fathom waits at the bottom of your next dive</b>':toF+' more win'+(toF>1?'s':'')+' until Fathom rises'}</p>
- </div>${intro}</section>`;
+ </div>${intro}${csWelcome()}</section>`;
 }
 function skinRow(h){const L=SKINS[h]||[];if(!L.length)return '';const cur=(skinOf(h)||{id:''}).id,n=L.filter(x=>skinOpen(h,x)).length;
  return `<div class="skins"><p class="sk-h">Looks <small>${n} of ${L.length} unlocked</small></p><div class="sk-row">${L.map(x=>{const o=skinOpen(h,x);return `<button class="sk ${o?'':'lk'} ${cur===x.id?'on':''}" ${o?`data-act="skin" data-id="${x.id}"`:'data-act="sklock" data-id="'+x.id+'"'} aria-pressed="${cur===x.id}" aria-label="${x.n}${o?'':', locked: '+skinHow(x)}"><span class="sk-art">${skinSvg(h,SPR[h],x)}</span><b>${x.n}</b>${o?'':`<i>${skinHow(x)}</i>`}</button>`}).join('')}</div></div>`}
@@ -3506,7 +3507,7 @@ function act(a,ds){
  case'tide':Snd.sfx('ui');pickTide=+ds.i;render();break;
  case'go':pickHero=false;startDive(pickSel,{tide:pickTide});break;
  case'daily':{panel=null;const hs=HERO_ORDER();const sd=seedFrom('tidewound-'+todayKey());startDive(hs[sd%hs.length],{daily:todayKey(),seed:sd});break}
- case'skipintro':introDone=true;{let tries=0;const go=()=>{if(Snd.ok()){Snd.sfx('open');return}if(++tries<8)setTimeout(go,120)};setTimeout(go,60)}{const i=document.getElementById('intro');if(i){i.classList.add('out');setTimeout(()=>i.remove(),500)}}break;
+ case'skipintro':introDone=true;{let tries=0;const go=()=>{if(Snd.ok()){Snd.sfx('open');return}if(++tries<8)setTimeout(go,120)};setTimeout(go,60)}{const i=document.getElementById('intro');const w=()=>{const h=csWelcome(),hm=document.querySelector('.home');if(h&&hm&&!document.querySelector('.cswel'))hm.insertAdjacentHTML('beforeend',h)};if(i){i.classList.add('out');setTimeout(()=>{i.remove();w()},500)}else w()}break;
  case'panel':Snd.sfx('ui');panel=ds.p;render();break;
  case'panelx':panel=null;render();break;
  case'libtab':Snd.sfx('ui');libTab=ds.v;render();break;
@@ -3545,7 +3546,7 @@ function act(a,ds){
  case'rbskip':S.reward.got.relic=1;render();break;
  case'menu':if(S&&(S.screen==='win'||S.screen==='over')){act('home',ds);break}if(busy){toast('Wait a moment for the machines to finish moving.');break}Snd.sfx('ui');panel='menu';render();break;
  case'savequit':panel=null;save();showTitle=true;pickHero=false;render();toast('Run saved. Tap Continue run to pick it back up.');break;
- case'cs-in':csSignIn(false);break;case'cs-new':csSignIn(true);break;case'cs-out':csSignOut();break;case'cs-sync':csSync(true);break;
+ case'cs-skip':try{localStorage.setItem(CSW,'1')}catch(e){}csOpenW=false;csMsg='';render();break;case'cs-open':csOpenW=true;csMsg='';render();break;case'cs-in':csSignIn(false);break;case'cs-new':csSignIn(true);break;case'cs-out':csSignOut();break;case'cs-sync':csSync(true);break;
  case'abandon':if(busy)break;panel=null;S.abandoned=1;S.combat=null;endRun(0);try{localStorage.removeItem(KEY)}catch(e){}S=null;saved=null;hasSave=false;showTitle=false;pickHero=true;render();toast('Run abandoned. Pick a hero for a new dive.');break;
  case'upview':{const sel=['.sheet','main','#app'],keep=sel.map(q=>{const e=document.querySelector(q);return e?e.scrollTop:0}),wy=window.scrollY||0;upView=!upView;render();sel.forEach((q,i)=>{const e=document.querySelector(q);if(e){if(q==='.sheet')e.style.animation='none';e.scrollTop=keep[i]}});window.scrollTo(0,wy);break}
  case'rcard':{const id=S.reward.cards[+ds.i];S.deck.push(newCard(id));S.reward.got.card=1;toast(`${C[id].n} joined your deck.`);render();break}
@@ -4818,11 +4819,24 @@ async function csSignIn(create){const em=((document.getElementById('cs-em')||{})
 function csSignOut(){CSY.at=CSY.rt=null;CSY.uid=null;CSY.exp=0;csSave();csMsg='Signed out. Your progress stays on this device.';render()}
 const csAgo=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
 const csHtml=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* first open of the shared game: a sign-in screen right on the home screen, no trip to Settings */
+let csEm='';const CSW='tidewound-welcome-skip';
+const csSkipped=()=>{try{return !!localStorage.getItem(CSW)}catch(e){return false}};
+function csWelcome(){if(!csOn()||CSY.uid||!introDone||(csSkipped()&&!csOpenW))return '';
+ return `<div class="cswel" role="dialog" aria-modal="true" aria-label="Sign in to Tidewound"><div class="cw-box">
+  <h2>Welcome, diver</h2><p class="cw-sub">Sign in or make an account so your levels, looks and current dive are saved and follow you to any device.</p>
+  <div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password (6 or more characters)" aria-label="Password"></div>
+  <div class="cw-btns"><button class="pri big" data-act="cs-in">Sign in</button><button class="ghost" data-act="cs-new">Create account</button></div>
+  ${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}
+  <button class="cw-skip" data-act="cs-skip">${csOpenW?'Not now':'Play without an account'}</button></div></div>`}
+let csOpenW=false;
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='cs-em')csEm=e.target.value});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='cs-pw'){e.preventDefault();csSignIn(false)}});
 function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 37</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 38</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
