@@ -4754,8 +4754,9 @@ ${bubs}</svg>`;
 }
 
 /* ---------- cloud save: sign in with email to keep levels, looks, settings and the current dive on every device (Supabase, same project as the reading shelf) ---------- */
-const CS={url:'https://ollrtczogeroxbfcowua.supabase.co',key:'sb_publishable_psyq9w6tbFwKetVOZYQzcA_DQGR0n3K',keys:[KEY,METAK,SETK,'tidewound-sound'],sk:'tidewound-cloud'};
-const csOn=()=>/(^|\.)github\.io$/.test(location.hostname)||/^(localhost|127\.)/.test(location.hostname)||!!window.__csTest;
+/* the game's own Supabase project, kept apart from the reading shelf (filled in once it exists) */
+const CS={url:'',key:'',keys:[KEY,METAK,SETK,'tidewound-sound'],sk:'tidewound-cloud'};
+const csOn=()=>!!(CS.url&&CS.key)&&(/(^|\.)github\.io$/.test(location.hostname)||/^(localhost|127\.)/.test(location.hostname)||!!window.__csTest);
 let CSY={};try{CSY=JSON.parse(localStorage.getItem(CS.sk))||{}}catch(e){}CSY.t=CSY.t||{};
 const csRaw=Storage.prototype.setItem,csRm=Storage.prototype.removeItem;
 const csSave=()=>{try{csRaw.call(localStorage,CS.sk,JSON.stringify(CSY))}catch(e){}};
@@ -4805,6 +4806,7 @@ function csSignOut(){CSY.at=CSY.rt=null;CSY.uid=null;CSY.exp=0;csSave();csMsg='S
 const csAgo=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
 const csHtml=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function csRow(){
+ if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
  return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}</div>`}

@@ -1,6 +1,6 @@
 -- Tidewound cloud saves: each signed-in player can read and change only their own save.
 -- Paste all of this into Supabase: SQL Editor > New query > Run. It's safe to run more than once
--- and it doesn't touch the reading shelf's tables.
+-- Run it in Tidewound's own Supabase project, not the reading shelf's.
 create table if not exists public.tidewound (
   user_id uuid primary key references auth.users(id) on delete cascade,
   data jsonb not null default '{}'::jsonb,
