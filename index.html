@@ -822,6 +822,9 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .atint.t11{background:radial-gradient(80% 50% at 50% 10%,#ffcf6a26,transparent 70%)}.atint.t12{background:radial-gradient(80% 50% at 30% 0%,#8fd8ff22,transparent 70%)}.atint.t13{background:radial-gradient(70% 45% at 80% 10%,#e8f4ff24,transparent 70%)}
 .atint.t21{background:linear-gradient(#5a6a4a1c,transparent 60%)}.atint.t22{background:radial-gradient(70% 50% at 50% 80%,#ff5a2a22,transparent 70%)}.atint.t23{background:radial-gradient(70% 50% at 40% 40%,#ffb24a24,transparent 70%)}
 .atint.t31{background:radial-gradient(80% 60% at 50% 20%,#b48fff26,transparent 70%)}.atint.t32{background:linear-gradient(#2affb01a,transparent 70%)}.atint.t33{background:radial-gradient(70% 50% at 50% 85%,#ff4a3a22,transparent 70%)}
+/* live damage on hand cards */
+.card b.dm{color:#ffe7a8}.card b.dm.up{color:#9dffb0}.card b.dm.dn{color:#ff9a8a}
+.card .xv{display:inline-flex;align-items:center;gap:1px;margin-left:3px;padding:0 4px;border-radius:7px;background:#ff8a8a26;border:1px solid #ff8a8a66;color:#ffb0a8;font-weight:900}.card .xv svg.pi{width:12px;height:12px}
 </style>
 </head>
 <body>
@@ -1061,8 +1064,10 @@ wren:`<svg class="spr" viewBox="0 0 130 160"><g class="bob">${shadow(62,152,40,7
 <rect x="40" y="104" width="10" height="12" rx="2" fill="#3e2a10"/><rect x="74" y="104" width="10" height="12" rx="2" fill="#3e2a10"/>
 <path d="M44 122h15l-1 22H45zM66 122h15l-1 22H67z" fill="#1f4f51" stroke="#0e2a2c" stroke-width="1.5"/><path d="M45 132h13M67 132h13" stroke="#0e2a2c" stroke-width="1.5"/>
 <path d="M37 141h25v10q0 3-3 3H40q-3 0-3-3z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.5"/><path d="M64 141h25v10q0 3-3 3H67q-3 0-3-3z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.5"/>${rivets([[41,147],[58,147],[68,147],[85,147]],1.3,'#5e3d0e')}
-<g class="arm armR" style="transform-origin:86px 74px"><g transform="rotate(-28 88 78)"><rect x="80" y="72" width="14" height="36" rx="6" fill="url(#gTeal)" stroke="#0e2a2c" stroke-width="1.5"/><rect x="79" y="100" width="16" height="9" rx="3" fill="url(#gBrass)"/></g>
-<g transform="rotate(-34 104 70)"><rect x="98" y="30" width="11" height="58" rx="3" fill="url(#gSteel)" stroke="#2c3739" stroke-width="1.5"/><rect x="95" y="58" width="17" height="14" rx="3" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.2"/><circle cx="103.5" cy="65" r="3" fill="#ff6a4d"/><path d="M96 22h19l-3 10h-13z" fill="url(#gSteel)" stroke="#2c3739" stroke-width="1.2"/><path d="M103.5 12v10" stroke="#d7e0e2" stroke-width="3"/><path d="M99 14l4.5-6 4.5 6" fill="#d7e0e2"/></g></g>
+<g class="arm armL" style="transform-origin:42px 76px"><g transform="rotate(12 42 76)"><rect x="34" y="72" width="14" height="34" rx="6" fill="url(#gTeal)" stroke="#0e2a2c" stroke-width="1.5"/><path d="M35 86h12" stroke="#1b4a4c" stroke-width="1.5"/><rect x="33" y="100" width="16" height="10" rx="4" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1"/></g></g>
+<g class="arm armR" style="transform-origin:84px 76px"><g transform="rotate(-10 84 76)"><rect x="77" y="72" width="14" height="34" rx="6" fill="url(#gTeal)" stroke="#0e2a2c" stroke-width="1.5"/><path d="M78 86h12" stroke="#1b4a4c" stroke-width="1.5"/></g>
+<g transform="translate(90 106)"><rect x="-4" y="-7" width="34" height="9" rx="3" fill="url(#gSteel)" stroke="#2c3739" stroke-width="1.3"/><rect x="28" y="-9" width="7" height="13" rx="2" fill="url(#gSteel)" stroke="#2c3739" stroke-width="1.2"/><path d="M35 -5h5M35 -1h5" stroke="#d7e0e2" stroke-width="2"/><rect x="2" y="-12" width="14" height="7" rx="2" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1"/><circle cx="9" cy="-8.5" r="2" fill="#ff6a4d"/><path d="M4 2l-3 9h7l2-9" fill="#5e3d0e"/></g>
+<rect x="84" y="99" width="15" height="11" rx="4" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1"/></g>
 <ellipse cx="62" cy="72" rx="31" ry="9" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.5"/>${rivets([[36,72],[46,77],[62,80],[78,77],[88,72]],1.6,'#5e3d0e')}
 <circle cx="62" cy="42" r="32" fill="url(#gBrassR)" stroke="#5e3d0e" stroke-width="2"/>
 <path d="M36 28q26-22 52 0" stroke="#fff3c4" stroke-opacity=".55" stroke-width="3" fill="none"/>
@@ -2737,11 +2742,23 @@ function gaugeFx(){
 }
 const PI='<svg class="pi" viewBox="-10 -10 20 20" role="img" aria-label="Pressure"><circle r="9" fill="url(#gBrass)" stroke="#2a1a04" stroke-width="1.2"/><circle r="6.6" fill="#f6efdc"/><path d="M0 1.5L-1.6 0L4-5L1.6 0Z" fill="#d9341f"/><circle r="1.6" fill="#7a5418"/></svg>';
 const ico=t=>t.replace(/(\S*)\{([PXWRSDGMV])\}/g,(m,pre,x)=>'<span class="nw">'+pre+(x==='P'?PI:`<svg class="pi" viewBox="-10 -10 20 20" role="img" aria-label="${SN[{X:'exp',W:'weak',R:'rust',S:'str',D:'daz',G:'glow',M:'moth',V:'venom'}[x]]}">${STI[{X:'exp',W:'weak',R:'rust',S:'str',D:'daz',G:'glow',M:'moth',V:'venom'}[x]]}</svg>`)+'</span>');
+function dmgMod(n,x){const p=P();let d=n+(p.st.str||0);if(p.st.weak)d=Math.floor(d*.75);if(x)d=Math.floor(d*1.5);return Math.max(0,d)}
+function liveDmg(c,d,html,long){
+ if(d.t!=='A'||!S.combat)return html;
+ const m=/Deal (\d+) damage/.exec(d.d),nw=d.now&&/^(\d+)/.exec(String(d.now())),ss=/^(\d+)/.exec(d.s||'');
+ const base=+(nw?nw[1]:m?m[1]:ss?ss[1]:NaN);if(!(base>=0))return html;
+ const nb=dmgMod(base,0),anyX=alive().some(e=>e.st.exp>0),xb=anyX?dmgMod(base,1):null;
+ if(nb===base&&!anyX)return html;
+ const cls=nb>base?'up':nb<base?'dn':'';
+ const xv=anyX?`<span class="xv">${xb}${ico('{X}')}</span>`:'';
+ if(long)return html.replace('Deal '+base+' damage',`Deal <b class="dm ${cls}">${nb}</b> damage${anyX?` (${xb} to Exposed)`:''}`);
+ let done=false;return html.replace(new RegExp('(^|>)([^<]*?)\\b'+base+'\\b'),(a,g1,g2)=>{done=true;return `${g1}${g2}<b class="dm ${cls}">${nb}</b>`})+(done?xv:'');
+}
 function cardV(c,act,i,cls=''){
  const d=C[c.id],k=S.combat;
  const dim=act==='hand'&&(d.c>k.energy||(busy&&!acting));
  const sel=act==='hand'&&k.sel===i;
- return `<button class="card t${d.t} ${d.up?'up':''} ${c.g?'grafted':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}"><span class="cost">${d.c}</span>${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&k.ovl&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art">${CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'&&d.now?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
+ return `<button class="card t${d.t} ${d.up?'up':''} ${c.g?'grafted':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}"><span class="cost">${d.c}</span>${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&k.ovl&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art">${CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${act==='hand'?liveDmg(c,d,kwify(d.d),1):kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'?liveDmg(c,d,d.now?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s),0):ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
 }
 const STI={
  str:'<path d="M0-8l7 8H3v8h-6V0h-4z" fill="#ff8a5c" stroke="#5a1a08" stroke-width="1"/>',
@@ -2852,7 +2869,7 @@ function vReward(){
  if(w.gold&&!w.got.gold)o.push(`<button class="loot" data-act="rgold">${ic('coin')}<span>${w.gold} gold</span></button>`);
  if(w.potion&&!w.got.pot)o.push(`<button class="loot" data-act="rpot">${flask(T[w.potion].col)}<span>${T[w.potion].n}<small>${T[w.potion].d}</small></span></button>`);
  if(w.relic&&!w.got.relic)o.push(`<button class="loot" data-act="rrelic">${relicIcon(w.relic)}<span>${R[w.relic].n}<small>${relD(w.relic,1)}</small></span></button>`);
- if(w.graft&&!w.got.graft)o.push(`<button class="loot salv" data-act="rgraft"><span class="sp">${SPR[w.graft.key]||''}<span class="gb">${gIcon(w.graft)}</span></span><span>Salvage the ${w.graft.n}<small>Bolt it onto one of your cards. When you play that card, it also ${gText3(w.graft)}.</small></span></button>`);
+ if(w.graft&&!w.got.graft&&S.deck.some(canGraft))o.push(`<button class="loot salv" data-act="rgraft"><span class="sp">${SPR[w.graft.key]||''}<span class="gb">${gIcon(w.graft)}</span></span><span>Salvage the ${w.graft.n}<small>Bolt it onto one of your cards. When you play that card, it also ${gText3(w.graft)}.</small></span></button>`);
  const bossk=w.relics&&w.relics.length&&!w.got.relic?`<h2>Choose a boss keepsake</h2><p class="mute">Each one is strong, but comes with a downside.</p><div class="loots bossk">${w.relics.map((id,i)=>`<button class="loot boss" data-act="rboss" data-i="${i}">${relicIcon(id)}<span>${R[id].n}<small>${relD(id,1)}</small></span></button>`).join('')}</div><button class="ghost" data-act="rbskip">Take none</button>`:'';
  const cards=w.cards&&w.cards.length&&!w.got.card?`<h2>Add a card to your deck</h2>${upToggle()}<div class="pick">${w.cards.map((id,i)=>`<div class="rwc">${C[id].up?'<span class="uptag">Upgraded</span>':''}${cardV(pv({id}),'rcard',i,'big')}</div>`).join('')}</div><button class="ghost" data-act="rskip">Skip the card</button>`:'';
  return `<section class="scene"><h1>${w.title}</h1>${o.length?`<div class="loots">${o.join('')}</div>`:''}${bossk}${cards}<button class="pri big" data-act="tomap">Dive on</button></section>`;
@@ -3756,11 +3773,11 @@ const gIcon=g=>g&&GK[g.k]?`<svg viewBox="-10 -10 20 20">${GK[g.k].ic}</svg>`:'';
 function graftFx(g){if(!g||!GK[g.k]||!S.combat)return;addFx('p',g.n.split(' ').slice(-1)[0]+'!','st');try{GK[g.k].f(g.l)}catch(e){}}
 function salvageFor(k){
  const keys=[...new Set(k.enemies.map(e=>e.key))].filter(x=>E[x]);if(!keys.length)return null;
- const boss=keys.find(x=>E[x].boss);const key=boss||pick(keys);return mkGraft(key,k.kind==='elite');
+ const boss=keys.find(x=>E[x].boss);if(!boss&&k.kind!=='elite'&&R01()>=.33)return null;const key=boss||pick(keys);return mkGraft(key,k.kind==='elite');
 }
-const canGraft=c=>{const d=C[c.id];return d&&d.t!=='J'&&d.r>-2};
+const canGraft=c=>{const d=C[c.id];return d&&d.t!=='J'&&d.r>-2&&!c.g};
 function graftModal(){const g=S.reward&&S.reward.graft;if(!g)return '';
- return `<h2>Bolt on the ${g.n}</h2><p class="mute">When you play the card, it also ${gText3(g)}. Each card holds one part, and a new part replaces the old one.</p><div class="grid">${S.deck.map((c,i)=>canGraft(c)?cardV({...c,g},'gft',i,'big'):'').join('')}</div><button class="ghost" data-act="close">Cancel</button>`}
+ return `<h2>Bolt on the ${g.n}</h2><p class="mute">When you play the card, it also ${gText3(g)}. Each card holds one part, so cards that already have one aren't shown.</p><div class="grid">${S.deck.map((c,i)=>canGraft(c)?cardV({...c,g},'gft',i,'big'):'').join('')}</div><button class="ghost" data-act="close">Cancel</button>`}
 
 try{if(!SET.perf1){SET.perf1=1;if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)SET.art=0;saveSet()}}catch(e){}
 /* ---------- home screen: the giant drowned clock ---------- */
