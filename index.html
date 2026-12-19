@@ -2175,7 +2175,9 @@ function downed(t){
  return true;
 }
 function banner(t,s){const k=S.combat;if(k)k.banner={t,s,at:performance.now()}}
-function bannerV(k){if(!k.banner)return '';const el=(performance.now()-k.banner.at)/1000;if(el>3)return '';const tn=k.banner.t==='Your turn'||k.banner.t==='Enemy turn';if(tn&&el>1.5)return '';return `<div class="banner ${tn?'turn '+(k.banner.t==='Enemy turn'?'foe':'you'):k.banner.t==='Victory'?'win':k.kind}" style="animation-delay:-${el.toFixed(2)}s"><b>${k.banner.t}</b>${k.banner.s?`<span>${k.banner.s}</span>`:''}</div>`}
+/* seconds since a moment in this page's clock; a time saved from an earlier visit counts as long ago */
+const ago=t=>{const d=(performance.now()-t)/1000;return t&&d>=0?d:99};
+function bannerV(k){if(!k.banner)return '';const el=ago(k.banner.at);if(el>3)return '';const tn=k.banner.t==='Your turn'||k.banner.t==='Enemy turn';if(tn&&el>1.5)return '';return `<div class="banner ${tn?'turn '+(k.banner.t==='Enemy turn'?'foe':'you'):k.banner.t==='Victory'?'win':k.kind}" style="animation-delay:-${el.toFixed(2)}s"><b>${k.banner.t}</b>${k.banner.s?`<span>${k.banner.s}</span>`:''}</div>`}
 function bossBar(k){const b=k.enemies.find(e=>E[e.key].boss);if(!b)return '';const t=TR[trOf(b)];return `<div class="bossbar ${b.phase?'p2':''}"><span class="bn">${E[b.key].n}</span><div class="bh"><i style="width:${Math.max(0,b.hp/b.max*100)}%"></i><span>${b.hp}/${b.max}</span></div>${t?`<button class="bt ${(mechInfo(b)||{}).hot?'hot':''}" data-tip="t:${b.uid}">${t.n} <b>${(mechInfo(b)||{}).t||''}</b></button>`:''}</div>`}
 Object.assign(V,{
 moth:`<svg viewBox="-20 -20 40 40"><circle r="16" fill="url(#gGlow)" opacity=".5"/><path d="M0-1C-6-14-17-12-15-2-13 5-5 5 0 2 5 5 13 5 15-2 17-12 6-14 0-1Z" fill="#efe2bd" stroke="#5a4a30" stroke-width="1.3"/><path d="M0 2C-5 8-10 11-8 14-3 14 0 8 0 4 0 8 3 14 8 14 10 11 5 8 0 2Z" fill="#cdb58a" stroke="#5a4a30" stroke-width="1.1"/><path d="M-8-6q2 3 5 2M8-6q-2 3-5 2" stroke="#8a6a3a" stroke-width="1.2" fill="none"/><path d="M0-6v14" stroke="#3a2a18" stroke-width="2.6" stroke-linecap="round"/><path d="M-1-6q-3-6-6-7M1-6q3-6 6-7" stroke="#3a2a18" stroke-width="1" fill="none"/></svg>`
@@ -2772,7 +2774,7 @@ function vCombat(){
  else if(k.ovl)info=`<span><b>Overload!</b> Your next card plays twice. Then the gauge empties and Wren takes ${P().pw.gov||has('scap')?'no':has('overcore')?'8':'4'} damage.</span>`;
  else if(S.stats.depth<=1&&k.turn<=1&&!mechWarn(null))info=`<span>Drag a card onto a target. Tap anything to read it.</span>`;
  else info=mechWarn(null)?`<span>${mechWarn(null).trim()}</span>`:'';
- const tdl=k.turnAt?(performance.now()-k.turnAt)/1000:9,tst=tdl<1.2&&!k.eturn&&k.turn>1,fdl=k.fightAt?(performance.now()-k.fightAt)/1000:9;
+ const tdl=Math.min(9,ago(k.turnAt)),tst=tdl<1.2&&!k.eturn&&k.turn>1,fdl=Math.min(9,ago(k.fightAt));
  return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${tall?vista(k):''}${bannerV(k)}
  <div class="belt"><span>Tonics</span>${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}. Drag it to drink it, or tap to read it.">${flask(T[t].col)}</button>`:'<span class="pot empty"></span>').join('')}</div>
  <button class="ent player ${stCls(p.st)} ${tst?'tstart':''}" id="ent-p" data-act="me" aria-label="You">${idl(hero(),'p')}${aura(p.st,p.pw)}<span class="nm">${HN()}</span>${hpv(S.hp,S.maxHp,p.block)}${busy?'':incomingV(k)}${stv(p.st,p.pw,hero()==='wren'?k:null)}</button>
@@ -3522,7 +3524,7 @@ const DEATH_P={
 };
 const DIE_T={burst:1.3,crumble:1.4,drift:1.6,melt:1.5,sink:1.6,boss:2.6};
 function deathV(e){
- if(!e.dieAt)return null;const el=(performance.now()-e.dieAt)/1000,dk=e.dk||'burst';
+ if(!e.dieAt)return null;const el=ago(e.dieAt),dk=e.dk||'burst';
  if(el>DIE_T[dk]+.2)return null;
  return {cls:`dying d-${dk}`,st:`--dd:-${el.toFixed(2)}s`,fx:`<span class="death" aria-hidden="true">${DEATH_P[dk]()}</span>`};
 }
@@ -3672,7 +3674,7 @@ ${bubs}</svg>`;
 function start(data){
  if(!document.getElementById('artdefs'))document.body.insertAdjacentHTML('afterbegin',DEFS.replace('<svg ','<svg id="artdefs" '));
  if(data&&data.S&&data.S.screen){S=data.S;showTitle=!!data.title;hasSave=true}
- else{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.screen&&s.map){S=s;hasSave=true}}catch(e){}}
+ else{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.screen&&s.map){const k=s.combat;if(k){delete k.fightAt;delete k.turnAt;delete k.banner;(k.enemies||[]).forEach(e=>{delete e.dieAt})}S=s;hasSave=true}}catch(e){}}
  if(S&&S.combat){S.combat.sel=-1}
  render();if(!showTitle)scrollMap();
 }
