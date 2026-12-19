@@ -799,6 +799,29 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .lay2 .ctrl .pile .pico{display:block;width:36px;height:44px}.lay2 .ctrl .pile .pico svg{width:100%;height:100%}
 .lay2 .ctrl .pile .ptx{display:none}
 .lay2 .ctrl .pile b{position:absolute;right:0;bottom:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#c23a26;color:#fff;font-size:12px;line-height:20px;text-align:center;box-shadow:0 1px 3px #000a}
+/* arenas: per-arena floor tint, name card, small motions */
+.lay2 .field>.floor.ch1.a1{background:linear-gradient(#0d3a3f00,#123a2e 30%,#07201a)}.lay2 .field>.floor.ch1.a2{background:linear-gradient(#0d3a3f00,#1a2e36 30%,#081418)}.lay2 .field>.floor.ch1.a3{background:linear-gradient(#0d3a3f00,#0c3442 30%,#041820)}
+.lay2 .field>.floor.ch2.a1{background:linear-gradient(#3a241400,#2a2418 30%,#100c08)}.lay2 .field>.floor.ch2.a2{background:linear-gradient(#3a241400,#3a1e10 30%,#180806)}.lay2 .field>.floor.ch2.a3{background:linear-gradient(#3a241400,#3a2a10 30%,#181006)}
+.lay2 .field>.floor.ch3.a1{background:linear-gradient(#1c143000,#22163a 30%,#0c0818)}.lay2 .field>.floor.ch3.a2{background:linear-gradient(#1c143000,#0e2a26 30%,#040e0c)}.lay2 .field>.floor.ch3.a3{background:linear-gradient(#1c143000,#2a1414 30%,#0e0606)}
+.aname{position:absolute;left:50%;top:58px;z-index:4;transform:translateX(-50%);padding:5px 16px;border-radius:999px;background:#041418cc;border:1px solid #e0ac4566;color:#ffe39a;font-family:Cinzel,serif;font-weight:700;letter-spacing:.06em;font-size:15px;white-space:nowrap;pointer-events:none;opacity:0;animation:aName 2.6s ease both;animation-delay:var(--fd)}
+@keyframes aName{0%{opacity:0;transform:translate(-50%,-8px)}15%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.vista .vs-lamp{animation:vsLamp 3s ease-in-out infinite}@keyframes vsLamp{0%,100%{opacity:.7}50%{opacity:1}}
+.vista .vs-boat{animation:vsBoat 6s ease-in-out infinite;animation-delay:var(--vt)}@keyframes vsBoat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.vista .vs-ham{animation:vsHam 3.4s ease-in-out infinite;animation-delay:var(--vt)}@keyframes vsHam{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(90px)}80%{transform:translateY(86px)}}
+.vista .vs-spark{animation:vsSpark 3.4s linear infinite}@keyframes vsSpark{0%,74%{opacity:0;transform:none}76%{opacity:1}100%{opacity:0;transform:translate(0,-30px)}}
+.vista .vs-sway{animation:vsSway 7s ease-in-out infinite}@keyframes vsSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.vista .vs-spore{animation:vsSpore 5s ease-in-out infinite}@keyframes vsSpore{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:.8;transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.aname{animation:none;opacity:0}}
+/* the boss ring sits under the boss's feet, not behind the hand */
+.s-combat main>.field .arena.boss::after{bottom:calc(var(--cw)*1.56 + 74px);height:56px}
+@media (pointer:coarse){.s-combat main>.field .arena.boss::after{bottom:calc(var(--cw)*1.56 + 106px)}}
+/* footer on deck, pile and upgrade sheets: Show upgrades and Close stay in reach while scrolling */
+.sheet .sfoot{position:sticky;bottom:-1px;z-index:4;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px -18px -18px;padding:14px 12px 14px;background:linear-gradient(transparent,var(--sea) 35%)}
+.sheet .sfoot .upt{margin:0}
+.field>.atint{position:absolute;inset:0;z-index:0;pointer-events:none}
+.atint.t11{background:radial-gradient(80% 50% at 50% 10%,#ffcf6a26,transparent 70%)}.atint.t12{background:radial-gradient(80% 50% at 30% 0%,#8fd8ff22,transparent 70%)}.atint.t13{background:radial-gradient(70% 45% at 80% 10%,#e8f4ff24,transparent 70%)}
+.atint.t21{background:linear-gradient(#5a6a4a1c,transparent 60%)}.atint.t22{background:radial-gradient(70% 50% at 50% 80%,#ff5a2a22,transparent 70%)}.atint.t23{background:radial-gradient(70% 50% at 40% 40%,#ffb24a24,transparent 70%)}
+.atint.t31{background:radial-gradient(80% 60% at 50% 20%,#b48fff26,transparent 70%)}.atint.t32{background:linear-gradient(#2affb01a,transparent 70%)}.atint.t33{background:radial-gradient(70% 50% at 50% 85%,#ff4a3a22,transparent 70%)}
 </style>
 </head>
 <body>
@@ -2539,7 +2562,7 @@ admiral:`<svg class="spr" viewBox="0 0 300 260">${shadow(150,254,120,8)}<path d=
 function startFight(keys,kind,row=0){
  const enemies=keys.map((key,i)=>{const d=E[key],hp=Math.round((d.hp[0]+rnd(d.hp[1]-d.hp[0]+1))*(d.boss?1:1+.05*Math.max(0,row-6))*(kind==='elite'?1.1*(tideNow()>=1?1.15:1):1)*(d.boss&&tideNow()>=2?1.15:1)),mi=d.start??rnd(d.moves.length);return{uid:'e'+i,key,hp,max:hp,block:0,st:{},mi,intent:{...d.moves[mi]}}});
  S.combat={kind,enemies,p:{uid:'p',block:0,st:{},pw:{}},draw:shuffle(S.deck.map(c=>({...c}))),hand:[],disc:[],sunk:[],energy:0,turn:0,sel:-1,look:null,pr:has('pvalve')?2:0,ovl:0};
- S.screen='combat';S.combat.fightAt=performance.now();
+ S.screen='combat';S.combat.fightAt=performance.now();S.combat.arena=((S.stats.depth||0)+(S.ch||1)*2)%4;
  if(has('shell'))S.combat.p.block=8;
  if(has('chain'))S.combat.p.st.str=1;
  if(has('lens'))enemies.forEach(e=>e.st.exp=1);
@@ -2812,7 +2835,7 @@ function vCombat(){
  else if(S.stats.depth<=1&&k.turn<=1&&!mechWarn(null))info=`<span>Drag a card onto a target. Tap anything to read it.</span>`;
  else info=mechWarn(null)?`<span>${mechWarn(null).trim()}</span>`:'';
  const tdl=Math.min(9,ago(k.turnAt)),tst=tdl<1.2&&!k.eturn&&k.turn>1,fdl=Math.min(9,ago(k.fightAt));
- return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${tall?vista(k):''}<div class="floor ch${Math.min(3,S.ch||1)}" aria-hidden="true"><svg viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 0H400V100H0Z" fill="url(#gFloor)"/>${[8,20,36,58,86].map(y=>`<path d="M0 ${y}H400" stroke="#fff" stroke-opacity=".06" stroke-width="1"/>`).join('')}${[-260,-150,-60,20,100,180,260,340,430,560,660].map(x=>`<path d="M${200+(x-200)*.25} 0L${x} 100" stroke="#fff" stroke-opacity=".05" stroke-width="1"/>`).join('')}<ellipse cx="200" cy="22" rx="150" ry="20" fill="#fff" opacity=".07"/></svg></div><div class="vign" aria-hidden="true"></div>${bannerV(k)}
+ return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${tall?vista(k):''}<div class="floor ch${arenaOf(k)[0]} a${arenaOf(k)[1]}" aria-hidden="true"><svg viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 0H400V100H0Z" fill="url(#gFloor)"/>${[8,20,36,58,86].map(y=>`<path d="M0 ${y}H400" stroke="#fff" stroke-opacity=".06" stroke-width="1"/>`).join('')}${[-260,-150,-60,20,100,180,260,340,430,560,660].map(x=>`<path d="M${200+(x-200)*.25} 0L${x} 100" stroke="#fff" stroke-opacity=".05" stroke-width="1"/>`).join('')}<ellipse cx="200" cy="22" rx="150" ry="20" fill="#fff" opacity=".07"/></svg></div><div class="vign" aria-hidden="true"></div><div class="atint t${arenaOf(k)[0]}${arenaOf(k)[1]}" aria-hidden="true"></div>${fdl<2.6&&k.kind!=='boss'?`<div class="aname" style="--fd:-${Math.min(fdl,9).toFixed(2)}s">${ARENAS[arenaOf(k)[0]][arenaOf(k)[1]]}</div>`:''}${bannerV(k)}
  <div class="belt"><span>Tonics</span>${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}. Drag it to drink it, or tap to read it.">${flask(T[t].col)}</button>`:'<span class="pot empty"></span>').join('')}</div>
  <button class="ent player ${stCls(p.st)} ${tst?'tstart':''}" id="ent-p" data-act="me" aria-label="You">${idl(hero(),'p')}${aura(p.st,p.pw)}<span class="nm">${HN()}</span>${hpv(S.hp,S.maxHp,p.block)}${busy?'':incomingV(k)}${stv(p.st,p.pw,hero()==='wren'?k:null)}</button>
  <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>{const dv=e.hp<=0?deathV(e):null;return `<button class="ent ${E[e.key].boss?'boss':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?(dv?dv.cls:'dead'):''} ${aim&&e.hp>0?'aim':''}" ${dv?`style="${dv.st}"`:''} id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${E[e.key].n}">${e.hp>0?intentV(e):''}${e.hp>0?mechV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}${dv?dv.fx:''}</button>`}).join('')}</div></div>
@@ -2878,11 +2901,11 @@ function vModal(){
  const m=S.modal;let h='';
  if(m.k==='deck'||m.k==='pile'){
   const list=m.k==='deck'?S.deck:m.p==='draw'?[...S.combat.draw].sort((a,b)=>C[a.id].n.localeCompare(C[b.id].n)):S.combat.disc;
-  h=`<h2>${m.k==='deck'?'Your deck':m.p==='draw'?'Draw pile (shown in A to Z order)':'Discard pile'}</h2>${upToggle()}<div class="grid">${list.map((c,i)=>cardV(pv(c),'none',i,'big')).join('')||'<p class="mute">Empty.</p>'}</div><button class="ghost" data-act="close">Close</button>`;
+  h=`<h2>${m.k==='deck'?'Your deck':m.p==='draw'?'Draw pile':'Discard pile'}</h2>${m.p==='draw'?'<p class="mute">Shown in A to Z order.</p>':''}<div class="grid">${list.map((c,i)=>cardV(pv(c),'none',i,'big')).join('')||'<p class="mute">Empty.</p>'}</div><div class="sfoot">${upToggle()}<button class="ghost" data-act="close">Close</button></div>`;
  }else if(m.k==='graft'){
   h=graftModal();
  }else if(m.k==='upgrade'){
-  h=`<h2>Choose a card to upgrade</h2><p class="mute">${upView?'Each card is shown as it will be after the upgrade.':'Each card is shown as it is now. Turn on Show upgrades to see the upgraded version.'}</p>${upToggle()}<div class="grid">${S.deck.map((c,i)=>canUp(c)?cardV(pv(c),'upc',i,'big'):'').join('')}</div><button class="ghost" data-act="close">Cancel</button>`;
+  h=`<h2>Choose a card to upgrade</h2><p class="mute">${upView?'Each card is shown as it will be after the upgrade.':'Each card is shown as it is now. Turn on Show upgrades to see the upgraded version.'}</p><div class="grid">${S.deck.map((c,i)=>canUp(c)?cardV(pv(c),'upc',i,'big'):'').join('')}</div><div class="sfoot">${upToggle()}<button class="ghost" data-act="close">Cancel</button></div>`;
  }else if(m.k==='map'){
   h=`<div class="mapmodal">${vMap().replace(/data-act="(node|locked)"/g,'data-act="none"').replace('Choose where to dive next','Where you are in this chapter').replace('Choose your first stop','Where you are in this chapter')}</div><button class="ghost" data-act="close">Close</button>`;
  }else if(m.k==='remove'){
@@ -2926,7 +2949,60 @@ const VISTA={
  <g class="vs-whale" opacity=".55"><path d="M0 0q40-34 120-22 50 8 78 30l22-16-6 26 8 22-24-14q-30 22-84 24-70 2-114-26Z" fill="#06141c"/><path d="M30 6h120" stroke="#0d2633" stroke-width="3" stroke-dasharray="6 8"/><circle cx="28" cy="0" r="4" fill="#8fe9ff" opacity=".7"/>${[0,1,2,3].map(i=>`<circle cx="${60+i*26}" cy="14" r="3" fill="#8fe9ff" opacity=".35"/>`).join('')}</g>
  <circle cx="330" cy="120" r="26" fill="url(#vg3)"/><path d="M330 120q-20-40-48-44" stroke="#0a1f2a" stroke-width="2" fill="none"/><circle cx="330" cy="120" r="4" fill="#c8f6ff"/>`
 };
-function vista(k){const c=(k.enemies&&k.enemies[0]&&k.enemies[0].key==='fathom')?3:Math.min(3,S.ch||1);return `<svg class="vista ch${c}" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="--vt:-${(performance.now()/1000).toFixed(2)}s">${VISTA[c]}</svg>`}
+/* more arenas: each chapter has four, and fights along the map rotate through them */
+const ARENAS={1:['Clock Square','Flooded Market','Tram Depot','Canal Bridge'],2:['Smelter Floor','Pipe Gallery','Anvil Hall','Crucible Line'],3:['Leviathan Ribs','Coral Cathedral','Kelp Forest','Vent Trench']};
+const VISTA2={
+ '1-1':`<defs><radialGradient id="vl1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+ <path d="M0 86Q100 110 200 92T400 88" stroke="#0a3036" stroke-width="2" fill="none"/>
+ ${[[40,98],[120,106],[200,92],[280,100],[360,92]].map(([x,y],i)=>`<g class="vs-lamp" style="animation-delay:calc(var(--vt) - ${i*.7}s)"><circle cx="${x}" cy="${y+16}" r="22" fill="url(#vl1)"/></g><path d="M${x} ${y}v6" stroke="#0a3036" stroke-width="2"/><rect x="${x-5}" y="${y+6}" width="10" height="14" rx="3" fill="#ffd98a" opacity=".55"/>`).join('')}
+ ${[[10,90],[140,100],[270,84]].map(([x,w])=>`<g transform="translate(${x} 0)"><path d="M0 300V196h${w}V300Z" fill="#072429"/><path d="M-6 196${Array.from({length:Math.round(w/15)},(_,j)=>`q${(w+12)/Math.round(w/15)/2} 12 ${(w+12)/Math.round(w/15)} 0`).join('')}V178H-6Z" fill="#0d3a40"/>${Array.from({length:Math.round(w/30)},(_,j)=>`<path d="M${-6+j*30} 178h15v18h-15z" fill="#0a3036"/>`).join('')}<rect x="10" y="214" width="${w-20}" height="18" fill="#0a3036"/></g>`).join('')}
+ <g class="vs-fish" fill="#9fd8cc" opacity=".3">${[[0,0],[14,6],[26,-4],[8,14]].map(([x,y])=>`<path d="M${x} ${y}l8-3v6zM${x+8} ${y}l3-2v4z"/>`).join('')}</g>`,
+ '1-2':`<defs><radialGradient id="vl2"><stop offset="0" stop-color="#ffd98a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+ <path d="M0 120H400M0 128H400" stroke="#0a3036" stroke-width="1.5"/>
+ <g transform="rotate(-8 200 240)"><rect x="70" y="170" width="250" height="80" rx="16" fill="#072429"/><path d="M90 170q105-30 210 0" fill="#0a3036"/>${[0,1,2,3,4,5].map(i=>`<rect x="${92+i*36}" y="186" width="26" height="26" rx="4" fill="#ffd98a" opacity="${[.25,.12,.3,.08,.2,.15][i]}"/>`).join('')}<path d="M200 140l-20 -20M200 140l20-20" stroke="#0a3036" stroke-width="3"/><circle cx="96" cy="256" r="14" fill="#06191c"/><circle cx="296" cy="256" r="14" fill="#06191c"/></g>
+ <path d="M30 300V150" stroke="#072429" stroke-width="5"/><path d="M30 150q14 0 18 10" stroke="#072429" stroke-width="4" fill="none"/><circle cx="48" cy="166" r="22" fill="url(#vl2)"/><rect x="43" y="160" width="10" height="12" rx="2" fill="#ffd98a" opacity=".5"/>
+ <path d="M0 292L400 270M0 300L400 280" stroke="#0a3036" stroke-width="3"/>`,
+ '1-3':`<defs><radialGradient id="vl3"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+ <path d="M0 300V150H400V300H340Q340 200 200 196Q60 200 60 300Z" fill="#072429"/>
+ <path d="M0 150H400V140H0Z" fill="#0d3a40"/>${Array.from({length:14},(_,i)=>`<rect x="${4+i*29}" y="128" width="8" height="12" fill="#0d3a40"/>`).join('')}
+ <path d="M60 300Q60 200 200 196Q340 200 340 300" fill="none" stroke="#0d3a40" stroke-width="5"/>${Array.from({length:9},(_,i)=>{const a=Math.PI*(1-i/8);return `<path d="M${200+140*Math.cos(a)} ${300-104*Math.sin(a)}l${8*Math.cos(a)} ${-8*Math.sin(a)}" stroke="#0a3036" stroke-width="3"/>`}).join('')}
+ <path d="M320 140v-40" stroke="#072429" stroke-width="4"/><circle cx="320" cy="96" r="24" fill="url(#vl3)"/><rect x="314" y="88" width="12" height="14" rx="3" fill="#ffd98a" opacity=".55"/>
+ <g class="vs-boat" opacity=".7"><path d="M150 262q50 14 100 0l-8 10h-84z" fill="#06191c"/><path d="M200 262v-26l18 20z" fill="#0a3036"/></g>`,
+ '2-1':`${[60,140,220].map((y,i)=>`<path d="M0 ${y}H400" stroke="#1d1612" stroke-width="${22-i*4}"/><path d="M0 ${y}H400" stroke="#3a2a18" stroke-width="2" stroke-dasharray="2 46"/>`).join('')}
+ ${[50,180,320].map(x=>`<path d="M${x} 0V300" stroke="#1d1612" stroke-width="20"/>${[50,130,210].map(y=>`<rect x="${x-14}" y="${y}" width="28" height="8" rx="2" fill="#2a1d14"/>`).join('')}`).join('')}
+ <g transform="translate(180 140)"><g class="vs-gear r"><circle r="22" fill="none" stroke="#3a2a18" stroke-width="5"/>${[0,1,2,3].map(i=>`<rect x="-2" y="-22" width="4" height="44" fill="#3a2a18" transform="rotate(${i*45})"/>`).join('')}</g></g>
+ <g class="vs-bub" fill="#ffd2a8" opacity=".25"><circle cx="330" cy="110" r="10"/><circle cx="344" cy="96" r="7"/><circle cx="60" cy="190" r="8"/></g>
+ <ellipse cx="320" cy="240" rx="80" ry="40" fill="#ff9a4a" opacity=".1"/>`,
+ '2-2':`<defs><radialGradient id="vf2"><stop offset="0" stop-color="#ff9a4a" stop-opacity=".6"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></radialGradient></defs>
+ <path d="M150 0V40M250 0V40" stroke="#2a1d14" stroke-width="6" stroke-dasharray="8 4"/>
+ <g class="vs-ham"><rect x="130" y="40" width="140" height="70" rx="6" fill="#1d1612"/><rect x="140" y="110" width="120" height="16" fill="#2a1d14"/></g>
+ <path d="M110 40V300M290 40V300" stroke="#1d1612" stroke-width="16"/>
+ <ellipse cx="200" cy="250" rx="110" ry="40" fill="url(#vf2)"/>
+ <path d="M140 300V250h20l10-20h60l10 20h20V300Z" fill="#1d1612"/><path d="M120 230h160l-10 20H130z" fill="#2a1d14"/>
+ ${[0,1,2,3,4,5].map(i=>`<circle class="vs-spark" style="animation-delay:calc(var(--vt) - ${i*.37}s)" cx="${180+i*8}" cy="226" r="1.8" fill="#ffd28a"/>`).join('')}`,
+ '2-3':`<defs><radialGradient id="vf3"><stop offset="0" stop-color="#ffb24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb24a" stop-opacity="0"/></radialGradient></defs>
+ <path d="M0 50H400" stroke="#1d1612" stroke-width="10"/>
+ ${[60,150,250,340].map((x,i)=>`<path d="M${x} 55V${80+i%2*10}" stroke="#2a1d14" stroke-width="3"/><path d="M${x-22} ${80+i%2*10}h44l-8 40h-28z" fill="#1d1612"/><ellipse cx="${x}" cy="${82+i%2*10}" rx="20" ry="4" fill="#ff9a4a" opacity=".5"/>`).join('')}
+ <path d="M150 120q4 60 0 130" stroke="#ffb24a" stroke-width="6" opacity=".6"/><path d="M150 120q4 60 0 130" stroke="#fff2c8" stroke-width="2" opacity=".6"/>
+ <ellipse cx="150" cy="260" rx="70" ry="22" fill="url(#vf3)"/>
+ <path d="M0 300V240h80v-20h40v80ZM400 300V230h-60v-30h-30v100Z" fill="#1d1612"/>`,
+ '3-1':`<defs><radialGradient id="va1"><stop offset="0" stop-color="#b48fff" stop-opacity=".5"/><stop offset="1" stop-color="#b48fff" stop-opacity="0"/></radialGradient></defs>
+ <circle cx="200" cy="120" r="90" fill="url(#va1)"/>
+ <path d="M130 300V120Q130 40 200 30Q270 40 270 120V300Z" fill="#0a1f2a"/><path d="M150 300V125Q150 60 200 52Q250 60 250 125V300Z" fill="#1a2c48" opacity=".9"/>
+ <path d="M200 52V300M150 125H250M150 190H250" stroke="#0a1f2a" stroke-width="4"/><circle cx="200" cy="100" r="22" fill="none" stroke="#0a1f2a" stroke-width="4"/>
+ ${[20,44,68,92].map((x,i)=>`<rect x="${x}" y="${150-i*18}" width="16" height="${150+i*18}" rx="8" fill="#0a1f2a"/><rect x="${384-x-16}" y="${150-i*18}" width="16" height="${150+i*18}" rx="8" fill="#0a1f2a"/>`).join('')}
+ <path d="M110 300q-10-40 6-60q4 20-2 30q12-20 18-10q-10 20-6 40z" fill="#3a1830"/><path d="M290 300q10-40-6-60q-4 20 2 30q-12-20-18-10q10 20 6 40z" fill="#3a1830"/>`,
+ '3-2':`${[30,90,150,250,310,370].map((x,i)=>`<g class="vs-sway" style="transform-origin:${x}px 300px;animation-delay:calc(var(--vt) - ${i*.8}s)"><path d="M${x} 300C${x-20} 230 ${x+20} 180 ${x-6} ${80+i%3*30}" stroke="#0d2e24" stroke-width="${12-i%2*4}" fill="none" stroke-linecap="round"/>${[0,1,2].map(j=>`<ellipse cx="${x+(j%2?8:-8)}" cy="${150+j*40}" rx="10" ry="4" fill="#0d2e24" transform="rotate(${j%2?30:-30} ${x} ${150+j*40})"/>`).join('')}</g>`).join('')}
+ ${[[70,120],[200,90],[330,140],[120,200],[280,210]].map(([x,y],i)=>`<circle class="vs-spore" style="animation-delay:calc(var(--vt) - ${i*.9}s)" cx="${x}" cy="${y}" r="3" fill="#9fffd0" opacity=".6"/>`).join('')}`,
+ '3-3':`<defs><radialGradient id="va3"><stop offset="0" stop-color="#ff7a4a" stop-opacity=".6"/><stop offset="1" stop-color="#ff7a4a" stop-opacity="0"/></radialGradient></defs>
+ <path d="M0 300V160l30-60 20 80 30-40 20 160ZM400 300V140l-26-50-24 90-30-30-24 150Z" fill="#0a1f2a"/>
+ <path d="M170 300l14-70h32l14 70Z" fill="#0a1f2a"/><ellipse cx="200" cy="230" rx="30" ry="14" fill="url(#va3)"/>
+ <g class="vs-bub" fill="#ffd2a8" opacity=".3"><circle cx="198" cy="210" r="8"/><circle cx="206" cy="190" r="6"/><circle cx="194" cy="172" r="5"/></g>
+ ${[120,140,270,290].map((x,i)=>`<path d="M${x} 300v-${30+i%2*16}" stroke="#d8f0e8" stroke-width="4" stroke-linecap="round" opacity=".35"/><circle cx="${x}" cy="${270-i%2*16}" r="4" fill="#ff6a7a" opacity=".6"/>`).join('')}
+ <circle cx="80" cy="120" r="24" fill="url(#vg3)"/><circle cx="80" cy="120" r="3.5" fill="#c8f6ff"/>`
+};
+const arenaOf=k=>{const c=(k.enemies&&k.enemies[0]&&k.enemies[0].key==='fathom')?3:Math.min(3,S.ch||1);return [c,(k.arena|0)%4]};
+function vista(k){const[c,a]=arenaOf(k);return `<svg class="vista ch${c} a${a}" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="--vt:-${(performance.now()/1000).toFixed(2)}s">${a?VISTA2[c+'-'+a]:VISTA[c]}</svg>`}
 function fightKind(k){const c=(S.ch||1);if(k.enemies&&k.enemies[0]&&k.enemies[0].key==='fathom')return 'maw';if(c>2)return k.kind==='boss'?'heart':k.kind==='elite'?'abyssE':'abyss';if(k.kind==='boss')return c>1?'queen':'boss';if(c>1)return k.kind==='elite'?'forgeE':'forge';return k.kind==='fight'?(S.stats.depth>6?'deep':'fight'):k.kind}
 const VIEWS={chapter:vChapter,map:vMap,combat:vCombat,reward:vReward,rest:vRest,shop:vShop,event:vEvent,chest:vChest,win:()=>vEnd(1),over:()=>vEnd(0)};
 
