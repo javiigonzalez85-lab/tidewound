@@ -763,6 +763,11 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 @keyframes hBub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
 .lowfx .hbubs{display:none}
 @media(prefers-reduced-motion:reduce){.hbubs{display:none}.i-wren .arm,.i-marla .arm,.i-nix .arm{animation:none}}
+/* Show upgrades switch */
+.upt{display:inline-flex;align-items:center;gap:8px;margin:0 auto 10px;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--line);background:#0b2a30;color:inherit;font-weight:800;font-size:14px;min-height:36px}
+.upt .sw{position:relative;width:34px;height:20px;border-radius:10px;background:#21434a;transition:background .15s}.upt .sw i{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#cfe3df;transition:transform .15s}
+.upt.on{border-color:#7cf29a99;color:#bfffcf}.upt.on .sw{background:#3fae66}.upt.on .sw i{transform:translateX(14px);background:#fff}
+.sheet .upt,.scene>.upt{display:flex;width:max-content}
 </style>
 </head>
 <body>
@@ -2783,6 +2788,10 @@ function vCombat(){
  <div class="hand ${cw<100?'sm':''}" style="--cw:${cw}px;--ov:${ov.toFixed(1)}px">${k.hand.map((c,i)=>cardV(c,'hand',i)).join('')||'<span class="mute">No cards in hand</span>'}</div>
  <div class="ctrl"><div class="orb ${k.energy?'':'zero'} ${tst?'refill':''}" style="--td:-${Math.min(tdl,9).toFixed(2)}s" aria-label="Energy">${k.energy}/${k.emax||3}</div><button class="pile" data-act="pile" data-p="draw">Draw ${k.draw.length}</button><button class="pile" data-act="pile" data-p="disc">Discard ${k.disc.length}</button><button class="pri ${k.eturn?'foe':''}" data-act="end" ${busy?'disabled':''}>${k.eturn?'Enemy turn':'End turn'}</button></div>`;
 }
+/* Show upgrades: a switch that shows each card as its upgraded (+) version, only for looking */
+let upView=false;
+const pv=c=>upView&&C[c.id+'+']?{...c,id:c.id+'+'}:c;
+const upToggle=()=>`<button class="upt ${upView?'on':''}" data-act="upview" aria-pressed="${upView}"><span class="sw"><i></i></span>Show upgrades</button>`;
 function vReward(){
  const w=S.reward,o=[];
  if(w.gold&&!w.got.gold)o.push(`<button class="loot" data-act="rgold">${ic('coin')}<span>${w.gold} gold</span></button>`);
@@ -2790,7 +2799,7 @@ function vReward(){
  if(w.relic&&!w.got.relic)o.push(`<button class="loot" data-act="rrelic">${relicIcon(w.relic)}<span>${R[w.relic].n}<small>${relD(w.relic,1)}</small></span></button>`);
  if(w.graft&&!w.got.graft)o.push(`<button class="loot salv" data-act="rgraft"><span class="sp">${SPR[w.graft.key]||''}<span class="gb">${gIcon(w.graft)}</span></span><span>Salvage the ${w.graft.n}<small>Bolt it onto one of your cards. When you play that card, it also ${gText3(w.graft)}.</small></span></button>`);
  const bossk=w.relics&&w.relics.length&&!w.got.relic?`<h2>Choose a boss keepsake</h2><p class="mute">Each one is strong, but comes with a downside.</p><div class="loots bossk">${w.relics.map((id,i)=>`<button class="loot boss" data-act="rboss" data-i="${i}">${relicIcon(id)}<span>${R[id].n}<small>${relD(id,1)}</small></span></button>`).join('')}</div><button class="ghost" data-act="rbskip">Take none</button>`:'';
- const cards=w.cards&&w.cards.length&&!w.got.card?`<h2>Add a card to your deck</h2><div class="pick">${w.cards.map((id,i)=>cardV({id},'rcard',i,'big')).join('')}</div><button class="ghost" data-act="rskip">Skip the card</button>`:'';
+ const cards=w.cards&&w.cards.length&&!w.got.card?`<h2>Add a card to your deck</h2>${upToggle()}<div class="pick">${w.cards.map((id,i)=>cardV(pv({id}),'rcard',i,'big')).join('')}</div><button class="ghost" data-act="rskip">Skip the card</button>`:'';
  return `<section class="scene"><h1>${w.title}</h1>${o.length?`<div class="loots">${o.join('')}</div>`:''}${bossk}${cards}<button class="pri big" data-act="tomap">Dive on</button></section>`;
 }
 function vRest(){
@@ -2799,10 +2808,10 @@ function vRest(){
  <div class="choices"><button class="choice" data-act="rheal" ${has('furnace')?'disabled':''}><b>Rest</b><span>${has('furnace')?'Your Furnace Heart won\u2019t let you rest':'Heal '+Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1))+' HP'}</span></button><button class="choice" data-act="rscrap"><b>Scrap a card</b><span>Remove a card from your deck</span></button><button class="choice" data-act="rup" ${S.deck.some(canUp)?'':'disabled'}><b>Upgrade a card</b><span>Make one card stronger for the rest of this dive</span></button></div></section>`;
 }
 function vShop(){
- const s=S.shop,ware=(arr,kind)=>arr.map((w,i)=>{const icon=kind==='card'||kind==='ncard'?cardV({id:w.id},'buy',i,'big').replace('data-act="buy"',`data-act="buy" data-kind="${kind}"`):`<button class="loot" data-act="buy" data-kind="${kind}" data-i="${i}">${kind==='relic'?relicIcon(w.id):flask(T[w.id].col)}<span>${kind==='relic'?R[w.id].n:T[w.id].n}<small>${kind==='relic'?relD(w.id,1):T[w.id].d}</small></span></button>`;return `<div class="ware ${w.sold?'sold':''}">${icon}<span class="price ${S.gold<w.p?'no':''}">${ic('coin')}${w.p}</span></div>`}).join('');
+ const s=S.shop,ware=(arr,kind)=>arr.map((w,i)=>{const icon=kind==='card'||kind==='ncard'?cardV(pv({id:w.id}),'buy',i,'big').replace('data-act="buy"',`data-act="buy" data-kind="${kind}"`):`<button class="loot" data-act="buy" data-kind="${kind}" data-i="${i}">${kind==='relic'?relicIcon(w.id):flask(T[w.id].col)}<span>${kind==='relic'?R[w.id].n:T[w.id].n}<small>${kind==='relic'?relD(w.id,1):T[w.id].d}</small></span></button>`;return `<div class="ware ${w.sold?'sold':''}">${icon}<span class="price ${S.gold<w.p?'no':''}">${ic('coin')}${w.p}</span></div>`}).join('');
  return `<section class="scene"><div class="pic wide">${ART.shop()}</div>
  <h1>Ottilie's Salvage</h1><p class="lead">An octopus in a top hat sells what the tide brings in. You have ${S.gold} gold.</p>
- <div class="shopgrid"><h3>${HN()}’s cards</h3>${ware(s.cards,'card')}</div>${s.ncards&&s.ncards.length?`<div class="shopgrid"><h3>Neutral cards, only sold here</h3>${ware(s.ncards,'ncard')}</div>`:''}
+ ${upToggle()}<div class="shopgrid"><h3>${HN()}’s cards</h3>${ware(s.cards,'card')}</div>${s.ncards&&s.ncards.length?`<div class="shopgrid"><h3>Neutral cards, only sold here</h3>${ware(s.ncards,'ncard')}</div>`:''}
  <div class="sect shopgrid">${ware(s.relics,'relic')}${ware(s.pots,'pot')}<div class="ware ${s.rmDone?'sold':''}"><button class="loot" data-act="buyrm">${ic('gear')}<span>Scrap service<small>Remove a card from your deck</small></span></button><span class="price ${S.gold<s.rm?'no':''}">${ic('coin')}${s.rm}</span></div><div class="ware ${s.upDone?'sold':''}"><button class="loot" data-act="buyup">${ic('gear')}<span>Upgrade service<small>Make one card stronger</small></span></button><span class="price ${S.gold<(s.up||75)?'no':''}">${ic('coin')}${s.up||75}</span></div></div>
  <button class="pri big" data-act="tomap">Leave the shop</button></section>`;
 }
@@ -2837,11 +2846,11 @@ function vModal(){
  const m=S.modal;let h='';
  if(m.k==='deck'||m.k==='pile'){
   const list=m.k==='deck'?S.deck:m.p==='draw'?[...S.combat.draw].sort((a,b)=>C[a.id].n.localeCompare(C[b.id].n)):S.combat.disc;
-  h=`<h2>${m.k==='deck'?'Your deck':m.p==='draw'?'Draw pile (shown in A to Z order)':'Discard pile'}</h2><div class="grid">${list.map((c,i)=>cardV(c,'none',i,'big')).join('')||'<p class="mute">Empty.</p>'}</div><button class="ghost" data-act="close">Close</button>`;
+  h=`<h2>${m.k==='deck'?'Your deck':m.p==='draw'?'Draw pile (shown in A to Z order)':'Discard pile'}</h2>${upToggle()}<div class="grid">${list.map((c,i)=>cardV(pv(c),'none',i,'big')).join('')||'<p class="mute">Empty.</p>'}</div><button class="ghost" data-act="close">Close</button>`;
  }else if(m.k==='graft'){
   h=graftModal();
  }else if(m.k==='upgrade'){
-  h=`<h2>Choose a card to upgrade</h2><p class="mute">Each card is shown as it will be after the upgrade.</p><div class="grid">${S.deck.map((c,i)=>canUp(c)?cardV({...c,id:c.id+'+'},'upc',i,'big'):'').join('')}</div><button class="ghost" data-act="close">Cancel</button>`;
+  h=`<h2>Choose a card to upgrade</h2><p class="mute">${upView?'Each card is shown as it will be after the upgrade.':'Each card is shown as it is now. Turn on Show upgrades to see the upgraded version.'}</p>${upToggle()}<div class="grid">${S.deck.map((c,i)=>canUp(c)?cardV(pv(c),'upc',i,'big'):'').join('')}</div><button class="ghost" data-act="close">Cancel</button>`;
  }else if(m.k==='map'){
   h=`<div class="mapmodal">${vMap().replace(/data-act="(node|locked)"/g,'data-act="none"').replace('Choose where to dive next','Where you are in this chapter').replace('Choose your first stop','Where you are in this chapter')}</div><button class="ghost" data-act="close">Close</button>`;
  }else if(m.k==='remove'){
@@ -2972,7 +2981,7 @@ function act(a,ds){
  case'potuse':useTonic(S.modal.i);break;
  case'snd':Snd.toggle();render();toast(Snd.isOn()?'Sound on.':'Sound off.');break;
  case'potdrop':S.potions[S.modal.i]=null;S.modal=null;render();break;
- case'close':S.modal=null;render();break;
+ case'close':if(S.modal&&S.modal.k==='upgrade')upView=false;S.modal=null;render();break;
  case'none':break;
  case'locked':toast('You can\u2019t reach that stop yet. Tap one of the red buttons under the top bar.');break;
  case'rescue':document.getElementById('oops').hidden=true;busy=false;if(!S)newRun();else{showTitle=false;S.combat=null;toMap();scrollMap()}break;
@@ -2984,16 +2993,17 @@ function act(a,ds){
  case'menu':if(S&&(S.screen==='win'||S.screen==='over')){act('home',ds);break}if(busy){toast('Wait a moment for the machines to finish moving.');break}Snd.sfx('ui');panel='menu';render();break;
  case'savequit':panel=null;save();showTitle=true;pickHero=false;render();toast('Run saved. Tap Continue run to pick it back up.');break;
  case'abandon':if(busy)break;panel=null;S.abandoned=1;S.combat=null;endRun(0);try{localStorage.removeItem(KEY)}catch(e){}S=null;saved=null;hasSave=false;showTitle=false;pickHero=true;render();toast('Run abandoned. Pick a hero for a new dive.');break;
+ case'upview':upView=!upView;render();break;
  case'rcard':{const id=S.reward.cards[+ds.i];S.deck.push(newCard(id));S.reward.got.card=1;toast(`${C[id].n} joined your deck.`);render();break}
  case'rskip':S.reward.got.card=1;render();break;
  case'tomap':toMap();scrollMap();break;
  case'rheal':if(has('furnace'))break;heal(Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1)));toast('You rest and heal.');toMap();scrollMap();break;
  case'rscrap':S.modal={k:'remove',from:'rest'};render();break;
- case'rup':S.modal={k:'upgrade',from:'rest'};render();break;
+ case'rup':upView=true;S.modal={k:'upgrade',from:'rest'};render();break;
  case'rgraft':S.modal={k:'graft'};render();break;
  case'gft':{const c=S.deck[+ds.i];if(c&&S.reward&&S.reward.graft){c.g={...S.reward.graft};S.reward.got.graft=1;Snd.sfx('clank');toast(`The ${c.g.n} is bolted onto ${C[c.id].n}.`)}S.modal=null;render();break}
- case'upc':{const from=S.modal&&S.modal.from,n=upCard(+ds.i);S.modal=null;if(n)toast(n+' was upgraded.');if(from==='shop'){S.gold-=S.shop.up||75;S.shop.upDone=1;render()}else{toMap();scrollMap()}break}
- case'buyup':{const s=S.shop;if(s.upDone)return;s.up=s.up||75;if(S.gold<s.up){toast('Not enough gold.');return}if(!S.deck.some(canUp)){toast('Every card in your deck is already upgraded.');return}S.modal={k:'upgrade',from:'shop'};render();break}
+ case'upc':{const from=S.modal&&S.modal.from,n=upCard(+ds.i);S.modal=null;upView=false;if(n)toast(n+' was upgraded.');if(from==='shop'){S.gold-=S.shop.up||75;S.shop.upDone=1;render()}else{toMap();scrollMap()}break}
+ case'buyup':{const s=S.shop;if(s.upDone)return;s.up=s.up||75;if(S.gold<s.up){toast('Not enough gold.');return}if(!S.deck.some(canUp)){toast('Every card in your deck is already upgraded.');return}upView=true;S.modal={k:'upgrade',from:'shop'};render();break}
  case'showmap':S.modal={k:'map'};render();break;
  case'goback':if(S.back){S.screen=S.back.s;S[S.back.s]=S.back.v;S.back=null;render()}break;
  case'rm':{const c=S.deck.splice(+ds.i,1)[0],from=S.modal.from;S.modal=null;toast(`${C[c.id].n} was scrapped.`);
