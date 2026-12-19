@@ -3325,9 +3325,9 @@ const FLH={};let flT=0;
 function fitFloor(){if(!SET.lay2||!S||!S.combat||S.screen!=='combat'||showTitle||pickHero)return;const f=document.querySelector('.field'),fl=f&&f.querySelector('.floor');if(!fl)return;
  const k=S.combat,key=innerWidth+'x'+innerHeight+':'+k.enemies.length+':'+k.kind+':'+hero()+':'+k.enemies.map(e=>e.key).join(',');
  if(FLH[key]){fl.style.height=FLH[key]+'px';return}
- clearTimeout(flT);flT=setTimeout(()=>{const f=document.querySelector('.field'),fl=f&&f.querySelector('.floor');if(!fl||!S||!S.combat)return;const fr=f.getBoundingClientRect();let top=1e9;
-  f.querySelectorAll('.ent .spr').forEach(sp=>{const r=sp.getBoundingClientRect();if(r.height>8&&r.width>8)top=Math.min(top,r.bottom-r.height*.05)});
-  if(top>1e8)return;const h=Math.round(fr.bottom-top+34);if(h>60&&h<fr.height){FLH[key]=h;fl.style.height=h+'px'}},1300)}
+ clearTimeout(flT);flT=setTimeout(()=>{const f=document.querySelector('.field'),fl=f&&f.querySelector('.floor');if(!fl||!S||!S.combat)return;const fr=f.getBoundingClientRect();let top=-1;
+  f.querySelectorAll('.ent .spr').forEach(sp=>{const r=sp.getBoundingClientRect();if(r.height>8&&r.width>8)top=Math.max(top,r.bottom-r.height*.05)});
+  if(top<0)return;const h=Math.round(fr.bottom-top-14);if(h>40&&h<fr.height){FLH[key]=h;fl.style.height=h+'px'}},1300)}
 addEventListener('resize',()=>{if(S&&S.combat)fitFloor()});
 queueMicrotask(()=>{const r0=render;render=function(){const v=r0.apply(this,arguments);try{fitFloor()}catch(e){}return v}});
 function render(){
