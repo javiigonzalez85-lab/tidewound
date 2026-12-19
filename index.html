@@ -687,7 +687,7 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 @media(prefers-reduced-motion:reduce){.idl .arm,.ent[class*=pose-] .arm,.ent.pose-win .spr,.ent.pose-throw .spr,.field.fstart .ent,.mech.hot{animation:none!important}}
 @media(max-width:460px){.top .dl{display:none}}
 /* ---------- salvage grafting ---------- */
-.card .gft{position:absolute;right:4px;top:22px;width:22px;height:22px;border-radius:50%;background:#0a1416;border:1.5px solid #e0ac45;display:grid;place-items:center;z-index:2;box-shadow:0 0 8px #e0ac4588}
+.card .gft{position:absolute;right:-7px;bottom:-7px;top:auto;width:22px;height:22px;border-radius:50%;background:#0a1416;border:1.5px solid #e0ac45;display:grid;place-items:center;z-index:2;box-shadow:0 0 8px #e0ac4588}
 .card .gft svg{width:16px;height:16px}
 .card .tx .gtx{display:block;margin-top:2px;color:#ffe39a;font-size:.92em}
 .card.grafted{box-shadow:0 0 0 2px #e0ac4588}
@@ -902,6 +902,31 @@ body.lowfx .ul-rays{animation:none}
 .ptile.t-u{border-color:#7fd6ff66}.ptile.t-r{border-color:#ffd75e88;box-shadow:0 0 14px #ffd75e22}.ptile.t-b{border-color:#ff9b8088;box-shadow:0 0 14px #ff6a4d22}
 .pt-ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#03100f;border:1px solid #ffffff22}.pt-ic svg{width:30px;height:30px}
 .pt-tx b{display:block;font-size:14.5px}.pt-tx i{display:block;font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:1px 0 2px}.pt-tx small{display:block;font-size:13px;color:#cfe3de;line-height:1.3}
+
+/* ---- card look v2: forged frames, rarity ribbons, lit art windows ---- */
+.card{--fr:#ff7a5c;--fr2:#ffb49a;--rb1:#3a4a4c;--rb2:#1c2628;--rbt:#e8f3ef;border:0!important;box-shadow:0 0 0 2px var(--fr),0 0 0 3.5px #0008,0 7px 16px #000a;background-clip:padding-box}
+.card::before{content:'';position:absolute;inset:3px;border-radius:9px;border:1px solid var(--fr2);opacity:.45;pointer-events:none}
+.card::after{content:'';position:absolute;inset:5px;border-radius:7px;pointer-events:none;background:radial-gradient(circle,var(--fr2) 0 1.6px,transparent 2.2px) 0 0/100% 100% no-repeat,radial-gradient(circle at 0 100%,var(--fr2) 0 1.6px,transparent 2.2px),radial-gradient(circle at 100% 100%,var(--fr2) 0 1.6px,transparent 2.2px);opacity:.55}
+.tA{--fr:#e0644a;--fr2:#ffb49a;background:linear-gradient(170deg,#7a3026,#3f1612 55%,#2a0d0a)!important}
+.tS{--fr:#3fa898;--fr2:#a8f0e0;background:linear-gradient(170deg,#1b5c66,#0c2c33 55%,#071a1e)!important}
+.tP{--fr:#d9a23e;--fr2:#ffe39a;background:linear-gradient(170deg,#6a4c14,#33240a 55%,#1e1504)!important}
+.card .cn{position:relative;z-index:1;margin:-4px -2px 4px;padding:2px 4px;border-radius:7px;background:linear-gradient(var(--rb1),var(--rb2));color:var(--rbt);box-shadow:inset 0 1px 0 #ffffff22,0 1px 2px #0008;text-shadow:0 1px 1px #000}
+.card.r-1{--rb1:#3b3f40;--rb2:#202425;--rbt:#e3e7e6}
+.card.r0{--rb1:#46666a;--rb2:#22383b;--rbt:#e9fbf6}
+.card.r1{--rb1:#2f5f9a;--rb2:#173257;--rbt:#e6f2ff}
+.card.r2{--rb1:#b98a1e;--rb2:#6a4806;--rbt:#fff6da}
+.card.r2 .cn{box-shadow:inset 0 1px 0 #fff3,0 0 10px #ffd75e55}
+.card.up .cn{color:#b9ffc8}
+.card .art{position:relative;border-radius:8px;border:1px solid #0009;box-shadow:inset 0 0 0 1px var(--fr2),inset 0 -10px 16px #0007;overflow:hidden;background:#05100f}
+.card .art .abk{position:absolute;inset:0;pointer-events:none}
+.tA .art .abk{background:radial-gradient(ellipse at 50% 110%,#ff6a3a55,transparent 60%),repeating-conic-gradient(from 0deg at 50% 100%,#ff8a5c18 0 6deg,transparent 6deg 18deg),linear-gradient(#3a120c,#160504)}
+.tS .art .abk{background:radial-gradient(ellipse at 50% 0%,#bff7e64a,transparent 60%),radial-gradient(circle at 20% 70%,#bff7e622 0 3px,transparent 4px),radial-gradient(circle at 78% 40%,#bff7e622 0 2px,transparent 3px),radial-gradient(circle at 60% 80%,#bff7e61c 0 2.5px,transparent 3.5px),linear-gradient(#0c3a40,#041416)}
+.tP .art .abk{background:radial-gradient(circle at 50% 50%,#ffd75e40,transparent 62%),repeating-radial-gradient(circle at 50% 50%,#ffd75e14 0 2px,transparent 2px 9px),linear-gradient(#3a2a08,#120c02)}
+.card .art svg{position:relative}
+.card .ty{position:relative;margin:3px auto 0;padding:0 8px;border-radius:6px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.9;background:#0006;border:1px solid #ffffff1a}
+.hand .card .ty{font-size:9.5px;letter-spacing:.1em}
+.card .cost{background:radial-gradient(circle at 35% 30%,#fff2c4,#e0ac45 55%,#7a5210)!important;box-shadow:0 0 0 2px #2a1a04,0 0 0 3px #e0ac4588,0 2px 6px #000a}
+.card.sel,.card.lifted{box-shadow:0 0 0 2px var(--fr2),0 0 18px var(--fr),0 10px 22px #000c}
 </style>
 </head>
 <body>
@@ -2320,7 +2345,7 @@ function overload(){const k=S.combat;k.ovl=1;addFx('p','Overload!','ovl');if(has
 function ventPr(){const k=S.combat,n=k.pr||0;if(k.dbl)return n;k.pr=0;if(n)addFx('p','Vented '+n,'vent');return n}
 function endOverload(){const k=S.combat;k.dbl=0;k.ovl=0;k.pr=0;addFx('p','Gauge empties','vent');if(!P().pw.gov&&!has('scap'))hurtP(has('overcore')?8:4)}
 function dealTo(t,d){const b=Math.min(t.block,d);t.block-=b;d-=b;t.hp=Math.max(0,t.hp-d);addFx(t.uid,d>0?'-'+d:'Blocked',d>0?'dmg':'blk');if(t.hp>0&&trOf(t)==='fathom')fathomPhase(t);if(t.hp<=0&&downed(t))S.stats.kills++}
-function hit(t,base){if(!t||t.hp<=0)return;if(S.combat&&S.combat.upOn)base+=3;const p=P();let d=base+(p.st.str||0);if(p.st.weak)d=Math.floor(d*.75);if(t.st.exp)d=Math.floor(d*1.5);if(S.combat&&S.combat.sxOn)d*=2;const tr=trOf(t);if(tr==='hard'||(tr==='fathom'&&!(t.fp))){d-=3;addFx(t.uid,'','plate')}dealTo(t,Math.max(0,d));if(tr==='heat'&&t.hp>0){t.heat=(t.heat||0)+1;if(t.heat>=6){t.heat=0;addFx(t.uid,'Eruption!','ovl');hurtP(14)}}if(tr==='thorns'&&S.hp>0){addFx('p','Spikes!','st');hurtP(2)}}
+function hit(t,base){if(!t||t.hp<=0)return;if(S.combat&&S.combat.upOn)base+=3;const p=P();let d=base+(p.st.str||0);if(p.st.weak)d=Math.floor(d*.75);if(t.st.exp)d=Math.floor(d*1.5);if(S.combat&&S.combat.sxOn)d*=2;const tr=trOf(t);if(tr==='hard'||(tr==='fathom'&&!(t.fp))){d-=3;addFx(t.uid,'','plate')}dealTo(t,Math.max(0,d));if(tr==='heat'&&t.hp>0){t.heat=(t.heat||0)+1;if(t.heat>=6){t.heat=0;addFx(t.uid,'Eruption!','ovl');hurtP(14)}}if(tr==='thorns'&&S.hp>0){addFx('p','Spikes!','st');hurtP(2)}if(tr==='reflect'&&t.hp>0){t.block+=2;addFx(t.uid,'+2 Block','blk')}}
 function gainB(n){if(S.combat&&S.combat.upOn)n+=3;P().block+=n;addFx('p','+'+n+' Block','blk')}
 function apply(t,k,n){if(t.uid!=='p'&&S.combat&&S.combat.upOn)n+=1;if(t.uid!=='p'){if(k==='glow'&&has('wick'))n+=1;if(k==='rust'&&has('oilcan'))n+=1;if(k==='daz'&&has('sunstone')){n-=1;if(n<=0)return}}if(k==='glow'&&t.uid!=='p'&&P().pw.oil)n+=P().pw.oil;if(k==='rust'&&t.uid!=='p'&&P().pw.oxid)n+=P().pw.oxid;if(k==='venom'&&t.uid!=='p'&&has('fangring'))n+=1;t.st[k]=(t.st[k]||0)+n;addFx(t.uid,'+'+n+' '+SN[k],'st')}
 function heal(n){const b=S.hp;S.hp=Math.min(S.maxHp,S.hp+n);if(S.hp>b)addFx('p','+'+(S.hp-b)+' HP','heal')}
@@ -2445,7 +2470,7 @@ if(!SET.lay2v){SET.lay2=1;SET.lay2v=1;saveSet()}
 ['salvage','valve','floodg','patch','gauge','fullsteam'].forEach(k=>C[k].h='any');
 const mothN=()=>S&&S.combat?(S.combat.p.pw.moth||0):0;
 function addMoth(n){const p=P();const b=p.pw.moth||0;p.pw.moth=Math.min(12,b+n);if(p.pw.moth>b)addFx('p','+'+(p.pw.moth-b)+' Moth'+(p.pw.moth-b>1?'s':''),'st')}
-function mothHit(e,n){if(!e||e.hp<=0)return;n+=P().pw.mq||0;dealTo(e,e.st.exp?Math.floor(n*1.5):n)}
+function mothHit(e,n){if(!e||e.hp<=0)return;n+=P().pw.mq||0;dealTo(e,e.st.exp?Math.floor(n*1.5):n);if(P().pw.mq&&e.hp>0)apply(e,'glow',1)}
 Object.assign(C,{
 brine:{n:'Brine Bolt',t:'A',c:1,tg:1,r:0,h:'wren',d:'Deal 5 damage. Apply 3 Rust.',s:'5 dmg, 3{R}',f:t=>{hit(t,5);if(t.hp>0)apply(t,'rust',3)}},
 scrapb:{n:'Scrap Bite',t:'A',c:1,tg:1,r:1,h:'wren',d:'Deal 4 damage, plus 2 for each Rust on the enemy.',s:'4 +2 per {R}',f:t=>hit(t,4+2*(t.st.rust||0))},
@@ -2483,7 +2508,7 @@ Object.assign(E.sentinel,{tr:'thorns'});Object.assign(E.pump,{tr:'tandem'});Obje
 Object.assign(E.warden,{tr:'ward'});Object.assign(E.ediver,{tr:'revive'});Object.assign(E.engine,{tr:'tide'});Object.assign(E.bellows,{tr:'bellows'});Object.assign(E.clock,{tr:'clock'});
 E.engine.phase='The Tide Engine opens every valve!';E.bellows.phase='The Bellows Queen roars white-hot!';E.clock.phase='The Clockheart\u2019s heart races!';
 const trOf=e=>e&&(e.etr||(E[e.key]&&E[e.key].tr));
-function trCount(e){const t=trOf(e);if(t==='tide')return (e.tide||0)+'/3';if(t==='bellows'){const k=S.combat;return ((k&&k.cpt||0)%3)+'/3'}if(t==='clock')return 'in '+(4-((e.clk||0)%4));if(t==='revive')return e.rev?'':'1';if(t==='heat')return (e.heat||0)+'/6';if(t==='cannon')return Math.min(3,e.cn||0)+'/3';if(t==='toll')return 'in '+(3-((e.tl||0)%3));if(t==='build')return 'in '+(3-((e.bc||0)%3));if(t==='charge')return (e.ct||0)%2?'next turn':'';if(t==='song')return (e.sg||0)%2?'next turn':'';if(t==='fathom')return 'phase '+((e.fp||0)+1)+'/3';return ''}
+function trCount(e){const t=trOf(e);if(t==='swarm')return 'in '+(3-((e.sw||0)%3));if(t==='frenzy')return e.fz?'+'+e.fz:'';if(t==='plate')return e.pl?'+'+4*e.pl:'';if(t==='tide')return (e.tide||0)+'/3';if(t==='bellows'){const k=S.combat;return ((k&&k.cpt||0)%3)+'/3'}if(t==='clock')return 'in '+(4-((e.clk||0)%4));if(t==='revive')return e.rev?'':'1';if(t==='heat')return (e.heat||0)+'/6';if(t==='cannon')return Math.min(3,e.cn||0)+'/3';if(t==='toll')return 'in '+(3-((e.tl||0)%3));if(t==='build')return 'in '+(3-((e.bc||0)%3));if(t==='charge')return (e.ct||0)%2?'next turn':'';if(t==='song')return (e.sg||0)%2?'next turn':'';if(t==='fathom')return 'phase '+((e.fp||0)+1)+'/3';return ''}
 function downed(t){
  if(t.hp>0)return false;const tr=trOf(t);
  if(tr==='revive'&&!t.rev){t.rev=1;t.hp=Math.ceil(t.max/2);t.st={};t.block=0;addFx(t.uid,'Rises again!','ovl');return false}
@@ -2557,6 +2582,8 @@ function enemyAfter(e){
  const k=S.combat,tr=trOf(e);
  if(tr==='mend'){k.enemies.forEach(o=>{if(o!==e&&o.hp>0&&o.hp<o.max){const b=o.hp;o.hp=Math.min(o.max,o.hp+6);addFx(o.uid,'+'+(o.hp-b)+' HP','heal')}})}
  if(tr==='charge'){e.ct=(e.ct||0)+1;if(e.ct%2===0)apply(e,'str',3)}
+ if(tr==='regen'&&e.hp>0&&e.hp<e.max){const b=e.hp;e.hp=Math.min(e.max,e.hp+6);addFx(e.uid,'+'+(e.hp-b)+' HP','heal')}
+ if(tr==='swarm'){e.sw=(e.sw||0)+1;const mk=E[e.key].minion;if(e.sw%3===0&&mk&&E[mk]){const n=k.enemies.filter(x=>x.hp>0&&x.key===mk).length;if(n<2&&k.enemies.length<4){const d=E[mk],hp=d.hp[0]+rnd(d.hp[1]-d.hp[0]+1);k.enemies.push({uid:'e'+k.enemies.length,key:mk,hp,max:hp,block:0,st:{},mi:rnd(d.moves.length),intent:{...d.moves[0]}});addFx(e.uid,'Calls a '+d.n,'st')}}}
  if(tr==='grab'&&k.disc.length){const j=rnd(k.disc.length),c=k.disc.splice(j,1)[0];addFx(e.uid,'Grabs '+C[c.id].n,'st')}
  if(tr==='song'){e.sg=(e.sg||0)+1;if(e.sg%2===0){k.lull=1;addFx('p','Siren song','st')}}
 }
@@ -2570,7 +2597,7 @@ function nextIntent(e){
  if(tr==='cannon'){e.cn=(e.cn||0)+1;if(e.cn>=3){e.intent={atk:30,fire:1,nm:'Broadside'};return}}
  if(tr==='tide'){e.tide=(e.tide||0)+1;if(e.tide>=3){e.tide=0;e.intent={atk:12,junk:2,flood:1,nm:'Flood'};return}}
  if(tr==='clock'){e.clk=(e.clk||0)+1;if(e.clk%4===3){e.intent={rewind:1,blk:10,nm:'Rewind'};return}}
- e.mi=d.rand?rnd(d.moves.length):(e.mi+1)%d.moves.length;e.intent={...d.moves[e.mi]};
+ e.mi=d.rand?rnd(d.moves.length):(e.mi+1)%d.moves.length;e.intent={...d.moves[e.mi]};if(tr==='frenzy'&&e.intent.atk&&e.fz)e.intent.hits=(e.intent.hits||1)+e.fz;
 }
 function bellowsTick(){const k=S.combat;if(!k)return;const q=k.enemies.find(e=>e.hp>0&&trOf(e)==='bellows');if(!q)return;k.cpt=(k.cpt||0)+1;if(k.cpt%3===0){addFx(q.uid,'Bellows breath!','ovl');hurtP(4)}}
 function fightIntro(){
@@ -2963,9 +2990,12 @@ async function endTurn(){
   if(e.st.rust){e.hp=Math.max(0,e.hp-e.st.rust);addFx(e.uid,'-'+e.st.rust+' Rust','rot');if(e.hp<=0&&downed(e))S.stats.kills++;e.st.rust--;if(!e.st.rust)delete e.st.rust;render();await sleep(320);if(e.hp<=0)continue}
   const m=e.intent;S.stats.killer=E[e.key].n;
   if(m.atk)addFx(e.uid,'','lunge');
-  if(m.blk){e.block+=m.blk;addFx(e.uid,'+'+m.blk+' Block','blk')}
+  if(m.blk){const xb=trOf(e)==='plate'?4*(e.pl||0):0;if(trOf(e)==='plate')e.pl=(e.pl||0)+1;e.block+=m.blk+xb;addFx(e.uid,'+'+(m.blk+xb)+' Block','blk')}
   if(m.str)apply(e,'str',m.str);
+  const etr=trOf(e),hp0e=S.hp;
+  if(m.atk&&etr==='breaker'&&P().block>0){const lost=Math.ceil(P().block/2);P().block-=lost;addFx('p','-'+lost+' Block','st')}
   if(m.atk){for(let h=0;h<(m.hits||1);h++){if(e.st.daz){e.st.daz--;if(!e.st.daz)delete e.st.daz;addFx('p','Miss!','miss');if(has('prism'))apply(e,'glow',2);if(has('mshard'))dealTo(e,4)}else hurtP(calcE(e,m.atk));if(m.hits>1&&h<m.hits-1){render();await sleep(200)}if(S.hp<=0||e.hp<=0)break}}
+  if(m.atk&&e.hp>0){if(etr==='leech'&&S.hp<hp0e){const hl=Math.ceil((hp0e-S.hp)/2),b=e.hp;e.hp=Math.min(e.max,e.hp+hl);if(e.hp>b)addFx(e.uid,'+'+(e.hp-b)+' HP','heal')}if(etr==='clog'){k.disc.push(newCard('sea'));addFx('p','+1 Seawater','st')}if(etr==='frenzy')e.fz=Math.min(3,(e.fz||0)+1)}
   if(e.hp<=0){render();await sleep(300);continue}
   if(m.weak)apply(P(),'weak',m.weak);
   if(m.exp)apply(P(),'exp',m.exp);
@@ -3054,7 +3084,7 @@ function cardV(c,act,i,cls=''){
  const dim=act==='hand'&&(d.c>k.energy||(busy&&!acting));
  const sel=act==='hand'&&k.sel===i;
  const tl=d.d.length+(c.g?gCap(c.g).length+3:0);
- return `<button class="card t${d.t} ${d.up?'up':''} ${c.g?'grafted':''} ${tl>95?'lt3':tl>70?'lt2':tl>52?'lt1':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}"><span class="cost">${d.c}</span>${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&k.ovl&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art">${CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${act==='hand'?liveDmg(c,d,kwify(d.d),1):kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'?liveDmg(c,d,d.now?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s),0):ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
+ return `<button class="card t${d.t} r${Math.max(-1,Math.min(2,d.r??0))} ${d.up?'up':''} ${c.g?'grafted':''} ${tl>95?'lt3':tl>70?'lt2':tl>52?'lt1':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}"><span class="cost">${d.c}</span>${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&k.ovl&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art"><i class="abk" aria-hidden="true"></i>${CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${act==='hand'?liveDmg(c,d,kwify(d.d),1):kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'?liveDmg(c,d,d.now?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s),0):ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
 }
 const STI={
  str:'<path d="M0-8l7 8H3v8h-6V0h-4z" fill="#ff8a5c" stroke="#5a1a08" stroke-width="1"/>',
@@ -4018,6 +4048,36 @@ function mkUp(id){
  else{o.uk='draw';const dm=b.d.match(/^Draw (\d+) cards?\./);o.d=dm?b.d.replace(dm[0],`Draw ${+dm[1]+1} cards.`):b.d.endsWith(' Sink.')?b.d.slice(0,-6)+' Draw 1 card. Sink.':b.d+' Draw 1 card.';o.s=dm?(b.s||'').replace(/[Dd]raw (\d+)/,(m,n)=>'Draw '+(+n+1)):(b.s||'')+', draw 1';o.f=t=>{b.f(t);if(S.combat)draw(1)}}
  C[id+'+']=o;if(CA[id])CA[id+'+']=CA[id];if(MOVES[id])MOVES[id+'+']=MOVES[id];
 }
+/* richer art for the starter cards, the ones seen most */
+Object.assign(CA,{
+rivet:`<path d="M4 31L34 19" stroke="#ff9b80" stroke-width="1.6" stroke-dasharray="3 3" opacity=".8"/><path d="M8 33l26-11" stroke="#ffd75e" stroke-width="1" opacity=".4"/><g transform="rotate(-22 40 16)"><rect x="30" y="11" width="20" height="9" rx="2.5" fill="url(#gSteel)" stroke="#2c3739"/><path d="M33 13h15" stroke="#fff" stroke-width="1.2" opacity=".6"/><path d="M50 11l8 4.5-8 4.5z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width=".8"/><rect x="27" y="9.5" width="5" height="12" rx="1.5" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width=".8"/><path d="M36 11v9M41 11v9M46 11v9" stroke="#2c3739" stroke-width=".8" opacity=".5"/></g><circle cx="9" cy="29" r="7" fill="url(#gGlow)"/><circle cx="9" cy="29" r="2.4" fill="#fff6c8"/><path d="M3 22l3 3M2 34l4-2M12 37l1-4" stroke="#ffd75e" stroke-width="1.2" stroke-linecap="round"/>`,
+brace:`<ellipse cx="30" cy="37" rx="16" ry="2.5" fill="#000" opacity=".35"/><path d="M30 4l19 6.5v10.5c0 9.5-8.5 14.5-19 18.5-10.5-4-19-9-19-18.5V10.5z" fill="url(#gTeal)" stroke="#0b2a30" stroke-width="2"/><path d="M30 7l16 5.5v8.5c0 8-7 12.5-16 16" fill="none" stroke="#bff7e6" stroke-width="1.4" opacity=".6"/><path d="M30 8v28M15 17h30" stroke="#0b2a30" stroke-width="2.4"/><circle cx="30" cy="17" r="5" fill="url(#gBrassR)" stroke="#5e3d0e" stroke-width="1"/><circle cx="28.5" cy="15.5" r="1.4" fill="#fff6c8"/>${rivets([[19,12],[41,12],[20,27],[40,27],[30,34]],1.3,'#e0ac45')}`,
+blow:`<rect x="2" y="13" width="17" height="14" rx="3" fill="url(#gCopper)" stroke="#5e2c16"/><path d="M5 15h11" stroke="#ffd0b0" stroke-width="1" opacity=".6"/><rect x="17" y="9" width="6" height="22" rx="2" fill="url(#gBrass)" stroke="#5e3d0e"/><circle cx="10" cy="20" r="3" fill="#2a1006"/><circle cx="10" cy="20" r="1.4" fill="#ff8a3c"/><path d="M23 14L58 3V37L23 26Z" fill="#e8f3ff" opacity=".22"/><g fill="#f2f8ff"><circle cx="30" cy="20" r="6.5" opacity=".95"/><circle cx="40" cy="13" r="7.5" opacity=".8"/><circle cx="42" cy="27" r="7" opacity=".7"/><circle cx="53" cy="19" r="6.5" opacity=".55"/><circle cx="57" cy="9" r="3.5" opacity=".4"/><circle cx="57" cy="31" r="3.5" opacity=".4"/></g><path d="M27 6l9-2.5M28 34l9 2.5" stroke="#ffd75e" stroke-width="1.6" stroke-linecap="round"/>`,
+ppunch:`<rect x="2" y="11" width="23" height="18" rx="3.5" fill="url(#gSteel)" stroke="#2c3739"/><path d="M4 13h19" stroke="#fff" stroke-width="1" opacity=".5"/><path d="M8 11v18M13 11v18M18 11v18" stroke="#2c3739" opacity=".45"/><rect x="25" y="16.5" width="14" height="7" fill="url(#gBrass)" stroke="#5e3d0e"/><path d="M27 18h10" stroke="#fff3c4" stroke-width="1" opacity=".6"/><rect x="38" y="7" width="12" height="26" rx="3" fill="url(#gBrassR)" stroke="#5e3d0e" stroke-width="1.5"/><path d="M41 10v20" stroke="#fff3c4" stroke-width="1.4" opacity=".7"/><path d="M53 8l5-5M54 20h6M53 32l5 5" stroke="#ffd75e" stroke-width="2.2" stroke-linecap="round"/><circle cx="57" cy="20" r="5" fill="url(#gGlow)" opacity=".7"/>`,
+steam:`<rect x="4" y="29" width="18" height="9" rx="2.5" fill="url(#gBrass)" stroke="#5e3d0e"/><rect x="9" y="24" width="8" height="6" fill="url(#gSteel)" stroke="#2c3739"/><path d="M13 24q-6-8 3-12t2-11" fill="none" stroke="#f2f8ff" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/><path d="M13 24q-6-8 3-12t2-11" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="34" cy="12" r="8" fill="#e8f3ff" opacity=".55"/><circle cx="45" cy="20" r="7" fill="#e8f3ff" opacity=".45"/><circle cx="53" cy="11" r="5" fill="#e8f3ff" opacity=".35"/><path d="M30 28l20 6M36 33l14 1" stroke="#ff9b80" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`,
+jab:`<path d="M5 33L49 11" stroke="#1a0a04" stroke-width="6" stroke-linecap="round"/><path d="M5 33L49 11" stroke="url(#gWood)" stroke-width="4" stroke-linecap="round"/><path d="M8 31L46 12" stroke="#c89a5a" stroke-width="1" opacity=".6"/><path d="M48 11q3-7 9-3" stroke="url(#gBrass)" stroke-width="2.6" fill="none"/><circle cx="52" cy="8" r="8" fill="url(#gGlow)"/><circle cx="52" cy="8" r="3" fill="#fff6c8"/><path d="M41 4l3 4M45 18l4-1M35 11l-3 2M58 16l-2-3" stroke="#fff3b0" stroke-width="1.6" stroke-linecap="round"/>`,
+shutter:`<circle cx="30" cy="20" r="19" fill="url(#gGlow)" opacity=".75"/><rect x="17" y="8" width="26" height="28" rx="4" fill="#3a2a40" stroke="url(#gBrass)" stroke-width="2"/>${[13,18,23,28].map(y=>`<path d="M19.5 ${y}h21" stroke="#120a14" stroke-width="3.4"/><path d="M19.5 ${y-0.6}h21" stroke="#a88ab8" stroke-width="1.6"/>`).join('')}<rect x="14" y="3.5" width="32" height="6" rx="2" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width=".8"/><path d="M16 5h28" stroke="#fff3c4" stroke-width="1" opacity=".6"/><circle cx="30" cy="38" r="1.8" fill="url(#gBrass)"/>`,
+kindle:`<circle cx="37" cy="22" r="15" fill="url(#gFire)" opacity=".55"/><path d="M37 37c-10-1-11-10-5-15c1 4 3 4 3 2c-1-7 2-11 4-14c1 7 8 9 7 17c-1 6-5 10-9 10z" fill="#ff6a4d" stroke="#7a1a08" stroke-width=".8"/><path d="M37 35c-5 0-5-6-1-9c1 3 3 2 3 0c4 3 4 9-2 9z" fill="#ffd75e"/><path d="M36 33c-1.6 0-1.6-2.5 0-3.6" stroke="#fff" stroke-width="1" opacity=".7" fill="none"/><path d="M5 35L25 28" stroke="#1a0a04" stroke-width="5" stroke-linecap="round"/><path d="M5 35L25 28" stroke="url(#gWood)" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="27.5" r="2.8" fill="#ffb347"/>${[[46,8],[50,16],[28,10]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.2" fill="#ffd75e"/>`).join('')}`,
+hslash:`<path d="M6 35Q28 2 55 7" stroke="#e8fdff" stroke-width="4" fill="none" opacity=".35" stroke-linecap="round"/><path d="M9 34Q30 5 53 8" stroke="#fff" stroke-width="1.6" fill="none" opacity=".9"/><path d="M38 5v17a6 6 0 0 0 12 0v-4" stroke="#1a2628" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M38 5v17a6 6 0 0 0 12 0v-4" stroke="url(#gSteel)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 17l3.5 5-6-1.5z" fill="#cfd8da" stroke="#2c3739" stroke-width=".6"/><path d="M28 8l10-2.5" stroke="#3a2210" stroke-width="5" stroke-linecap="round"/><path d="M29 7.4l8-2" stroke="#8a5a2a" stroke-width="1.4"/>`,
+duck:`<ellipse cx="30" cy="37" rx="18" ry="2.5" fill="#000" opacity=".35"/><path d="M12 35q18-33 36 0z" fill="#2c4a4a" stroke="#0e1c1c" stroke-width="1.6"/><path d="M18 31q12-17 24 0" stroke="#5a8a8a" stroke-width="1.6" fill="none"/><path d="M24 22q6-4 12 0" stroke="#9adfd0" stroke-width="1.2" fill="none" opacity=".6"/><circle cx="26" cy="27" r="1.6" fill="#7be05a"/><circle cx="34" cy="27" r="1.6" fill="#7be05a"/><path d="M4 13l12 4M56 13l-12 4M30 1v10" stroke="#e8fdff" stroke-width="2" stroke-dasharray="3 2" stroke-linecap="round"/>`,
+eeltox:`<rect x="23" y="7" width="14" height="28" rx="6" fill="#7be05a" stroke="#1c3a10" stroke-width="1.6"/><rect x="25" y="16" width="10" height="17" rx="4" fill="#3a9a2a" opacity=".55"/><path d="M26 10v20" stroke="#e8ffd8" stroke-width="1.6" opacity=".6"/><rect x="25" y="2" width="10" height="6" rx="1.5" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width=".8"/><path d="M6 31q8-11 15-5t13-4" stroke="#1c3a2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6 31q8-11 15-5t13-4" stroke="#3a7a6a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="7.5" cy="30" r="1.2" fill="#ffd75e"/><circle cx="30" cy="20" r="2.4" fill="#e8ffd8"/><path d="M44 30q2 4 0 7" stroke="#7be05a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="44" cy="38" r="1.6" fill="#7be05a"/>`,
+slip:`<path d="M10 32q20-30 40-12" stroke="#bff7e6" stroke-width="2.2" fill="none" stroke-dasharray="4 3" stroke-linecap="round"/><g transform="rotate(20 46 21)"><rect x="39" y="12" width="14" height="19" rx="2.5" fill="#e8dcc0" stroke="#5a4a30"/><path d="M42 16h8M42 20h8M42 24h5" stroke="#a89f88" stroke-width="1.2"/></g><g transform="rotate(-15 15 17)"><rect x="8" y="8" width="14" height="19" rx="2.5" fill="#e8dcc0" stroke="#5a4a30"/><path d="M11 12h8M11 16h8" stroke="#a89f88" stroke-width="1.2"/></g><path d="M50 32l4 4M55 30l3 2" stroke="#bff7e6" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>`
+});
+/* card rework: give Wren's and Marla's cards the same kind of links Nix's Venom and Hooks have */
+Object.assign(C.lash,{d:'Deal 5 damage to ALL enemies. Apply 1 Rust to ALL.',s:'5 dmg to all, 1{R}',f:()=>alive().forEach(e=>{hit(e,5);if(e.hp>0)apply(e,'rust',1)})});
+Object.assign(C.undertow,{d:'Deal 6 damage. Apply 1 Weak. Add 1 Pressure.',s:'6 dmg, 1{W} +1{P}',f:t=>{hit(t,6);if(t.hp>0)apply(t,'weak',1);addPr(1)}});
+Object.assign(C.spray,{d:'Apply 6 Rust. Add 1 Pressure.',s:'6{R} +1{P}',f:t=>{apply(t,'rust',6);addPr(1)}});
+Object.assign(C.bell,{d:'Gain 13 Block. Add 2 Pressure.',s:'13 Block +2{P}',f:()=>{gainB(13);addPr(2)}});
+Object.assign(C.windup,{d:'Gain 2 Strength. Add 3 Pressure.',s:'+2{S} +3{P}',f:()=>{apply(P(),'str',2);addPr(3)}});
+Object.assign(C.anchor,{d:'Deal 26 damage. Vent all Pressure: deal 2 more for each Pressure vented.',s:'26 + 2 per {P}',now:()=>26+2*prNow()+' dmg',f:t=>{const v=ventPr();hit(t,26+2*v)}});
+Object.assign(C.brine,{d:'Deal 5 damage. Apply 3 Rust. With 5 or more Pressure, apply 3 more.',s:'5 dmg, 3{R}, more at 5{P}',f:t=>{hit(t,5);if(t.hp>0)apply(t,'rust',prNow()>=5?6:3)}});
+Object.assign(C.seize,{d:'The enemy loses HP equal to its Rust. Add 1 Pressure for every 3 Rust.',s:'{R} bites, +{P}',f:t=>{const r=t.st.rust||0;if(r){dealTo(t,r);addPr(Math.floor(r/3))}}});
+Object.assign(C.corrode,{d:'Apply 4 Rust to ALL enemies. Add 2 Pressure.',s:'4{R} to all +2{P}',f:()=>{alive().forEach(e=>apply(e,'rust',4));addPr(2)}});
+Object.assign(C.glare,{d:'Apply 1 Dazzle to ALL enemies. Draw 1 card.',s:'1{D} to all, draw 1',f:()=>{alive().forEach(e=>apply(e,'daz',1));draw(1)}});
+Object.assign(C.mirror,{d:'Gain 6 Block. Apply 1 Dazzle and 2 Glow.',s:'6 Block, 1{D} 2{G}',f:t=>{gainB(6);apply(t,'daz',1);if(t.hp>0)apply(t,'glow',2)}});
+Object.assign(C.mcall,{d:'Gain 2 Moths. Draw 1 card.',s:'+2{M}, draw 1',f:()=>{addMoth(2);draw(1)}});
+Object.assign(C.fan,{d:'Double the enemy\u2019s Glow. Draw 1 card.',s:'Double {G}, draw 1',f:t=>{const g=t.st.glow||0;if(g){t.st.glow=g*2;addFx(t.uid,'+'+g+' Glow','st')}draw(1)}});
+Object.assign(C.mqueen,{d:'Your Moths deal 2 more damage and apply 1 Glow when they bite. Gain 2 Moths.',s:'{M} +2 dmg and {G}, +2{M}'});
 for(const id of Object.keys(C))mkUp(id);
 const canUp=c=>!!C[c.id+'+'];
 const baseId=id=>(C[id]&&C[id].base)||id;
@@ -4181,6 +4241,115 @@ function graftModal(){const w=S.reward,G=rGrafts(w);if(!G.length)return '';
  const sel=w.gsel;if(sel==null&&G.length>1)return `<h2>Salvage a part</h2><p class="mute">Pick one part from the wreck, then bolt it onto a card.</p><div class="ptiles">${G.map((g,i)=>partTile(g,i,'gpick')).join('')}</div><button class="ghost" data-act="close">Cancel</button>`;
  const g=G[sel||0];
  return `<h2>Bolt on the ${g.n}</h2><p class="mute">${gTr(g)==='play'?'When you play the card, it also '+gText3(g)+'.':gCap(g)+'.'} Each card holds one part, so cards that already have one aren't shown.</p><div class="grid">${S.deck.map((c,i)=>canGraft(c)?cardV({...c,g},'gft',i,'big'):'').join('')}</div><div class="sfoot">${G.length>1?'<button class="ghost" data-act="gback">Other parts</button>':''}<button class="ghost" data-act="close">Cancel</button></div>`}
+/* ---------- more elites: every boss brings 4 kinds ---------- */
+Object.assign(E,{
+lampwatch:{n:'Lamplit Watchman',hp:[56,60],start:0,tr:'regen',moves:[{atk:11},{blk:9,atk:5},{atk:5,hits:2,exp:1}]},
+drainmaw:{n:'Storm Drain Maw',hp:[62,66],start:0,tr:'clog',moves:[{atk:12},{atk:6,hits:2},{blk:10,str:1}]},
+choir:{n:'Choir Automaton',hp:[54,58],start:0,tr:'frenzy',moves:[{atk:4,hits:2},{blk:8,weak:1},{atk:9}]},
+weathercock:{n:'Iron Weathercock',hp:[58,62],start:0,tr:'reflect',moves:[{atk:10},{blk:12},{atk:6,exp:1}]},
+minelayer:{n:'Mine Layer',hp:[56,60],start:0,tr:'swarm',minion:'buoy',moves:[{atk:9},{blk:10},{atk:5,hits:2}]},
+hauler:{n:'Net Hauler',hp:[60,64],start:0,tr:'breaker',moves:[{atk:12},{atk:6,weak:1},{blk:9,str:2}]},
+alphahound:{n:'Bellows Hound Alpha',hp:[84,90],start:0,tr:'swarm',minion:'moth',moves:[{atk:14},{atk:7,hits:2},{blk:12,str:2}]},
+stoker:{n:'Stoker Golem',hp:[88,94],start:0,tr:'plate',moves:[{blk:10},{atk:15},{atk:8,hits:2,exp:1}]},
+cauldron:{n:'Living Cauldron',hp:[86,92],start:0,tr:'leech',moves:[{atk:13},{blk:12,weak:1},{atk:7,hits:2}]},
+pyre:{n:'Pyre Juggernaut',hp:[90,96],start:0,tr:'breaker',moves:[{atk:16},{blk:14,str:2},{atk:6,hits:3}]},
+matriarch:{n:'Clockwork Matriarch',hp:[82,88],start:0,tr:'swarm',minion:'cogd',moves:[{atk:13},{blk:12},{atk:7,hits:2,weak:1}]},
+pendulum:{n:'Pendulum Reaper',hp:[86,92],start:0,tr:'frenzy',moves:[{atk:6,hits:2},{blk:12,str:1},{atk:14}]},
+angler:{n:'Abyssal Angler',hp:[120,126],start:0,tr:'leech',moves:[{atk:17},{blk:14,weak:2},{atk:9,hits:2}]},
+matron:{n:'Jelly Matron',hp:[116,122],start:0,tr:'swarm',minion:'jelly',moves:[{atk:15},{blk:16,str:2},{atk:8,hits:2,weak:1}]},
+echoshell:{n:'Echo Shell',hp:[122,128],start:0,tr:'reflect',moves:[{blk:16},{atk:18},{atk:9,hits:2,exp:1}]},
+wraith:{n:'Glow Wraith',hp:[118,124],start:0,tr:'regen',moves:[{atk:8,hits:2},{blk:14,weak:1},{atk:19}]},
+figurehead:{n:'Cursed Figurehead',hp:[120,126],start:0,tr:'clog',moves:[{atk:17},{atk:8,hits:2},{blk:16,str:2}]},
+quartermaster:{n:'Drowned Quartermaster',hp:[124,130],start:0,tr:'plate',moves:[{blk:12},{atk:19},{atk:9,hits:2,weak:1}]}
+});
+Object.assign(TR,{
+ regen:{n:'Self-Repair',d:'At the end of each of its turns, it repairs itself for 6 HP.'},
+ clog:{n:'Silt Spray',d:'Each time it attacks, it sprays silt that adds 1 Seawater to your discard pile.'},
+ frenzy:{n:'Frenzy',d:'Each time it attacks, it gets faster: its next attacks hit 1 more time, up to 3 more.'},
+ reflect:{n:'Mirror Shell',d:'Each time your attack hits it, it gains 2 Block.'},
+ swarm:{n:'Brood',d:'Every 3rd turn it calls a helper to fight beside it, up to 2 at a time.'},
+ breaker:{n:'Armor Breaker',d:'Before it attacks, it tears off half of your Block.'},
+ leech:{n:'Lifedrinker',d:'It heals for half of the damage its attacks deal to your HP.'},
+ plate:{n:'Layered Plating',d:'Each time it raises its guard, it gains 4 more Block than the last time.'}
+});
+POOLS.elite.push(['lampwatch'],['drainmaw']);POOLS1B.elite.push(['choir'],['weathercock']);POOLS1C.elite.push(['minelayer'],['hauler']);
+POOLS2.elite.push(['alphahound'],['stoker']);POOLS2B.elite.push(['cauldron'],['pyre']);POOLS2C.elite.push(['matriarch'],['pendulum']);
+POOLS3.elite.push(['angler'],['matron']);POOLS3B.elite.push(['echoshell'],['wraith']);POOLS3C.elite.push(['figurehead'],['quartermaster']);
+Object.assign(GFAM,{lampwatch:'lamp hull flare',drainmaw:'ink bilge coil',choir:'gear jaw lens',weathercock:'spike brace mag',minelayer:'shrap coil spare',hauler:'claw netg drill',
+ alphahound:'fang jaw leech',stoker:'ember brace piston',cauldron:'ember leech bilge',pyre:'shrap drill piston',matriarch:'gear tidal spare',pendulum:'fang jaw drill',
+ angler:'lamp leech lens',matron:'venom bilge netg',echoshell:'barn brace mag',wraith:'flare caul lens',figurehead:'ink caul purse',quartermaster:'hull purse piston'});
+const eyeG=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r*2.2}" fill="${c}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.3}" fill="#fff" opacity=".85"/>`;
+Object.assign(SPR,{
+lampwatch:`<svg class="spr" viewBox="0 0 160 200">${shadow(80,194,48,6)}${legS(['M66 150l-6 40','M94 150l6 40'],'url(#gSteel)',8)}
+<path d="M52 92q-6 50 8 62h40q14-12 8-62z" fill="#24383a" stroke="#0a1416" stroke-width="2.5"/><path d="M58 112h44M56 132h48" stroke="#3e5a5c" stroke-width="2"/>${rivets([[60,100],[100,100],[60,146],[100,146]],1.6,'#e0ac45')}
+<path d="M54 98q-24 10-28 40l10 3q6-20 20-28" fill="#24383a" stroke="#0a1416" stroke-width="2"/><path d="M106 98q22 8 26 34l-10 4q-6-18-18-24" fill="#24383a" stroke="#0a1416" stroke-width="2"/><path d="M124 132l14 28" stroke="url(#gWood)" stroke-width="5" stroke-linecap="round"/><circle cx="140" cy="164" r="6" fill="url(#gBrass)" stroke="#5e3d0e"/>
+<path d="M80 92V58" stroke="#1a2628" stroke-width="8"/><path d="M58 58h44l-8-26H66z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2.5"/><rect x="64" y="36" width="32" height="20" rx="3" fill="#fff6c8" opacity=".9"/><circle cx="80" cy="46" r="26" fill="url(#gGlow)" opacity=".35"/>${eyeG(73,46,3,'#ff9b3a')}${eyeG(87,46,3,'#ff9b3a')}<path d="M62 32l18-14 18 14z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/><path d="M80 18v-8" stroke="url(#gBrass)" stroke-width="3"/></svg>`,
+drainmaw:`<svg class="spr" viewBox="0 0 200 170">${shadow(100,164,80,7)}<ellipse cx="100" cy="120" rx="86" ry="36" fill="url(#gStone)" stroke="#1a1c1e" stroke-width="3"/>${[30,60,90,120,150].map(x=>`<path d="M${x} 100v40" stroke="#1a1c1e" stroke-width="3"/>`).join('')}
+<path d="M30 110q70-90 140 0q-70 40-140 0z" fill="#0a1214" stroke="#2a3436" stroke-width="3"/>${[44,62,80,98,116,134,152].map((x,i)=>`<path d="M${x} ${96-(i%2)*6}l6 16 6-16z" fill="#d8d0b8" stroke="#3a3428" stroke-width="1"/>`).join('')}${[50,72,94,116,138].map(x=>`<path d="M${x} 126l7-14 7 14z" fill="#d8d0b8" stroke="#3a3428" stroke-width="1"/>`).join('')}
+${eyeG(70,74,5,'#7be05a')}${eyeG(130,74,5,'#7be05a')}<path d="M12 120q-8-20 6-30M188 120q8-20-6-30" stroke="#2f6b4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M60 150q-6 10 2 16M140 150q6 10-2 16" stroke="#4a7a72" stroke-width="4" fill="none" opacity=".6"/></svg>`,
+choir:`<svg class="spr" viewBox="0 0 150 200">${shadow(75,194,44,6)}<path d="M40 190l10-90q25-14 50 0l10 90z" fill="#e8e0cc" stroke="#5a5040" stroke-width="2.5"/><path d="M75 104v86M54 130h42M52 160h46" stroke="#a89f88" stroke-width="2"/>${rivets([[60,118],[90,118],[58,176],[92,176]],1.5,'#c08a12')}
+<path d="M48 104q-22 10-26 38l10 4" fill="none" stroke="#e8e0cc" stroke-width="9" stroke-linecap="round"/><path d="M102 104q22 10 26 38l-10 4" fill="none" stroke="#e8e0cc" stroke-width="9" stroke-linecap="round"/><rect x="18" y="140" width="22" height="16" rx="2" fill="#5a2a1a" stroke="#2a1008"/><rect x="110" y="140" width="22" height="16" rx="2" fill="#5a2a1a" stroke="#2a1008"/>
+<circle cx="75" cy="68" r="28" fill="url(#gSteel)" stroke="#2c3739" stroke-width="2.5"/><ellipse cx="75" cy="82" rx="8" ry="11" fill="#0a0d0e"/>${eyeG(64,62,3.2,'#6fd0b6')}${eyeG(86,62,3.2,'#6fd0b6')}<path d="M50 50q25-26 50 0" stroke="url(#gBrass)" stroke-width="5" fill="none"/><circle cx="75" cy="26" r="6" fill="url(#gBrass)" stroke="#5e3d0e"/></svg>`,
+weathercock:`<svg class="spr" viewBox="0 0 180 200">${shadow(90,194,46,6)}<path d="M90 194V110" stroke="#1a2628" stroke-width="10"/><path d="M90 194V110" stroke="url(#gSteel)" stroke-width="6"/><path d="M64 150h52M70 166h40" stroke="url(#gSteel)" stroke-width="4"/>
+<path d="M36 100q10-40 54-46q30 2 40 26l26-18-6 32 14 10-30 6q-12 20-44 18q-38-2-54-28z" fill="url(#gRust)" stroke="#2a1006" stroke-width="3"/>${[60,76,92,108].map(x=>`<path d="M${x} 74q6 14 0 30" stroke="#2a1006" stroke-width="2" fill="none" opacity=".6"/>`).join('')}
+<path d="M40 90q-18-12-26-4q10 2 20 12" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/><path d="M52 62l6-22 8 18 8-16 4 20" fill="#c4532f" stroke="#2a1006" stroke-width="2"/>${eyeG(56,82,4,'#ffd75e')}<path d="M30 84l-14 4 12 6" fill="url(#gBrass)"/>
+<path d="M60 40h60M90 40V28" stroke="url(#gBrass)" stroke-width="3"/><text x="58" y="36" font-size="10" fill="#e0ac45">N</text></svg>`,
+minelayer:`<svg class="spr" viewBox="0 0 200 180">${shadow(100,174,74,7)}<path d="M24 110q0 46 40 52h72q40-6 40-52z" fill="url(#gSteel)" stroke="#1d2729" stroke-width="3"/><path d="M24 110h152" stroke="#e0ac45" stroke-width="3"/>${rivets([[44,124],[76,130],[124,130],[156,124]],2,'#e0ac45')}
+<rect x="70" y="72" width="60" height="38" rx="6" fill="#24383a" stroke="#0a1416" stroke-width="2.5"/><rect x="80" y="80" width="40" height="14" rx="3" fill="#0a1418"/>${eyeG(92,87,4,'#ff6a4d')}${eyeG(108,87,4,'#ff6a4d')}
+${[[40,98],[160,98]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="#3a1a10" stroke="#120604" stroke-width="2"/>${[0,1,2,3,4,5].map(i=>`<path d="M${x+Math.cos(i*1.05)*16} ${y+Math.sin(i*1.05)*16}l${Math.cos(i*1.05)*7} ${Math.sin(i*1.05)*7}" stroke="#e0ac45" stroke-width="3"/>`).join('')}<circle cx="${x}" cy="${y}" r="4" fill="#ff6a4d"/>`).join('')}
+<path d="M100 72V48M88 48h24" stroke="#1a2628" stroke-width="6"/><circle cx="100" cy="44" r="5" fill="#ff6a4d"/></svg>`,
+hauler:`<svg class="spr" viewBox="0 0 170 200">${shadow(86,194,54,6)}${legS(['M70 150l-8 42','M102 150l8 42'],'url(#gRust)',10)}<path d="M40 80q-8 60 14 76h64q22-16 14-76q-46-18-92 0z" fill="url(#gRust)" stroke="#2a1006" stroke-width="3"/>${rivets([[54,96],[86,92],[118,96],[56,128],[116,128]],2,'#e0ac45')}
+<path d="M42 86q-24 10-30 44" stroke="#2a1006" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M42 86q-24 10-30 44" stroke="url(#gRust)" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M130 86q30 4 34 40" stroke="#2a1006" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M130 86q30 4 34 40" stroke="url(#gRust)" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M150 126q24 20 4 56q-30 6-46-10q10-30 42-46z" fill="none" stroke="#c9b28a" stroke-width="2"/><path d="M146 134l-26 36M160 150l-38 14M152 168l-24-30" stroke="#c9b28a" stroke-width="1.5"/>
+<path d="M2 130l20 0-4 8z" fill="url(#gSteel)"/><path d="M58 60q-2-30 28-34q28 4 26 34z" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2.5"/><rect x="66" y="44" width="40" height="12" rx="5" fill="#0a1418"/>${eyeG(78,50,3.4,'#ffd75e')}${eyeG(94,50,3.4,'#ffd75e')}</svg>`,
+alphahound:`<svg class="spr" viewBox="0 0 230 170">${shadow(116,164,88,7)}${legS(['M60 120l-10 40','M84 122l2 38','M160 120l-4 40','M184 118l10 42'],'url(#gSteel)',8)}<path d="M40 80q20-30 100-28q60 2 70 40q4 30-30 34H64q-34-4-24-46z" fill="url(#gSteel)" stroke="#1d2729" stroke-width="3"/>
+${[70,96,122,148].map(x=>`<rect x="${x}" y="70" width="18" height="40" rx="4" fill="#24383a" stroke="#0a1416" stroke-width="1.5"/><circle cx="${x+9}" cy="90" r="4" fill="#ff8a3c" opacity=".8"/>`).join('')}<path d="M80 54q10-28 30-26M120 52q6-26 26-24" stroke="#4a4e54" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="111" cy="26" r="6" fill="#ff8a3c" opacity=".6"/><circle cx="147" cy="26" r="6" fill="#ff8a3c" opacity=".6"/>
+<path d="M200 76q22-14 30 6l-6 20q-14 10-30 4z" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2.5"/><path d="M206 100l4 8 4-8 4 8 4-8" stroke="#efe8d8" stroke-width="2.5" fill="none"/>${eyeG(214,84,3.6,'#ff4d3a')}<path d="M202 70l6-16 8 14" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2"/>
+<path d="M40 86q-26-6-34-26" stroke="url(#gSteel)" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`,
+stoker:`<svg class="spr" viewBox="0 0 190 200">${shadow(96,194,66,7)}${legS(['M70 150l-6 42','M122 150l6 42'],'url(#gStone)',14)}<path d="M36 70q-10 70 20 86h80q30-16 20-86q-60-22-120 0z" fill="url(#gStone)" stroke="#1a1c1e" stroke-width="3"/>
+<rect x="66" y="94" width="60" height="44" rx="8" fill="#1a0806" stroke="url(#gBrass)" stroke-width="3"/><rect x="72" y="100" width="48" height="32" rx="5" fill="url(#gFire)"/>${[78,90,102,114].map(x=>`<path d="M${x} 100v32" stroke="#1a0806" stroke-width="3"/>`).join('')}
+<path d="M40 80q-30 10-34 50" stroke="#1a1c1e" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M40 80q-30 10-34 50" stroke="url(#gStone)" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M150 80q30 10 34 50" stroke="#1a1c1e" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M150 80q30 10 34 50" stroke="url(#gStone)" stroke-width="13" fill="none" stroke-linecap="round"/><rect x="170" y="126" width="16" height="44" rx="3" fill="url(#gWood)" stroke="#2a1a04"/><path d="M164 166h28l-4 10h-20z" fill="url(#gSteel)"/>
+<path d="M74 66q0-30 22-34q22 4 22 34z" fill="url(#gStone)" stroke="#1a1c1e" stroke-width="2.5"/>${eyeG(88,52,3.6,'#ff8a3c')}${eyeG(104,52,3.6,'#ff8a3c')}<rect x="88" y="14" width="16" height="22" rx="3" fill="#2a2e30"/><circle cx="96" cy="10" r="7" fill="#5a5a5a" opacity=".5"/></svg>`,
+cauldron:`<svg class="spr" viewBox="0 0 200 190">${shadow(100,184,70,7)}${legS(['M60 150l-12 32','M100 156v30','M140 150l12 32'],'url(#gSteel)',7)}<path d="M28 74q0 86 72 86t72-86z" fill="#1c1c1e" stroke="#0a0a0c" stroke-width="3"/><path d="M40 92q60 30 120 0" stroke="#3a3a3e" stroke-width="3" fill="none"/>
+<ellipse cx="100" cy="74" rx="74" ry="18" fill="#2a2a2e" stroke="#0a0a0c" stroke-width="3"/><ellipse cx="100" cy="74" rx="62" ry="12" fill="url(#gFire)"/>${[70,96,124].map((x,i)=>`<circle cx="${x}" cy="${66-i%2*4}" r="${6-i%2}" fill="#ffd75e" opacity=".7"/>`).join('')}
+${eyeG(80,110,5,'#ff4d3a')}${eyeG(120,110,5,'#ff4d3a')}<path d="M78 132q22 14 44 0l-6 10h-32z" fill="#0a0a0c"/><path d="M84 132l4 8 4-8 4 8 4-8 4 8 4-8 4 8" stroke="#ff8a3c" stroke-width="1.5" fill="none"/>
+<path d="M26 80q-20-4-22 18M174 80q20-4 22 18" stroke="url(#gSteel)" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M90 40q-8-14 2-26M110 42q10-12 0-24" stroke="#9a9a9a" stroke-width="4" fill="none" opacity=".4" stroke-linecap="round"/></svg>`,
+pyre:`<svg class="spr" viewBox="0 0 210 200">${shadow(106,194,80,7)}<rect x="30" y="130" width="150" height="50" rx="10" fill="url(#gSteel)" stroke="#1d2729" stroke-width="3"/>${[48,78,108,138,168].map(x=>`<circle cx="${x}" cy="166" r="11" fill="#1a1c1e" stroke="url(#gBrass)" stroke-width="3"/><circle cx="${x}" cy="166" r="3" fill="url(#gBrass)"/>`).join('')}
+<path d="M44 130l10-70q50-20 102 0l10 70z" fill="url(#gRust)" stroke="#2a1006" stroke-width="3"/><path d="M70 80h70v40H70z" fill="#1a0806" stroke="url(#gBrass)" stroke-width="2.5"/><path d="M76 116q14-30 30-6q10-24 28 6z" fill="url(#gFire)"/>
+<path d="M156 70l34-20 8 14-34 18z" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2"/><path d="M190 50l12-6-4 18z" fill="#ff8a3c"/>${eyeG(88,70,3.6,'#ffd75e')}${eyeG(122,70,3.6,'#ffd75e')}<path d="M80 60q26-20 50 0" stroke="#2a1006" stroke-width="4" fill="none"/>
+<rect x="60" y="24" width="14" height="36" rx="3" fill="#2a2e30"/><rect x="136" y="30" width="12" height="30" rx="3" fill="#2a2e30"/><circle cx="67" cy="18" r="8" fill="#ff8a3c" opacity=".35"/></svg>`,
+matriarch:`<svg class="spr" viewBox="0 0 220 180">${shadow(110,174,90,7)}${legS(['M80 100q-40-10-60 50','M90 108q-30 6-40 56','M130 108q30 6 40 56','M140 100q40-10 60 50','M96 112q-6 30-24 52','M124 112q6 30 24 52'],'url(#gBrass)',5)}
+<ellipse cx="110" cy="96" rx="44" ry="30" fill="url(#gSteel)" stroke="#1d2729" stroke-width="3"/><path d="${gearD(110,96,22,10,5)}" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.5"/><circle cx="110" cy="96" r="9" fill="#1d2729"/>
+<ellipse cx="110" cy="58" rx="28" ry="20" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2.5"/>${eyeG(98,56,3.4,'#ff4d3a')}${eyeG(110,52,3,'#ff4d3a')}${eyeG(122,56,3.4,'#ff4d3a')}<path d="M100 72l-4 10M120 72l4 10" stroke="url(#gBrass)" stroke-width="3"/>
+<ellipse cx="110" cy="134" rx="30" ry="14" fill="url(#gSteel)" stroke="#1d2729" stroke-width="2"/>${[96,110,124].map(x=>`<circle cx="${x}" cy="134" r="5" fill="#e0ac45" opacity=".8"/>`).join('')}</svg>`,
+pendulum:`<svg class="spr" viewBox="0 0 180 210">${shadow(90,204,50,6)}<path d="M50 30h80l-6 20H56z" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2.5"/><circle cx="90" cy="40" r="8" fill="#1d2729"/>
+<g class="bob"><path d="M90 40v110" stroke="url(#gSteel)" stroke-width="5"/><path d="M28 150q62 50 124 0q-62 20-124 0z" fill="url(#gSteel)" stroke="#1d2729" stroke-width="3"/><path d="M36 154q54 30 108 0" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/></g>
+<path d="M60 56q-4 40 8 62h44q12-22 8-62q-30-10-60 0z" fill="#24183a" stroke="#0a0612" stroke-width="2.5"/><circle cx="90" cy="86" r="18" fill="#efe8d8" stroke="#5a5040" stroke-width="2"/><path d="M90 86v-12M90 86l9 6" stroke="#1d2729" stroke-width="2.5" stroke-linecap="round"/>${eyeG(80,66,3,'#c9a2ff')}${eyeG(100,66,3,'#c9a2ff')}
+<path d="M60 62q-26 6-34 36M120 62q26 6 34 36" stroke="#24183a" stroke-width="8" fill="none" stroke-linecap="round"/></svg>`,
+angler:`<svg class="spr" viewBox="0 0 230 190">${shadow(116,184,84,7)}<path d="M30 110q10-60 90-64q70 2 90 50q-10 56-90 60q-80-4-90-46z" fill="url(#gAbyss)" stroke="#07051a" stroke-width="3"/>
+<path d="M40 120q50 44 120 10q-20 40-80 36q-34-6-40-46z" fill="#0a0612"/>${[56,72,88,104,120,136,152].map((x,i)=>`<path d="M${x} ${122+Math.abs(i-3)*2}l6 ${14-Math.abs(i-3)*2} 6-${14-Math.abs(i-3)*2}z" fill="#e8e0cc"/>`).join('')}
+<path d="M120 48q-10-40 30-40q30 6 26 30" stroke="#2a2440" stroke-width="4" fill="none"/><circle cx="176" cy="40" r="10" fill="#bff7e6"/><circle class="void" cx="176" cy="40" r="22" fill="#7be0d0" opacity=".25"/>${eyeG(150,84,6,'#ffd75e')}
+<path d="M210 96l18-20v40z" fill="url(#gAbyss)" stroke="#07051a" stroke-width="2"/><path d="M70 60l-16-20 26 8M96 52l-6-24 18 18" fill="#2a2440"/></svg>`,
+matron:`<svg class="spr" viewBox="0 0 200 220">${shadow(100,214,60,6)}<path d="M30 100q0-80 70-84q70 4 70 84q-36 14-70 10q-34 4-70-10z" fill="#c9a2ff" opacity=".55" stroke="#8a6ac8" stroke-width="3"/><path d="M48 88q52-50 104 0" stroke="#efe0ff" stroke-width="3" fill="none" opacity=".6"/>
+${[44,64,84,104,124,144,160].map((x,i)=>`<path d="M${x} ${106+i%2*4}q${i%2?8:-8} 40 0 ${70+i%3*14}" stroke="#a878e6" stroke-width="4" fill="none" opacity=".8" stroke-linecap="round"/>`).join('')}
+${[[70,60],[100,48],[130,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#efe0ff" opacity=".5"/>`).join('')}${eyeG(84,78,4.2,'#7be0d0')}${eyeG(116,78,4.2,'#7be0d0')}
+<circle class="void" cx="100" cy="64" r="44" fill="#c9a2ff" opacity=".12"/></svg>`,
+echoshell:`<svg class="spr" viewBox="0 0 200 190">${shadow(100,184,76,7)}<path d="M20 150q10-110 80-120q70 10 80 120z" fill="url(#gStone)" stroke="#1a1c1e" stroke-width="3"/>${[50,75,100,125,150].map(x=>`<path d="M100 36Q${x} 90 ${x} 150" stroke="#1a1c1e" stroke-width="2" fill="none"/>`).join('')}
+<path d="M30 140q70 20 140 0" stroke="#d6fff4" stroke-width="3" fill="none" opacity=".35"/><ellipse cx="100" cy="152" rx="74" ry="14" fill="#0a0612"/>${eyeG(80,146,4,'#9fe8ff')}${eyeG(120,146,4,'#9fe8ff')}
+${[40,62,138,160].map(x=>`<circle cx="${x}" cy="${100+Math.abs(x-100)/3}" r="5" fill="#d6fff4" opacity=".3"/>`).join('')}<path d="M100 36v-14" stroke="#1a1c1e" stroke-width="4"/><circle cx="100" cy="18" r="6" fill="#9fe8ff" opacity=".6"/></svg>`,
+wraith:`<svg class="spr" viewBox="0 0 170 220">${shadow(85,214,44,6)}<path d="M40 70q-10 80 6 120l14-14 12 16 13-16 13 16 12-16 14 14q16-40 6-120q-45-40-90 0z" fill="#e0ffd8" opacity=".35" stroke="#7be0d0" stroke-width="2.5"/>
+<path d="M52 80q33-30 66 0" stroke="#bff7e6" stroke-width="3" fill="none" opacity=".6"/>${eyeG(70,92,5,'#7be0d0')}${eyeG(100,92,5,'#7be0d0')}<path d="M70 120q15 10 30 0" stroke="#7be0d0" stroke-width="3" fill="none"/>
+<path d="M40 100q-24 14-30 40M130 100q24 14 30 40" stroke="#bff7e6" stroke-width="5" fill="none" opacity=".5" stroke-linecap="round"/><circle class="void" cx="85" cy="100" r="54" fill="#7be0d0" opacity=".1"/><path d="M60 40l25-24 25 24" stroke="url(#gBrass)" stroke-width="3" fill="none"/></svg>`,
+figurehead:`<svg class="spr" viewBox="0 0 170 220">${shadow(86,214,46,6)}<path d="M50 214q-10-60 10-110h60q20 50 10 110z" fill="url(#gWood)" stroke="#2a1a04" stroke-width="3"/>${[120,150,180].map(y=>`<path d="M54 ${y}h72" stroke="#2a1a04" stroke-width="2" opacity=".6"/>`).join('')}
+<path d="M58 104q-34-14-46 10q20-2 40 10M112 104q34-14 46 10q-20-2-40 10" fill="url(#gWood)" stroke="#2a1a04" stroke-width="2"/><path d="M60 104q-4-70 26-76q30 6 26 76z" fill="url(#gWood)" stroke="#2a1a04" stroke-width="3"/>
+<path d="M60 60q-20 30-14 70M112 60q20 30 14 70" stroke="#3a4a3e" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>${eyeG(76,66,3.6,'#7be05a')}${eyeG(96,66,3.6,'#7be05a')}<path d="M78 86q8 6 16 0" stroke="#2a1a04" stroke-width="2.5" fill="none"/>
+<path d="M74 30l12-18 12 18" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/><path d="M86 100v14" stroke="#7be05a" stroke-width="2" opacity=".6"/></svg>`,
+quartermaster:`<svg class="spr" viewBox="0 0 190 210">${shadow(96,204,62,7)}${legS(['M76 150l-6 50','M116 150l6 50'],'url(#gSteel)',9)}<path d="M44 80q-10 64 14 76h76q24-12 14-76q-52-20-104 0z" fill="#1c2c3a" stroke="#0a1018" stroke-width="3"/><path d="M96 78v78" stroke="url(#gBrass)" stroke-width="3"/>${rivets([[86,96],[86,116],[86,136],[106,96],[106,116],[106,136]],2.2,'#e0ac45')}
+<path d="M46 86q-28 8-34 40" stroke="#1c2c3a" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M146 86q28 8 32 36" stroke="#1c2c3a" stroke-width="12" fill="none" stroke-linecap="round"/><rect x="164" y="120" width="24" height="30" rx="3" fill="url(#gWood)" stroke="#2a1a04" stroke-width="2"/><path d="M164 132h24" stroke="url(#gBrass)" stroke-width="2"/>
+<path d="M66 66q-2-34 30-38q32 4 30 38z" fill="#d9d2bf" stroke="#5a5040" stroke-width="2.5"/>${eyeG(84,52,3.8,'#ff6a4d')}${eyeG(108,52,3.8,'#ff6a4d')}<path d="M86 66h20" stroke="#5a5040" stroke-width="3"/>
+<path d="M58 30h76l-8-14H66z" fill="#1c2c3a" stroke="#0a1018" stroke-width="2"/><path d="M70 30q26-10 52 0" stroke="url(#gBrass)" stroke-width="3" fill="none"/></svg>`
+});
+
 
 try{if(!SET.perf1){SET.perf1=1;if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)SET.art=0;saveSet()}}catch(e){}
 /* ---------- home screen: the giant drowned clock ---------- */
