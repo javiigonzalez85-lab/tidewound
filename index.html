@@ -2465,10 +2465,20 @@ function newRun(h='wren',opts={}){
 }
 function nextChapter(){const miss=S.maxHp-S.hp,h=Math.ceil(miss*.75);S.hp+=h;S.ch=(S.ch||1)+1;S.map=genMap();S.pos=null;S.path=[];S.stats.depth=0;S.chHeal=h;Object.assign(S,{screen:'chapter',reward:null,event:null,shop:null,chest:null,modal:null});render()}
 function toMap(){if(S.reward&&S.reward.next==='fathom'){S.reward=null;S.stats.depth=17;startFight(['fathom'],'boss');render();return}if(S.reward&&S.reward.next){nextChapter();return}S.back=S.screen==='shop'&&S.shop?{s:'shop',v:S.shop}:S.screen==='reward'&&S.reward&&!S.reward.next&&rewardLeft(S.reward)?{s:'reward',v:S.reward}:null;Object.assign(S,{screen:'map',reward:null,event:null,shop:null,chest:null,modal:null});render()}
+
+/* every fight draws a fresh group: this chapter's own machines first, then the other machines of the same chapter, never a group already met this dive, and never one that shares a machine with the last fight */
+function pickFight(tier){const c=CH[(S&&S.ch)||1]||CH[1],own=chap().pools,sets=c.sets?c.sets.map(x=>x.pools):[own];
+ const cand=[];for(const P of sets){const w=P===own?2:1;for(const g of (P[tier]||[]))for(let i=0;i<w;i++)cand.push(g)}
+ const seen=new Set(S.fseen||[]),last=new Set(S.lastFoes||[]),key=g=>g.join('+');
+ let pool=cand.filter(g=>!seen.has(key(g))&&!g.some(k=>last.has(k)));
+ if(!pool.length)pool=cand.filter(g=>!g.some(k=>last.has(k)));
+ if(!pool.length)pool=cand.filter(g=>!seen.has(key(g)));
+ if(!pool.length)pool=cand.length?cand:own[tier];
+ const g=pick(pool);S.fseen=[...(S.fseen||[]),key(g)].slice(-40);S.lastFoes=[...new Set(g)];return g}
 function enterNode(k){
  S.back=null;const n=S.map.nodes[k];S.pos=k;S.path.push(k);S.stats.depth=n.r+1;
  const P2=chap().pools;
- if(n.t==='fight')startFight(pick(n.r<3?P2.easy:P2.hard),'fight',n.r);
+ if(n.t==='fight')startFight(pickFight(n.r<3?'easy':'hard'),'fight',n.r);
  else if(n.t==='elite')startFight(pick(P2.elite),'elite',n.r);
  else if(n.t==='boss')startFight([chap().boss],'boss');
  else if(n.t==='rest')S.screen='rest';
@@ -5085,7 +5095,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 42</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 43</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
