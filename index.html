@@ -1178,6 +1178,12 @@ body:not(.arenaon) #arenaF{display:none}
 .ent.dying.d-boss .pxb.nod .pxi{visibility:visible!important}
 /* hand cards ease into their new fan positions instead of jumping */
 .lay2 .hand .card:not(.pop):not(.lifted){transition:transform .28s cubic-bezier(.2,.8,.3,1),margin .2s,box-shadow .2s}
+/* pixel map icons stay crisp; visited stops dim, the stop you are on and the ones you can pick stand out */
+.pxmi{image-rendering:pixelated;image-rendering:crisp-edges}
+.map .node.vis .pxmi{filter:grayscale(.55) brightness(.75)}
+.map .node.cur .pxmi{filter:none}
+.map .node.av .pxmi{filter:drop-shadow(0 0 3px #ffd07acc)}
+.key svg .pxmi{image-rendering:pixelated}
 .hbeat{animation:hBeat 1.6s ease-in-out infinite}@keyframes hBeat{0%,100%{opacity:.22}12%{opacity:.34}24%{opacity:.26}36%{opacity:.3}}
 .ent.boss .spr{will-change:transform}
 /* cost orb stays on top of the name ribbon */
@@ -3486,7 +3492,7 @@ function vMap(){
  const done=new Set(S.path);
  const lines=S.map.edges.map(([a,b])=>{const[x1,y1]=xy(N[a]),[x2,y2]=xy(N[b]);const on=done.has(a)&&done.has(b)&&S.path.indexOf(b)===S.path.indexOf(a)+1;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on?'#e0ac45':'#6fd0b6'}" stroke-opacity="${on?1:.35}" stroke-width="${on?4:2.5}" stroke-dasharray="${on?'':'5 6'}"/>`}).join('');
  const nodes=Object.entries(N).map(([k,n])=>{const[x,y]=xy(n),a=av.includes(k),v=done.has(k),cur=S.pos===k,r=n.t==='boss'?30:(MC>5?16:18);
-  return `<g class="node ${a?'av':''}" ${a?`data-act="node" data-k="${k}" role="button" tabindex="0" aria-label="${NT[n.t]}"`:'data-act="locked"'} transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" opacity="${!a&&!v&&S.pos&&n.r<=N[S.pos].r?.35:1}"><circle r="${r+14}" fill="transparent"/><circle class="ring" r="${r+4}" fill="none" stroke="${a?'#ff6a4d':cur?'#e0ac45':'none'}" stroke-width="3"/><circle r="${r}" fill="${v?'#3a2c10':'#082a31'}" stroke="${v?'#e0ac45':'#21606b'}" stroke-width="2"/>${n.t==='boss'?bossIcon(chap().boss):NG[n.t]}</g>`}).join('');
+  return `<g class="node ${a?'av':''}${v?' vis':''}${cur?' cur':''}" ${a?`data-act="node" data-k="${k}" role="button" tabindex="0" aria-label="${NT[n.t]}"`:'data-act="locked"'} transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" opacity="${!a&&!v&&S.pos&&n.r<=N[S.pos].r?.35:1}"><circle r="${r+14}" fill="transparent"/><circle class="ring" r="${r+4}" fill="none" stroke="${a?'#ff6a4d':cur?'#e0ac45':'none'}" stroke-width="3"/><circle r="${r}" fill="${v?'#3a2c10':'#082a31'}" stroke="${v?'#e0ac45':'#21606b'}" stroke-width="2"/>${n.t==='boss'?bossIcon(chap().boss):NG[n.t]}</g>`}).join('');
  return `<div class="mapwrap"><div class="maphead"><h2>${(S.ch||1)>1?chap().n:'The Drowned Gearworks'}</h2><span class="mute">${S.pos?'Choose where to dive next':'Choose your first stop'}</span></div>
  <div class="key">${['fight','elite','event','shop','rest','chest'].map(t=>`<span><svg viewBox="-15 -15 30 30">${NG[t]}</svg>${NT[t]}</span>`).join('')}</div>
  <svg class="map" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin meet">${mapBack(W,H)}<text x="12" y="24" fill="#a5c7be" font-size="13">${chap().top}</text><text x="12" y="${H-14}" fill="#a5c7be" font-size="13">${chap().bot}</text>${lines}${nodes}<text x="${W/2}" y="${50+MR*rh+80}" text-anchor="middle" fill="#e0ac45" font-size="15" font-weight="800" font-family="Cinzel,serif">${E[chap().boss].n}</text></svg></div>`;
@@ -4816,8 +4822,7 @@ function evChips(c){const p=PRE();if(!p)return '';const out=[];
   if(m=s.match(/Change (\d+|1) random cards?/i)){const n=+m[1]||1;p.morph.slice(0,n).forEach(([j,nw])=>{const id=S.deck[j]&&S.deck[j].id;if(id)chip('ecard',`${C[id].n} <i class="arw">\u2192</i> ${C[nw].n}`,'c:'+nw,odds)})}
   for(const k of EVCURSE())if(s.includes(C[k].n))chip('bad curse',`<i class="cdot tJ"></i>${C[k].n}`,'c:'+k,odds);
   if(/Fight an elite/i.test(s)){chip('fight','\u2694 Elite fight');const r=p.relic[0];if(r&&!S.relics.includes(r))chip('item',`<span class="eci">${relicIcon(r)}</span>${R[r].n}`,'r:'+r,'win')}
-  if(/champion elite/i.test(s)){chip('fight','\u2694 Champion fight');const r=p.relic[0];if(r&&!S.relics.includes(r))chip('item',`<span class="eci">${relicIcon(r)}</span>${R[r].n}`,'r:'+r,'win');chip('good','Pick 1 rare card','','win');chip('good',`${ic('coin')}<b>+40</b> gold`,'','win')}
-  if(/mystery boss/i.test(s)){chip('fight boss','\u2620 Mystery boss');chip('good','Boss keepsake, pick 1 of 3','','win');chip('good','Pick 1 rare card','','win');chip('good',`${ic('coin')}<b>+100</b> gold`,'','win')}
+  if(/Risky, with a big reward/i.test(s)){chip('fight','\u26a0 Risky');chip('good','\u2605 Big reward')}
  }
  return out.length?`<span class="echips">${out.join('')}</span>`:''}
 /* champion fights and mystery bosses */
@@ -4831,23 +4836,23 @@ Object.assign(E,{
 const MBPH={lamplighter:['ediver','mbh1'],choirengine:['crucible','mbh2'],drownedheart:['drainmaw','mbh3']};
 function mbArt(){for(const k in MBPH){if(typeof pxBoss==='function'){const v=pxBoss(k);if(v){SPR[k]=v;PXK.add(k);ROBOT_KEYS.add(k);continue}}const [src,cl]=MBPH[k];if(SPR[src])SPR[k]=SPR[src].replace('class="spr','class="spr mbph '+cl);if(typeof ROBOT_KEYS!=='undefined')ROBOT_KEYS.add(k)}}
 Object.assign(EV,{
-champ1:{c:1,n:'The Medal Machine',d:'A huge machine hung with old medals blocks the street. It bangs its chest and points at the chest it guards.',ch:[
- {l:'Accept the duel',s:'Fight a champion elite, much tougher than usual.',f(){fightChamp()}},
+champ1:{c:1,n:'The Barricaded Street',d:'Something heavy blocks the street ahead. Old medals glint in the dark beside a locked strongbox, and the ground shakes in slow beats.',ch:[
+ {l:'Step closer',s:'Something waits there. Risky, with a big reward.',f(){fightChamp()}},
  {l:'Sneak around it',s:'Lose 5 HP.',f(){lose(5);evDone('You squeeze through a broken window and cut yourself on the glass. You lose 5 HP.')}}]},
-champ2:{c:2,n:'The Forge Champion',d:'A machine glowing red-hot stands on a ring of anvils. The foundry workers bet on who will challenge it.',ch:[
- {l:'Step into the ring',s:'Fight a champion elite, much tougher than usual.',f(){fightChamp()}},
- {l:'Bet on the machine',s:'Gain 30 gold.',f(){S.gold+=30;evDone('Nobody dares to fight it, so you win the bet. You gain 30 gold.')}}]},
-champ3:{c:3,n:'The Abyssal Champion',d:'Something enormous circles in the dark, wearing the broken armour of everything it has beaten.',ch:[
- {l:'Call it out',s:'Fight a champion elite, much tougher than usual.',f(){fightChamp()}},
+champ2:{c:2,n:'The Ring of Anvils',d:'A ring of anvils glows red in the dark. Something breathes heat inside it, and the ghosts of foundry workers whisper bets.',ch:[
+ {l:'Step into the ring',s:'Something waits there. Risky, with a big reward.',f(){fightChamp()}},
+ {l:'Place a bet and leave',s:'Gain 30 gold.',f(){S.gold+=30;evDone('Nobody dares step into the ring, so you win the bet. You gain 30 gold.')}}]},
+champ3:{c:3,n:'A Shape in the Dark',d:'A vision flickers in the black water ahead: something enormous circles there, wearing the broken armour of all it has beaten.',ch:[
+ {l:'Follow the vision',s:'Something waits there. Risky, with a big reward.',f(){fightChamp()}},
  {l:'Hide in the wreck',s:'Heal 8 HP.',f(){heal(8);evDone('You wait in the wreck until it passes. You heal 8 HP.')}}]},
-mdoor1:{c:1,n:'The Lamplit Door',d:'A door in the seabed glows from the cracks. A slow tapping, like a cane on stone, comes from behind it.',ch:[
- {l:'Open the door',s:'Fight a mystery boss.',f(){fightMB('lamplighter')}},
+mdoor1:{c:1,n:'A Sealed Door',d:'A sealed door looms ahead in the seabed. Light leaks from its cracks, and a slow tapping comes from behind it.',ch:[
+ {l:'Open it',s:'Something stirs behind the door. Risky, with a big reward.',f(){fightMB('lamplighter')}},
  {l:'Leave it shut',s:'Gain 20 gold.',f(){S.gold+=20;evDone('You pocket a few coins that slipped under the door, and walk on. You gain 20 gold.')}}]},
-mdoor2:{c:2,n:'The Singing Furnace',d:'A furnace door hums a deep, wordless song. Molten brass drips from its seams.',ch:[
- {l:'Open the door',s:'Fight a mystery boss.',f(){fightMB('choirengine')}},
+mdoor2:{c:2,n:'A Humming Door',d:'A sealed door hums a deep, wordless song. Something drips from its seams and hisses in the water.',ch:[
+ {l:'Open it',s:'Something stirs behind the door. Risky, with a big reward.',f(){fightMB('choirengine')}},
  {l:'Leave it shut',s:'Heal 8 HP.',f(){heal(8);evDone('You rest in the warmth of the song. You heal 8 HP.')}}]},
-mdoor3:{c:3,n:'The Chained Vault',d:'Anchor chains wrap a vault as big as a house. Something inside beats like a heart.',ch:[
- {l:'Break the chains',s:'Fight a mystery boss.',f(){fightMB('drownedheart')}},
+mdoor3:{c:3,n:'The Chained Vault',d:'Anchor chains wrap a vault as big as a house. Something inside beats slowly.',ch:[
+ {l:'Break the chains',s:'Something stirs behind the chains. Risky, with a big reward.',f(){fightMB('drownedheart')}},
  {l:'Leave it chained',s:'Heal 10 HP.',f(){heal(10);evDone('The heartbeat slows and fades. You heal 10 HP.')}}]}
 });
 Object.assign(EVI,{
@@ -4858,6 +4863,13 @@ mdoor1:`<circle cx="30" cy="22" r="16" fill="url(#gSteel)" stroke="#141a1c" stro
 mdoor2:`<rect x="14" y="6" width="32" height="32" rx="4" fill="url(#gRust)" stroke="#2a0a04" stroke-width="1.4"/><rect x="19" y="11" width="22" height="22" rx="2" fill="#1a0804"/><text x="30" y="29" text-anchor="middle" font-size="16" font-weight="900" fill="#ff9a40">?</text>`,
 mdoor3:`<rect x="12" y="8" width="36" height="30" rx="3" fill="#1c1a28" stroke="#000"/><path d="M8 14l44 18M8 32l44-18" stroke="url(#gSteel)" stroke-width="3"/><text x="30" y="29" text-anchor="middle" font-size="15" font-weight="900" fill="#d9a8ff">?</text>`
 });
+
+/* pixel map icons (SpriteCook): node types and boss emblems */
+const PXMI={"boss-admiral":[27,30],"boss-bellows":[35,29],"boss-bellringer":[30,34],"boss-choirengine":[68,74],"boss-clock":[33,28],"boss-drownedheart":[62,74],"boss-engine":[35,33],"boss-fathom":[33,31],"boss-gearwright":[32,30],"boss-krane":[16,33],"boss-lamplighter":[49,75],"boss-siren":[33,30],"boss-slag":[23,34],"chest":[34,31],"elite":[31,35],"event":[24,35],"fight":[33,34],"mystery-door":[74,74],"rest":[26,34],"shop":[31,34]};
+function pxMI(n,box){const d=PXMI[n];if(!d)return '';const sc=box/Math.max(d[0],d[1]),w=d[0]*sc,h=d[1]*sc;return `<image class="pxmi" href="art/px-icon-${n}.png" x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`}
+for(const [t,n] of [['fight','fight'],['elite','elite'],['event','event'],['shop','shop'],['rest','rest'],['chest','chest']])if(PXMI[n])NG[t]=pxMI(n,26);
+{const _bi=window.bossIcon;window.bossIcon=k=>PXMI['boss-'+k]?pxMI('boss-'+k,44):_bi(k)}
+for(const k of ['mdoor1','mdoor2','mdoor3'])if(PXMI['mystery-door'])EVI[k]=`<g transform="translate(30 20)">${pxMI('mystery-door',38)}</g>`;
 for(const k in EVI)ART[k]=()=>{const ch=EV[k].c||1,[a,b]=EVCOL[ch];return scene(360,200,`${SEA(360,200,a,b)}${rays(4,360,200,ch)}<path d="M0 200v-26q180-18 360 0v26z" fill="#000" opacity=".35"/><circle cx="180" cy="96" r="78" fill="url(#gGlow)" opacity=".18"/><g transform="translate(90 34) scale(3)">${EVI[k]}</g>${[[40,60],[320,40],[300,140],[60,150]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${3+i%2*2}" fill="none" stroke="#d6fff4" stroke-opacity=".4"/>`).join('')}`)};
 }
 
@@ -6550,7 +6562,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 58</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 59</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
