@@ -776,6 +776,7 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .ent[class*=pose-] .spr,.ent.guard .spr,.ent.buff .spr{animation-timing-function:ease-in-out}
 .setrow.cloud .csf{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.setrow.cloud .csf input{flex:1 1 160px;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#041418;color:inherit;font:inherit;font-size:16px}.setrow.cloud.signin .seg{grid-column:1/-1;grid-row:auto;margin-top:8px;justify-self:start}.setrow.cloud .csv{grid-column:1/-1;margin:6px 0 0;font-size:11px;opacity:.5}.setrow.cloud .csm{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:#ffe39a}
 .choice .evx{display:block;margin-top:6px;padding:6px 8px;border-radius:8px;background:#1a0f22;border:1px solid #c9a2ff44;font-size:12px;line-height:1.35;color:#e8dcf4;text-align:left}.choice .evx b{color:#c9a2ff;font-size:12px}
+.ech.part .pti{display:inline-grid;width:16px;height:16px;margin-right:4px;vertical-align:-3px}.ech.part .pti svg{width:16px;height:16px}.ech.part.t-r{color:#ffd75e}.ech.part.t-u{color:#7fd6ff}
 .egots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 16px;max-width:520px}.egots p{width:100%;text-align:center;margin:0 0 2px;font-size:12px;opacity:.7}.egot{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;background:#0b2a30;border:1px solid #e0ac4588;color:var(--ink,#f1f7f3);font:inherit;font-weight:700;font-size:14px}.egot .eg-i{width:40px;height:40px;display:grid;place-items:center}.egot .eg-i svg{width:40px;height:40px}
 .cswel{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(2,14,18,.82);backdrop-filter:blur(3px)}.cw-box{width:min(420px,100%);background:#0b2a30;border:1px solid #e0ac4566;border-radius:18px;padding:20px 18px 14px;text-align:center;box-shadow:0 12px 40px #000a}.cw-box h2{margin:0 0 6px;color:#e0ac45;font-size:24px}.cw-sub{margin:0 0 14px;font-size:14px;line-height:1.4;opacity:.85}.cw-box .csf{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.cw-box .csf input{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border-radius:10px;border:1px solid #3c6a6a;background:#062228;color:#f1f7f3}.cw-btns{display:flex;flex-direction:column;gap:8px}.cw-btns button{width:100%}.cw-box .csm{font-size:13px;margin:10px 0 0;color:#ffd58a}.cw-skip{margin-top:12px;background:none;border:0;color:#9fc7c0;text-decoration:underline;font:inherit;font-size:13px;padding:8px}.cw-open{margin-top:4px}
 @media (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:560px){
@@ -4096,6 +4097,7 @@ function tipHTML(code){
  const [kind,a,b]=code.split(':');
  if(kind==='c'){const d=C[a];if(!d)return'';const ex=d.t==='P'?['Power']:d.t==='J'?['Junk']:[];if(d.k)ex.push(PKN[d.k]);const live=d.now&&S&&S.combat&&S.screen==='combat'?`<p class="tk">Right now: ${d.now()}${S.combat.ovl?', and it plays twice':''}</p>`:'';return `<h4>${d.n}</h4><p class="tk">${TN[d.t]} \u00b7 costs ${d.c} energy${d.k?' \u00b7 '+PKN[d.k]:''}</p><p>${kwify(d.d)}</p>${live}${gloss(d.d,ex)}`}
  if(kind==='r'){const r=R[a];if(!r)return'';return `<h4>${r.n}</h4><p class="tk">${relTier(a)} keepsake \u00b7 always working</p><p>${kwify(r.d)}${a==='valveh'&&S&&S.valveUsed?' Used up this run.':''}</p>${r.bad?`<p class="bad">Downside: ${kwify(r.bad)}</p>`:''}${gloss(r.d+' '+(r.bad||''))}`}
+ if(kind==='g'){const P_=GK[a];if(!P_)return'';const g={k:a,l:+b||1},tr=gTr(g);return `<h4>${P_.p.replace(/^./,c=>c.toUpperCase())}</h4><p class="tk">${GTIER[P_.tier]} salvage part${tr==='draw'?' \u00b7 when drawn':tr==='end'?' \u00b7 end of turn':tr==='kill'?' \u00b7 on a finishing blow':''}</p><p>Bolt it onto a card. ${kwify(gCap(g))}.</p>${gloss(gText(g))}`}
  if(kind==='p'){const t=T[a];if(!t)return'';return `<h4>${t.n}</h4><p class="tk">Tonic \u00b7 used up when you drink it</p><p>${kwify(t.d)}</p>${gloss(t.d)}<p class="tk">${S&&S.screen==='combat'?`Drag it onto ${t.tg?'the machines':HN()}, or tap it to drink.`:t.any?'You can drink this now or in a fight.':'You can drink this during a fight.'}</p>`}
  if(kind==='s'){const n=+b;
   if(a==='block')return `<h4>Block ${n}</h4><p>${GL.Block}</p>`;
@@ -4684,7 +4686,8 @@ post:{c:1,n:'The Drowned Post Office',d:'A clockwork clerk still sorts soggy let
  {l:'Post a letter home',s:'Heal 10 HP.',f(){heal(10);evDone('The clerk stamps your letter with a happy click. You feel lighter. You heal 10 HP.')}}]},
 tram:{c:1,n:'The Stalled Tram',d:'A tram car lies on its side in the street, its cable still humming. Something rattles in the driver\u2019s cabin.',ch:[
  {l:'Search the cabin',s:'Half the time get a keepsake. Otherwise lose 8 HP.',f(){if(coin50())evDone(`Under the seat you find ${keep()}.`);else{lose(8);evDone('The cabin door slams on your arm. You lose 8 HP.')}}},
- {l:'Ride the cable down',s:'Upgrade 1 random card.',f(){evDone(`The ride shakes your gear into place. You upgrade ${upR(1)}.`)}}]},
+ {l:'Ride the cable down',s:'Upgrade 1 random card.',f(){evDone(`The ride shakes your gear into place. You upgrade ${upR(1)}.`)}},
+ {l:'Strip the motor',s:'Lose 6 HP. Salvage 1 of 3 parts.',need:()=>S.deck.some(canGraft),f(){lose(6);evSalvTake('Parts from the tram motor')}}]},
 fountain:{c:1,n:'The Wishing Fountain',d:'A stone fountain stands in a flooded square. Coins glitter at the bottom, left by people who wished for the water to go down.',ch:[
  {l:'Toss in 25 gold',s:'Upgrade a card of your choice.',need:()=>S.gold>=25,f(){S.gold-=25;up1('The fountain glows and your wish comes true.')}},
  {l:'Take the coins',s:'Gain 60 gold. Add 1 Barnacle Growth curse.',f(){S.gold+=60;curse('growth');evDone('You scoop up 60 gold. Barnacles creep up your arm as you do.')}},
@@ -4729,7 +4732,8 @@ slagpool:{c:2,n:'The Slag Pool',d:'Something glints at the bottom of a pool of c
  {l:'Fish for it with a chain',s:'Half the time gain 75 gold. Otherwise lose 5 HP.',f(){if(coin50()){S.gold+=75;evDone('The chain snags a bar of gold worth 75.')}else{lose(5);evDone('The chain whips back and hits you. You lose 5 HP.')}}}]},
 toolbox:{c:2,n:'The Foreman\u2019s Toolbox',d:'The foreman\u2019s locker hangs open. Inside are a tool roll and a ledger full of IOUs.',ch:[
  {l:'Take the tool roll',s:'Get 2 random tonics.',f(){evDone(`You find ${tonic()} and ${tonic()} wrapped in the cloth.`)}},
- {l:'Cash the ledger',s:'Gain 50 gold.',f(){S.gold+=50;evDone('A clerk machine pays out 50 gold for the old IOUs.')}}]},
+ {l:'Cash the ledger',s:'Gain 50 gold.',f(){S.gold+=50;evDone('A clerk machine pays out 50 gold for the old IOUs.')}},
+ {l:'Pry open the false bottom',s:'Lose 6 HP. Salvage 1 of 3 parts.',need:()=>S.deck.some(canGraft),f(){lose(6);evSalvTake('Parts from the toolbox')}}]},
 furnace:{c:2,n:'The Sealed Furnace',d:'A furnace door is chained shut. Something big moves behind it, guarding a glow.',ch:[
  {l:'Break the chains',s:'Fight an elite machine for its treasure.',f(){fightE()}},
  {l:'Leave it sealed',s:'Nothing happens.',f(){toMap()}}]},
@@ -4763,7 +4767,8 @@ door:{c:3,n:'The Pressure Door',d:'A round vault door with a wheel lock. Through
  {l:'Rest by the door',s:'Heal 12 HP.',f(){heal(12);evDone('The door hums quietly and keeps you warm. You heal 12 HP.')}}]},
 ribs:{c:3,n:'The Leviathan\u2019s Ribs',d:'The ribs of a creature bigger than a ship rise from the mud like pillars.',ch:[
  {l:'Search between the bones',s:'Choose 1 of 3 rare cards.',f(){pickCards('Found among the bones',3,'rare')}},
- {l:'Climb through for treasure',s:'Lose 6 HP. Gain 80 gold.',f(){lose(6);S.gold+=80;evDone('You scrape yourself on the bones but find 80 gold.')}}]}
+ {l:'Climb through for treasure',s:'Lose 6 HP. Gain 80 gold.',f(){lose(6);S.gold+=80;evDone('You scrape yourself on the bones but find 80 gold.')}},
+ {l:'Pull the old harpoons',s:'Lose 6 HP. Salvage 1 of 3 parts.',need:()=>S.deck.some(canGraft),f(){lose(6);evSalvTake('Parts from the leviathan')}}]}
 });
 /* scenes for the new events: a chapter-coloured sea with the event's object in the middle */
 const EVCOL={1:['#165760','#041216'],2:['#5a2a14','#120604'],3:['#2a2560','#080616']};
@@ -4831,6 +4836,7 @@ function evChips(c){const p=PRE();if(!p)return '';const out=[];
   if(m=s.match(/Change (\d+|1) random cards?/i)){const n=+m[1]||1;p.morph.slice(0,n).forEach(([j,nw])=>{const id=S.deck[j]&&S.deck[j].id;if(id)chip('ecard',`${C[id].n} <i class="arw">\u2192</i> ${C[nw].n}`,'c:'+nw,odds)})}
   for(const k of EVCURSE())if(s.includes(C[k].n))chip('bad curse',`<i class="cdot tJ"></i>${C[k].n}`,'c:'+k,odds);
   if(/Fight an elite/i.test(s)){chip('fight','\u2694 Elite fight');const r=p.relic[0];if(r&&!S.relics.includes(r))chip('item',`<span class="eci">${relicIcon(r)}</span>${R[r].n}`,'r:'+r,'win')}
+  if(/Salvage 1 of 3 parts/i.test(s)){chip('lbl','Pick 1 part:');for(const g of evSalv())chip('part t-'+(GK[g.k].tier),`<i class="pti">${gIcon(g)}</i>${GK[g.k].p.replace(/^./,c=>c.toUpperCase())}`,'g:'+g.k+':'+g.l,odds)}
   if(/Risky, with a big reward/i.test(s)){chip('fight','\u26a0 Risky');chip('good','\u2605 Big reward')}
  }
  return out.length?`<span class="echips">${out.join('')}</span>`:''}
@@ -5014,15 +5020,18 @@ const GK={
  spare:{p:'spare cell',tier:'r',tr:'kill',ic:'bolt',t:l=>`gives 1 energy and draws ${l} if it finishes off an enemy`,f:l=>{S.combat.energy++;draw(l)}},
  // boss and big parts
  core:{p:'heart',tier:'b',ic:'heart',t:l=>`gain 1 energy`,f:l=>{S.combat.energy++}},
- lung:{p:'lung',tier:'b',ic:'drop',t:l=>`deal 5 damage to every enemy`,f:l=>allA(e=>dealTo(e,5))},
+ lung:{p:'lung',tier:'b',ic:'drop',t:l=>`deal 8 damage to every enemy`,f:l=>allA(e=>dealTo(e,8))},
  mspring:{p:'mainspring',tier:'b',ic:'gear',t:l=>`draw 2 cards`,f:l=>draw(2)},
- clapper:{p:'clapper',tier:'b',ic:'bell',t:l=>`apply 1 Dazzle and 1 Weak to every enemy`,f:l=>allA(e=>{apply(e,'daz',1);apply(e,'weak',1)})},
- khook:{p:'hook',tier:'b',ic:'hook',t:l=>`deal 8 damage to a random enemy and gain 4 Block`,f:l=>{rA(e=>dealTo(e,8));gainB(4)}},
- slagc:{p:'slag core',tier:'b',ic:'ember',t:l=>`gain 2 Strength, once per fight`,once:1,f:l=>{P().st.str=(P().st.str||0)+2;addFx('p','+2 Strength','st')}},
+ clapper:{p:'clapper',tier:'b',ic:'bell',t:l=>`apply 1 Dazzle and 2 Weak to every enemy`,f:l=>allA(e=>{apply(e,'daz',1);apply(e,'weak',2)})},
+ khook:{p:'hook',tier:'b',ic:'hook',t:l=>`deal 10 damage to a random enemy and gain 6 Block`,f:l=>{rA(e=>dealTo(e,10));gainB(6)}},
+ slagc:{p:'slag core',tier:'b',ic:'ember',t:l=>`gain 3 Strength, once per fight`,once:1,f:l=>{P().st.str=(P().st.str||0)+3;addFx('p','+3 Strength','st')}},
  crown:{p:'crown gear',tier:'b',ic:'gear',t:l=>`gain 1 energy and draw 1 card`,f:l=>{S.combat.energy++;draw(1)}},
- spipe:{p:'pipe',tier:'b',ic:'pipe',t:l=>`apply 2 Weak to every enemy`,f:l=>allA(e=>apply(e,'weak',2))},
- anchor:{p:'anchor',tier:'b',ic:'anchor',t:l=>`gain 10 Block`,f:l=>gainB(10)},
+ spipe:{p:'pipe',tier:'b',ic:'pipe',t:l=>`apply 2 Weak and 1 Exposed to every enemy`,f:l=>allA(e=>{apply(e,'weak',2);apply(e,'exp',1)})},
+ anchor:{p:'anchor',tier:'b',ic:'anchor',t:l=>`gain 14 Block`,f:l=>gainB(14)},
  leye:{p:'eye',tier:'b',ic:'eye',t:l=>`gain 2 energy, once per fight`,once:1,f:l=>{S.combat.energy+=2}},
+ mblamp:{p:'everlamp',tier:'b',ic:'lamp',t:l=>`apply 3 Glow and 1 Dazzle to every enemy`,f:l=>allA(e=>{apply(e,'glow',3);apply(e,'daz',1)})},
+ mbreed:{p:'reed',tier:'b',ic:'bell',t:l=>`deal 3 damage to every enemy 3 times`,f:l=>{for(let i=0;i<3;i++)allA(e=>dealTo(e,3))}},
+ mbheart:{p:'sunken heart',tier:'b',ic:'heart',t:l=>`gain 2 Strength and heal 6 HP, once per fight`,once:1,f:l=>{P().st.str=(P().st.str||0)+2;addFx('p','+2 Strength','st');heal(6)}},
 };
 const GTIER={c:'Common',u:'Uncommon',r:'Rare',b:'Boss'};
 const GCOL={c:'#bfe0d8',u:'#7fd6ff',r:'#ffd75e',b:'#ff9b80'};
@@ -5033,10 +5042,10 @@ const GFAM={crab:'claw barn brace',eel:'fang coil flare',rat:'fang purse leech',
  stevedore:'rust brace purse',buoy:'shrap coil spare',diver2:'lamp purse netg',tug:'hull mag brace',imp:'ember shrap coil',cart:'rust purse drill',tongs:'claw drill jaw',smelter:'ember flare piston',
  cogd:'gear tidal spare',saw:'fang jaw shrap',spring:'gear tidal coil',anvil:'spike brace mag',oeel:'fang coil caul',wisp:'lamp flare netg',shellk:'spike barn brace',cantor:'gear caul tidal',
  deckhand:'hull purse leech',ccrab:'claw shrap jaw',rigspider:'ink netg drill',bosun:'hull piston mag',epress:'gear drill mag',ediver:'hull brace barn',
- engine:'core',bellows:'lung',clock:'mspring',bellringer:'clapper',krane:'khook',slag:'slagc',gearwright:'crown',siren:'spipe',admiral:'anchor',fathom:'leye'};
+ engine:'core',bellows:'lung',clock:'mspring',bellringer:'clapper',krane:'khook',slag:'slagc',gearwright:'crown',siren:'spipe',admiral:'anchor',fathom:'leye',lamplighter:'mblamp',choirengine:'mbreed',drownedheart:'mbheart'};
 const gFam=key=>(GFAM[key]||'gear hull claw').split(' ').filter(k=>GK[k]);
 const gKind=key=>gFam(key)[0];
-function mkGraft(key,el,kind){kind=kind||gKind(key);const big=GK[kind].tier==='b'||GK[kind].tier==='r';const l=big?1:el?2:1;return {k:kind,l,n:E[key].n.replace(/^The /,'')+' '+GK[kind].p,key}}
+function mkGraft(key,el,kind){kind=kind||gKind(key);const big=GK[kind].tier==='b'||GK[kind].tier==='r';const l=big?1:el?2:1;return {k:kind,l,n:E[key].n.replace(/^The /,'').split(',')[0]+' '+GK[kind].p,key}}
 const gText=g=>g&&GK[g.k]?GK[g.k].t(g.l):'';
 const gTr=g=>g&&GK[g.k]&&GK[g.k].tr||'play';
 const gText3=g=>{const t=gText(g),tr=gTr(g);if(tr!=='play')return t.replace(/^gives/,'gives').replace(/^heals/,'heals');return t.replace(/^(\w+)/,m=>({gain:'gains',deal:'deals',apply:'applies',draw:'draws',heal:'heals',strip:'strips'})[m]||m)};
@@ -5047,15 +5056,25 @@ function graftFx(g,c,why){if(!g||!GK[g.k]||!S.combat)return;const P_=GK[g.k];if(
  addFx('p',g.n.split(' ').slice(-1)[0]+'!','st');try{P_.f(g.l)}catch(e){}}
 function salvageFor(k){
  const keys=[...new Set(k.enemies.map(e=>e.key))].filter(x=>E[x]);if(!keys.length)return null;
- const boss=keys.find(x=>E[x].boss);if(!boss&&k.kind!=='elite'&&R01()>=.33)return null;
- const el=k.kind==='elite'||!!boss,picks=[];const seen=new Set();
- const add=(key,kind)=>{if(!kind||seen.has(kind)||!GK[kind])return;seen.add(kind);picks.push(mkGraft(key,el&&!boss,kind))};
- if(boss)add(boss,gKind(boss));
- for(const key of shuffle(keys.filter(x=>!E[x].boss)))for(const kd of gFam(key))if(picks.length<3&&R01()<.75)add(key,kd);
- const pool=Object.keys(GK).filter(x=>GK[x].tier!=='b'&&(GK[x].tier!=='r'||el));let guard=0;
- while(picks.length<3&&guard++<40){add(pick(boss?keys.filter(x=>!E[x].boss).concat([boss]):keys),pick(pool))}
+ const boss=keys.find(x=>E[x].boss);
+ /* parts only come from elites, champions and bosses, never from regular fights */
+ if(!boss&&k.kind!=='elite')return null;
+ if(boss){const own=gKind(boss),picks=[];if(GK[own]&&GK[own].tier==='b')picks.push(mkGraft(boss,0,own));
+  const others=shuffle(Object.keys(GFAM).filter(b=>E[b]&&E[b].boss&&b!==boss&&GK[gKind(b)]&&GK[gKind(b)].tier==='b'));
+  for(const b of others){if(picks.length>=3)break;if(picks.some(g=>g.k===gKind(b)))continue;picks.push(mkGraft(b,0,gKind(b)))}
+  return picks.length?picks:null}
+ const picks=[];const seen=new Set();
+ const add=(key,kind)=>{if(!kind||seen.has(kind)||!GK[kind]||GK[kind].tier==='b')return;seen.add(kind);picks.push(mkGraft(key,true,kind))};
+ for(const key of shuffle(keys))for(const kd of gFam(key))if(picks.length<3&&R01()<.75)add(key,kd);
+ const pool=Object.keys(GK).filter(x=>GK[x].tier!=='b');let guard=0;
+ while(picks.length<3&&guard++<40){add(pick(keys),pick(pool))}
  return picks.length?picks:null;
 }
+/* parts found in an event: uncommon and rare only, at elite strength */
+function evSalv(){const ev=S.event;if(!ev)return [];if(ev.salv)return ev.salv;const nm={tram:'Tram',toolbox:'Foreman\u2019s',ribs:'Leviathan'}[ev.k]||'Sunken';
+ const pool=shuffle(Object.keys(GK).filter(x=>GK[x].tier==='u'||GK[x].tier==='r')).slice(0,3);
+ return ev.salv=pool.map(kind=>{const big=GK[kind].tier==='r';return {k:kind,l:big?1:2,n:nm+' '+GK[kind].p,key:'ev'}})}
+function evSalvTake(title){const G=evSalv();if(!G.length||!S.deck.some(canGraft)){evDone('You find nothing worth bolting on.');return}S.reward={title,gold:0,graft:G.map(g=>({...g})),got:{}};S.screen='reward'}
 const canGraft=c=>{const d=C[c.id];return d&&d.t!=='J'&&d.r>-2&&!c.g};
 const rGrafts=w=>w&&w.graft?(Array.isArray(w.graft)?w.graft:[w.graft]):[];
 function partTile(g,i,act){const P_=GK[g.k]||{};const tr=gTr(g);return `<button class="ptile t-${P_.tier||'c'}" data-act="${act}" data-i="${i}"><span class="pt-ic">${gIcon(g)}</span><span class="pt-tx"><b>${g.n}</b><i style="color:${GCOL[P_.tier||'c']}">${GTIER[P_.tier||'c']}${tr==='draw'?' \u00b7 when drawn':tr==='end'?' \u00b7 end of turn':tr==='kill'?' \u00b7 on a finishing blow':''}</i><small>${gCap(g)}.</small></span></button>`}
@@ -6642,7 +6661,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 62</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 63</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
