@@ -1148,8 +1148,8 @@ const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 <radialGradient id="gBio" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8fdff"/><stop offset=".35" stop-color="#7ff0ff" stop-opacity=".75"/><stop offset="1" stop-color="#7ff0ff" stop-opacity="0"/></radialGradient>
 <linearGradient id="gNixCoat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a6466"/><stop offset=".5" stop-color="#2c3e40"/><stop offset="1" stop-color="#141e20"/></linearGradient>
 <radialGradient id="gHeart" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd0d8"/><stop offset=".35" stop-color="#ff5a7a" stop-opacity=".8"/><stop offset="1" stop-color="#ff5a7a" stop-opacity="0"/></radialGradient>
-<radialGradient id="gShade" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-<filter id="fLit" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/><feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1.35" lighting-color="#fff" result="df"><feDistantLight azimuth="225" elevation="42"/></feDiffuseLighting><feSpecularLighting in="b" surfaceScale="5" specularConstant=".75" specularExponent="26" lighting-color="#fff2d0" result="sp"><feDistantLight azimuth="225" elevation="34"/></feSpecularLighting><feSpecularLighting in="b" surfaceScale="5" specularConstant=".55" specularExponent="10" lighting-color="#8fe8ff" result="rim"><feDistantLight azimuth="20" elevation="12"/></feSpecularLighting><feComposite in="SourceGraphic" in2="df" operator="arithmetic" k1="1.1" result="lit"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/><feComposite in="rim" in2="SourceAlpha" operator="in" result="rimi"/><feComposite in="lit" in2="spi" operator="arithmetic" k2="1" k3=".6" result="o1"/><feComposite in="o1" in2="rimi" operator="arithmetic" k2="1" k3=".35" result="o"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .12 0" result="na"/><feComposite in="na" in2="SourceAlpha" operator="in" result="nm"/><feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="ol"/><feFlood flood-color="#05090b" flood-opacity=".9"/><feComposite in2="ol" operator="in" result="olc"/><feMerge><feMergeNode in="olc"/><feMergeNode in="o"/><feMergeNode in="nm"/></feMerge></filter>
+<radialGradient id="gMenEye"><stop offset="0" stop-color="#fff4a8"/><stop offset=".45" stop-color="#ff6a1c"/><stop offset="1" stop-color="#a80f08"/></radialGradient><radialGradient id="gMenGlow"><stop offset="0" stop-color="#ff3a14" stop-opacity=".6"/><stop offset="1" stop-color="#ff3a14" stop-opacity="0"/></radialGradient><radialGradient id="gShade" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<filter id="fLit" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/><feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1.35" lighting-color="#fff" result="df"><feDistantLight azimuth="225" elevation="42"/></feDiffuseLighting><feSpecularLighting in="b" surfaceScale="5" specularConstant=".75" specularExponent="26" lighting-color="#fff2d0" result="sp"><feDistantLight azimuth="225" elevation="34"/></feSpecularLighting><feSpecularLighting in="b" surfaceScale="5" specularConstant=".55" specularExponent="10" lighting-color="#8fe8ff" result="rim"><feDistantLight azimuth="20" elevation="12"/></feSpecularLighting><feComposite in="SourceGraphic" in2="df" operator="arithmetic" k1="1.1" result="lit"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/><feComposite in="rim" in2="SourceAlpha" operator="in" result="rimi"/><feComposite in="lit" in2="spi" operator="arithmetic" k2="1" k3=".6" result="o1"/><feComposite in="o1" in2="rimi" operator="arithmetic" k2="1" k3=".35" result="o"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .12 0" result="na"/><feComposite in="na" in2="SourceAlpha" operator="in" result="nm"/><feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="ol"/><feFlood flood-color="#05090b" flood-opacity=".9"/><feComposite in2="ol" operator="in" result="olc"/><feMerge><feMergeNode in="olc"/><feMergeNode in="o"/><feMergeNode in="nm"/></feMerge></filter><filter id="fMen" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/><feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1.15" lighting-color="#fff" result="df"><feDistantLight azimuth="225" elevation="42"/></feDiffuseLighting><feSpecularLighting in="b" surfaceScale="5" specularConstant=".75" specularExponent="26" lighting-color="#fff2d0" result="sp"><feDistantLight azimuth="225" elevation="34"/></feSpecularLighting><feSpecularLighting in="b" surfaceScale="5" specularConstant=".55" specularExponent="10" lighting-color="#ff3c1e" result="rim"><feDistantLight azimuth="95" elevation="10"/></feSpecularLighting><feComposite in="SourceGraphic" in2="df" operator="arithmetic" k1="1.1" result="lit"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/><feComposite in="rim" in2="SourceAlpha" operator="in" result="rimi"/><feComposite in="lit" in2="spi" operator="arithmetic" k2="1" k3=".6" result="o1"/><feComposite in="o1" in2="rimi" operator="arithmetic" k2="1" k3=".7" result="o0"/><feColorMatrix in="o0" type="matrix" values=".9 .06 .02 0 -.02  .02 .82 .04 0 -.03  .02 .04 .82 0 -.03  0 0 0 1 0" result="o"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .12 0" result="na"/><feComposite in="na" in2="SourceAlpha" operator="in" result="nm"/><feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="ol"/><feFlood flood-color="#120405" flood-opacity=".95"/><feComposite in2="ol" operator="in" result="olc"/><feGaussianBlur in="ol" stdDeviation="3.5" result="gb"/><feFlood flood-color="#ff2a12" flood-opacity=".38"/><feComposite in2="gb" operator="in" result="glw"/><feMerge><feMergeNode in="glw"/><feMergeNode in="olc"/><feMergeNode in="o"/><feMergeNode in="nm"/></feMerge></filter>
 <filter id="fLitS" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/><feDiffuseLighting in="b" surfaceScale="2" diffuseConstant="1.25" lighting-color="#fff" result="df"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting><feSpecularLighting in="b" surfaceScale="2" specularConstant=".5" specularExponent="20" lighting-color="#fff4d8" result="sp"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="SourceGraphic" in2="df" operator="arithmetic" k1="1.06" result="lit"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/><feComposite in="lit" in2="spi" operator="arithmetic" k2="1" k3=".5"/></filter>
 <linearGradient id="gOcto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08ab0"/><stop offset=".6" stop-color="#c8628c"/><stop offset="1" stop-color="#7a2e4c"/></linearGradient>
 <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6230"/><stop offset="1" stop-color="#3e2a10"/></linearGradient>
@@ -1173,12 +1173,32 @@ whistle:`<rect x="-3" y="8" width="6" height="11" fill="url(#gSteel)" stroke="#2
 };
 const shadow=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#gShade)"/>`;
 const IDLE={wren:2.8,crab:2.4,eel:2.2,rat:1.7,urchin:3.2,golem:4,sentinel:3.6,pump:1.3,engine:2,cinder:3.4,moth:1.4,hound:1.9,hopper:2.6,crucible:3.4,press:2.2,bellows:3};
+
+/* menacing faces: an enemy's own pair of eyes turns into glowing slit eyes under a scowling brow */
+const MEYE={crab:4,golem:0,press:0,epress:0,squid:0,diver:0,ediver:0,lamprey:0,gargoyle:0,verger:2,stevedore:0,imp:0,smelter:0,slag:0,anvil:0,shellk:0,cantor:0,siren:0,deckhand:0,ccrab:0,rigspider:0,bosun:0,admiral:0,lampwatch:2,choir:0,minelayer:0,hauler:0,stoker:0,pyre:0,pendulum:0,matron:0,wraith:0,figurehead:0,quartermaster:3,rat:[103,57,-1],eel:[153,55,-1],hound:[162,46,-1],lure:[54,44,1]};
+const MFROWN={cantor:['M70 170q16 10 32 0','M68 174l6-5 5 5 5-5 5 5 5-5 6 5'],wraith:['M70 120q15 10 30 0','M68 124l5-5 5 5 5-5 5 5 5-5 5 5'],siren:['M140 170q10 8 20 0','M140 175q10-8 20 0'],buoy:['M44 80q16 8 32 0','M44 82l4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4']};
+const MEN={};
+function menSvg(key,svg){if(MEN[key]!==undefined)return MEN[key]||svg;MEN[key]=null;
+ try{if(MFROWN[key])svg=svg.replace(MFROWN[key][0],MFROWN[key][1]);if(!(key in MEYE)||typeof DOMParser==='undefined'){MEN[key]=svg;return svg}const doc=new DOMParser().parseFromString(svg,'image/svg+xml');if(doc.querySelector('parsererror'))return svg;
+  const lum=c=>{const m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c||'');if(!m)return 0;let h=m[1];if(h.length===3)h=h.split('').map(x=>x+x).join('');const v=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255);return .3*v[0]+.59*v[1]+.11*v[2]};
+  const els=[...doc.querySelectorAll('circle,ellipse')].map(e=>{const r=+(e.getAttribute('r')||e.getAttribute('rx')||0),ry=+(e.getAttribute('r')||e.getAttribute('ry')||0);return {e,cx:+(e.getAttribute('cx')||0),cy:+(e.getAttribute('cy')||0),r,ry,l:lum(e.getAttribute('fill'))}}).filter(o=>o.r>=1.6&&o.r<=9&&o.l>.55);
+  const pairs=[];for(let i=0;i<els.length;i++)for(let j=i+1;j<els.length;j++){const a=els[i],c=els[j];if(a.e.parentNode!==c.e.parentNode)continue;const dx=Math.abs(a.cx-c.cx);if(Math.abs(a.cy-c.cy)<=2.5&&dx>=3&&dx<=45&&Math.max(a.r,c.r)/Math.min(a.r,c.r)<1.6)pairs.push([a,c])}
+  const sp=MEYE[key];let list;
+  if(Array.isArray(sp)){const o=[...doc.querySelectorAll('circle,ellipse')].map(e=>({e,cx:+(e.getAttribute('cx')||0),cy:+(e.getAttribute('cy')||0),r:+(e.getAttribute('r')||e.getAttribute('rx')||0),ry:+(e.getAttribute('r')||e.getAttribute('ry')||0)})).find(o=>Math.abs(o.cx-sp[0])<.6&&Math.abs(o.cy-sp[1])<.6);if(!o){MEN[key]=svg;return svg}list=[[o,sp[2]]]}
+  else{const pr=pairs[sp];if(!pr){MEN[key]=svg;return svg}const [L,Rr]=pr[0].cx<pr[1].cx?pr:[pr[1],pr[0]];list=[[L,-1],[Rr,1]]}const NS='http://www.w3.org/2000/svg',mk=(t,at)=>{const e=doc.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);return e};
+  for(const [o,side] of list){const r=Math.max(o.r,o.ry),cx=o.cx,cy=o.cy,par=o.e.parentNode;
+   par.insertBefore(mk('circle',{cx,cy,r:(r*2.4).toFixed(2),fill:'url(#gMenGlow)',class:'mglow'}),o.e);
+   o.e.setAttribute('fill','url(#gMenEye)');o.e.removeAttribute('fill-opacity');o.e.removeAttribute('opacity');
+   const nx=o.e.nextSibling,ins=el=>par.insertBefore(el,nx);
+   ins(mk('ellipse',{cx,cy,rx:(r*.28).toFixed(2),ry:(r*.82).toFixed(2),fill:'#1a0303'}));
+   ins(mk('path',{d:`M${(cx+side*1.45*r).toFixed(2)} ${(cy-1.75*r).toFixed(2)}L${(cx-side*1.05*r).toFixed(2)} ${(cy-.85*r).toFixed(2)}`,stroke:'#170405','stroke-width':Math.max(1.4,r*.7).toFixed(2),'stroke-linecap':'round',fill:'none'}))}
+  MEN[key]=new XMLSerializer().serializeToString(doc.documentElement);return MEN[key]}catch(e){return svg}}
 function idl(key,uid){
  const d=IDLE[key]||3;let h=0;for(const ch of String(uid||key))h=(h*31+ch.charCodeAt(0))%997;
  const off=((performance.now()/1000+h*.37)%d).toFixed(2);
- let svg=SPR[key];
+ let svg=SPR[key];if(E[key]&&SET.art)svg=menSvg(key,svg);
  if(key==='wren'||key==='marla'||key==='nix'){svg=skinSvg(key,svg,uid&&String(uid).startsWith('sk:')?(SKINS[key]||[]).find(x=>x.id===String(uid).slice(3))||null:undefined);const sh=shadow(62,152,40,7);svg=svg.replace('<g class="bob">'+sh,sh+'<g>').replace(/<\/svg>$/,`<g class="hbubs" fill="none" stroke="#d8fbff" stroke-opacity=".6" stroke-width="1.2"><circle cx="${key==='marla'?66:62}" cy="${key==='marla'?4:12}" r="2.6"/><circle cx="${key==='marla'?70:66}" cy="${key==='marla'?4:12}" r="1.8"/><circle cx="${key==='marla'?63:59}" cy="${key==='marla'?4:12}" r="1.4"/></g></svg>`)}
- const lit=SET.art&&!(E[key]&&E[key].boss)?'<g filter="url(#fLit)">':'<g>';
+ const lit=SET.art&&!(E[key]&&E[key].boss)?`<g filter="url(#${E[key]?'fMen':'fLit'})">`:'<g>';
  return svg.replace(/^(<svg[^>]*>)(<ellipse[^>]*gShade[^>]*\/>)?/,(m,a,b)=>a+(b||'')+`<g class="idl i-${key}" style="animation-duration:${d}s;animation-delay:-${off}s">`+lit).replace(/<\/svg>$/,'</g></g></svg>');
 }
 const barn=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 3L-3-3h6l2 6z" fill="#d9d2bf"/><path d="M-2-3l2-3 2 3" fill="#a89f88"/><path d="M-1 0h2" stroke="#7d7462" stroke-width="1"/></g>`;
@@ -2007,22 +2027,27 @@ const Snd=(()=>{
  // background sound for fights: a low hum, slow water, clock ticks, drips and the odd creak of metal
  /* ---------- music: original generated tracks, one per place ---------- */
  let musB=null,fxB=null,mus=null;
- function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain();musB.connect(master);fxB.connect(master);vols()}
+ let revIn=null;
+function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain();musB.connect(master);fxB.connect(master);
+ /* a long dark echo, like sound in a flooded hall, under all the music */
+ try{const n=Math.floor(ctx.sampleRate*4.2),ir=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let l=0;for(let i=0;i<n;i++){l=l*.86+(Math.random()*2-1)*.14;d[i]=l*Math.pow(1-i/n,2.6)*2.2}}
+  const cv=ctx.createConvolver();cv.buffer=ir;const wet=ctx.createGain();wet.gain.value=.55;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=90;revIn=ctx.createGain();revIn.connect(hp);hp.connect(cv);cv.connect(wet);wet.connect(musB)}catch(e){revIn=null}
+ vols()}
  function vols(){if(!musB)return;const s=(typeof SET==='object'&&SET)||{};musB.gain.setTargetAtTime(s.mus??.7,ctx.currentTime,.05);fxB.gain.setTargetAtTime(s.fx??.9,ctx.currentTime,.05)}
  const NT=m=>440*Math.pow(2,(m-69)/12);
  const TR={
-  home:{bpm:74,root:50,sc:[0,2,3,5,7,8,10],prog:[0,5,2,6,0,5,3,4],arp:[0,2,4,2,4,7,4,2],al:.018,pad:.05,bass:1,drum:0,wave:'triangle',ml:.07,
+  home:{bpm:66,root:47,sc:[0,2,3,5,7,8,10],prog:[0,5,2,6,0,5,3,4],arp:[0,2,4,2,4,7,4,2],al:.018,pad:.05,bass:1,drum:0,wave:'triangle',ml:.07,
   mel:['4 _ _ 3 4 _ 7 _','5 _ _ 4 2 _ _ _','2 _ 4 _ 6 _ 5 4','4 _ _ _ 3 _ 1 _','7 _ _ 6 7 _ 9 _','8 _ _ 7 5 _ _ _','6 _ 5 _ 4 _ 3 _','4 _ _ _ _ _ _ _']},
- menu:{bpm:66,root:50,sc:[0,2,3,5,7,8,10],prog:[0,5,3,4],arp:[0,2,4,2,7,4,2,4],al:.035,pad:.05,bass:1,drum:0,wave:'triangle'},
-  map:{bpm:76,root:52,sc:[0,2,3,5,7,8,10],prog:[0,3,5,4],arp:[0,4,2,4],al:.03,pad:.045,bass:1,drum:0,wave:'sine'},
-  map2:{bpm:80,root:50,sc:[0,1,3,5,7,8,10],prog:[0,5,6,4],arp:[0,2,4,6],al:.03,pad:.05,bass:1,drum:0,wave:'triangle'},
-  map3:{bpm:64,root:47,sc:[0,2,3,5,7,8,11],prog:[0,5,3,4],arp:[0,4,7,4],al:.028,pad:.055,bass:1,drum:0,wave:'sine'},
+ menu:{bpm:58,root:46,sc:[0,2,3,5,7,8,10],prog:[0,5,3,4],arp:[0,2,4,2,7,4,2,4],al:.035,pad:.05,bass:1,drum:0,wave:'triangle'},
+  map:{bpm:64,root:48,sc:[0,2,3,5,7,8,10],prog:[0,3,5,4],arp:[0,4,2,4],al:.03,pad:.045,bass:1,drum:0,wave:'sine'},
+  map2:{bpm:66,root:46,sc:[0,1,3,5,7,8,10],prog:[0,5,6,4],arp:[0,2,4,6],al:.03,pad:.05,bass:1,drum:0,wave:'triangle'},
+  map3:{bpm:54,root:44,sc:[0,2,3,5,7,8,11],prog:[0,5,3,4],arp:[0,4,7,4],al:.028,pad:.055,bass:1,drum:0,wave:'sine'},
   shop:{bpm:96,root:60,sc:[0,2,4,5,7,9,11],prog:[0,3,4,0],arp:[0,2,4,7,4,2],al:.032,pad:.03,bass:1,drum:0,wave:'triangle'},
   rest:{bpm:56,root:55,sc:[0,2,4,7,9],prog:[0,3,4,2],arp:[0,2,4],al:.022,pad:.05,bass:0,drum:0,wave:'sine'},
-  fight:{bpm:112,root:45,sc:[0,2,3,5,7,8,10],prog:[0,0,5,6],arp:[0,4,7,4,0,4,7,9],al:.026,pad:.035,bass:2,drum:1,wave:'square'},
-  elite:{bpm:122,root:44,sc:[0,1,3,5,6,8,10],prog:[0,1,0,6],arp:[0,3,6,3],al:.026,pad:.04,bass:2,drum:2,wave:'sawtooth'},
-  boss:{bpm:132,root:41,sc:[0,1,3,5,7,8,10],prog:[0,5,1,0],arp:[0,7,3,7,0,7,5,7],al:.028,pad:.045,bass:2,drum:3,wave:'sawtooth'},
-  fathom:{bpm:92,root:36,sc:[0,1,3,4,6,8,10],prog:[0,1,6,0],arp:[0,6,3,6],al:.03,pad:.06,bass:3,drum:3,wave:'sawtooth'}
+  fight:{bpm:100,root:42,sc:[0,2,3,5,7,8,10],prog:[0,0,5,6],arp:[0,4,7,4,0,4,7,9],al:.026,pad:.035,bass:2,drum:1,wave:'square'},
+  elite:{bpm:108,root:41,sc:[0,1,3,5,6,8,10],prog:[0,1,0,6],arp:[0,3,6,3],al:.026,pad:.04,bass:2,drum:2,wave:'sawtooth'},
+  boss:{bpm:116,root:38,sc:[0,1,3,5,7,8,10],prog:[0,5,1,0],arp:[0,7,3,7,0,7,5,7],al:.028,pad:.045,bass:2,drum:3,wave:'sawtooth'},
+  fathom:{bpm:80,root:34,sc:[0,1,3,4,6,8,10],prog:[0,1,6,0],arp:[0,6,3,6],al:.03,pad:.06,bass:3,drum:3,wave:'sawtooth'}
  };
  /* a theme of its own for every boss and elite: dark, nautical, mysterious, built from the machine's name */
  function themeFor(key,boss,ch){
@@ -2033,7 +2058,7 @@ const Snd=(()=>{
   const PR=[[0,5,3,4],[0,1,0,6],[0,3,5,4],[0,6,5,4],[0,5,6,4],[0,2,5,1],[0,4,1,0],[0,5,1,4],[0,3,1,4],[0,6,3,4]];
   const AR=[[0,4,7,4],[0,2,4,7,4,2],[0,7,4,2],[0,4,2,4,7,4,2,4],[0,2,0,4],[7,4,2,0]];
   const RH=['x _ _ x x _ _ _','x _ x _ x _ _ _','x _ _ _ x _ x _','x _ _ x _ _ x _','_ _ x _ x _ x _','x _ _ _ _ _ x _'];
-  const sc=pick(SC),prog=pick(PR),root=[0,47,42,38][Math.min(3,ch||1)]+Math.floor(rnd()*5)-(boss?2:0);
+  const sc=pick(SC),prog=pick(PR),root=[0,45,40,36][Math.min(3,ch||1)]+Math.floor(rnd()*5)-(boss?2:0);
   // melody: a two-bar motif on chord tones, answered, then a falling close
   let deg=4+Math.floor(rnd()*3);const bar=(cdeg,rh,lastLong)=>rh.split(' ').map((t,i)=>{if(t!=='x')return '_';deg=Math.max(0,Math.min(11,deg+pick([-2,-1,-1,1,1,2,0,-3,3])));if(rnd()<.55)deg=cdeg+pick([0,2,4,7]);return String(deg)}).join(' ');
   const r1=pick(RH),r2=pick(RH);
@@ -2045,8 +2070,8 @@ const Snd=(()=>{
  function musFor(sc){if(!sc)return null;if(sc==='maw')return 'fathom';if(sc==='boss'||sc==='queen'||sc==='heart')return 'boss';if(sc==='elite'||sc==='forgeE'||sc==='abyssE')return 'elite';if(['fight','deep','forge','abyss'].includes(sc))return 'fight';return TR[sc]?sc:null}
  function startMus(name){
   if(name&&name.startsWith('x:')&&!TR[name]){const[,key,b,c]=name.split(':');TR[name]=themeFor(key,b==='1',+c)}
-  if(!ctx||!on||!TR[name])return;busses();stopMus();const T=TR[name],b=ctx.createGain(),t0=ctx.currentTime+.1;b.gain.setValueAtTime(.0001,t0);b.gain.exponentialRampToValueAtTime(1,t0+2.5);b.connect(musB);
-  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=T.dark?1100:name==='fight'||name==='boss'||name==='elite'?2200:1400;lp.connect(b);
+  if(!ctx||!on||!TR[name])return;busses();stopMus();const T0=TR[name],calm=name==='shop'||name==='rest',T=calm?T0:{drone:1,creak:1,bell:1,dark:1,whale:1,...T0,al:(T0.al||0)*.7},b=ctx.createGain(),t0=ctx.currentTime+.1;b.gain.setValueAtTime(.0001,t0);b.gain.exponentialRampToValueAtTime(1,t0+2.5);b.connect(musB);if(revIn)b.connect(revIn);
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=T.dark?(T.drum>1?1300:950):name==='fight'||name==='boss'||name==='elite'?2200:1400;lp.connect(b);
   const step=60/T.bpm/2;let nt=t0,i=0;
   const deg=(d,o=0)=>{const n=T.sc.length;return T.root+12*(Math.floor(d/n)+o)+T.sc[((d%n)+n)%n]};
   const tm=setInterval(()=>{if(!ctx||ctx.state!=='running')return;const end=ctx.currentTime+.4;
@@ -2057,6 +2082,7 @@ const Snd=(()=>{
     if(T.drone&&s===0&&bar%2===0){[0,7].forEach((x,j)=>{const f=NT(T.root-12+x);tone('sawtooth',f,0,nt,1.2,j?.018:.03,step*16-1,lp);tone('sine',f*.5,0,nt,1.2,.05,step*16-1,b)})}
     if(T.bell&&s===0&&bar%2===1){const f=NT(deg(ch+4,2));tone('sine',f,0,nt,.003,.05,2.2,b);tone('sine',f*2.76,0,nt,.002,.012,1.2,b);tone('sine',f*5.4,0,nt,.002,.006,.6,b)}
     if(T.horn&&s===4&&bar%4===2){const f=NT(T.root-12);tone('sawtooth',f,f*.97,nt,.9,.045,step*10,lp);tone('sawtooth',f*1.5,f*1.46,nt,1.1,.02,step*9,lp)}
+    if(T.whale&&s===2&&bar%8===5&&revIn){const f=NT(T.root+12+[0,3,7][bar%3]);tone('sine',f,f*.62,nt,1.4,.035,3.2,revIn);tone('sine',f*1.5,f*.9,nt+.4,1.2,.012,2.6,revIn)}
     if(T.creak&&s===6&&bar%4===3)hush(nt,.9,.05,'bandpass',420,6,260,0,b);
     if(T.mel){const row=T.mel[bar%T.mel.length].split(' '),tk=row[s];if(tk&&tk!=='_'){let L=1;while(s+L<8&&row[s+L]==='_')L++;const f=NT(deg(+tk,1)),d=step*L;tone('sine',f,0,nt,.02,T.ml,d*.95,b);tone('triangle',f*2,0,nt,.005,T.ml*.35,Math.min(d,.5),lp);tone('sine',f*3,0,nt,.003,T.ml*.12,.35,b)}}
     if(T.drum){if(s===0||(T.drum>1&&s===4)||(T.drum>2&&s===6))tone('sine',110,40,nt,.003,T.drum>2?.28:.2,.22,b);if(s===2||s===6)hush(nt,.06,T.drum>1?.07:.045,'highpass',5000,.7,0,1,b);if(T.drum>1&&s===4)hush(nt,.14,.08,'bandpass',1800,.9,900,1,b)}
@@ -4850,7 +4876,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 39</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 40</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
