@@ -149,7 +149,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .ent.pose-swing .spr{animation:pswing .6s}@keyframes pswing{30%{transform:rotate(-10deg) translateX(-8px)}60%{transform:rotate(12deg) translateX(18px)}}
 .ent.pose-drink .spr{animation:pdrink .62s}@keyframes pdrink{40%{transform:rotate(-9deg) translateY(-6px)}70%{filter:brightness(1.25)}}
 .field.quake{animation:quake .4s}@keyframes quake{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
-@media(prefers-reduced-motion:reduce){.ent.guard .spr,.ent.buff .spr,.ent.pose-aim .spr,.ent.pose-cast .spr,.ent.pose-glow .spr,.ent.pose-brace .spr,.ent.pose-leap .spr,.ent.pose-swing .spr,.ent.pose-drink .spr,.field.quake{animation:none}}
+html.calm .ent.guard .spr,html.calm .ent.buff .spr,html.calm .ent.pose-aim .spr,html.calm .ent.pose-cast .spr,html.calm .ent.pose-glow .spr,html.calm .ent.pose-brace .spr,html.calm .ent.pose-leap .spr,html.calm .ent.pose-swing .spr,html.calm .ent.pose-drink .spr,html.calm .field.quake{animation:none}
 #tip{position:fixed;z-index:95;width:max-content;max-width:min(320px,92vw);padding:10px 12px 8px;border-radius:12px;background:#06232aee;border:1px solid var(--brass);box-shadow:0 10px 28px #000c;color:var(--ink);font-size:14px;line-height:1.35;pointer-events:auto}
 #tip h4{margin:0 0 2px;font-size:16px;color:var(--brass)}#tip p{margin:0 0 6px}#tip .tk{font-size:12.5px;color:var(--mute)}#tip .tclose{font-size:12px;color:var(--mute);margin:4px 0 0}
 .gl{margin:6px 0 4px;padding:6px 0 0;border-top:1px solid var(--line);font-size:13px}.gl dt{font-weight:800;color:var(--ver)}.gl dd{margin:0 0 5px}
@@ -215,7 +215,7 @@ u.kw{text-decoration:underline dotted;text-underline-offset:2px;text-decoration-
 @keyframes spin{to{transform:rotate(360deg)}}
 .prop{transform-box:fill-box;transform-origin:center;animation:prop .25s linear infinite}
 @keyframes prop{50%{transform:scaleX(.3)}}
-@media(prefers-reduced-motion:reduce){.gauge.ovl svg,.gauge.pump svg,.ent.ovlhit .spr,.bub,.bob,.spin,.prop,.node.av .ring,.ent.hit,.ent.lunge,.float{animation:none}.float{display:none}}
+html.calm .gauge.ovl svg,html.calm .gauge.pump svg,html.calm .ent.ovlhit .spr,html.calm .bub,html.calm .bob,html.calm .spin,html.calm .prop,html.calm .node.av .ring,html.calm .ent.hit,html.calm .ent.lunge,html.calm .float{animation:none}html.calm .float{display:none}
 @media(max-width:600px){.top{font-size:14px;gap:4px 10px;padding:6px 10px}.relic,.pot{width:30px;height:30px}.info{font-size:14px}.big{width:132px;height:190px}.pile{padding:6px 8px;font-size:13px}.orb{width:50px;height:50px}}
 
 /* fighters fill the battle area */
@@ -322,7 +322,7 @@ u.kw{text-decoration:underline dotted;text-underline-offset:2px;text-decoration-
 .i-pump{animation-name:iHover}@keyframes iHover{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
 .i-engine{animation-name:iThrob}@keyframes iThrob{0%,100%{transform:none}15%{transform:scale(1.02,1.015)}30%{transform:none}45%{transform:scale(1.012,1.008)}}
 .ent.dead .idl{animation:none}
-@media(prefers-reduced-motion:reduce){.idl{animation:none}}
+html.calm .idl{animation:none}
  @media(max-width:600px){.nextbar{gap:6px;padding-top:5px}.nextbar>span{flex-basis:100%;font-size:13px}.go{min-height:38px;padding:5px 10px;font-size:14px}.go small{font-size:11px}}
 
 /* Wren on the left, enemies grouped on the right, open water between them */
@@ -354,7 +354,7 @@ button.pri.big{width:auto;height:auto;flex:none}
 .hand .card.pop,.hand .card.pop.sel{transform:translateY(calc(var(--cw)*-.32)) scale(1.22);z-index:7;box-shadow:0 0 0 2px var(--brass),0 0 18px #f5c76a77,0 14px 24px #000c}
 .hand .card.nb-l{transform:translateX(-7px) rotate(-2deg)}.hand .card.nb-r{transform:translateX(7px) rotate(2deg)}
 @media(hover:hover) and (pointer:fine){.hand .card:not(.lifted):not(.pop):hover{transform:translateY(-10px) scale(1.05);z-index:6}}
-@media(prefers-reduced-motion:reduce){.hand .card{transition:none}}
+html.calm .hand .card{transition:none}
 
 /* chapter 2 machines: idle motion */
 .i-cinder{animation-name:iOoze}@keyframes iOoze{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.96) translateY(2px)}}
@@ -369,7 +369,7 @@ button.pri.big{width:auto;height:auto;flex:none}
 .ent.dead .idl *{animation:none!important}
 .scene.chapter .kicker{margin:6px 0 0;color:var(--brass);letter-spacing:.18em;text-transform:uppercase;font-size:13px;font-weight:700}
 .scene.chapter h1{margin-top:2px}.scene.chapter .lead.small{font-size:14px;opacity:.85}
-@media(prefers-reduced-motion:reduce){.i-moth .wing,.i-press .ram,.i-bellows .bw{animation:none}}
+html.calm .i-moth .wing,html.calm .i-press .ram,html.calm .i-bellows .bw{animation:none}
 
 /* chapter 3 machines: idle motion */
 .i-lure{animation-name:iHover}.i-lure .lure{transform-box:view-box;transform-origin:70px 22px;animation:lureS 2.6s ease-in-out infinite}@keyframes lureS{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
@@ -387,7 +387,7 @@ button.pri.big{width:auto;height:auto;flex:none}
 .chand{animation:spin 8s linear infinite}.chand2{animation:spin 48s linear infinite}
 .wisp{animation:wispM 22s ease-in-out infinite}@keyframes wispM{0%,100%{transform:translate(0,0);opacity:.3}25%{transform:translate(30px,-20px);opacity:.9}50%{transform:translate(60px,6px);opacity:.4}75%{transform:translate(24px,24px);opacity:.85}}
 .beat{transform-box:fill-box;transform-origin:center;animation:cBeat 1.6s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.i-lure .lure,.i-jelly .jbody,.i-jelly .tent2,.i-squid .sarms,.i-spinner .pearl,.i-spinner .shell,.i-clock .cbeat,.i-clock .cpend,.chand,.chand2,.void,.wisp,.beat{animation:none}}
+html.calm .i-lure .lure,html.calm .i-jelly .jbody,html.calm .i-jelly .tent2,html.calm .i-squid .sarms,html.calm .i-spinner .pearl,html.calm .i-spinner .shell,html.calm .i-clock .cbeat,html.calm .i-clock .cpend,html.calm .chand,html.calm .chand2,html.calm .void,html.calm .wisp,html.calm .beat{animation:none}
 
 /* ---------- polish pass ---------- */
 .banner{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:9;pointer-events:none;text-align:center;padding:14px 34px;min-width:min(86%,420px);background:linear-gradient(90deg,#0000,#050a0ccc 18%,#050a0ccc 82%,#0000);animation:bannerA 3s ease-out forwards}
@@ -447,7 +447,7 @@ button.pri.big{width:auto;height:auto;flex:none}
 .ent.rot .spr{animation:rotK .5s ease-out}@keyframes rotK{40%{filter:sepia(1) brightness(.7) drop-shadow(0 0 10px #c4532f);transform:scale(.97)}}
 .ent.roar .spr{animation:roarK 1.1s ease-out}@keyframes roarK{0%{transform:scale(1)}25%{transform:scale(1.12);filter:brightness(1.6) drop-shadow(0 0 30px #ff4d3a)}50%{transform:scale(1.05) translateX(-4px)}60%{transform:scale(1.06) translateX(4px)}100%{transform:none}}
 .f-burn{color:#ffb15c}.f-rot{color:#e7a35a}.f-mothbite{color:#ffe7a8}
-@media(prefers-reduced-motion:reduce){.banner,.aura *,.ent.st-exp .spr,.ent.hit .spr,.ent.burn .spr,.ent.roar .spr,.bossbar.p2,.arena.boss::after{animation:none!important}}
+html.calm .banner,html.calm .aura *,html.calm .ent.st-exp .spr,html.calm .ent.hit .spr,html.calm .ent.burn .spr,html.calm .ent.roar .spr,html.calm .bossbar.p2,html.calm .arena.boss::after{animation:none!important}
 .hp-bl ul{margin:6px 0 0;padding:0;list-style:none;text-align:left}.hp-bl li{margin:3px 0;font-size:12px;line-height:1.3}.hp-bl li b{color:var(--brass);font-size:12px;display:inline;font-family:inherit}
 .shopgrid h3{grid-column:1/-1;margin:6px 0 0;font-size:14px;color:var(--brass);letter-spacing:.08em;text-transform:uppercase}
 
@@ -519,7 +519,7 @@ button{transition:transform .08s,filter .12s}button:active:not(:disabled){transf
 .xpline{text-align:center;margin:10px 0}.xpline b{color:var(--brass)}.dscore{text-align:center;font-size:18px}.dscore b{color:#ffe39a}
 .hp i{transition:width .45s cubic-bezier(.3,.7,.2,1)}
 .banner.turn{top:46%;padding:8px 26px;min-width:0;animation-duration:1.3s}.banner.turn b{font-size:clamp(18px,4vw,26px);color:#bff7e6}
-@media(prefers-reduced-motion:reduce){.intro,.in-logo,.in-sea,.divefx,.divefx *,#app.enter main,.panel{animation:none!important}.intro{display:none}}
+html.calm .intro,html.calm .in-logo,html.calm .in-sea,html.calm .divefx,html.calm .divefx *,html.calm #app.enter main,html.calm .panel{animation:none!important}html.calm .intro{display:none}
 
 .i-nix{animation-name:iBreathe}
 .ent.st-venom .spr{filter:hue-rotate(40deg) saturate(1.2) drop-shadow(0 0 8px #7be05a)}
@@ -534,7 +534,7 @@ button{transition:transform .08s,filter .12s}button:active:not(:disabled){transf
 .i-bellringer,.i-krane,.i-slag,.i-gearwright,.i-siren,.i-admiral{animation-name:iBreathe}
 .i-bellringer .bell{transform-box:view-box;transform-origin:140px 70px;animation:bellS 2.4s ease-in-out infinite}@keyframes bellS{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 .i-krane .claw{transform-box:view-box;transform-origin:22px 28px;animation:bellS 3s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.i-gull .wing,.i-bellringer .bell,.i-krane .claw{animation:none}}
+html.calm .i-gull .wing,html.calm .i-bellringer .bell,html.calm .i-krane .claw{animation:none}
 
 /* living backgrounds */
 svg.bg .ray{animation:rayS 8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
@@ -559,7 +559,7 @@ svg.bg .ray{animation:rayS 8s ease-in-out infinite;transform-box:fill-box;transf
 .blink{animation:blinkL 1.4s steps(2) infinite}@keyframes blinkL{50%{opacity:.15}}
 .needle{animation:needleJ 2.6s ease-in-out infinite}@keyframes needleJ{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}34%{transform:rotate(-8deg)}60%{transform:rotate(10deg)}}
 svg.bg *{animation-delay:var(--t,0s)}
-@media(prefers-reduced-motion:reduce){svg.bg *,.sway{animation:none!important}}
+html.calm svg.bg *,html.calm .sway{animation:none!important}
 .flick{animation:flickF 1.3s steps(1) infinite}@keyframes flickF{0%{opacity:.85}17%{opacity:.7}31%{opacity:.95}46%{opacity:.75}63%{opacity:.9}80%{opacity:.68}}
 .flick2{transform-box:fill-box;transform-origin:center;animation:pulseG 2.2s ease-in-out infinite}
 
@@ -583,7 +583,7 @@ svg.bg *{animation-delay:var(--t,0s)}
 .st.daz{color:#e2d2ff;border-color:#c9a2ff88}.st.glow{color:#ffc56a;border-color:#ffb34788}
 .f-miss{color:#e9ddff;font-size:24px;font-style:italic}
 .intent .a.miss{text-decoration:line-through;opacity:.55}.intent .z{color:#e2d2ff}
-@media(prefers-reduced-motion:reduce){.lampf,.lglow,.mothf{animation:none}}
+html.calm .lampf,html.calm .lglow,html.calm .mothf{animation:none}
 /* ---------- turn transitions, deaths, run menu, keepsake tiers ---------- */
 .banner.turn{top:44%;padding:10px 44px;min-width:min(80%,380px);overflow:hidden;animation:turnA 1.5s cubic-bezier(.2,.8,.3,1) forwards;background:linear-gradient(90deg,#0000,#04181cd8 20%,#04181cd8 80%,#0000)}
 .banner.turn b{font-size:clamp(22px,5vw,34px);color:#bff7e6;text-shadow:0 0 16px #6fd0b6aa,0 2px 0 #000}
@@ -642,7 +642,7 @@ svg.bg *{animation-delay:var(--t,0s)}
 .death .ripple{width:140px;height:26px;margin:62px -70px 0;border-radius:50%;border:2px solid #bff7e699;animation:pRip 1.4s ease-out;animation-delay:calc(var(--dd) + .5s)}
 @keyframes pRip{0%{transform:scale(.2);opacity:0}30%{opacity:1}100%{transform:scale(1.6);opacity:0}}
 .ent.dead{opacity:0!important;filter:none;visibility:hidden}
-@media(prefers-reduced-motion:reduce){.ent.dying .spr,.death i,.banner.turn::before,.ent.player.tstart .spr,.ent.player.tstart::before,.orb.refill{animation:none!important}.ent.dying{opacity:0}}
+html.calm .ent.dying .spr,html.calm .death i,html.calm .banner.turn::before,html.calm .ent.player.tstart .spr,html.calm .ent.player.tstart::before,html.calm .orb.refill{animation:none!important}html.calm .ent.dying{opacity:0}
 /* run menu */
 .runmenu .mbtns{display:flex;flex-direction:column;gap:8px;margin:14px auto 10px;max-width:260px}.runmenu .mbtns button{width:100%}
 .runmenu .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
@@ -693,7 +693,7 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 @keyframes enterL{0%{transform:translateX(-120px);opacity:0}100%{transform:none;opacity:1}}
 @keyframes enterR{0%{transform:translateX(140px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
 .banner.win b{color:#ffe39a;text-shadow:0 0 22px #ffd75eaa,0 2px 0 #000}
-@media(prefers-reduced-motion:reduce){.idl .arm,.ent[class*=pose-] .arm,.ent.pose-win .spr,.ent.pose-throw .spr,.field.fstart .ent,.mech.hot{animation:none!important}}
+html.calm .idl .arm,html.calm .ent[class*=pose-] .arm,html.calm .ent.pose-win .spr,html.calm .ent.pose-throw .spr,html.calm .field.fstart .ent,html.calm .mech.hot{animation:none!important}
 @media(max-width:460px){.top .dl{display:none}}
 /* ---------- salvage grafting ---------- */
 .card .gft{position:absolute;right:-7px;bottom:-7px;top:auto;width:22px;height:22px;border-radius:50%;background:#0a1416;border:1.5px solid #e0ac45;display:grid;place-items:center;z-index:2;box-shadow:0 0 8px #e0ac4588}
@@ -720,7 +720,7 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .hmscene .hweed{transform-box:fill-box;transform-origin:50% 100%;animation:hweed 4s ease-in-out infinite alternate}
 @keyframes hspin{to{transform:rotate(360deg)}}@keyframes hwave{to{transform:translateX(-48px)}}@keyframes hweed{to{transform:rotate(6deg)}}
 @keyframes hbub{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-150px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.hmscene *{animation:none!important}}
+html.calm .hmscene *{animation:none!important}
 /* keep the fight buttons and hand off the phone's bottom edge */
 @media (pointer:coarse){.s-combat main>.ctrl{padding-bottom:calc(10px + max(env(safe-area-inset-bottom),22px))}.s-combat main>.field{padding-bottom:calc(var(--cw)*1.56 + 124px)}.s-combat main>.hand{padding-bottom:6px}}
 /* character select: small hero tabs, one detail panel, buttons kept above the bottom edge */
@@ -749,7 +749,7 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .intro{animation:none}
 .in-tap{bottom:max(48px,calc(env(safe-area-inset-bottom) + 40px));font-size:17px;font-weight:800;letter-spacing:.08em;color:#ffe39a;opacity:0;animation:inTap 1.8s ease-in-out 2.2s infinite}
 @keyframes inTap{0%,100%{opacity:.35}50%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.in-tap{animation:none;opacity:.9}}
+html.calm .in-tap{animation:none;opacity:.9}
 /* chapter scene: fills the open water above tall-screen fights */
 .field>.vista{position:absolute;left:0;right:0;top:40px;bottom:calc(var(--cw)*1.56 + 40px);width:100%;height:auto;pointer-events:none;z-index:0;opacity:.55;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 45%,transparent 92%);mask-image:linear-gradient(transparent,#000 18%,#000 45%,transparent 92%)}
 @media (pointer:coarse){.field>.vista{bottom:calc(var(--cw)*1.56 + 56px)}}
@@ -759,7 +759,7 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .vista .vs-whale{animation:vsWhale 48s linear infinite;animation-delay:var(--vt)}@keyframes vsWhale{from{transform:translate(430px,70px) scale(-1,1)}to{transform:translate(-30px,50px) scale(-1,1)}}
 .vista .vs-bub{animation:vsBub 6s linear infinite;animation-delay:var(--vt)}@keyframes vsBub{from{transform:translateY(0);opacity:.5}to{transform:translateY(-90px);opacity:0}}
 .lowfx .vista *{animation:none!important}
-@media(prefers-reduced-motion:reduce){.vista *{animation:none!important}}
+html.calm .vista *{animation:none!important}
 /* heroes swim in place: they float, tread water and trail bubbles */
 .i-wren,.i-marla,.i-nix{animation-name:iSwimH!important;transform-origin:50% 60%}
 @keyframes iSwimH{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-4px) rotate(3deg)}}
@@ -770,7 +770,7 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .hbubs circle{animation:hBub 2.6s ease-in infinite;transform-box:fill-box}.hbubs circle:nth-child(2){animation-delay:-.9s}.hbubs circle:nth-child(3){animation-delay:-1.7s}
 @keyframes hBub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
 .lowfx .hbubs{display:none}
-@media(prefers-reduced-motion:reduce){.hbubs{display:none}.i-wren .arm,.i-marla .arm,.i-nix .arm{animation:none}}
+html.calm .hbubs{display:none}html.calm .i-wren .arm,html.calm .i-marla .arm,html.calm .i-nix .arm{animation:none}
 /* smooth moves: the swim keeps going under every move, and each move is added on top of it, so it starts and ends in the idle pose */
 .ent.pose-swing .idl .armR{animation:aPaddle 1.8s ease-in-out infinite,aSwing .6s ease-in-out;animation-composition:replace,add}
 .ent.pose-throw .idl .armR{animation:aPaddle 1.8s ease-in-out infinite,aThrow .52s ease-in-out;animation-composition:replace,add}.ent.pose-throw .idl .armL{animation:aPaddle 1.8s ease-in-out -.9s infinite,aThrowL .52s ease-in-out;animation-composition:replace,add}
@@ -812,7 +812,7 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 @keyframes nhLiftL{0%,100%{transform:rotate(0)}45%{transform:rotate(22deg)}}
 @keyframes nhGuardR{0%,100%{transform:rotate(0)}45%{transform:rotate(18deg)}}
 @keyframes nhGuardL{0%,100%{transform:rotate(0)}45%{transform:rotate(-18deg)}}
-@media(prefers-reduced-motion:reduce){.painted .nh,.painted .nglow,.painted .nbub{animation:none}}
+html.calm .painted .nh,html.calm .painted .nglow,html.calm .painted .nbub{animation:none}
 .painted .mst{transform-box:view-box;animation:mstIdle 3.2s ease-in-out infinite}
 @keyframes mstIdle{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3deg)}}
 .painted .mflk{animation:mFlk 2.3s linear infinite}.painted .m2{animation-duration:1.7s}
@@ -833,7 +833,7 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 @keyframes wwrHit{0%{transform:rotate(0)}32%{transform:rotate(78deg)}62%{transform:rotate(-20deg)}100%{transform:rotate(0)}}
 @keyframes wwrLift{0%,100%{transform:rotate(0)}45%{transform:rotate(35deg)}}
 @keyframes wwrGuard{0%,100%{transform:rotate(0)}45%{transform:rotate(62deg)}}
-@media(prefers-reduced-motion:reduce){.painted .mst,.painted .wwr,.painted .mflk,.painted .wgau{animation:none}}
+html.calm .painted .mst,html.calm .painted .wwr,html.calm .painted .mflk,html.calm .painted .wgau{animation:none}
 .painted .pskTw{animation:pskTw 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes pskTw{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1)}}
 .painted .pskRn{animation:pskRn 2.6s ease-in-out infinite}@keyframes pskRn{0%,100%{opacity:.35}50%{opacity:1}}
@@ -842,7 +842,7 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .painted .pskWs{animation:pskWs 3s ease-in-out infinite}@keyframes pskWs{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:.9;transform:translateY(-6px)}}
 .painted .pskWd{animation:pskWd 2.8s ease-in-out infinite}@keyframes pskWd{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 .painted .pskGh{animation:pskRn 3.4s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.painted .pskx *{animation:none!important}}
+html.calm .painted .pskx *{animation:none!important}
 .pboss .pbp{transform-box:view-box}
 .pboss .bgl{animation:bGl 2.4s ease-in-out infinite}@keyframes bGl{0%,100%{opacity:.35}50%{opacity:1}}
 .pboss .bglS{animation:bGl 3.8s ease-in-out infinite}
@@ -870,7 +870,7 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .pb-admiral .pbb{transform-box:view-box;animation:bRock 5s ease-in-out infinite}@keyframes bRock{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
 .pb-fathom .pbb{transform-box:view-box;animation:bRock 4.2s ease-in-out infinite}
 .pb-siren .pbb,.pb-bellows .pbb{transform-box:view-box;animation:bBre 3.6s ease-in-out infinite}@keyframes bBre{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.025)}}
-@media(prefers-reduced-motion:reduce){.pboss *{animation:none!important}}
+html.calm .pboss *{animation:none!important}
 .field{--flh:calc(var(--cw)*1.56 + 180px)}
 .parena{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .paimg{position:absolute;left:50%;--hi:max(calc((100% - var(--flh) - 14px)/var(--fy)),calc(100vw/1.5));height:var(--hi);aspect-ratio:3/2;top:calc(100% - var(--flh) - 14px - var(--fy)*var(--hi));transform:translateX(-50%);background-size:100% 100%;background-color:#0a2a30;transition:top .45s ease}
@@ -890,7 +890,7 @@ body.lowfx .paimg svg{display:none}
 .paFlow{animation:paFlow .9s linear infinite}@keyframes paFlow{to{stroke-dashoffset:-70}}
 .paEmb{animation:paEmb 6s linear infinite}@keyframes paEmb{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(30px,-520px);opacity:0}}
 .paCau{animation:paCau 5s ease-in-out infinite}@keyframes paCau{0%,100%{opacity:0;transform:translateX(0)}50%{opacity:.3;transform:translateX(34px)}}
-@media(prefers-reduced-motion:reduce){.parena svg *{animation:none!important}}
+html.calm .parena svg *{animation:none!important}
 .pix,.pix image,.pxit image,.pxbgi,.pabg,.pxroom,.pxchest,.pxotti,.pxend,.map image{image-rendering:pixelated;image-rendering:crisp-edges}
 .pix image{image-rendering:pixelated}
 .pxs .pxf{transform-box:fill-box;transform-origin:0 0}
@@ -953,7 +953,7 @@ body.lowfx .paimg svg{display:none}
 .s-combat .ctrl [data-act="end"]::before{content:'';width:26px;height:26px;flex:none;background:url(art/px-endturn.webp) center/contain no-repeat;image-rendering:pixelated;transition:transform .5s}
 .s-combat .ctrl [data-act="end"]:hover::before{transform:rotate(90deg)}
 .ent .hp{border-style:solid;border-width:3px 8px;border-color:transparent;border-image:url(art/px-hpbar.webp) 12 26 stretch;image-rendering:pixelated}
-@media(prefers-reduced-motion:reduce){.pabg,.pxbgi,.pxotti,.cfly,.paMote{animation:none!important}}
+html.calm .pabg,html.calm .pxbgi,html.calm .pxotti,html.calm .cfly,html.calm .paMote{animation:none!important}
 /* Show upgrades switch */
 .upt{display:inline-flex;align-items:center;gap:8px;margin:0 auto 10px;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--line);background:#0b2a30;color:inherit;font-weight:800;font-size:14px;min-height:36px}
 .upt .sw{position:relative;width:34px;height:20px;border-radius:10px;background:#21434a;transition:background .15s}.upt .sw i{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#cfe3df;transition:transform .15s}
@@ -1002,7 +1002,7 @@ body.lowfx .paimg svg{display:none}
 .vista .vs-spark{animation:vsSpark 3.4s linear infinite}@keyframes vsSpark{0%,74%{opacity:0;transform:none}76%{opacity:1}100%{opacity:0;transform:translate(0,-30px)}}
 .vista .vs-sway{animation:vsSway 7s ease-in-out infinite}@keyframes vsSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .vista .vs-spore{animation:vsSpore 5s ease-in-out infinite}@keyframes vsSpore{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:.8;transform:translateY(-12px)}}
-@media(prefers-reduced-motion:reduce){.aname{animation:none;opacity:0}}
+html.calm .aname{animation:none;opacity:0}
 /* the boss ring sits under the boss's feet, not behind the hand */
 .s-combat main>.field .arena.boss::after{bottom:calc(var(--cw)*1.56 + 74px);height:56px}
 @media (pointer:coarse){.s-combat main>.field .arena.boss::after{bottom:calc(var(--cw)*1.56 + 106px)}}
@@ -1047,7 +1047,7 @@ body.lowfx .field.bintro .foes .ent .spr{animation-name:entRoarL}
 @keyframes entRoarL{0%{transform:scale(.94);opacity:.35}22%{opacity:.5}30%{transform:scale(1.09) translateY(-6px);opacity:1}36%{transform:scale(1.06) translateX(-4px)}42%{transform:scale(1.07) translateX(4px)}60%{transform:scale(1.02)}100%{transform:none}}
 .field.bintro .foes{animation:entShake .55s linear both;animation-delay:calc(var(--fd) + .5s)}
 @keyframes entShake{0%,100%{transform:none}15%{transform:translate(-5px,2px)}30%{transform:translate(5px,-2px)}45%{transform:translate(-4px,1px)}60%{transform:translate(3px,-1px)}80%{transform:translate(-2px,0)}}
-@media(prefers-reduced-motion:reduce){.entr,.entr *,.field.bintro .foes,.field.bintro .foes .ent .spr{animation:none!important}.entr{display:none}}
+html.calm .entr,html.calm .entr *,html.calm .field.bintro .foes,html.calm .field.bintro .foes .ent .spr{animation:none!important}html.calm .entr{display:none}
 
 /* progression: skins and unlock reveals */
 .skins{margin-top:8px}.sk-h{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9fc8c0}.sk-h small{text-transform:none;letter-spacing:0;color:#7fa39c;margin-left:6px}
@@ -1078,14 +1078,14 @@ body.lowfx .field.bintro .foes .ent .spr{animation-name:entRoarL}
 @keyframes ulBg{from{opacity:0}}@keyframes ulPop{from{opacity:0;transform:scale(.8)}}@keyframes ulSpin{to{transform:rotate(360deg)}}
 @keyframes ulCard{0%{opacity:0;transform:scale(.4) rotate(-8deg)}60%{opacity:1;transform:scale(1.08) rotate(2deg)}100%{transform:none}}
 body.lowfx .ul-rays{animation:none}
-@media(prefers-reduced-motion:reduce){.unlk,.ul-in,.ul-rays,.ul-pic *,.ul-sk,.ul-lv,.xpbar em{animation:none!important}}
+html.calm .unlk,html.calm .ul-in,html.calm .ul-rays,html.calm .ul-pic *,html.calm .ul-sk,html.calm .ul-lv,html.calm .xpbar em{animation:none!important}
 
 /* seabed floor under the fighters */
 .lay2 .field>.floor{-webkit-mask-image:linear-gradient(transparent,#000 9%);mask-image:linear-gradient(transparent,#000 9%)}
 .lay2 .field>.floor{transition:height .45s ease}.lay2 .field>.floor svg.sbed{position:absolute;left:0;right:0;top:14px;bottom:0;inset:14px 0 0 0;width:100%;height:calc(100% - 14px)}
 .sbkelp{animation:sbK 4.5s ease-in-out infinite alternate}@keyframes sbK{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
 .sbember{animation:sbE 2.6s ease-in-out infinite alternate}@keyframes sbE{from{opacity:.25}to{opacity:.7}}
-@media(prefers-reduced-motion:reduce){.sbkelp,.sbember{animation:none}}
+html.calm .sbkelp,html.calm .sbember{animation:none}
 
 /* salvage part picker */
 .ptiles{display:grid;gap:8px;margin:8px 0 12px}
@@ -1158,7 +1158,7 @@ body.lowfx.arenaon .s-combat .field .ent:not(.dead) .spr{filter:url(#aGrade) dro
 #arenaF .afr{animation:afRay 9s ease-in-out infinite alternate}@keyframes afRay{from{opacity:.6}to{opacity:1}}
 #arenaF .afm{animation:afUp 12s linear infinite}@keyframes afUp{from{transform:translateY(0);opacity:0}10%{opacity:.8}to{transform:translateY(-110%);opacity:0}}
 body:not(.arenaon) #arenaF{display:none}
-@media(prefers-reduced-motion:reduce){#arenaF{display:none}}
+html.calm #arenaF{display:none}
 /* event choices show what you get */
 .echips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .ech{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 6px;border-radius:9px;font-size:12.5px;line-height:1.2;font-weight:700;background:#03121599;border:1px solid #ffffff22;color:#e8f3ef;pointer-events:auto}
@@ -2371,7 +2371,8 @@ function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain(
 })();
 
 /* ---------- motion helpers ---------- */
-const reduced=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* calm motion is a game setting; the device's reduce-motion switch only picks the starting value, never stops the art on its own */
+const reduced=()=>!!(typeof SET==='object'&&SET.calm);
 const canFx=()=>!!(document.body&&document.body.animate)&&!reduced();
 function ctr(el){if(!el)return null;const r=((el.querySelector&&el.querySelector('.spr'))||el).getBoundingClientRect();if(!r.width&&!r.height)return null;return{x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height}}
 const wrenC=()=>ctr(document.getElementById('ent-p'));
@@ -2819,7 +2820,7 @@ function srand(){let t=(S.rs=(S.rs+0x6D2B79F5)>>>0);t=Math.imul(t^t>>>15,t|1);t^
 const R01=()=>S&&S.rs!=null?srand():Math.random();
 /* ---------- settings ---------- */
 const SETK='tidewound-settings';
-const SET=Object.assign({speed:1,art:1,warn:1},(()=>{try{return JSON.parse(localStorage.getItem(SETK))||{}}catch(e){return{}}})());
+const SET=Object.assign({speed:1,art:1,warn:1,calm:0},(()=>{try{return JSON.parse(localStorage.getItem(SETK))||{}}catch(e){return{}}})());
 function saveSet(){try{localStorage.setItem(SETK,JSON.stringify(SET))}catch(e){}}
 if(!SET.lay2v){SET.lay2=1;SET.lay2v=1;saveSet()}
 /* ---------- polish pass: every card belongs to one hero; neutral cards are sold only in shops ---------- */
@@ -3070,6 +3071,7 @@ function vPanel0(){
   <div class="setrow"><b>Effects volume</b><span>Hits, cards, coins and creaks</span><input type="range" min="0" max="1" step="0.05" value="${SET.fx??.9}" data-vol="fx" aria-label="Effects volume"></div>
   <div class="setrow"><b>Fight layout</b><span>Arena fans your hand along the bottom, with the piles in the corners and a lit floor under the fighters</span><div class="seg"><button class="${SET.lay2?'on':''}" data-act="set" data-k="lay2" data-v="1">Arena</button><button class="${SET.lay2?'':'on'}" data-act="set" data-k="lay2" data-v="0">Classic</button></div></div>
   <div class="setrow"><b>Art detail</b><span>Lighting and shading on fighters and cards, plus moving backgrounds. Detailed can stutter or flicker on phones, so phones start on Simple</span><div class="seg"><button class="${SET.art?'on':''}" data-act="set" data-k="art" data-v="1">Detailed</button><button class="${SET.art?'':'on'}" data-act="set" data-k="art" data-v="0">Simple</button></div></div>
+  <div class="setrow"><b>Motion</b><span>Full plays every animation. Calm stops screen shakes, hit effects and moving backgrounds for a steadier screen</span><div class="seg"><button class="${SET.calm?'':'on'}" data-act="set" data-k="calm" data-v="0">Full</button><button class="${SET.calm?'on':''}" data-act="set" data-k="calm" data-v="1">Calm</button></div></div>
   <div class="setrow"><b>End-turn warning</b><span>Ask before ending a turn with energy and playable cards left</span><div class="seg"><button class="${SET.warn?'on':''}" data-act="set" data-k="warn" data-v="1">On</button><button class="${SET.warn?'':'on'}" data-act="set" data-k="warn" data-v="0">Off</button></div></div>${csRow()}`;
  }else if(panel==='library'){h=codexV();
  }else if(panel==='progress'){
@@ -3798,7 +3800,7 @@ function handRects(){const o={};try{document.querySelectorAll('.hand .card[data-
  /* a card still sliding from the last redraw: start from where it really is now */
  if(sl&&sl.a.playState!=='finished'){const tr=(getComputedStyle(el).translate||'none').split(' ').map(parseFloat),tx=isFinite(tr[0])?tr[0]:0,ty=isFinite(tr[1])?tr[1]:0;let q=sl.a.effect.getComputedTiming().progress;if(q==null)q=0;x=x-tx+sl.dx*(1-q);y=y-ty+sl.dy*(1-q)}
  o[el.dataset.u]={left:x,top:y}})}catch(e){}return o}
-function handSlide(o){try{if(!o||!Object.keys(o).length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const sp=SET.speed||1;
+function handSlide(o){try{if(!o||!Object.keys(o).length||reduced())return;const sp=SET.speed||1;
  document.querySelectorAll('.hand .card[data-u]').forEach(el=>{const r0=o[el.dataset.u];if(!r0||!el.animate)return;const r=el.getBoundingClientRect(),dx=r0.left-r.left,dy=r0.top-r.top;if(Math.abs(dx)+Math.abs(dy)<1.5)return;
   el._sl={dx,dy,a:el.animate([{translate:`${dx.toFixed(1)}px ${dy.toFixed(1)}px`},{translate:'0px 0px'}],{duration:280/sp,easing:'cubic-bezier(.2,.8,.3,1)'})}})}catch(e){}}
 
@@ -3826,7 +3828,7 @@ function mKids(a,b){const old=[...a.childNodes],km=new Map();for(const n of old)
   else a.insertBefore(document.importNode(nb,true),cur||null)}}
 function morphTo(el,html){const t=document.createElement('template');t.innerHTML=html;mKids(el,t.content)}
 function render(){
- hideTip();const app=$('#app');document.body.classList.toggle('lowfx',!SET.art);document.body.classList.toggle('lay2',!!SET.lay2);
+ hideTip();const app=$('#app');document.body.classList.toggle('lowfx',!SET.art);document.documentElement.classList.toggle('calm',!!SET.calm);document.body.classList.toggle('lay2',!!SET.lay2);
  const scr=pickHero?'pick':showTitle||!S?'title':S.screen;
  app.className='s-'+scr;
  const fxS=fxSnap(),hR=handRects();
@@ -6701,7 +6703,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 65</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 66</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
