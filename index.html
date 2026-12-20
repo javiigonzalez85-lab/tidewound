@@ -6487,6 +6487,24 @@ for(const k of ['engine','bellringer','krane','bellows','slag','gearwright','clo
 /* regular enemies and elites */
 for(const k in E){if(E[k].boss||PXK.has(k)||!SPR[k])continue;const v=pxEnemy(k);if(v){SPR[k]=v;PXK.add(k);ROBOT_KEYS.add(k)}}
 try{mbArt()}catch(e){}
+
+/* pixel heroes: no code-drawn weapons pop up. Their own pixel attack carries the move, and hits show as a small pixel flash */
+const PXFX={
+ hit:(a='#fff6d8',b='#ffcf5a')=>`<svg viewBox="-16 -16 32 32" shape-rendering="crispEdges"><g fill="${b}"><rect x="-2" y="-15" width="4" height="9"/><rect x="-2" y="6" width="4" height="9"/><rect x="-15" y="-2" width="9" height="4"/><rect x="6" y="-2" width="9" height="4"/></g><g fill="${a}"><rect x="-4" y="-4" width="8" height="8"/><rect x="-10" y="-10" width="4" height="4"/><rect x="6" y="-10" width="4" height="4"/><rect x="-10" y="6" width="4" height="4"/><rect x="6" y="6" width="4" height="4"/></g></svg>`,
+ shot:(a='#fff6d8',b='#ffcf5a')=>`<svg viewBox="-16 -8 32 16" shape-rendering="crispEdges"><rect x="-14" y="-1" width="6" height="2" fill="${b}" opacity=".5"/><rect x="-8" y="-2" width="8" height="4" fill="${b}"/><rect x="0" y="-3" width="8" height="6" fill="${a}"/><rect x="8" y="-2" width="4" height="4" fill="#fff"/></svg>`};
+const PXPROP=['xbow','nozzle','bolt','fist','piston','slash','hook','chain','lamp','vial','flask','key','dial','gov','cross','barn','gear','star'];
+let PXPMAP=null;const pxHeroOn=()=>{try{return PXK.has(hero())}catch(e){return false}};
+const pxProp=svg=>{if(typeof svg!=='string')return null;if(!PXPMAP){PXPMAP=new Map();for(const k of PXPROP)if(typeof V[k]==='string')PXPMAP.set(V[k],k)}return PXPMAP.get(svg)||null};
+{const _pop=pop,_shoot=shoot,_hold=hold;
+ pop=function(svg,p,o={}){if(pxHeroOn()&&pxProp(svg)){svg=PXFX.hit();o={...o,size:Math.min(o.size||110,70),rot:0}}return _pop(svg,p,o)};
+ shoot=function(svg,a,b,o={}){if(pxHeroOn()&&pxProp(svg)){const r=_shoot(PXFX.shot(),a,b,{...o,size:Math.min(o.size||60,40),spin:0,face:true});r.then(()=>{if(b)_pop(PXFX.hit(),b,{size:62,d:300,from:.5,to:1.15})});return r}return _shoot(svg,a,b,o)};
+ hold=function(svg,to,o={}){if(pxHeroOn()){const w=wrenC();if(!w)return null;return{x:w.x+w.w*.38,y:w.y-w.h*.05}}return _hold(svg,to,o)};}
+{const _hf=hitFlavor,HC={elec:['#e8fdff','#7ff0ff'],ink:['#efd8ff','#a060d0'],fire:['#fff0b8','#ff8a3d'],flesh:['#ffe0d8','#ff6a6a'],metal:['#fff6d8','#ffcf5a']};
+ const chips=(c)=>`<svg viewBox="-20 -20 40 40" shape-rendering="crispEdges" fill="${c}"><rect x="-14" y="-6" width="3" height="3"/><rect x="11" y="-9" width="3" height="3"/><rect x="-9" y="10" width="2" height="2"/><rect x="8" y="8" width="3" height="3"/><rect x="-2" y="-16" width="2" height="2"/></svg>`;
+ hitFlavor=function(u,sp){if(!pxHeroOn())return _hf(u,sp);if(!canFx()||!sp)return;
+  if(u==='p'){pop(PXFX.hit('#ffe0d8','#ff5a4a'),sp,{size:72,from:.5,to:1.1,d:320});return}
+  const e=S.combat&&S.combat.enemies.find(x=>x.uid===u),m=e&&HITM[e.key]||'metal',c=HC[m]||HC.metal;
+  pop(PXFX.hit(c[0],c[1]),sp,{size:Math.max(56,Math.min(90,sp.h*.6)),from:.5,to:1.15,d:320});pop(chips(c[1]),sp,{size:Math.max(70,sp.h*.8),from:.6,to:1.4,d:420})}}
 /* screens */
 ART.rest=()=>pxPic('rest');
 ART.shop=()=>pxPic('shop',`<img class="pxotti" src="${PXI('ottilie')}" alt="">`);
@@ -6562,7 +6580,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 59</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 60</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
