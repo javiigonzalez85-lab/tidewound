@@ -1104,6 +1104,21 @@ body.lowfx .ul-rays{animation:none}
 .card .cost{background:radial-gradient(circle at 35% 30%,#fff2c4,#e0ac45 55%,#7a5210)!important;box-shadow:0 0 0 2px #2a1a04,0 0 0 3px #e0ac4588,0 2px 6px #000a}
 .card.sel,.card.lifted{box-shadow:0 0 0 2px var(--fr2),0 0 18px var(--fr),0 10px 22px #000c}
 
+/* card colours by diver: neutral black, Wren blue, Marla yellow, Nix purple; type shows in the frame, art window and label */
+.card.hX{background:linear-gradient(170deg,#34343a,#18181c 55%,#08080a)!important}
+.card.hW{background:linear-gradient(170deg,#2a5fa4,#14335e 55%,#0a1a36)!important}
+.card.hM{background:linear-gradient(170deg,#b78f1c,#6a510c 55%,#352806)!important}
+.card.hN{background:linear-gradient(170deg,#6c32a0,#381a58 55%,#1d0c30)!important}
+.card.hX,.card.hW,.card.hM,.card.hN{color:#f2f6f4}
+.card.hM .tx,.card.hX .tx,.card.hW .tx,.card.hN .tx{text-shadow:0 1px 2px #000,0 0 3px #000c}
+.card.tA .ty{background:#8a2c1e;border-color:#ff9a7c;color:#ffe3da;opacity:1}
+.card.tS .ty{background:#165e62;border-color:#8ff0dc;color:#ddfff7;opacity:1}
+.card.tP .ty{background:#7a5410;border-color:#ffe08a;color:#fff3d0;opacity:1}
+.card.tP{--fr:#ffd25a;--fr2:#fff0b8}
+.card.hM.tP{--fr:#fff0a8;--fr2:#ffffff}
+.card .cn{box-shadow:inset 0 1px 0 #ffffff22,0 0 0 1px #000a,0 1px 2px #0008}
+.card.hX,.card.hW,.card.hM,.card.hN{box-shadow:0 0 0 3px var(--fr),0 0 0 4.5px #000a,0 7px 16px #000a}
+.card.hX.sel,.card.hW.sel,.card.hM.sel,.card.hN.sel,.card.hX.lifted,.card.hW.lifted,.card.hM.lifted,.card.hN.lifted{box-shadow:0 0 0 3px var(--fr2),0 0 18px var(--fr),0 10px 22px #000c}
 .hbeat{animation:hBeat 1.6s ease-in-out infinite}@keyframes hBeat{0%,100%{opacity:.22}12%{opacity:.34}24%{opacity:.26}36%{opacity:.3}}
 .ent.boss .spr{will-change:transform}
 /* cost orb stays on top of the name ribbon */
@@ -3331,7 +3346,8 @@ function cardV(c,act,i,cls=''){
  const dim=act==='hand'&&(d.c>k.energy||(busy&&!acting));
  const sel=act==='hand'&&k.sel===i;
  const tl=d.d.length+(c.g?gCap(c.g).length+3:0);
- return `<button class="card t${d.t} r${Math.max(-1,Math.min(2,d.r??0))} ${d.up?'up':''} ${c.g?'grafted':''} ${tl>95?'lt3':tl>70?'lt2':tl>52?'lt1':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-u="${c.u||''}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}"><span class="cost">${d.c}</span>${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&k.ovl&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art"><i class="abk" aria-hidden="true"></i>${CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${act==='hand'?liveDmg(c,d,kwify(d.d),1):kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'?liveDmg(c,d,d.now?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s),0):ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
+ const hc=d.t==='J'?'':{wren:'hW',marla:'hM',nix:'hN'}[d.h||(d.base&&C[d.base]&&C[d.base].h)]||'hX';
+ return `<button class="card t${d.t} ${hc} r${Math.max(-1,Math.min(2,d.r??0))} ${d.up?'up':''} ${c.g?'grafted':''} ${tl>95?'lt3':tl>70?'lt2':tl>52?'lt1':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-u="${c.u||''}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}"><span class="cost">${d.c}</span>${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&k.ovl&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art"><i class="abk" aria-hidden="true"></i>${CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${act==='hand'?liveDmg(c,d,kwify(d.d),1):kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'?liveDmg(c,d,d.now?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s),0):ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
 }
 const STI={
  str:'<path d="M0-8l7 8H3v8h-6V0h-4z" fill="#ff8a5c" stroke="#5a1a08" stroke-width="1"/>',
@@ -6345,7 +6361,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 53</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 54</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
