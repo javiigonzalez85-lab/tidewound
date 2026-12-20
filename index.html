@@ -538,6 +538,7 @@ svg.bg .ray{animation:rayS 8s ease-in-out infinite;transform-box:fill-box;transf
 .school{animation:swim 48s linear infinite}@keyframes swim{0%{transform:translate(-160px,0)}50%{transform:translate(420px,-14px)}100%{transform:translate(980px,6px)}}
 .fin{transform-box:fill-box;transform-origin:30% 50%;animation:finW .7s ease-in-out infinite alternate}@keyframes finW{from{transform:scaleY(1)}to{transform:scaleY(.8) translateY(1px)}}
 .jelly{animation:jellyF 8s ease-in-out infinite}@keyframes jellyF{0%,100%{transform:translate(0,0) scale(1,1)}20%{transform:translate(0,-6px) scale(1.06,.9)}50%{transform:translate(6px,-30px) scale(.96,1.06)}80%{transform:translate(2px,-12px) scale(1.04,.94)}}
+.sqa{transform-box:fill-box;transform-origin:100% 50%;animation:sqaW 2.6s ease-in-out infinite}@keyframes sqaW{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}.gspin{transform-box:fill-box;transform-origin:50% 50%;animation:gSpin 9s linear infinite}@keyframes gSpin{to{transform:rotate(360deg)}}
 .tent{transform-box:fill-box;transform-origin:50% 0;animation:tentW 2.4s ease-in-out infinite}@keyframes tentW{0%,100%{transform:skewX(-6deg)}50%{transform:skewX(6deg)}}
 .caus{animation:causM 10s linear infinite}@keyframes causM{to{stroke-dashoffset:-220}}
 .chainsw{transform-box:fill-box;transform-origin:50% 0;animation:chainS 6s ease-in-out infinite}@keyframes chainS{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
@@ -1167,7 +1168,7 @@ const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 <radialGradient id="gBio" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8fdff"/><stop offset=".35" stop-color="#7ff0ff" stop-opacity=".75"/><stop offset="1" stop-color="#7ff0ff" stop-opacity="0"/></radialGradient>
 <linearGradient id="gNixCoat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a6466"/><stop offset=".5" stop-color="#2c3e40"/><stop offset="1" stop-color="#141e20"/></linearGradient>
 <radialGradient id="gHeart" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd0d8"/><stop offset=".35" stop-color="#ff5a7a" stop-opacity=".8"/><stop offset="1" stop-color="#ff5a7a" stop-opacity="0"/></radialGradient>
-<linearGradient id="gRbGun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa8ad"/><stop offset=".45" stop-color="#56646a"/><stop offset="1" stop-color="#20282c"/></linearGradient><linearGradient id="gRbDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b575c"/><stop offset="1" stop-color="#14191c"/></linearGradient><linearGradient id="gRbRust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d27a48"/><stop offset=".5" stop-color="#8e3f1e"/><stop offset="1" stop-color="#3a160a"/></linearGradient><linearGradient id="gRbChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f6f7"/><stop offset=".5" stop-color="#9aa6aa"/><stop offset="1" stop-color="#e3e9ea"/></linearGradient><linearGradient id="gRbStone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b8384"/><stop offset=".55" stop-color="#454c4e"/><stop offset="1" stop-color="#1c2122"/></linearGradient><linearGradient id="gRbTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa39a"/><stop offset=".5" stop-color="#2c5d58"/><stop offset="1" stop-color="#0f2624"/></linearGradient><radialGradient id="gRbGlow"><stop offset="0" stop-color="#ff3a14" stop-opacity=".55"/><stop offset="1" stop-color="#ff3a14" stop-opacity="0"/></radialGradient><radialGradient id="gRbLensC" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#effffe"/><stop offset=".3" stop-color="#5ff0ff"/><stop offset=".72" stop-color="#0a7f9a"/><stop offset="1" stop-color="#02222a"/></radialGradient><radialGradient id="gRbGlowC"><stop offset="0" stop-color="#3ae8ff" stop-opacity=".55"/><stop offset="1" stop-color="#3ae8ff" stop-opacity="0"/></radialGradient><radialGradient id="gRbLensG" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#f4ffe0"/><stop offset=".3" stop-color="#9dff5a"/><stop offset=".72" stop-color="#2f9a12"/><stop offset="1" stop-color="#082a03"/></radialGradient><radialGradient id="gRbGlowG"><stop offset="0" stop-color="#8cff4a" stop-opacity=".55"/><stop offset="1" stop-color="#8cff4a" stop-opacity="0"/></radialGradient><radialGradient id="gRbLensA" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#fffbe0"/><stop offset=".3" stop-color="#ffd24a"/><stop offset=".72" stop-color="#c47a08"/><stop offset="1" stop-color="#3a2002"/></radialGradient><radialGradient id="gRbGlowA"><stop offset="0" stop-color="#ffc23a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc23a" stop-opacity="0"/></radialGradient><radialGradient id="gRbLensV" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#fbf0ff"/><stop offset=".3" stop-color="#d48cff"/><stop offset=".72" stop-color="#7a22c4"/><stop offset="1" stop-color="#200838"/></radialGradient><radialGradient id="gRbGlowV"><stop offset="0" stop-color="#c46aff" stop-opacity=".55"/><stop offset="1" stop-color="#c46aff" stop-opacity="0"/></radialGradient><linearGradient id="gRbBronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b47a"/><stop offset=".5" stop-color="#8f6a34"/><stop offset="1" stop-color="#3a2810"/></linearGradient><linearGradient id="gRbWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9d0d2"/><stop offset="1" stop-color="#6d787c"/></linearGradient><linearGradient id="gRbOlive" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9a5a"/><stop offset=".5" stop-color="#4a5a2a"/><stop offset="1" stop-color="#1c240c"/></linearGradient><linearGradient id="gRbHazard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset=".5" stop-color="#d89a14"/><stop offset="1" stop-color="#6a4204"/></linearGradient><linearGradient id="gRbPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7ac4"/><stop offset=".5" stop-color="#55367a"/><stop offset="1" stop-color="#1e1030"/></linearGradient><linearGradient id="gRbNavy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a7098"/><stop offset=".5" stop-color="#2c3a5a"/><stop offset="1" stop-color="#0e1424"/></linearGradient><linearGradient id="gRbPearl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8f6"/><stop offset=".5" stop-color="#b9d6d2"/><stop offset="1" stop-color="#5a807c"/></linearGradient><linearGradient id="gRbMoss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fae86"/><stop offset=".5" stop-color="#3f6a4a"/><stop offset="1" stop-color="#132a1a"/></linearGradient><radialGradient id="gRbLens" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#fff6c4"/><stop offset=".3" stop-color="#ff8a24"/><stop offset=".72" stop-color="#d0180c"/><stop offset="1" stop-color="#3a0303"/></radialGradient><linearGradient id="gRbSlit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#ff4a14"/><stop offset="1" stop-color="#8a0a05"/></linearGradient><linearGradient id="gOgEel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a8a46"/><stop offset=".55" stop-color="#46531f"/><stop offset="1" stop-color="#c9c08a"/></linearGradient><linearGradient id="gOgLamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6a7a"/><stop offset=".6" stop-color="#3a3644"/><stop offset="1" stop-color="#b9b0a4"/></linearGradient><linearGradient id="gOgFin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a45a" stop-opacity=".9"/><stop offset="1" stop-color="#6a4a1a" stop-opacity=".75"/></linearGradient><linearGradient id="gOgCrab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f07a48"/><stop offset=".5" stop-color="#b23a1a"/><stop offset="1" stop-color="#4a120a"/></linearGradient><linearGradient id="gOgOcto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d47a8e"/><stop offset=".55" stop-color="#8a2f4a"/><stop offset="1" stop-color="#3a0e1e"/></linearGradient><linearGradient id="gOgSuck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d0c4"/><stop offset="1" stop-color="#c48a82"/></linearGradient><linearGradient id="gOgShell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa25a"/><stop offset=".55" stop-color="#5a6a2a"/><stop offset="1" stop-color="#26300e"/></linearGradient><linearGradient id="gOgSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b48a"/><stop offset=".6" stop-color="#7a7650"/><stop offset="1" stop-color="#3a3820"/></linearGradient><linearGradient id="gOgFish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6472"/><stop offset=".55" stop-color="#2e3440"/><stop offset="1" stop-color="#a49e92"/></linearGradient><linearGradient id="gOgMaw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a1e1e"/><stop offset="1" stop-color="#1a0404"/></linearGradient><linearGradient id="gRbKelp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7a3a"/><stop offset="1" stop-color="#1a2e12"/></linearGradient><linearGradient id="gOgSlug" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a40"/><stop offset=".6" stop-color="#1e1424"/><stop offset="1" stop-color="#6a4a5a"/></linearGradient><linearGradient id="gOgCera" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3a1a10"/><stop offset=".6" stop-color="#c2400e"/><stop offset="1" stop-color="#ffd24a"/></linearGradient><linearGradient id="gOgFuzz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b89a6a"/><stop offset="1" stop-color="#5a4426"/></linearGradient><linearGradient id="gOgLeather" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5a2e"/><stop offset=".6" stop-color="#5e2e14"/><stop offset="1" stop-color="#2a1206"/></linearGradient><linearGradient id="gOgFrog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a8a6a"/><stop offset=".55" stop-color="#3e4a32"/><stop offset="1" stop-color="#c9c08a"/></linearGradient><linearGradient id="gOgAxo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".6" stop-color="#d04a2a"/><stop offset="1" stop-color="#5a1a0a"/></linearGradient><linearGradient id="gOgLob" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6a8a"/><stop offset=".55" stop-color="#2a3450"/><stop offset="1" stop-color="#121828"/></linearGradient><linearGradient id="gOgMantis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ad0a0"/><stop offset=".55" stop-color="#1e8a6a"/><stop offset="1" stop-color="#0a3a2a"/></linearGradient><linearGradient id="gOgHorse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a88a5a"/><stop offset=".55" stop-color="#6a4a24"/><stop offset="1" stop-color="#2a1a08"/></linearGradient><linearGradient id="gRbBrick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a0553a"/><stop offset=".55" stop-color="#6a2e1c"/><stop offset="1" stop-color="#2a100a"/></linearGradient><linearGradient id="gRbIron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c5a58"/><stop offset=".55" stop-color="#34302e"/><stop offset="1" stop-color="#141210"/></linearGradient><radialGradient id="gMolten" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff2a0"/><stop offset=".4" stop-color="#ff9a1a"/><stop offset=".85" stop-color="#c42a08"/><stop offset="1" stop-color="#5a0e04"/></radialGradient><radialGradient id="gMenEye"><stop offset="0" stop-color="#fff4a8"/><stop offset=".45" stop-color="#ff6a1c"/><stop offset="1" stop-color="#a80f08"/></radialGradient><radialGradient id="gMenGlow"><stop offset="0" stop-color="#ff3a14" stop-opacity=".6"/><stop offset="1" stop-color="#ff3a14" stop-opacity="0"/></radialGradient><radialGradient id="gShade" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="gRbGun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa8ad"/><stop offset=".45" stop-color="#56646a"/><stop offset="1" stop-color="#20282c"/></linearGradient><linearGradient id="gRbDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b575c"/><stop offset="1" stop-color="#14191c"/></linearGradient><linearGradient id="gRbRust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d27a48"/><stop offset=".5" stop-color="#8e3f1e"/><stop offset="1" stop-color="#3a160a"/></linearGradient><linearGradient id="gRbChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f6f7"/><stop offset=".5" stop-color="#9aa6aa"/><stop offset="1" stop-color="#e3e9ea"/></linearGradient><linearGradient id="gRbStone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b8384"/><stop offset=".55" stop-color="#454c4e"/><stop offset="1" stop-color="#1c2122"/></linearGradient><linearGradient id="gRbTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa39a"/><stop offset=".5" stop-color="#2c5d58"/><stop offset="1" stop-color="#0f2624"/></linearGradient><radialGradient id="gRbGlow"><stop offset="0" stop-color="#ff3a14" stop-opacity=".55"/><stop offset="1" stop-color="#ff3a14" stop-opacity="0"/></radialGradient><radialGradient id="gRbLensC" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#effffe"/><stop offset=".3" stop-color="#5ff0ff"/><stop offset=".72" stop-color="#0a7f9a"/><stop offset="1" stop-color="#02222a"/></radialGradient><radialGradient id="gRbGlowC"><stop offset="0" stop-color="#3ae8ff" stop-opacity=".55"/><stop offset="1" stop-color="#3ae8ff" stop-opacity="0"/></radialGradient><radialGradient id="gRbLensG" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#f4ffe0"/><stop offset=".3" stop-color="#9dff5a"/><stop offset=".72" stop-color="#2f9a12"/><stop offset="1" stop-color="#082a03"/></radialGradient><radialGradient id="gRbGlowG"><stop offset="0" stop-color="#8cff4a" stop-opacity=".55"/><stop offset="1" stop-color="#8cff4a" stop-opacity="0"/></radialGradient><radialGradient id="gRbLensA" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#fffbe0"/><stop offset=".3" stop-color="#ffd24a"/><stop offset=".72" stop-color="#c47a08"/><stop offset="1" stop-color="#3a2002"/></radialGradient><radialGradient id="gRbGlowA"><stop offset="0" stop-color="#ffc23a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc23a" stop-opacity="0"/></radialGradient><radialGradient id="gRbLensV" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#fbf0ff"/><stop offset=".3" stop-color="#d48cff"/><stop offset=".72" stop-color="#7a22c4"/><stop offset="1" stop-color="#200838"/></radialGradient><radialGradient id="gRbGlowV"><stop offset="0" stop-color="#c46aff" stop-opacity=".55"/><stop offset="1" stop-color="#c46aff" stop-opacity="0"/></radialGradient><linearGradient id="gRbBronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b47a"/><stop offset=".5" stop-color="#8f6a34"/><stop offset="1" stop-color="#3a2810"/></linearGradient><linearGradient id="gRbWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9d0d2"/><stop offset="1" stop-color="#6d787c"/></linearGradient><linearGradient id="gRbOlive" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9a5a"/><stop offset=".5" stop-color="#4a5a2a"/><stop offset="1" stop-color="#1c240c"/></linearGradient><linearGradient id="gRbHazard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset=".5" stop-color="#d89a14"/><stop offset="1" stop-color="#6a4204"/></linearGradient><linearGradient id="gRbPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7ac4"/><stop offset=".5" stop-color="#55367a"/><stop offset="1" stop-color="#1e1030"/></linearGradient><linearGradient id="gRbNavy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a7098"/><stop offset=".5" stop-color="#2c3a5a"/><stop offset="1" stop-color="#0e1424"/></linearGradient><linearGradient id="gRbPearl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8f6"/><stop offset=".5" stop-color="#b9d6d2"/><stop offset="1" stop-color="#5a807c"/></linearGradient><linearGradient id="gRbMoss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fae86"/><stop offset=".5" stop-color="#3f6a4a"/><stop offset="1" stop-color="#132a1a"/></linearGradient><radialGradient id="gRbLens" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#fff6c4"/><stop offset=".3" stop-color="#ff8a24"/><stop offset=".72" stop-color="#d0180c"/><stop offset="1" stop-color="#3a0303"/></radialGradient><linearGradient id="gRbSlit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#ff4a14"/><stop offset="1" stop-color="#8a0a05"/></linearGradient><linearGradient id="gOgEel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a8a46"/><stop offset=".55" stop-color="#46531f"/><stop offset="1" stop-color="#c9c08a"/></linearGradient><linearGradient id="gOgLamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6a7a"/><stop offset=".6" stop-color="#3a3644"/><stop offset="1" stop-color="#b9b0a4"/></linearGradient><linearGradient id="gOgFin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a45a" stop-opacity=".9"/><stop offset="1" stop-color="#6a4a1a" stop-opacity=".75"/></linearGradient><linearGradient id="gOgCrab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f07a48"/><stop offset=".5" stop-color="#b23a1a"/><stop offset="1" stop-color="#4a120a"/></linearGradient><linearGradient id="gOgOcto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d47a8e"/><stop offset=".55" stop-color="#8a2f4a"/><stop offset="1" stop-color="#3a0e1e"/></linearGradient><linearGradient id="gOgSuck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d0c4"/><stop offset="1" stop-color="#c48a82"/></linearGradient><linearGradient id="gOgShell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa25a"/><stop offset=".55" stop-color="#5a6a2a"/><stop offset="1" stop-color="#26300e"/></linearGradient><linearGradient id="gOgSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b48a"/><stop offset=".6" stop-color="#7a7650"/><stop offset="1" stop-color="#3a3820"/></linearGradient><linearGradient id="gOgFish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6472"/><stop offset=".55" stop-color="#2e3440"/><stop offset="1" stop-color="#a49e92"/></linearGradient><linearGradient id="gOgMaw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a1e1e"/><stop offset="1" stop-color="#1a0404"/></linearGradient><linearGradient id="gRbKelp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7a3a"/><stop offset="1" stop-color="#1a2e12"/></linearGradient><linearGradient id="gOgSlug" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a40"/><stop offset=".6" stop-color="#1e1424"/><stop offset="1" stop-color="#6a4a5a"/></linearGradient><linearGradient id="gOgCera" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3a1a10"/><stop offset=".6" stop-color="#c2400e"/><stop offset="1" stop-color="#ffd24a"/></linearGradient><linearGradient id="gOgFuzz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b89a6a"/><stop offset="1" stop-color="#5a4426"/></linearGradient><linearGradient id="gOgLeather" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5a2e"/><stop offset=".6" stop-color="#5e2e14"/><stop offset="1" stop-color="#2a1206"/></linearGradient><linearGradient id="gOgFrog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a8a6a"/><stop offset=".55" stop-color="#3e4a32"/><stop offset="1" stop-color="#c9c08a"/></linearGradient><linearGradient id="gOgAxo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".6" stop-color="#d04a2a"/><stop offset="1" stop-color="#5a1a0a"/></linearGradient><linearGradient id="gOgLob" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6a8a"/><stop offset=".55" stop-color="#2a3450"/><stop offset="1" stop-color="#121828"/></linearGradient><linearGradient id="gOgMantis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ad0a0"/><stop offset=".55" stop-color="#1e8a6a"/><stop offset="1" stop-color="#0a3a2a"/></linearGradient><linearGradient id="gOgHorse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a88a5a"/><stop offset=".55" stop-color="#6a4a24"/><stop offset="1" stop-color="#2a1a08"/></linearGradient><linearGradient id="gRbBrick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a0553a"/><stop offset=".55" stop-color="#6a2e1c"/><stop offset="1" stop-color="#2a100a"/></linearGradient><linearGradient id="gRbIron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c5a58"/><stop offset=".55" stop-color="#34302e"/><stop offset="1" stop-color="#141210"/></linearGradient><radialGradient id="gMolten" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff2a0"/><stop offset=".4" stop-color="#ff9a1a"/><stop offset=".85" stop-color="#c42a08"/><stop offset="1" stop-color="#5a0e04"/></radialGradient><radialGradient id="gAbJel" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#c8f8ff" stop-opacity=".8"/><stop offset=".6" stop-color="#3ab0d0" stop-opacity=".5"/><stop offset="1" stop-color="#0a4a60" stop-opacity=".8"/></radialGradient><radialGradient id="gAbJelP" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#ffd8f4" stop-opacity=".85"/><stop offset=".6" stop-color="#c050a0" stop-opacity=".55"/><stop offset="1" stop-color="#4a1040" stop-opacity=".85"/></radialGradient><radialGradient id="gAbGhost" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#e0fff4" stop-opacity=".55"/><stop offset=".7" stop-color="#6adcb0" stop-opacity=".25"/><stop offset="1" stop-color="#1a6a5a" stop-opacity=".55"/></radialGradient><linearGradient id="gAbCtn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a0f0ff" stop-opacity=".55"/><stop offset="1" stop-color="#d0a0ff" stop-opacity=".45"/></linearGradient><linearGradient id="gAbNaut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ead0"/><stop offset="1" stop-color="#c89a60"/></linearGradient><linearGradient id="gAbIso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0b0c8"/><stop offset=".6" stop-color="#6a6c86"/><stop offset="1" stop-color="#3a3c50"/></linearGradient><linearGradient id="gAbSquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee6e56"/><stop offset=".7" stop-color="#a42a40"/><stop offset="1" stop-color="#6a1a30"/></linearGradient><linearGradient id="gAbGulp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a5e"/><stop offset="1" stop-color="#161020"/></linearGradient><linearGradient id="gAbAng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a3a"/><stop offset=".7" stop-color="#2a2018"/><stop offset="1" stop-color="#3a2a20"/></linearGradient><linearGradient id="gAbToad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a945a"/><stop offset=".7" stop-color="#5a5430"/><stop offset="1" stop-color="#c8bc8a"/></linearGradient><linearGradient id="gAbScal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbc7a"/><stop offset="1" stop-color="#b8462a"/></linearGradient><linearGradient id="gAbWal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b08a68"/><stop offset=".7" stop-color="#6a4630"/><stop offset="1" stop-color="#4a3020"/></linearGradient><linearGradient id="gAbCoat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c040"/><stop offset="1" stop-color="#a87418"/></linearGradient><linearGradient id="gAbPuff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa070"/><stop offset=".55" stop-color="#6a7048"/><stop offset=".6" stop-color="#e8dcb8"/><stop offset="1" stop-color="#c8b890"/></linearGradient><linearGradient id="gAbSpi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c0b0"/><stop offset="1" stop-color="#b05a50"/></linearGradient><linearGradient id="gAbSnail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0dc"/><stop offset=".6" stop-color="#f0b494"/><stop offset="1" stop-color="#c86a5a"/></linearGradient><linearGradient id="gAbFoot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a7a"/><stop offset="1" stop-color="#4a3040"/></linearGradient><linearGradient id="gAbKing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e05a3a"/><stop offset=".7" stop-color="#8a2218"/><stop offset="1" stop-color="#5a1410"/></linearGradient><linearGradient id="gAbBelly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0e4c8"/><stop offset="1" stop-color="#b8a684"/></linearGradient><linearGradient id="gAbFig" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a34"/><stop offset=".5" stop-color="#b07a48"/><stop offset="1" stop-color="#6a4224"/></linearGradient><radialGradient id="gMenEye"><stop offset="0" stop-color="#fff4a8"/><stop offset=".45" stop-color="#ff6a1c"/><stop offset="1" stop-color="#a80f08"/></radialGradient><radialGradient id="gMenGlow"><stop offset="0" stop-color="#ff3a14" stop-opacity=".6"/><stop offset="1" stop-color="#ff3a14" stop-opacity="0"/></radialGradient><radialGradient id="gShade" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 <filter id="fLit" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/><feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1.35" lighting-color="#fff" result="df"><feDistantLight azimuth="225" elevation="42"/></feDiffuseLighting><feSpecularLighting in="b" surfaceScale="5" specularConstant=".75" specularExponent="26" lighting-color="#fff2d0" result="sp"><feDistantLight azimuth="225" elevation="34"/></feSpecularLighting><feSpecularLighting in="b" surfaceScale="5" specularConstant=".55" specularExponent="10" lighting-color="#8fe8ff" result="rim"><feDistantLight azimuth="20" elevation="12"/></feSpecularLighting><feComposite in="SourceGraphic" in2="df" operator="arithmetic" k1="1.1" result="lit"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/><feComposite in="rim" in2="SourceAlpha" operator="in" result="rimi"/><feComposite in="lit" in2="spi" operator="arithmetic" k2="1" k3=".6" result="o1"/><feComposite in="o1" in2="rimi" operator="arithmetic" k2="1" k3=".35" result="o"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .12 0" result="na"/><feComposite in="na" in2="SourceAlpha" operator="in" result="nm"/><feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="ol"/><feFlood flood-color="#05090b" flood-opacity=".9"/><feComposite in2="ol" operator="in" result="olc"/><feMerge><feMergeNode in="olc"/><feMergeNode in="o"/><feMergeNode in="nm"/></feMerge></filter><filter id="fMen" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/><feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1.15" lighting-color="#fff" result="df"><feDistantLight azimuth="225" elevation="42"/></feDiffuseLighting><feSpecularLighting in="b" surfaceScale="5" specularConstant=".75" specularExponent="26" lighting-color="#fff2d0" result="sp"><feDistantLight azimuth="225" elevation="34"/></feSpecularLighting><feSpecularLighting in="b" surfaceScale="5" specularConstant=".55" specularExponent="10" lighting-color="#ff3c1e" result="rim"><feDistantLight azimuth="95" elevation="10"/></feSpecularLighting><feComposite in="SourceGraphic" in2="df" operator="arithmetic" k1="1.1" result="lit"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/><feComposite in="rim" in2="SourceAlpha" operator="in" result="rimi"/><feComposite in="lit" in2="spi" operator="arithmetic" k2="1" k3=".6" result="o1"/><feComposite in="o1" in2="rimi" operator="arithmetic" k2="1" k3=".7" result="o0"/><feColorMatrix in="o0" type="matrix" values=".9 .06 .02 0 -.02  .02 .82 .04 0 -.03  .02 .04 .82 0 -.03  0 0 0 1 0" result="o"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .12 0" result="na"/><feComposite in="na" in2="SourceAlpha" operator="in" result="nm"/><feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="ol"/><feFlood flood-color="#120405" flood-opacity=".95"/><feComposite in2="ol" operator="in" result="olc"/><feGaussianBlur in="ol" stdDeviation="3.5" result="gb"/><feFlood flood-color="#ff2a12" flood-opacity=".38"/><feComposite in2="gb" operator="in" result="glw"/><feMerge><feMergeNode in="glw"/><feMergeNode in="olc"/><feMergeNode in="o"/><feMergeNode in="nm"/></feMerge></filter>
 <filter id="fLitS" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/><feDiffuseLighting in="b" surfaceScale="2" diffuseConstant="1.25" lighting-color="#fff" result="df"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting><feSpecularLighting in="b" surfaceScale="2" specularConstant=".5" specularExponent="20" lighting-color="#fff4d8" result="sp"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="SourceGraphic" in2="df" operator="arithmetic" k1="1.06" result="lit"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/><feComposite in="lit" in2="spi" operator="arithmetic" k2="1" k3=".5"/></filter>
 <linearGradient id="gOcto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08ab0"/><stop offset=".6" stop-color="#c8628c"/><stop offset="1" stop-color="#7a2e4c"/></linearGradient>
@@ -5666,6 +5667,358 @@ ROBO.pendulum=(()=>{const {plate,shine,seam,rivets,joint,seg,eye,sh}=RB;
 
 for(const k of ['cinder','hound','moth','hopper','press','crucible','alphahound','stoker','imp','cart','tongs','smelter','cauldron','pyre','cogd','saw','spring','anvil','matriarch','pendulum']){SPR[k]=ROBO[k];ROBOT_KEYS.add(k)}
 SPR.epress=ROBO.press;ROBOT_KEYS.add('epress');
+/* ---- chapter 3: the Abyss, the singing deep and the drowned ship ---- */
+const R4=(()=>{const f=RB.f;
+ // a tapering wavy arm from (x0,y0) heading in direction ang (radians), length L
+ const arm=(x0,y0,ang,L,amp,ph,w0,w1,fill,w=1.6)=>{const c=Math.cos(ang),s=Math.sin(ang);const cf=t=>{const a=Math.sin(t*Math.PI*1.6+ph)*amp*t;return[x0+c*L*t-s*a,y0+s*L*t+c*a]};return OG.tube(cf,t=>Math.max(.7,w0+(w1-w0)*t),26,fill,w)};
+ // an open ribbed fan shape (scallop valve, fin) from a hinge
+ const fan=(cx,cy,r,a0,a1,n,fill,rib='#0a0e10')=>{let d=`M${f(cx)} ${f(cy)}`;const N=n*2;for(let i=0;i<=N;i++){const a=a0+(a1-a0)*i/N,rr=r*(i%2?1:.94);d+=`L${f(cx+Math.cos(a)*rr)} ${f(cy+Math.sin(a)*rr)}`}d+='Z';let ribs='';for(let i=1;i<n;i++){const a=a0+(a1-a0)*i/n;ribs+=`M${f(cx)} ${f(cy)}L${f(cx+Math.cos(a)*r*.96)} ${f(cy+Math.sin(a)*r*.96)}`}return `<path d="${d}" fill="${fill}" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/><path d="${ribs}" stroke="${rib}" stroke-opacity=".35" stroke-width="1.4"/>`};
+ const spikes=(cx,cy,rx,ry,n,h,fill='url(#gAbBelly)')=>{let s='';for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,nx=Math.cos(a),ny=Math.sin(a);s+=`<path d="M${f(x-ny*3)} ${f(y+nx*3)}L${f(x+nx*h)} ${f(y+ny*h)}L${f(x+ny*3)} ${f(y-nx*3)}Z" fill="${fill}" stroke="#0a0e10" stroke-width="1.2" stroke-linejoin="round"/>`}return s};
+ return {arm,fan,spikes};
+})();
+
+ROBO.lure=(()=>{const {plate,shine,rivets,sh,f}=RB,{eye}=OG;
+ // a living ship's lantern: glass cage body with one eye inside, fish fins and tail, a toothy door
+ return `<svg class="spr" viewBox="0 0 130 132">${sh(64,126,30,4)}
+ <path class="fin" d="M90 64L124 40L116 64L124 88Z" fill="url(#gOgFin)" stroke="#0a0e10" stroke-width="1.8" stroke-linejoin="round"/>
+ <path d="M96 64L118 48M96 64L118 80" stroke="#0a0e10" stroke-opacity=".4" stroke-width="1"/>
+ <path d="M70 32Q82 18 92 26Q84 30 80 36Z" fill="url(#gOgFin)" stroke="#0a0e10" stroke-width="1.4"/>
+ <circle cx="62" cy="64" r="40" fill="url(#gRbGlowA)" opacity=".75"/>
+ ${plate('M38 34h48l6 8v44l-6 8H38l-6-8V42z','url(#gBrass)',2.2)}
+ <rect x="40" y="40" width="44" height="48" rx="3" fill="#ffe6a0" opacity=".55"/><rect x="40" y="40" width="44" height="48" rx="3" fill="url(#gRbGlowA)"/>
+ ${eye(60,62,11,'#ff8a10',1)}
+ <path d="M52 40v48M72 40v48M40 64h6M78 64h6" stroke="url(#gBrass)" stroke-width="2.4"/><path d="M52 40v48M72 40v48" stroke="#0a0e10" stroke-opacity=".5" stroke-width=".8"/>
+ ${plate('M34 34L62 16L90 34Z','url(#gRbDark)',2)}<circle cx="62" cy="11" r="5" fill="none" stroke="url(#gBrass)" stroke-width="2.6"/>
+ ${plate('M36 94h52l-6 9H42z','url(#gRbDark)',2)}
+ <path d="M32 70h-6l4 3-4 3 4 3-4 3 4 3h6z" fill="#e8ecea" stroke="#0a0e10" stroke-width="1"/>
+ <path class="fin" d="M40 90Q26 96 22 110Q34 108 44 98Z" fill="url(#gOgFin)" stroke="#0a0e10" stroke-width="1.4"/>
+ ${shine('M42 44v38',.45,2)}${rivets([[36,40],[88,40],[36,88],[88,88]])}</svg>`})();
+
+ROBO.squid=(()=>{const {plate,shine,seam,rivets,sh,f,cable}=RB,{tube,eye,dots}=OG,{arm}=R4;
+ // a red squid facing left: pointed mantle and fins behind, eight arms and two club tentacles reaching forward, a brass ink tank strapped on
+ const cf=t=>[88+t*90,58-t*6],rf=t=>t<.08?14+t*60:Math.max(1.5,19*(1-t)**.7);
+ let arms='';for(let i=0;i<6;i++)arms+=arm(74,52+i*2.8,Math.PI+(i-2.5)*.17,44+i%2*8,6,i*1.3,5.6,1,'url(#gAbSquid)',1.4);
+ const club=(y,ph)=>arm(72,58,Math.PI+ph,72,6,ph*9,2.4,1.4,'url(#gAbSquid)',1.4);
+ return `<svg class="spr" viewBox="0 0 186 120">${sh(98,114,72,5)}
+ <path class="fin" d="M150 50Q166 26 182 34Q176 48 170 52Z" fill="url(#gAbSquid)" stroke="#0a0e10" stroke-width="1.6"/>
+ <path class="fin" d="M150 56Q164 78 180 72Q174 60 170 54Z" fill="url(#gAbSquid)" stroke="#0a0e10" stroke-width="1.6"/>
+ <g class="sqa">${club(0,-.12)}${arms}${club(0,.16)}</g>
+ ${tube(cf,rf,30,'url(#gAbSquid)',2)}
+ ${dots([[106,50],[118,62],[132,48],[144,58],[100,62],[124,54]],'#3a0a1a',.4,1.6)}
+ ${plate('M104 36h30q6 0 6 6v4q0 6-6 6h-30q-6 0-6-6v-4q0-6 6-6z','url(#gBrass)',2)}${seam('M112 36v16M126 36v16')}${shine('M104 40h28',.4,1.6)}
+ <path d="M100 52q-2 10 0 18M138 50q2 10 0 16" stroke="#2a1a10" stroke-width="3"/>
+ ${cable('M106 52Q96 70 84 70',2.4)}<circle cx="82" cy="70" r="3" fill="url(#gRbChrome)" stroke="#0a0e10" stroke-width="1.2"/>
+ <circle cx="118" cy="34" r="3" fill="url(#gRbIron)" stroke="#0a0e10" stroke-width="1.2"/>
+ <ellipse cx="82" cy="56" rx="15" ry="14" fill="url(#gAbSquid)" stroke="#0a0e10" stroke-width="2"/>
+ ${eye(80,53,7,'#ffd040',3)}<path d="M72 45q8-4 16 0" stroke="#0a0e10" stroke-width="2.2" fill="none"/>
+ ${shine('M90 46q14-6 36-4',.25,2)}</svg>`})();
+
+ROBO.jelly=(()=>{const {shine,sh,f}=RB;
+ // a pale jellyfish with a copper coil heart and crackling tentacles
+ let tents='';for(let i=0;i<7;i++){const x=26+i*11.4,ph=i*.9;let d=`M${f(x)} 60`;for(let k=1;k<=6;k++)d+=`Q${f(x+Math.sin(ph+k)*6)} ${f(60+k*11-5)} ${f(x+Math.sin(ph+k+.5)*3)} ${f(60+k*11)}`;tents+=`<path d="${d}" stroke="#0a3a4a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#8ff0ff" stroke-width="1.6" fill="none" stroke-linecap="round"/>`}
+ let coil='';for(let i=0;i<6;i++)coil+=`<ellipse cx="60" cy="${24+i*5}" rx="${10-i*.6}" ry="2.6" fill="none" stroke="url(#gBrass)" stroke-width="2.2"/>`;
+ return `<svg class="spr" viewBox="0 0 120 150">${sh(60,146,24,3)}
+ <g class="tent">${tents}<path d="M37 92l6 4-4 3 6 4" stroke="#e8ffff" stroke-width="1.6" fill="none"/><path d="M71 104l6 3-4 3 6 4" stroke="#e8ffff" stroke-width="1.6" fill="none"/></g>
+ <path d="M48 60q-6 18 2 40q4-16 6-40zM72 60q6 18-2 40q-4-16-6-40z" fill="url(#gAbJel)" stroke="#0a3a4a" stroke-width="1.4"/>
+ <circle cx="60" cy="38" r="30" fill="url(#gRbGlowC)" opacity=".8"/>
+ <path d="M18 60Q16 14 60 10Q104 14 102 60Q92 54 82 62Q71 54 60 62Q49 54 38 62Q28 54 18 60Z" fill="url(#gAbJel)" stroke="#0a3a4a" stroke-width="2.2" stroke-linejoin="round"/>
+ ${coil}<circle cx="60" cy="38" r="5" fill="#e8ffff"/><circle cx="60" cy="38" r="12" fill="url(#gRbGlowC)"/>
+ <path d="M28 46Q32 22 58 16" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M30 54Q60 44 90 54" stroke="#0a3a4a" stroke-opacity=".4" stroke-width="1.2" fill="none"/></svg>`})();
+
+ROBO.spinner=(()=>{const {plate,shine,rivets,gearD,sh,f}=RB,{eye,dots}=OG;
+ // a nautilus facing left: striped coiled shell with a brass gear and glowing pearl at its centre, hood and tentacles out front
+ let tents='';for(let i=0;i<9;i++){const a=Math.PI+(i-4)*.13;tents+=R4.arm(46,66,a,30+(i%3)*6,3,i,3,.8,'url(#gAbBelly)',1.2)}
+ let stripes='';for(let i=0;i<7;i++){const a=-1.9+i*.48;stripes+=`<path d="M${f(92+Math.cos(a)*44)} ${f(62+Math.sin(a)*44)}Q${f(92+Math.cos(a+.2)*30)} ${f(62+Math.sin(a+.2)*30)} ${f(92+Math.cos(a+.1)*22)} ${f(62+Math.sin(a+.1)*22)}" stroke="#8a4a20" stroke-width="${f(5-i*.4)}" fill="none" stroke-linecap="round" opacity=".8"/>`}
+ return `<svg class="spr" viewBox="0 0 146 122">${sh(84,116,50,4)}
+ <g class="sqa">${tents}</g>
+ <circle cx="92" cy="62" r="45" fill="url(#gAbNaut)" stroke="#0a0e10" stroke-width="2.4"/>
+ <clipPath id="nauC"><circle cx="92" cy="62" r="45"/></clipPath><g clip-path="url(#nauC)">${stripes}</g>
+ <path d="M92 62m-20 0a20 20 0 1 1 20 20" fill="none" stroke="#0a0e10" stroke-opacity=".5" stroke-width="1.6"/>
+ <g class="gspin"><path d="${gearD(94,60,17,13,12)}" fill="url(#gBrass)" stroke="#0a0e10" stroke-width="1.6"/></g>
+ <circle cx="94" cy="60" r="16" fill="url(#gRbGlowV)" opacity=".7"/><circle cx="94" cy="60" r="7" fill="url(#gOgShell)" stroke="#0a0e10" stroke-width="1.2"/><circle cx="91.6" cy="57.6" r="2" fill="#fff"/>
+ ${plate('M50 40Q60 30 70 36Q66 60 70 86Q58 90 48 82Q40 62 50 40Z','url(#gAbAng)',2)}
+ ${plate('M44 44Q52 34 66 38Q60 46 48 52Z','url(#gRbIron)',1.6)}${rivets([[52,42],[60,40]])}
+ ${eye(56,56,4.4,'#ff9a20',2)}
+ ${shine('M60 22Q90 10 118 30',.5,2.4)}</svg>`})();
+
+ROBO.diver=(()=>{const {plate,shine,seam,rivets,joint,seg,sh,f,cable}=RB,{limb,paw}=R3,{tube,eye}=OG;
+ // an empty brass diving suit; inside the helmet glass an eel coils and stares out
+ return `<svg class="spr" viewBox="0 0 130 172">${sh(64,166,34,5)}
+ ${cable('M78 30Q104 20 112 4',3)}
+ ${limb([[74,104],[78,132],[76,154]],16,13,'url(#gOgSkin)')}${plate('M64 152h28l4 12H60z','url(#gRbDark)',2)}
+ ${limb([[82,62],[96,86],[90,106]],13,11,'url(#gOgSkin)')}${RB.joint(90,108,6,'url(#gBrass)')}
+ ${plate('M42 56Q64 46 86 56L90 108Q64 118 40 108Z','url(#gOgSkin)',2.4)}
+ ${seam('M48 82Q64 88 84 82')}${plate('M44 104h46v10H44z','url(#gRbDark)',1.8)}<rect x="62" y="104" width="10" height="10" fill="url(#gBrass)" stroke="#0a0e10" stroke-width="1.2"/>
+ ${plate('M40 50Q64 40 88 50L86 62Q64 56 42 62Z','url(#gBrass)',2)}${rivets([[46,52],[56,48],[72,48],[82,52]])}
+ ${limb([[50,108],[48,134],[50,154]],16,13,'url(#gOgSkin)')}${plate('M36 152h28l2 12H30z','url(#gRbDark)',2)}
+ <circle cx="64" cy="32" r="24" fill="url(#gBrass)" stroke="#0a0e10" stroke-width="2.4"/>
+ <circle cx="50" cy="34" r="13.5" fill="url(#gRbDark)" stroke="#0a0e10" stroke-width="1.6"/><circle cx="50" cy="34" r="11" fill="#0c2a30"/>
+ <clipPath id="dvC"><circle cx="50" cy="34" r="11"/></clipPath><g clip-path="url(#dvC)">${tube(t=>[44+Math.cos(t*7)*6,30+t*12+Math.sin(t*7)*4],t=>4-t*2.4,24,'url(#gOgEel)',1.2)}${eye(46,31,3.6,'#ff4a20',1)}</g>
+ <circle cx="50" cy="34" r="11" fill="url(#gRbGlowC)" opacity=".6"/><path d="M43 27q4-4 9-3" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" fill="none"/>
+ 
+ <circle cx="76" cy="20" r="4" fill="url(#gRbDark)" stroke="#0a0e10" stroke-width="1.2"/>${shine('M66 12Q80 14 84 26',.45,2)}
+ ${limb([[46,60],[32,80],[22,84]],13,11,'url(#gOgSkin)')}
+ ${plate('M2 78h26v10H2z','url(#gRbIron)',1.8)}<path d="M2 83h-2" stroke="#0a0e10" stroke-width="3"/><path d="M4 76l-6 7 6 7" fill="url(#gRbChrome)" stroke="#0a0e10" stroke-width="1.4"/>
+ ${plate('M24 86h8v14h-8z','url(#gWood)',1.4)}${RB.joint(22,84,5.6,'url(#gBrass)')}</svg>`})();
+
+ROBO.warden=(()=>{const {plate,shine,seam,rivets,joint,seg,sh,f}=RB,{limb}=R3,{eye}=OG;
+ // a giant deep-sea isopod facing left: banded armour plates, seven pairs of legs, a furnace porthole set in its back
+ let legs='',plates='';
+ for(let i=0;i<7;i++){const x=46+i*18;legs+=limb([[x,88],[x-8+i*.6,106],[x-14+i*1.4,124]],6,3,'url(#gAbIso)','url(#gRbDark)')}
+ for(let i=8;i>=0;i--){const x=34+i*16,top=44-Math.sin((i+.5)/9*Math.PI)*20;plates+=`<path d="M${x} 92Q${x-2} ${f(top)} ${x+10} ${f(top-2)}L${x+22} ${f(top)}Q${x+20} ${f(top+30)} ${x+22} 92Z" fill="url(#gAbIso)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/><path d="M${x+2} ${f(top+6)}Q${x+10} ${f(top+2)} ${x+18} ${f(top+4)}" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none"/>`+(i%2?`<circle cx="${x+12}" cy="${f(top+12)}" r="1.4" fill="#c9d3d6"/><circle cx="${x+12}" cy="${f(top+24)}" r="1.4" fill="#c9d3d6"/>`:'')}
+ return `<svg class="spr" viewBox="0 0 200 132">${sh(100,126,82,5)}
+ <path d="M180 82L198 72L196 86L198 100L180 92Z" fill="url(#gAbIso)" stroke="#0a0e10" stroke-width="1.8" stroke-linejoin="round"/>
+ ${legs}${plates}
+ <circle cx="104" cy="44" r="10" fill="url(#gRbIron)" stroke="#0a0e10" stroke-width="2"/><circle cx="104" cy="44" r="6.4" fill="url(#gMolten)"/><circle cx="104" cy="44" r="16" fill="url(#gRbGlowA)" opacity=".6"/>
+ <path d="M34 92Q14 90 10 76Q12 62 34 58Z" fill="url(#gAbIso)" stroke="#0a0e10" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M14 70Q-4 52 2 30M18 66Q4 58 0 44" stroke="#0a0e10" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M14 70Q-4 52 2 30M18 66Q4 58 0 44" stroke="#8a8aa4" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+ <ellipse cx="24" cy="70" rx="7" ry="8" fill="#1a1024" stroke="#0a0e10" stroke-width="1.4"/><ellipse cx="24" cy="70" rx="5" ry="6" fill="url(#gRbGlowV)"/>${[[22,67],[26,68],[23,72],[27,73]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1" fill="#d8b0ff"/>`).join('')}
+ ${plate('M10 84Q8 92 16 94L28 92','url(#gRbChrome)',1.4)}${plate('M12 88l-6 6 8-2z','url(#gRbChrome)',1)}
+ ${limb([[30,90],[20,104],[14,120]],6,3,'url(#gAbIso)','url(#gRbDark)')}</svg>`})();
+
+ROBO.angler=(()=>{const {plate,shine,rivets,joint,seg,sh,f,piston}=RB,{eye,dots}=OG;
+ // a deep-sea anglerfish facing left: gaping jaw of needle teeth, brass lamp on its rod, iron plate riveted to its skull
+ let up='',lo='';for(let i=0;i<8;i++){const x=12+i*7;up+=`M${x} ${f(56+i*.8)}l3 ${f(14-i%2*5)} 3 ${f(-14+i%2*5)}`;lo+=`M${x+2} ${f(96-i*.6)}l3 ${f(-16+i%2*6)} 3 ${f(16-i%2*6)}`}
+ return `<svg class="spr" viewBox="0 0 196 142">${sh(104,136,72,5)}
+ <path class="fin" d="M160 70L192 46L186 76L194 104L160 88Z" fill="url(#gAbAng)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M96 30Q120 16 150 34L140 44Z" fill="url(#gAbAng)" stroke="#0a0e10" stroke-width="1.8"/>
+ <path d="M58 52Q74 24 116 26Q160 32 164 76Q160 112 116 118Q80 118 64 104L10 100Q4 86 16 82L60 80Q30 76 8 60Q16 48 58 52Z" fill="url(#gAbAng)" stroke="#0a0e10" stroke-width="2.6" stroke-linejoin="round"/>
+ <path d="M60 80L16 82Q8 86 10 100L64 104Q56 92 60 80Z" fill="#4a0a14"/><path d="M58 52Q16 48 8 60Q30 74 60 78Z" fill="#4a0a14"/>
+ <path d="${up}" fill="#f0eee4" stroke="#0a0e10" stroke-width=".9" stroke-linejoin="round"/><path d="${lo}" fill="#f0eee4" stroke="#0a0e10" stroke-width=".9" stroke-linejoin="round"/>
+ ${dots([[100,90],[118,96],[136,84],[110,70],[130,60],[144,96]],'#000',.3,2)}
+ ${plate('M72 34Q92 24 112 28L110 44Q90 42 74 50Z','url(#gRbIron)',2)}${rivets([[80,38],[92,33],[104,32],[84,46]])}
+ ${eye(86,56,6,'#d8ff40',2)}<path d="M76 47l18 4" stroke="#0a0e10" stroke-width="2.6" stroke-linecap="round"/>
+ ${piston(70,96,88,104,5)}
+ <path d="M96 28Q90 2 58 4Q40 6 38 22" stroke="#0a0e10" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M96 28Q90 2 58 4Q40 6 38 22" stroke="#6a5a48" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <circle cx="38" cy="30" r="16" fill="url(#gRbGlowG)"/>${plate('M32 22h12l2 4v8l-2 4H32l-2-4v-8z','url(#gBrass)',1.6)}<rect x="33" y="25" width="10" height="10" rx="2" fill="#eaffb0"/>
+ ${shine('M70 36Q100 24 140 38',.25,2.4)}
+ <path class="fin" d="M112 96Q122 116 104 128Q100 114 100 100Z" fill="url(#gAbAng)" stroke="#0a0e10" stroke-width="1.6"/></svg>`})();
+
+ROBO.matron=(()=>{const {plate,shine,rivets,gearD,sh,f}=RB;
+ // a great pink lion's-mane jelly, a brass crown round its bell and a brood of small jellies inside
+ let tents='';for(let i=0;i<11;i++){const x=24+i*11.2,ph=i*.7;let d=`M${f(x)} 74`;for(let k=1;k<=7;k++)d+=`Q${f(x+Math.sin(ph+k)*7)} ${f(74+k*13-6)} ${f(x+Math.sin(ph+k+.5)*4)} ${f(74+k*13)}`;tents+=`<path d="${d}" stroke="#4a1040" stroke-width="${i%2?3:4}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#ff9ad8" stroke-width="${i%2?1.4:2}" fill="none" stroke-linecap="round"/>`}
+ const baby=(x,y,s)=>`<path d="M${f(x-6*s)} ${f(y)}Q${f(x-6*s)} ${f(y-7*s)} ${x} ${f(y-7*s)}Q${f(x+6*s)} ${f(y-7*s)} ${f(x+6*s)} ${y}Z" fill="#ffe0f4" fill-opacity=".8" stroke="#8a2a70" stroke-width="1"/><path d="M${f(x-3*s)} ${y}v${f(5*s)}M${x} ${y}v${f(6*s)}M${f(x+3*s)} ${y}v${f(5*s)}" stroke="#ff9ad8" stroke-width="1"/>`;
+ return `<svg class="spr" viewBox="0 0 160 182">${sh(80,178,40,4)}
+ <g class="tent">${tents}</g>
+ <path d="M50 74q-8 24 4 54q8-24 8-54zM110 74q8 24-4 54q-8-24-8-54zM74 74q-4 30 6 62q8-30 2-62z" fill="url(#gAbJelP)" stroke="#4a1040" stroke-width="1.4"/>
+ <circle cx="80" cy="44" r="44" fill="url(#gRbGlowV)" opacity=".55"/>
+ <path d="M14 74Q12 12 80 8Q148 12 146 74Q134 66 122 76Q110 66 98 76Q86 66 80 76Q74 66 62 76Q50 66 38 76Q26 66 14 74Z" fill="url(#gAbJelP)" stroke="#4a1040" stroke-width="2.4" stroke-linejoin="round"/>
+ ${baby(60,46,1.2)}${baby(96,40,1)}${baby(80,60,1.1)}${baby(112,58,.8)}
+ <path d="M18 56Q80 40 142 56L140 64Q80 50 20 64Z" fill="url(#gBrass)" stroke="#0a0e10" stroke-width="1.6"/>${rivets([[34,56],[58,51],[80,49],[102,51],[126,56]])}
+ ${[44,80,116].map((x,i)=>`<path d="M${x-6} ${i===1?50:53}l6 -14 6 14z" fill="url(#gBrass)" stroke="#0a0e10" stroke-width="1.4"/><circle cx="${x}" cy="${i===1?40:43}" r="2.6" fill="#ff4ab0"/>`).join('')}
+ <path d="M30 40Q46 18 76 14" stroke="#fff" stroke-opacity=".5" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`})();
+
+ROBO.oeel=(()=>{const {plate,shine,rivets,sh,f}=RB,{tube,eye,dots}=OG;
+ // a gulper eel facing left: huge hinged jaw, whip body, brass organ pipes standing on its back
+ const cf=t=>[58+t*124,58+Math.sin(t*6+.6)*9+t*6],rf=t=>t<.06?12:Math.max(1.4,12.5-t*12);
+ const pipes=[.12,.2,.28,.36].map((t,i)=>{const [x,y]=cf(t),h=22+i*4-(i===3?10:0);return `<rect x="${f(x-3.4)}" y="${f(y-rf(t)-h)}" width="6.8" height="${f(h+4)}" rx="2" fill="url(#gBrass)" stroke="#0a0e10" stroke-width="1.4"/><path d="M${f(x-3.4)} ${f(y-rf(t)-h+5)}h6.8" stroke="#0a0e10" stroke-width="1.2"/><ellipse cx="${f(x)}" cy="${f(y-rf(t)-h-2)}" rx="4" ry="5" fill="url(#gRbGlowV)"/>`}).join('');
+ return `<svg class="spr" viewBox="0 0 186 112">${sh(96,106,70,4)}
+ ${pipes}
+ ${tube(cf,rf,40,'url(#gAbGulp)',2)}
+ <path d="${OG.edge(cf,rf,.08,.9,1,-3)}" stroke="#ff6ad8" stroke-opacity=".45" stroke-width="1.4" fill="none"/>
+ <path d="M64 50Q36 40 6 44L4 50Q32 52 62 60Z" fill="url(#gAbGulp)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M62 64Q30 60 6 52Q0 70 14 86Q36 94 64 70Z" fill="url(#gAbGulp)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M58 62Q30 60 10 54Q8 70 18 80Q38 84 58 66Z" fill="#2a0a1e"/>
+ <path d="M8 50l3 4 3-4 3 4 3-4 3 4 3-4 3 4 3-4" stroke="#f0eee4" stroke-width="1.4" fill="none"/>
+ <path d="M178 66q6 4 4 10q-4 4-8 0" stroke="#ff6ad8" stroke-width="1.6" fill="none"/><circle cx="174" cy="76" r="4" fill="url(#gRbGlowV)"/>
+ ${eye(56,50,2.8,'#ff4ab0',2)}</svg>`})();
+
+ROBO.wisp=(()=>{const {sh,f}=RB,{eye}=OG;
+ // a comb jelly: glassy oval with rows of rainbow combs, two feathered tentacles and a small lamp heart with one eye
+ let combs='';for(let r=0;r<4;r++){const x=34+r*10.6;for(let k=0;k<7;k++){const y=24+k*7.6,c=['#7ff0ff','#a0ff9a','#ffe07a','#ff9af0'][(k+r)%4];combs+=`<path d="M${f(x+(r-1.5)*(k-3)*.5-3)} ${f(y)}h6" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`}}
+ const feather=(x,s)=>{let d=`M${x} 76`;let b='';for(let k=1;k<=6;k++){const y=76+k*8,xx=x+Math.sin(k)*4*s;d+=`L${f(xx)} ${y}`;b+=`M${f(xx)} ${y}l${f(5*s)} -3`}return `<path d="${d}" stroke="#e0a0ff" stroke-width="1.6" fill="none"/><path d="${b}" stroke="#e0a0ff" stroke-width="1" />`};
+ return `<svg class="spr" viewBox="0 0 100 136">${sh(50,132,18,3)}
+ <g class="tent">${feather(42,-1)}${feather(58,1)}</g>
+ <circle cx="50" cy="48" r="38" fill="url(#gRbGlowC)" opacity=".5"/>
+ <ellipse cx="50" cy="48" rx="26" ry="32" fill="url(#gAbCtn)" stroke="#2a4a6a" stroke-width="2"/>
+ ${combs}
+ <rect x="44" y="40" width="12" height="16" rx="3" fill="url(#gBrass)" stroke="#0a0e10" stroke-width="1.2"/>${eye(50,48,4.2,'#40e0ff',1)}
+ <path d="M34 26Q42 16 54 17" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`})();
+
+ROBO.shellk=(()=>{const {plate,shine,rivets,seg,sh,f}=RB,{eye}=OG;
+ // a sea snail knight facing left: big conch shell with brass bands, a jousting lance fixed to it, a helmed head on a crawling foot
+ return `<svg class="spr" viewBox="0 0 176 132">${sh(92,126,70,5)}
+ <path d="M20 118Q16 102 34 96L150 100Q166 104 160 118Z" fill="url(#gAbFoot)" stroke="#0a0e10" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M30 112Q90 118 154 112" stroke="#fff" stroke-opacity=".2" stroke-width="1.6" fill="none"/>
+ <path d="M70 104Q54 60 92 28Q120 8 150 30Q170 52 160 86Q154 104 128 104Z" fill="url(#gAbSnail)" stroke="#0a0e10" stroke-width="2.4" stroke-linejoin="round"/>
+ <path d="M150 30Q120 40 128 62Q138 78 156 70M92 28Q100 54 128 62M72 70Q100 70 128 62" stroke="#a04a3a" stroke-width="2" fill="none" stroke-opacity=".7"/>
+ ${[[96,22],[118,14],[140,18],[160,40]].map(([x,y])=>`<path d="M${x-5} ${y+6}L${x} ${y-8}L${x+5} ${y+6}Z" fill="url(#gAbSnail)" stroke="#0a0e10" stroke-width="1.4"/>`).join('')}
+ <path d="M74 84Q110 92 158 80" stroke="url(#gBrass)" stroke-width="6" fill="none"/><path d="M74 84Q110 92 158 80" stroke="#0a0e10" stroke-width="1" fill="none" stroke-opacity=".6"/>${rivets([[90,88],[110,90],[132,88],[150,83]])}
+ ${plate('M86 40l44 -2 4 8-44 6z','url(#gRbIron)',1.6)}
+ <path d="M90 40L0 22L-1 26L92 46Z" fill="url(#gRbChrome)" stroke="#0a0e10" stroke-width="1.6" stroke-linejoin="round"/>
+ ${plate('M84 34h14v18H84z','url(#gBrass)',1.6)}
+ <path d="M28 98Q24 76 40 70Q56 70 60 96Z" fill="url(#gAbFoot)" stroke="#0a0e10" stroke-width="2"/>
+ ${plate('M28 84Q28 66 44 64Q60 66 60 82L58 88H30Z','url(#gRbGun)',2)}<rect x="30" y="74" width="24" height="5" rx="2" fill="url(#gRbSlit)"/><path d="M44 64V56" stroke="#0a0e10" stroke-width="2"/><path d="M44 56q8-6 12 2" stroke="#c03030" stroke-width="3" fill="none" stroke-linecap="round"/>
+ ${seg(34,68,22,46,4,3,'url(#gAbFoot)')}${seg(42,66,36,42,4,3,'url(#gAbFoot)')}${eye(22,44,3.6,'#ffcc30',3)}${eye(36,40,3.6,'#ffcc30',3)}
+ ${shine('M100 28Q124 16 146 28',.5,2.2)}</svg>`})();
+
+ROBO.cantor=(()=>{const {plate,shine,rivets,sh,f}=RB,{eye,dots}=OG;
+ // a singing toadfish facing left: wide open mouth, bulging eyes, fleshy barbels, brass organ pipes rising from its back
+ const pipes=[0,1,2,3,4].map(i=>{const x=92+i*12,h=36+[6,14,20,12,2][i];return `<rect x="${x}" y="${50-h}" width="9" height="${h+6}" rx="2.4" fill="url(#gBrass)" stroke="#0a0e10" stroke-width="1.5"/><path d="M${x} ${58-h}h9" stroke="#0a0e10" stroke-width="1.2"/><ellipse cx="${x+4.5}" cy="${48-h}" rx="5" ry="6" fill="url(#gRbGlowV)"/>`}).join('');
+ return `<svg class="spr" viewBox="0 0 182 140">${sh(96,134,70,5)}
+ ${pipes}
+ <path class="fin" d="M150 76L180 56L176 84L180 110L150 96Z" fill="url(#gAbToad)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M44 66Q48 40 86 40Q140 40 156 70Q160 104 120 116Q80 124 50 110Q30 100 34 86Z" fill="url(#gAbToad)" stroke="#0a0e10" stroke-width="2.6" stroke-linejoin="round"/>
+ ${dots([[80,58],[96,52],[112,60],[128,56],[140,70],[104,74],[122,80],[90,70]],'#2a2410',.45,3)}
+ <path d="M48 70Q24 58 12 70Q8 84 16 98Q30 106 50 98Z" fill="url(#gAbToad)" stroke="#0a0e10" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M44 74Q26 68 18 76Q16 86 20 94Q32 98 46 92Z" fill="#3a0a12"/>
+ <path d="M20 76l3 4 3-4 3 4 3-4 3 4 3-4M22 92l3-4 3 4 3-4 3 4 3-4" stroke="#f0eee4" stroke-width="1.4" fill="none"/>
+ ${[0,1,2].map(i=>`<path d="M${f(14-i*2)} ${84}m0 -${6+i*5}a${6+i*5} ${6+i*5} 0 0 0 0 ${12+i*10}" stroke="#d8a0ff" stroke-opacity="${.8-i*.22}" stroke-width="2" fill="none"/>`).join('')}
+ <path d="M16 98q-4 8 0 14M24 100q0 8 4 12M34 102q2 6 6 8" stroke="#6a6030" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path class="fin" d="M84 100Q70 116 62 132Q82 130 96 110Z" fill="url(#gAbToad)" stroke="#0a0e10" stroke-width="1.8" stroke-linejoin="round"/>
+ <circle cx="50" cy="52" r="10" fill="url(#gAbToad)" stroke="#0a0e10" stroke-width="2"/><circle cx="70" cy="46" r="10" fill="url(#gAbToad)" stroke="#0a0e10" stroke-width="2"/>
+ ${eye(48,52,6,'#ffcc20',3)}${eye(68,46,6,'#ffcc20',3)}<path d="M40 44l14 4M62 38l14 4" stroke="#0a0e10" stroke-width="2.6" stroke-linecap="round"/>
+ ${plate('M86 46h66v8H86z','url(#gRbIron)',1.6)}${rivets([[92,50],[110,50],[128,50],[146,50]])}
+ ${shine('M60 44Q90 36 130 46',.3,2.2)}</svg>`})();
+
+ROBO.echoshell=(()=>{const {plate,shine,rivets,seg,sh,f}=RB,{fan}=R4;
+ // a giant scallop, half open, a row of glowing blue eyes along its lips and a brass gramophone horn rising from its hinge
+ const eyes=[...Array(9).keys()].map(i=>{const a=Math.PI*(1.08+i*.105),x=80+Math.cos(a)*-62*-1,y=104+Math.sin(a)*12;return ''}).join('');
+ let row='';for(let i=0;i<9;i++){const x=28+i*13,y=88-Math.sin(i/8*Math.PI)*10;row+=`<circle cx="${f(x)}" cy="${f(y)}" r="5" fill="url(#gRbGlowC)"/><circle cx="${f(x)}" cy="${f(y)}" r="2.6" fill="#0a1a2a" stroke="#0a0e10" stroke-width=".8"/><circle cx="${f(x)}" cy="${f(y)}" r="1.8" fill="#40c8ff"/><circle cx="${f(x-.6)}" cy="${f(y-.7)}" r=".6" fill="#fff"/>`}
+ return `<svg class="spr" viewBox="0 0 160 146">${sh(80,140,64,5)}
+ ${fan(80,136,66,Math.PI*1.04,Math.PI*1.96,12,'url(#gAbScal)')}
+ <path d="M24 92Q80 112 136 92Q130 100 80 106Q30 100 24 92Z" fill="#5a1a2a" stroke="#0a0e10" stroke-width="1.6"/>
+ <path d="M22 94Q30 100 40 96Q50 102 60 97Q70 103 80 98Q90 103 100 97Q110 102 120 96Q130 100 138 94" stroke="#f0c0a0" stroke-width="2" fill="none"/>
+ <g transform="translate(0 -4)">${fan(80,92,64,Math.PI*1.06,Math.PI*1.94,12,'url(#gAbScal)')}</g>
+ ${row}<path d="M60 30Q80 20 100 30" stroke="#fff" stroke-opacity=".4" stroke-width="2.4" fill="none"/>
+ ${plate('M66 82h28l4 10H62z','url(#gBrass)',1.8)}${rivets([[70,86],[90,86]])}
+ ${seg(80,84,96,52,6,5,'url(#gBrass)')}
+ <path d="M96 54Q100 40 118 30L146 14Q154 26 150 42Q132 44 104 58Z" fill="url(#gBrass)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/>
+ <ellipse cx="148" cy="28" rx="7" ry="15" transform="rotate(30 148 28)" fill="#2a1a0a" stroke="#0a0e10" stroke-width="1.6"/>
+ <path d="M152 6q8 -2 10 6M156 22q6 0 6 8" stroke="#80e0ff" stroke-width="1.8" fill="none" stroke-opacity=".8"/></svg>`})();
+
+ROBO.wraith=(()=>{const {plate,shine,rivets,sh,f}=RB,{tube,fin,eye}=OG;
+ // a barreleye fish facing left: dark body and big ghostly fins, a brass-rimmed glass dome on its head with two green tube eyes glowing inside
+ const cf=t=>[50+t*104,70+Math.sin(t*3)*4],rf=t=>t<.1?16+t*30:Math.max(3,20-t*17);
+ return `<svg class="spr" viewBox="0 0 172 124">${sh(96,118,60,4)}
+ <path class="fin" d="M150 70L170 50L164 72L170 94Z" fill="url(#gAbGhost)" stroke="#2a6a5a" stroke-width="1.8" stroke-linejoin="round"/>
+ ${fin(cf,rf,.25,.85,14,1,'url(#gAbGhost)')}${fin(cf,rf,.35,.85,12,-1,'url(#gAbGhost)')}
+ ${tube(cf,rf,30,'url(#gAbGulp)',2)}
+ <path d="M36 70Q34 58 50 54L60 56L62 86Q46 88 38 80Z" fill="url(#gAbGulp)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M36 72q-4 4 0 6" stroke="#0a0e10" stroke-width="2" fill="none"/>
+ <circle cx="42" cy="68" r="2" fill="#0a0e10"/>
+ <path d="M38 56Q36 18 68 16Q98 18 96 56Z" fill="url(#gAbGhost)" stroke="url(#gBrass)" stroke-width="3"/>
+ <rect x="52" y="30" width="10" height="20" rx="5" fill="#1a3a2a" stroke="#0a0e10" stroke-width="1.2"/><rect x="68" y="28" width="10" height="22" rx="5" fill="#1a3a2a" stroke="#0a0e10" stroke-width="1.2"/>
+ <circle cx="57" cy="32" r="8" fill="url(#gRbGlowG)"/><circle cx="73" cy="30" r="8" fill="url(#gRbGlowG)"/><circle cx="57" cy="32" r="4" fill="#b0ff60"/><circle cx="73" cy="30" r="4" fill="#b0ff60"/>
+ ${plate('M34 54h64v6H34z','url(#gBrass)',1.6)}${rivets([[40,57],[56,57],[72,57],[90,57]])}
+ <path d="M46 26Q54 18 66 18" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+ <path class="fin" d="M74 82Q84 106 66 114Q60 100 64 84Z" fill="url(#gAbGhost)" stroke="#2a6a5a" stroke-width="1.6"/></svg>`})();
+
+ROBO.deckhand=(()=>{const {plate,shine,seam,rivets,joint,seg,sh,f}=RB,{eye}=OG,{arm}=R4;
+ // an empty oilskin coat and sou'wester, walking on the octopus inside it: eye peering from the collar, tentacles from sleeves and hem, one gripping a cargo hook
+ let feet='';for(let i=0;i<4;i++)feet+=arm(40+i*13,138,Math.PI/2+(i-1.5)*.7,30,5,i,8,2,'url(#gOgOcto)',1.6);
+ return `<svg class="spr" viewBox="0 0 120 172">${sh(60,166,36,5)}
+ ${feet}
+ ${arm(84,72,.6,40,6,2,7,2,'url(#gOgOcto)',1.6)}
+ <path d="M34 60Q60 48 86 60L94 140Q60 148 26 140Z" fill="url(#gAbCoat)" stroke="#0a0e10" stroke-width="2.4" stroke-linejoin="round"/>
+ ${seam('M60 58v84')}${[74,92,110,128].map(y=>`<circle cx="64" cy="${y}" r="2.4" fill="url(#gRbIron)" stroke="#0a0e10" stroke-width=".8"/>`).join('')}
+ ${shine('M38 66Q40 110 36 136',.3,2)}
+ <path d="M38 62Q42 48 60 46Q78 48 82 62Q60 70 38 62Z" fill="#160a14" stroke="#0a0e10" stroke-width="2"/>
+ ${eye(56,56,6,'#ffcc30',3)}<path d="M48 49q8-4 16 0" stroke="#0a0e10" stroke-width="2.4" fill="none"/>
+ <path d="M30 40Q34 22 60 20Q86 22 90 40L100 46Q60 50 20 46Z" fill="url(#gAbCoat)" stroke="#0a0e10" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M90 42Q104 48 108 58" stroke="#0a0e10" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M90 42Q104 48 108 58" stroke="url(#gAbCoat)" stroke-width="3" stroke-linecap="round" fill="none"/>
+ <path d="M36 64Q24 70 18 90L30 96Q36 80 42 74Z" fill="url(#gAbCoat)" stroke="#0a0e10" stroke-width="2"/>
+ ${arm(22,94,Math.PI*.62,22,3,1,6,3,'url(#gOgOcto)',1.6)}
+ ${seg(16,112,8,122,3,3,'url(#gRbIron)')}<path d="M8 122Q0 134 10 138Q18 138 16 130" stroke="#0a0e10" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 122Q0 134 10 138Q18 138 16 130" stroke="url(#gRbChrome)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`})();
+
+ROBO.ccrab=(()=>{const {plate,shine,seam,rivets,joint,seg,sh,f}=RB,{limb}=R3,{eye,dots}=OG;
+ // a spiny king crab facing left, a ship's cannon strapped to its shell aiming forward
+ let far='',near='';const NB=[[78,96],[96,98],[114,96]],NK=[[84,74],[108,72],[132,76]],NF=[[70,124],[110,124],[146,124]],FB=[[88,92],[106,92],[124,90]],FK=[[98,70],[122,68],[144,72]],FF=[[88,122],[126,122],[160,120]];
+ for(let i=0;i<3;i++){far+=limb([FB[i],FK[i],FF[i]],6,3,'url(#gAbKing)','url(#gAbKing)');near+=limb([NB[i],NK[i],NF[i]],7,3.4,'url(#gAbKing)','url(#gAbKing)')}
+ let sp='';for(let i=0;i<9;i++){const x=62+i*10,y=58-Math.sin((i+.5)/9*Math.PI)*20;sp+=`<path d="M${x-3} ${f(y+4)}L${x} ${f(y-5)}L${x+3} ${f(y+4)}Z" fill="#f0a080" stroke="#0a0e10" stroke-width="1"/>`}
+ return `<svg class="spr" viewBox="0 0 166 132">${sh(90,126,64,5)}
+ ${far}
+ <path d="M56 96Q50 54 104 40Q150 46 148 92Q104 104 56 96Z" fill="url(#gAbKing)" stroke="#0a0e10" stroke-width="2.4" stroke-linejoin="round"/>${sp}
+ ${dots([[80,70],[96,62],[114,66],[130,74],[100,82],[120,86]],'#3a0606',.4,2.4)}
+ ${plate('M84 44l40 0 4 6-48 0z','url(#gRbDark)',1.6)}
+ <path d="M70 32L118 28Q128 28 128 36Q128 44 118 44L72 42Z" fill="url(#gRbDark)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M70 30v14" stroke="url(#gBrass)" stroke-width="4"/><ellipse cx="68" cy="37" rx="3" ry="7" fill="#0a0a0a" stroke="url(#gBrass)" stroke-width="2"/>
+ <circle cx="104" cy="44" r="8" fill="url(#gWood)" stroke="#0a0e10" stroke-width="1.6"/><circle cx="104" cy="44" r="2.4" fill="url(#gRbIron)"/>
+ <path d="M126 36q6 -4 8 -12" stroke="#c8b070" stroke-width="2" fill="none"/><circle cx="134" cy="22" r="2.6" fill="#ffcc40"/><circle cx="134" cy="22" r="6" fill="url(#gRbGlowA)"/>
+ ${seg(60,70,50,52,3,3,'url(#gAbKing)')}${seg(68,66,62,48,3,3,'url(#gAbKing)')}${eye(50,50,3.4,'#ffcc30',3)}${eye(62,46,3.4,'#ffcc30',3)}
+ ${near}
+ ${limb([[62,88],[44,96],[30,92]],9,7,'url(#gAbKing)','url(#gAbKing)')}
+ <path d="M30 86Q8 80 4 92Q10 104 30 100Z" fill="url(#gAbKing)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/><path d="M6 92L22 94" stroke="#0a0e10" stroke-width="1.8"/>
+ ${limb([[70,94],[58,108],[46,108]],7,5,'url(#gAbKing)','url(#gAbKing)')}<path d="M46 102Q34 100 32 108Q36 116 46 114Z" fill="url(#gAbKing)" stroke="#0a0e10" stroke-width="1.8"/>
+ ${shine('M70 60Q100 44 136 56',.3,2.2)}</svg>`})();
+
+ROBO.rigspider=(()=>{const {plate,rivets,joint,seg,sh,f,cable}=RB,{eye}=OG;
+ // a sea spider hanging on a frayed rope: tiny jointed body, eight long legs with brass knee bolts, a proboscis reaching forward
+ const L=[[-1,-.8],[-1,-.2],[-1,.4],[-.6,1],[1,-.8],[1,-.2],[1,.4],[.6,1]];let legs='';
+ L.forEach(([sx,k],i)=>{const bx=80+sx*4,by=62+k*6,kx=bx+sx*(26+Math.abs(k)*6),ky=by-26+k*8,fx=bx+sx*(46-k*4),fy=118+(i%4===3?4:0);legs+=seg(bx,by,kx,ky,4,3,'url(#gAbSpi)')+seg(kx,ky,fx,fy,3,1.6,'url(#gAbSpi)')+joint(kx,ky,2.6,'url(#gBrass)')});
+ return `<svg class="spr" viewBox="0 0 160 132">${sh(80,126,56,4)}
+ ${cable('M80 0Q82 24 80 50',2.4)}<path d="M76 6l8 4M76 18l8 4M76 30l8 4" stroke="#8a7a5a" stroke-width="1.2"/>
+ ${legs}
+ <ellipse cx="80" cy="62" rx="8" ry="16" fill="url(#gAbSpi)" stroke="#0a0e10" stroke-width="2"/>
+ ${plate('M74 54h12v8H74z','url(#gBrass)',1.2)}${rivets([[77,58],[83,58]])}
+ <path d="M76 48Q66 44 56 46L54 50Q66 52 76 54Z" fill="url(#gAbSpi)" stroke="#0a0e10" stroke-width="1.6"/>
+ <circle cx="80" cy="44" r="5" fill="url(#gAbSpi)" stroke="#0a0e10" stroke-width="1.6"/>${eye(78,42,1.8,'#ff4020',2)}${eye(83,42,1.8,'#ff4020',2)}
+ <circle cx="80" cy="80" r="3" fill="#ff8a40"/><circle cx="80" cy="80" r="7" fill="url(#gRbGlowA)"/></svg>`})();
+
+ROBO.bosun=(()=>{const {plate,shine,seam,rivets,joint,seg,sh,f,cable}=RB,{eye}=OG;
+ // a walrus sitting up on its flippers in an iron harness, iron-capped tusks, a brass bosun's whistle, a heavy chain in its flipper
+ let chain='';for(let i=0;i<6;i++)chain+=`<ellipse cx="${f(26-i*1.2)}" cy="${f(94+i*10)}" rx="${i%2?2.4:4.6}" ry="${i%2?5.4:5}" fill="none" stroke="url(#gRbIron)" stroke-width="2.6"/>`;
+ return `<svg class="spr" viewBox="0 0 160 172">${sh(84,166,62,5)}
+ <path d="M120 150Q150 152 156 166L118 166Z" fill="url(#gAbWal)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M48 70Q50 30 80 26Q118 28 128 80Q140 130 120 160H52Q34 130 48 70Z" fill="url(#gAbWal)" stroke="#0a0e10" stroke-width="2.6" stroke-linejoin="round"/>
+ ${seam('M60 110Q90 118 122 106',.3)}${seam('M58 132Q90 140 124 128',.3)}
+ ${plate('M50 74Q90 64 128 78L130 90Q90 78 50 88Z','url(#gRbIron)',2)}${plate('M84 72L96 160H82L74 74Z','url(#gRbIron)',1.8)}${rivets([[60,80],[78,76],[100,76],[120,82],[86,100],[88,130]])}
+ <path d="M40 44Q36 22 62 18Q86 18 88 40Q90 58 70 62Q46 64 40 44Z" fill="url(#gAbWal)" stroke="#0a0e10" stroke-width="2.4"/>
+ <ellipse cx="54" cy="48" rx="16" ry="11" fill="#c09a78" stroke="#0a0e10" stroke-width="1.8"/>
+ <path d="M40 46q8 2 14 0M42 52q8 2 14 0M56 46q6 3 12 0" stroke="#5a3a26" stroke-width="1" fill="none"/>
+ <path d="M44 54L40 92L48 92L52 56Z" fill="#f0eadc" stroke="#0a0e10" stroke-width="1.8" stroke-linejoin="round"/><path d="M58 56L58 94L66 92L64 56Z" fill="#f0eadc" stroke="#0a0e10" stroke-width="1.8" stroke-linejoin="round"/>
+ <path d="M39 84h10v8H39zM57 86h10v8H57z" fill="url(#gRbIron)" stroke="#0a0e10" stroke-width="1.4"/>
+ ${eye(56,30,3.8,'#ff4020',2)}<path d="M48 25l14 2" stroke="#0a0e10" stroke-width="2.6" stroke-linecap="round"/>
+ ${plate('M58 16Q72 8 86 20L84 28Q72 20 60 24Z','url(#gRbIron)',1.6)}
+ ${cable('M70 62Q86 74 96 68',1.4)}${plate('M94 64h12l2 6-2 5H94z','url(#gBrass)',1.4)}
+ <path d="M54 92Q36 96 30 112L42 118Q50 104 62 100Z" fill="url(#gAbWal)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/>
+ ${chain}
+ <path d="M58 156Q36 154 30 166H62Z" fill="url(#gAbWal)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/>
+ ${shine('M94 36Q118 50 124 82',.25,2.6)}</svg>`})();
+
+ROBO.figurehead=(()=>{const {plate,shine,seam,rivets,sh,f}=RB,{tube}=OG;
+ // a carved sea-maiden figurehead still fixed to a broken ship's bow: leaning forward, arms crossed, carved hair streaming back, fish tail curling down the stem, eyes burning green
+ const barn=(x,y)=>`<path d="M${x-3} ${y+2}L${x} ${y-3}L${x+3} ${y+2}Z" fill="#d8d0c0" stroke="#0a0e10" stroke-width=".8"/>`;
+ const cf=t=>[106-Math.sin(t*Math.PI*.9)*34,100+t*62],rf=t=>Math.max(3,11-t*8);const [ex,ey]=cf(1);
+ return `<svg class="spr" viewBox="0 0 152 182">${sh(96,176,52,5)}
+ <path d="M152 14L152 176L98 176Q92 120 114 62Q128 30 152 14Z" fill="url(#gWood)" stroke="#0a0e10" stroke-width="2.4" stroke-linejoin="round"/>
+ ${seam('M150 40Q124 70 116 120Q112 150 114 176')}${seam('M150 80Q134 110 132 176')}${rivets([[128,52],[120,86],[116,120],[140,100],[138,150]])}
+ <path d="M152 14L138 4L128 22Z" fill="url(#gWood)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/>
+ ${tube(cf,rf,28,'url(#gAbFig)',2)}
+ <path d="M${f(ex)} ${f(ey)}q-14 -2 -20 8q12 4 20 -2q4 12 18 12q-4 -12 -18 -18z" fill="url(#gAbFig)" stroke="#0a0e10" stroke-width="1.8" stroke-linejoin="round"/>
+ ${[.25,.45,.65].map(t=>{const [x,y]=cf(t);return `<path d="M${f(x-7)} ${f(y)}q7 -4 14 0" stroke="#4a2a14" stroke-width="1.4" fill="none"/>`}).join('')}
+ <path d="M56 52Q76 44 100 58L114 100Q94 110 80 100Q62 82 56 52Z" fill="url(#gAbFig)" stroke="#0a0e10" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M58 64Q80 58 100 70L98 82Q78 72 62 78Z" fill="url(#gAbFig)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/><path d="M64 70Q80 66 96 74M70 76l-6 -10" stroke="#4a2a14" stroke-width="1.3" fill="none"/>
+ <path d="M38 28Q56 14 92 30Q112 42 118 62L102 60Q92 44 70 40Z" fill="url(#gAbFig)" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M52 26Q78 26 96 40M60 32Q84 34 104 52" stroke="#4a2a14" stroke-width="1.4" fill="none"/>
+ <path d="M34 38Q32 24 46 22Q60 22 62 36Q64 54 50 56Q36 56 34 38Z" fill="url(#gAbFig)" stroke="#0a0e10" stroke-width="2.2"/>
+ <circle cx="42" cy="36" r="6" fill="url(#gRbGlowG)"/><path d="M38 36h7" stroke="#b0ff60" stroke-width="2.8" stroke-linecap="round"/><path d="M36 30l10 3" stroke="#3a1e0c" stroke-width="2.2" stroke-linecap="round"/>
+ <path d="M38 48q4 -2 7 1" stroke="#3a1e0c" stroke-width="1.8" fill="none"/>
+ ${barn(84,92)}${barn(96,96)}${barn(90,140)}${barn(124,140)}${barn(132,70)}
+ <path d="M72 52q-4 22 14 44" stroke="#2a5a3a" stroke-width="2.4" fill="none" opacity=".75"/>
+ ${shine('M60 50Q70 70 84 90',.25,2)}</svg>`})();
+
+ROBO.quartermaster=(()=>{const {plate,shine,seam,rivets,sh,f}=RB,{eye}=OG,{spikes}=R4;
+ // a puffed-up pufferfish in a tricorn hat, a brass ledger strapped to its side and a ring of keys hanging from its fin, beak teeth bared
+ return `<svg class="spr" viewBox="0 0 160 150">${sh(80,144,40,4)}
+ <path class="fin" d="M132 76L156 60L152 78L156 98Z" fill="url(#gAbPuff)" stroke="#0a0e10" stroke-width="1.8" stroke-linejoin="round"/>
+ ${spikes(80,78,50,46,22,9)}
+ <ellipse cx="80" cy="78" rx="52" ry="48" fill="url(#gAbPuff)" stroke="#0a0e10" stroke-width="2.6"/>
+ ${[[60,50],[96,46],[110,64],[72,64],[118,86],[54,82],[92,70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="#2a2e18" opacity=".55"/>`).join('')}
+ ${plate('M100 90h26v26h-26z','url(#gRbDark)',1.8)}<rect x="104" y="94" width="18" height="18" rx="1" fill="#e8dcb8" stroke="#0a0e10" stroke-width="1"/><path d="M107 99h12M107 103h12M107 107h8" stroke="#6a5a3a" stroke-width="1"/>
+ <path d="M96 96Q112 86 130 96M96 112Q112 122 130 112" stroke="url(#gBrass)" stroke-width="3" fill="none"/>
+ <path d="M40 74Q28 70 24 78Q28 90 40 86Z" fill="#e8dcb8" stroke="#0a0e10" stroke-width="2"/><path d="M26 80h12" stroke="#0a0e10" stroke-width="1.6"/><path d="M28 78l2 3 2-3 2 3 2-3" stroke="#0a0e10" stroke-width="1" fill="none"/>
+ ${eye(46,58,8,'#ffb020',2)}<path d="M34 46l22 6" stroke="#0a0e10" stroke-width="3" stroke-linecap="round"/>
+ <path class="fin" d="M66 96Q50 110 54 122Q68 116 74 100Z" fill="url(#gAbPuff)" stroke="#0a0e10" stroke-width="1.8"/>
+ <circle cx="56" cy="128" r="7" fill="none" stroke="url(#gBrass)" stroke-width="2.4"/>${[[50,134,-.5],[56,136,0],[62,134,.5]].map(([x,y,a])=>`<path d="M${x} ${y}l${f(Math.sin(a)*4)} 10m0 -3h3m-3 -3h3" stroke="url(#gBrass)" stroke-width="2" fill="none"/>`).join('')}
+ <path d="M44 32Q80 14 118 30L112 40Q80 30 50 40Z" fill="#1a1a2a" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M50 34Q64 10 82 8Q100 10 112 32Q80 22 50 34Z" fill="#1a1a2a" stroke="#0a0e10" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M48 36Q80 24 114 34" stroke="url(#gBrass)" stroke-width="2" fill="none"/><circle cx="82" cy="20" r="3.4" fill="url(#gRbChrome)" stroke="#0a0e10" stroke-width="1"/>
+ ${shine('M60 48Q82 38 108 50',.3,2.4)}</svg>`})();
+
+for(const k of ['lure','squid','jelly','spinner','diver','warden','angler','matron','oeel','wisp','shellk','cantor','echoshell','wraith','deckhand','ccrab','rigspider','bosun','figurehead','quartermaster']){SPR[k]=ROBO[k];ROBOT_KEYS.add(k)}
+SPR.ediver=ROBO.diver;ROBOT_KEYS.add('ediver');
 
 
 
@@ -5743,7 +6096,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 47</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 48</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
