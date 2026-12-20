@@ -702,7 +702,7 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 /* ---------- smoother on phones ---------- */
 .field{contain:paint}.ent .spr{will-change:transform}
 .lowfx .ent .spr,.lowfx .hm-art svg{filter:none!important}
-.lowfx .idl *,.lowfx svg.bg *,.lowfx .aura *{animation:none!important}
+.lowfx .idl *:not(.pxs):not(.pxf),.lowfx svg.bg *,.lowfx .aura *{animation:none!important}
 .hm-art{max-width:100%}.hm-art svg{max-width:31vw}
 /* home clock */
 .hm-art.clockart{height:clamp(170px,32vh,290px);width:100%}.hm-art.clockart svg{height:100%;width:auto;max-width:94vw;filter:drop-shadow(0 10px 16px #000a)}
@@ -734,9 +734,9 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .hp-bu li{font-size:14px;line-height:1.35;padding:7px 10px;border-radius:10px;background:#ffffff0a;border-left:3px solid var(--brass)}
 .hp-bu li b{display:block;color:var(--brass);font-size:14px}
 .hp-det .hp-st{margin:0;font-size:13px;color:var(--mute)}.hp-det .hp-st b{color:#e8e0cc}
-.pk-bar{position:sticky;bottom:0;margin-top:auto;display:flex;gap:10px;justify-content:center;padding:14px 0 calc(14px + max(env(safe-area-inset-bottom),18px));background:linear-gradient(#04141800,#041418 34%);z-index:3}
+.pk-bar{position:sticky;bottom:0;margin-top:auto;display:flex;gap:10px;justify-content:center;padding:14px 0 calc(14px + max(env(safe-area-inset-bottom),18px));background:linear-gradient(#04141800,#041418f2 30%,#041418);z-index:3}
 .pk-bar .pri{flex:0 1 260px}
-@media(min-width:900px){.title.pick .hpick .hp-art svg{height:clamp(110px,22vh,200px)}.pk-bar{background:none}}
+@media(min-width:900px){.title.pick .hpick .hp-art svg{height:clamp(110px,22vh,200px)}}
 /* intro waits for a tap so the title music can play */
 .intro{animation:none}
 .in-tap{bottom:max(48px,calc(env(safe-area-inset-bottom) + 40px));font-size:17px;font-weight:800;letter-spacing:.08em;color:#ffe39a;opacity:0;animation:inTap 1.8s ease-in-out 2.2s infinite}
@@ -885,12 +885,14 @@ body.lowfx .paimg svg{display:none}
 .pix,.pix image,.pxit image,.pxbgi,.pabg,.pxroom,.pxchest,.pxotti,.pxend,.map image{image-rendering:pixelated;image-rendering:crisp-edges}
 .pix image{image-rendering:pixelated}
 .pxs .pxf{transform-box:fill-box;transform-origin:0 0}
-.pxi .pxf{animation:pxLoop 1s steps(8,end) infinite}
+.pxi .pxf{animation:pxPing 1s steps(8,jump-none) infinite alternate}
+@keyframes pxPing{from{transform:translateX(0)}to{transform:translateX(-87.5%)}}
 @keyframes pxLoop{to{transform:translateX(-100%)}}
 @keyframes pxOnce{from{transform:translateX(0)}to{transform:translateX(-87.5%)}}
 .pix .pxk,.pix .pxr,.pix .pxd{visibility:hidden}
+.pix.painted .pxk{opacity:0;transition:opacity .22s ease-out,visibility 0s .22s}.pix.painted .pxk .pxf{transform:translateX(-87.5%)}
 .pose-swing .pix .pxi,.pose-aim .pix .pxi,.pose-throw .pix .pxi,.pose-leap .pix .pxi{visibility:hidden}
-.pose-swing .pix .pxk,.pose-aim .pix .pxk,.pose-throw .pix .pxk,.pose-leap .pix .pxk{visibility:visible}
+.pose-swing .pix .pxk,.pose-aim .pix .pxk,.pose-throw .pix .pxk,.pose-leap .pix .pxk{visibility:visible;opacity:1;transition:none}
 .pose-swing .pix .pxk .pxf,.pose-aim .pix .pxk .pxf,.pose-throw .pix .pxk .pxf,.pose-leap .pix .pxk .pxf{animation:pxOnce .6s steps(8,jump-none) both}
 .field .ent.boss .pxb .pxr{animation:pxVisR 1.25s step-end both;animation-delay:calc(var(--fd) + .35s)}
 .field .ent.boss .pxb .pxr .pxf{animation:pxOnce 1.1s steps(8,jump-none) both;animation-delay:calc(var(--fd) + .35s)}
@@ -1119,6 +1121,30 @@ body.lowfx .ul-rays{animation:none}
 .card .cn{box-shadow:inset 0 1px 0 #ffffff22,0 0 0 1px #000a,0 1px 2px #0008}
 .card.hX,.card.hW,.card.hM,.card.hN{box-shadow:0 0 0 3px var(--fr),0 0 0 4.5px #000a,0 7px 16px #000a}
 .card.hX.sel,.card.hW.sel,.card.hM.sel,.card.hN.sel,.card.hX.lifted,.card.hW.lifted,.card.hM.lifted,.card.hN.lifted{box-shadow:0 0 0 3px var(--fr2),0 0 18px var(--fr),0 10px 22px #000c}
+/* pixel heroes bob straight up and down (the strip has its own float) */
+.pix .idl.i-wren,.pix .idl.i-marla,.pix .idl.i-nix{animation-name:iSwimP!important;transform-origin:50% 100%}
+@keyframes iSwimP{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* arena layer: one picture behind the whole fight screen, kept between redraws */
+#arenaL{position:fixed;inset:0;z-index:0;pointer-events:none;background:#030d10;overflow:hidden}
+#arenaL .afield{position:absolute;overflow:hidden}
+#arenaL .parena{position:absolute;inset:0}
+body.arenaon #app{position:relative;z-index:1}
+body.arenaon .s-combat,body.arenaon .s-combat main{background:none!important}
+.paslot{display:none}
+.paimg{--flh0:var(--flh,calc(var(--cw,90px)*1.56 + 150px))}
+.paimg.px{--hi:max(calc((100% - var(--flh0) - 14px)/var(--fy)),calc(100vw/1.7778));top:calc(100% - var(--flh0) - 14px - var(--fy)*var(--hi))}
+.parefl{position:absolute;z-index:-1;left:0;right:0;top:calc(100% - 2px);height:100%;background-size:100% 100%;transform:scaleY(-1);filter:brightness(.42) saturate(.8);-webkit-mask-image:linear-gradient(to top,#000 0%,#000 40%,transparent 100%);mask-image:linear-gradient(to top,#000 0%,#000 40%,transparent 100%);image-rendering:pixelated}
+#arenaL .pashade{background:linear-gradient(#0007,#0000 28%,#0000 62%,#0006 80%,#000a)}
+/* fighters take on the arena's water colour and light, with a soft shadow on the floor */
+:where(body.arenaon) .s-combat .field .ent .spr{filter:url(#aGrade) drop-shadow(-1px -1px 0 var(--arim,#9ff3ff55)) drop-shadow(0 7px 6px #000b)}
+body.lowfx.arenaon .s-combat .field .ent:not(.dead) .spr{filter:url(#aGrade) drop-shadow(0 6px 5px #000a)!important}
+#arenaF{position:fixed;left:0;right:0;z-index:2;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+#arenaF .afront{position:absolute;inset:0}
+#arenaF .afr path{fill:#e8fdff;opacity:.05;mix-blend-mode:screen}
+#arenaF .afr{animation:afRay 9s ease-in-out infinite alternate}@keyframes afRay{from{opacity:.6}to{opacity:1}}
+#arenaF .afm{animation:afUp 12s linear infinite}@keyframes afUp{from{transform:translateY(0);opacity:0}10%{opacity:.8}to{transform:translateY(-110%);opacity:0}}
+body:not(.arenaon) #arenaF{display:none}
+@media(prefers-reduced-motion:reduce){#arenaF{display:none}}
 .hbeat{animation:hBeat 1.6s ease-in-out infinite}@keyframes hBeat{0%,100%{opacity:.22}12%{opacity:.34}24%{opacity:.26}36%{opacity:.3}}
 .ent.boss .spr{will-change:transform}
 /* cost orb stays on top of the name ribbon */
@@ -1367,7 +1393,7 @@ function idl(key,uid){
  const d=IDLE[key]||3;let h=0;for(const ch of String(uid||key))h=(h*31+ch.charCodeAt(0))%997;
  const off=((performance.now()/1000+h*.37)%d).toFixed(2);
  let svg=SPR[key];if(E[key]&&SET.art&&!(ROBOT_KEYS&&ROBOT_KEYS.has(key)))svg=menSvg(key,svg);
- if(key==='wren'||key==='marla'||key==='nix'){svg=skinSvg(key,svg,uid&&String(uid).startsWith('sk:')?(SKINS[key]||[]).find(x=>x.id===String(uid).slice(3))||null:undefined);const sh=shadow(62,152,40,7);svg=svg.replace('<g class="bob">'+sh,sh+'<g>');if(!HEROIMG[key])svg=svg.replace(/<\/svg>$/,`<g class="hbubs" fill="none" stroke="#d8fbff" stroke-opacity=".6" stroke-width="1.2"><circle cx="${key==='marla'?66:62}" cy="${key==='marla'?4:12}" r="2.6"/><circle cx="${key==='marla'?70:66}" cy="${key==='marla'?4:12}" r="1.8"/><circle cx="${key==='marla'?63:59}" cy="${key==='marla'?4:12}" r="1.4"/></g></svg>`)}
+ if(key==='wren'||key==='marla'||key==='nix'){svg=skinSvg(key,svg,uid&&String(uid).startsWith('sk:')?(SKINS[key]||[]).find(x=>x.id===String(uid).slice(3))||null:undefined);const sh=shadow(62,152,40,7);svg=svg.replace('<g class="bob">'+sh,(HEROIMG[key]&&HEROIMG[key].px?shadow(62,146,34,5.5):sh)+'<g>');if(!HEROIMG[key])svg=svg.replace(/<\/svg>$/,`<g class="hbubs" fill="none" stroke="#d8fbff" stroke-opacity=".6" stroke-width="1.2"><circle cx="${key==='marla'?66:62}" cy="${key==='marla'?4:12}" r="2.6"/><circle cx="${key==='marla'?70:66}" cy="${key==='marla'?4:12}" r="1.8"/><circle cx="${key==='marla'?63:59}" cy="${key==='marla'?4:12}" r="1.4"/></g></svg>`)}
  const lit=SET.art&&!(E[key]&&E[key].boss)&&!HEROIMG[key]&&!PXK.has(key)?`<g filter="url(#${E[key]&&!(ROBOT_KEYS&&ROBOT_KEYS.has(key))?'fMen':'fLit'})">`:'<g>';
  return svg.replace(/^(<svg[^>]*>)(<ellipse[^>]*gShade[^>]*\/>)?/,(m,a,b)=>a+(b||'')+`<g class="idl i-${key}" style="animation-duration:${d}s;animation-delay:-${off}s">`+lit).replace(/<\/svg>$/,'</g></g></svg>');
 }
@@ -3442,7 +3468,7 @@ function vCombat(){
  else info=mechWarn(null)?`<span>${mechWarn(null).trim()}</span>`:'';
  const PA=SET.lay2&&!k.enemies.some(e=>e.key==='fathom')&&typeof paintArena==='function'?paintArena(arenaOf(k)[0],arenaOf(k)[1]):null;
  const tdl=Math.min(9,ago(k.turnAt)),tst=tdl<1.2&&!k.eturn&&k.turn>1,fdl=Math.min(9,ago(k.fightAt));
- return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''} ${k.intro&&ago(k.intro.at)<2?'bintro':''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${PA||bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${tall&&!PA?vista(k):''}<div class="floor ch${arenaOf(k)[0]} a${arenaOf(k)[1]}${PA?' pfl':''}" aria-hidden="true">${PA?'':seabed(arenaOf(k)[0],arenaOf(k)[1])}</div><div class="vign" aria-hidden="true"></div>${PA?'':`<div class="atint t${arenaOf(k)[0]}${arenaOf(k)[1]}" aria-hidden="true"></div>`}${fdl<2.6&&k.kind!=='boss'&&!k.intro?`<div class="aname" style="--fd:-${Math.min(fdl,9).toFixed(2)}s">${ARENAS[arenaOf(k)[0]][arenaOf(k)[1]]}</div>`:''}${introV(k)}${bannerV(k)}
+ return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''} ${k.intro&&ago(k.intro.at)<2?'bintro':''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${PA?`<div class="paslot" data-k="${arenaOf(k)[0]}-${arenaOf(k)[1]}"></div>`:bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${tall&&!PA?vista(k):''}<div class="floor ch${arenaOf(k)[0]} a${arenaOf(k)[1]}${PA?' pfl':''}" aria-hidden="true">${PA?'':seabed(arenaOf(k)[0],arenaOf(k)[1])}</div><div class="vign" aria-hidden="true"></div>${PA?'':`<div class="atint t${arenaOf(k)[0]}${arenaOf(k)[1]}" aria-hidden="true"></div>`}${fdl<2.6&&k.kind!=='boss'&&!k.intro?`<div class="aname" style="--fd:-${Math.min(fdl,9).toFixed(2)}s">${ARENAS[arenaOf(k)[0]][arenaOf(k)[1]]}</div>`:''}${introV(k)}${bannerV(k)}
  <div class="belt"><span>Tonics</span>${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}. Drag it to drink it, or tap to read it.">${flask(T[t].col,t)}</button>`:'<span class="pot empty"></span>').join('')}</div>
  <button class="ent player ${stCls(p.st)} ${tst?'tstart':''}" id="ent-p" data-act="me" aria-label="You">${idl(hero(),'p')}${aura(p.st,p.pw)}<span class="nm">${HN()}</span>${hpv(S.hp,S.maxHp,p.block)}${busy?'':incomingV(k)}${stv(p.st,p.pw,hero()==='wren'?k:null)}</button>
  <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>{const dv=e.hp<=0?deathV(e):null;return `<button class="ent ${E[e.key].boss?'boss':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?(dv?dv.cls:'dead'):''} ${aim&&e.hp>0?'aim':''}" ${dv?`style="${dv.st}"`:''} id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${E[e.key].n}">${e.hp>0?intentV(e):''}${e.hp>0?mechV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}${dv?dv.fx:''}</button>`}).join('')}</div></div>
@@ -3643,9 +3669,26 @@ function fitFloor(){if(!SET.lay2||!S||!S.combat||S.screen!=='combat'||showTitle|
  if(FLH[key]){const hh=FLH[key]+'px';f.style.setProperty('--flh',hh);if(fl.style.height!==hh){if(!fl.dataset.fit){fl.style.transition='none';fl.style.height=hh;void fl.offsetHeight;fl.style.transition=''}else fl.style.height=hh}fl.dataset.fit=1;return}
  clearTimeout(flT);flT=setTimeout(()=>{const f=document.querySelector('.field'),fl=f&&f.querySelector('.floor');if(!fl||!S||!S.combat)return;const fr=f.getBoundingClientRect();let top=-1;
   f.querySelectorAll('.ent .spr').forEach(sp=>{const r=sp.getBoundingClientRect();if(r.height>8&&r.width>8)top=Math.max(top,r.bottom-r.height*.05)});
-  if(top<0)return;const h=Math.round(fr.bottom-top-14);if(h>40&&h<fr.height){FLH[key]=h;fl.style.height=h+'px';f.style.setProperty('--flh',h+'px')}},1300)}
+  if(top<0)return;const h=Math.round(fr.bottom-top-14);if(h>40&&h<fr.height){FLH[key]=h;fl.style.height=h+'px';f.style.setProperty('--flh',h+'px');try{syncArena()}catch(e){}}},1300)}
 addEventListener('resize',()=>{if(S&&S.combat)fitFloor()});
-queueMicrotask(()=>{const r0=render;render=function(){const v=r0.apply(this,arguments);try{fitFloor()}catch(e){}return v}});
+queueMicrotask(()=>{const r0=render;render=function(){const v=r0.apply(this,arguments);try{fitFloor()}catch(e){}try{syncArena()}catch(e){}return v}});
+/* the arena picture lives in its own layer outside the screen redraw, so playing a card never reloads, moves or restarts it */
+const AGR={1:['.80 0 0 0 .02','0 .93 0 0 .05','0 0 .97 0 .07','#9ff3ff'],2:['.97 0 0 0 .06','0 .84 0 0 .03','0 0 .72 0 .01','#ffc27a'],3:['.86 0 0 0 .04','0 .80 0 0 .03','0 0 .97 0 .08','#d9a8ff']};
+function arenaFront(c){const r=n=>{let h=(c*7919+n*104729)%233280;return h/233280};let m='';
+ for(let i=0;i<14;i++){const x=(r(i)*100).toFixed(1),d=(9+r(i+40)*9).toFixed(1),dl=(-r(i+80)*18).toFixed(1),z=(1+r(i+120)*2.2).toFixed(1);m+=`<circle class="afm" cx="${x}%" cy="100%" r="${z}" style="animation-duration:${d}s;animation-delay:${dl}s"/>`}
+ return `<svg class="afront" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><g class="afr"><path d="M18 0H30L46 100H22Z"/><path d="M58 0H64L74 100H60Z"/></g></svg><svg class="afront" aria-hidden="true" width="100%" height="100%"><g fill="none" stroke="${AGR[c][3]}" stroke-opacity=".55" stroke-width="1">${m}</g></svg>`}
+function syncArena(){let L=document.getElementById('arenaL');const f=document.querySelector('#app .field'),slot=f&&f.querySelector('.paslot');
+ if(!slot){if(L&&L.style.display!=='none'){L.style.display='none';document.body.classList.remove('arenaon');const F=document.getElementById('arenaF');if(F)F.style.display='none'}return}
+ if(!L){L=document.createElement('div');L.id='arenaL';L.setAttribute('aria-hidden','true');L.innerHTML='<div class="afield"></div>';document.body.insertBefore(L,document.body.firstChild)}
+ const af=L.firstChild,key=slot.dataset.k;
+ if(L.dataset.k!==key){const c=+key.split('-')[0],a=+key.split('-')[1],g=AGR[c]||AGR[1];af.innerHTML=(paintArena(c,a)||'')+`<svg width="0" height="0" style="position:absolute"><filter id="aGrade" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${g[0]} ${g[1]} ${g[2]} 0 0 0 1 0"/></filter></svg>`;L.dataset.k=key;document.body.style.setProperty('--arim',g[3]+'66');
+  let F=document.getElementById('arenaF');if(!F){F=document.createElement('div');F.id='arenaF';document.body.appendChild(F)}F.innerHTML=SET.art?arenaFront(c):'';}
+ if(L.style.display==='none')L.style.display='';document.body.classList.add('arenaon');const F=document.getElementById('arenaF');if(F&&F.style.display==='none')F.style.display='';
+ const r=f.getBoundingClientRect(),st=af.style,px=v=>Math.round(v)+'px';
+ if(st.top!==px(r.top))st.top=px(r.top);if(st.height!==px(r.height))st.height=px(r.height);if(st.left!==px(r.left))st.left=px(r.left);if(st.width!==px(r.width))st.width=px(r.width);
+ const fl=f.style.getPropertyValue('--flh'),cw=f.style.getPropertyValue('--cw');{const F=document.getElementById('arenaF'),fh=Math.round(r.height-(parseFloat(fl)||200)+40);if(F){const t=px(r.top),hh=Math.max(60,fh)+'px';if(F.style.top!==t)F.style.top=t;if(F.style.height!==hh)F.style.height=hh}}if(fl&&st.getPropertyValue('--flh')!==fl)st.setProperty('--flh',fl);if(cw&&st.getPropertyValue('--cw')!==cw)st.setProperty('--cw',cw);
+}
+addEventListener('resize',()=>{try{syncArena()}catch(e){}});
 /* smooth redraws: a redraw rebuilds the screen, so moves in progress carry on where they were, looping idle motion keeps its place, and hand cards slide to their new spots */
 const FXC=/^(pose-|lunge$|hit$|guard$|buff$|burn$|rot$|roar$|ovlhit$|quake$)/;
 const finA=a=>a.animationName&&a.effect&&isFinite(a.effect.getComputedTiming().endTime);
@@ -3655,7 +3698,7 @@ function fxSnap(){const out=[];try{if(!document.getAnimations)return out;const e
 function fxRest(sn){if(!sn||!sn.length)return;try{for(const s of sn){const el=s.id?document.getElementById(s.id):document.querySelector('.field');if(!el)continue;
  const pre=new Set(el.getAnimations({subtree:true}));for(const c of s.cls)el.classList.add(c);
  const used={};for(const a of el.getAnimations({subtree:true})){if(!finA(a))continue;const n=a.animationName,j=used[n]||0;used[n]=j+1;const m=s.a.filter(x=>x[0]===n)[j];if(m){const tl=document.timeline&&document.timeline.currentTime;if(tl!=null&&(a.playbackRate||1)===1)a.startTime=tl-m[1];else a.currentTime=m[1]}else if(!pre.has(a))a.finish()}}}catch(e){}}
-const LOOPS=new Set(['aPaddle','aIdle','hBub','sbK','nhIdle','nGlow','nBub','mstIdle','mFlk','wwrIdle','wGau','pskTw','pskRn','pskEm','pskMo','pskWs','pskWd','bGl','bFlk','bHb','bStm','bSmk','bRng','bDrp','bFlm','pClaw','pBell','pHook','gSpin','pJaw','pAdm','bBeat','bRock','bBre','paRay','paBub','paLmp','paCor','paKelp','paFish','paFishR','paFlow','paEmb','paCau','pxLoop','paMote','paDrift','mBub','pxOtti']);
+const LOOPS=new Set(['aPaddle','aIdle','hBub','sbK','nhIdle','nGlow','nBub','mstIdle','mFlk','wwrIdle','wGau','pskTw','pskRn','pskEm','pskMo','pskWs','pskWd','bGl','bFlk','bHb','bStm','bSmk','bRng','bDrp','bFlm','pClaw','pBell','pHook','gSpin','pJaw','pAdm','bBeat','bRock','bBre','paRay','paBub','paLmp','paCor','paKelp','paFish','paFishR','paFlow','paEmb','paCau','pxLoop','pxPing','paMote','paDrift','mBub','pxOtti']);
 function loopSync(root){try{const f=root.querySelector&&root.querySelector('.field');if(!f||!f.getAnimations)return;for(const a of f.getAnimations({subtree:true})){if(LOOPS.has(a.animationName)&&a.playState==='running')a.startTime=0}}catch(e){}}
 function handRects(){const o={};try{document.querySelectorAll('.hand .card[data-u]').forEach(el=>{if(!el.dataset.u)return;const r=el.getBoundingClientRect();let x=r.left,y=r.top;const sl=el._sl;
  /* a card still sliding from the last redraw: start from where it really is now */
@@ -6259,7 +6302,7 @@ const PXARENA={
  '3-3':['vent-trench',.85,()=>PAX.glows([[256,170,18],[420,190,16],[120,230,14]],'paLavaG','paLav')+PAX.embers(14,220,450,200)+PAX.motes(10,'#8ff4ff')+PAX.bubbles(14)]
 };
 const PAC={};
-function paintArena(c,a){const key=c+'-'+a,P=PXARENA[key];if(!P)return null;if(!PAC[key])PAC[key]=`<div class="parena" aria-hidden="true"><div class="paimg px" style="--fy:${P[1]}"><div class="pabg" style="background-image:url(${PXI('arena-'+P[0])})"></div><svg viewBox="0 0 1536 1024" preserveAspectRatio="none"><defs><linearGradient id="paRayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8fdff" stop-opacity=".5"/><stop offset="1" stop-color="#e8fdff" stop-opacity="0"/></linearGradient><radialGradient id="paLampG"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".8"/><stop offset=".4" stop-color="#ffb84a" stop-opacity=".3"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient><radialGradient id="paCoolG"><stop offset="0" stop-color="#c8ffff" stop-opacity=".8"/><stop offset=".45" stop-color="#40d8ff" stop-opacity=".3"/><stop offset="1" stop-color="#40d8ff" stop-opacity="0"/></radialGradient><radialGradient id="paCoralV"><stop offset="0" stop-color="#ffc8ff" stop-opacity=".8"/><stop offset=".45" stop-color="#c040ff" stop-opacity=".3"/><stop offset="1" stop-color="#c040ff" stop-opacity="0"/></radialGradient><radialGradient id="paLavaG"><stop offset="0" stop-color="#fff0a0" stop-opacity=".8"/><stop offset=".45" stop-color="#ff6a10" stop-opacity=".4"/><stop offset="1" stop-color="#ff4a00" stop-opacity="0"/></radialGradient></defs>${P[2]()}</svg></div><div class="pashade"></div></div>`;return PAC[key]}
+function paintArena(c,a){const key=c+'-'+a,P=PXARENA[key];if(!P)return null;if(!PAC[key])PAC[key]=`<div class="parena" aria-hidden="true"><div class="paimg px" style="--fy:${P[1]}"><div class="pabg" style="background-image:url(${PXI('arena-'+P[0])})"></div><div class="parefl" style="background-image:url(${PXI('arena-'+P[0])})"></div><svg viewBox="0 0 1536 1024" preserveAspectRatio="none"><defs><linearGradient id="paRayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8fdff" stop-opacity=".5"/><stop offset="1" stop-color="#e8fdff" stop-opacity="0"/></linearGradient><radialGradient id="paLampG"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".8"/><stop offset=".4" stop-color="#ffb84a" stop-opacity=".3"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient><radialGradient id="paCoolG"><stop offset="0" stop-color="#c8ffff" stop-opacity=".8"/><stop offset=".45" stop-color="#40d8ff" stop-opacity=".3"/><stop offset="1" stop-color="#40d8ff" stop-opacity="0"/></radialGradient><radialGradient id="paCoralV"><stop offset="0" stop-color="#ffc8ff" stop-opacity=".8"/><stop offset=".45" stop-color="#c040ff" stop-opacity=".3"/><stop offset="1" stop-color="#c040ff" stop-opacity="0"/></radialGradient><radialGradient id="paLavaG"><stop offset="0" stop-color="#fff0a0" stop-opacity=".8"/><stop offset=".45" stop-color="#ff6a10" stop-opacity=".4"/><stop offset="1" stop-color="#ff4a00" stop-opacity="0"/></radialGradient></defs>${P[2]()}</svg></div><div class="pashade"></div></div>`;return PAC[key]}
 /* ---------- pixel art (SpriteCook): every animation is a strip of frames stepped by CSS, so a redraw never restarts it and a move can start it from frame one ---------- */
 const PXI=n=>'art/px-'+n+'.webp';
 const PXK=new Set();
@@ -6364,7 +6407,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 55</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 56</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
