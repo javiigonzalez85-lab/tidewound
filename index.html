@@ -777,6 +777,13 @@ em.bad,p.bad{color:#ff9b80;font-style:normal}p.bad{margin-top:6px}
 .choice .evx{display:block;margin-top:6px;padding:6px 8px;border-radius:8px;background:#1a0f22;border:1px solid #c9a2ff44;font-size:12px;line-height:1.35;color:#e8dcf4;text-align:left}.choice .evx b{color:#c9a2ff;font-size:12px}
 .egots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 16px;max-width:520px}.egots p{width:100%;text-align:center;margin:0 0 2px;font-size:12px;opacity:.7}.egot{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;background:#0b2a30;border:1px solid #e0ac4588;color:var(--ink,#f1f7f3);font:inherit;font-weight:700;font-size:14px}.egot .eg-i{width:40px;height:40px;display:grid;place-items:center}.egot .eg-i svg{width:40px;height:40px}
 .cswel{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(2,14,18,.82);backdrop-filter:blur(3px)}.cw-box{width:min(420px,100%);background:#0b2a30;border:1px solid #e0ac4566;border-radius:18px;padding:20px 18px 14px;text-align:center;box-shadow:0 12px 40px #000a}.cw-box h2{margin:0 0 6px;color:#e0ac45;font-size:24px}.cw-sub{margin:0 0 14px;font-size:14px;line-height:1.4;opacity:.85}.cw-box .csf{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.cw-box .csf input{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border-radius:10px;border:1px solid #3c6a6a;background:#062228;color:#f1f7f3}.cw-btns{display:flex;flex-direction:column;gap:8px}.cw-btns button{width:100%}.cw-box .csm{font-size:13px;margin:10px 0 0;color:#ffd58a}.cw-skip{margin-top:12px;background:none;border:0;color:#9fc7c0;text-decoration:underline;font:inherit;font-size:13px;padding:8px}.cw-open{margin-top:4px}
+@media (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:560px){
+ .top{zoom:1.3}
+ html body.lay2 .ctrl .orb{width:78px;height:78px;font-size:24px}
+ html body.lay2 .ctrl [data-act=end]{min-height:54px;padding:10px 26px;font-size:19px}
+ html body.lay2 .ctrl .pile{width:64px}html body.lay2 .ctrl .pile .pico{width:50px;height:60px}html body.lay2 .ctrl .pile b{min-width:24px;height:24px;line-height:24px;font-size:14px;border-radius:12px}
+ html body .ctrl .pile,html body .ctrl [data-act=end]{font-size:17px}
+}
 /* Show upgrades switch */
 .upt{display:inline-flex;align-items:center;gap:8px;margin:0 auto 10px;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--line);background:#0b2a30;color:inherit;font-weight:800;font-size:14px;min-height:36px}
 .upt .sw{position:relative;width:34px;height:20px;border-radius:10px;background:#21434a;transition:background .15s}.upt .sw i{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#cfe3df;transition:transform .15s}
@@ -1928,7 +1935,7 @@ const Snd=(()=>{
   ui:t=>{tone('sine',900,700,t,.002,.05,.05);hush(t,.03,.03,'highpass',3500,.7,0,1)},
   shuffle:t=>{for(let i=0;i<7;i++)hush(t+i*.035,.03,.08,'bandpass',2200+i*150,1.5,0,1)},
   rewind:t=>{tone('sawtooth',900,120,t,.01,.08,.6);tone('sine',1200,200,t+.1,.01,.05,.5)},
-  tick:t=>{hush(t,.04,.05,'highpass',4000,.8,0,1);tone('sine',2100,0,t,.002,.02,.03)},
+  rumb:t=>{hush(t,.09,.05,'lowpass',260,.7,0,1);tone('sine',70,52,t,.005,.08,.07)},tick:t=>{hush(t,.04,.05,'highpass',4000,.8,0,1);tone('sine',2100,0,t,.002,.02,.03)},
   hit:t=>{hush(t,.16,.5,'lowpass',1400,1,300);tone('sine',140,45,t,.004,.45,.2)},
   hurt:t=>{hush(t,.22,.55,'lowpass',700,1,200);tone('square',95,40,t,.004,.12,.22)},
   block:t=>{tone('sine',880,0,t,.003,.16,.3);tone('sine',1330,0,t,.003,.08,.25);tone('triangle',440,0,t,.003,.08,.2)},
@@ -3422,7 +3429,7 @@ let lastScr=null,introT=0,lastSting=null;
 const FLH={};let flT=0;
 function fitFloor(){if(!SET.lay2||!S||!S.combat||S.screen!=='combat'||showTitle||pickHero)return;const f=document.querySelector('.field'),fl=f&&f.querySelector('.floor');if(!fl)return;
  const k=S.combat,key=innerWidth+'x'+innerHeight+':'+k.enemies.length+':'+k.kind+':'+hero()+':'+k.enemies.map(e=>e.key).join(',');
- if(FLH[key]){fl.style.height=FLH[key]+'px';return}
+ if(FLH[key]){const hh=FLH[key]+'px';if(fl.style.height!==hh){if(!fl.dataset.fit){fl.style.transition='none';fl.style.height=hh;void fl.offsetHeight;fl.style.transition=''}else fl.style.height=hh}fl.dataset.fit=1;return}
  clearTimeout(flT);flT=setTimeout(()=>{const f=document.querySelector('.field'),fl=f&&f.querySelector('.floor');if(!fl||!S||!S.combat)return;const fr=f.getBoundingClientRect();let top=-1;
   f.querySelectorAll('.ent .spr').forEach(sp=>{const r=sp.getBoundingClientRect();if(r.height>8&&r.width>8)top=Math.max(top,r.bottom-r.height*.05)});
   if(top<0)return;const h=Math.round(fr.bottom-top-14);if(h>40&&h<fr.height){FLH[key]=h;fl.style.height=h+'px'}},1300)}
@@ -3437,7 +3444,7 @@ function fxSnap(){const out=[];try{if(!document.getAnimations)return out;const e
 function fxRest(sn){if(!sn||!sn.length)return;try{for(const s of sn){const el=s.id?document.getElementById(s.id):document.querySelector('.field');if(!el)continue;
  const pre=new Set(el.getAnimations({subtree:true}));for(const c of s.cls)el.classList.add(c);
  const used={};for(const a of el.getAnimations({subtree:true})){if(!finA(a))continue;const n=a.animationName,j=used[n]||0;used[n]=j+1;const m=s.a.filter(x=>x[0]===n)[j];if(m){const tl=document.timeline&&document.timeline.currentTime;if(tl!=null&&(a.playbackRate||1)===1)a.startTime=tl-m[1];else a.currentTime=m[1]}else if(!pre.has(a))a.finish()}}}catch(e){}}
-const LOOPS=new Set(['aPaddle','aIdle','hBub']);
+const LOOPS=new Set(['aPaddle','aIdle','hBub','sbK']);
 function loopSync(root){try{const f=root.querySelector&&root.querySelector('.field');if(!f||!f.getAnimations)return;for(const a of f.getAnimations({subtree:true})){if(LOOPS.has(a.animationName)&&a.playState==='running')a.startTime=0}}catch(e){}}
 function handRects(){const o={};try{document.querySelectorAll('.hand .card[data-u]').forEach(el=>{if(!el.dataset.u)return;const r=el.getBoundingClientRect();let x=r.left,y=r.top;const sl=el._sl;
  /* a card still sliding from the last redraw: start from where it really is now */
@@ -3816,6 +3823,13 @@ function tapTip(el){
  return null;
 }
 
+/* sliding across the hand: each new card gives a small rumble (a shiver and a low sound; phones that can also buzz) */
+let rumLast=null,rumT=0;
+function rumble(el){if(!el||el===rumLast)return;rumLast=el;const now=performance.now();if(now-rumT<45)return;rumT=now;
+ try{if(el.animate&&canFx())el.animate([{rotate:'0deg'},{rotate:'1.6deg'},{rotate:'-1.4deg'},{rotate:'.8deg'},{rotate:'0deg'}],{duration:200,easing:'ease-out'})}catch(e){}
+ Snd.sfx('rumb');try{if(SET.buzz!==0&&navigator.vibrate&&matchMedia('(pointer:coarse)').matches)navigator.vibrate(12)}catch(e){}}
+document.addEventListener('pointerover',e=>{if(drag&&drag.moved)return;const c=e.target&&e.target.closest&&e.target.closest('.hand .card');if(c)rumble(c);else if(e.target&&e.target.closest&&!e.target.closest('.hand'))rumLast=null});
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const c=e.target&&e.target.closest&&e.target.closest('.hand .card');if(c){rumLast=null;rumble(c)}},{capture:true,passive:true});
 /* ---------- drag a card or a tonic to play it ---------- */
 let drag=null,noClickUntil=0;
 const hitAt=(x,y)=>{const el=document.elementFromPoint?document.elementFromPoint(x,y):null;return el&&el.closest?el:null};
@@ -4836,7 +4850,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 38</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 39</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
