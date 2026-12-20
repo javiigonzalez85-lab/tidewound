@@ -501,6 +501,14 @@ button{transition:transform .08s,filter .12s}button:active:not(:disabled){transf
 @media(max-width:520px){.setrow{grid-template-columns:1fr}.setrow .seg{grid-column:1;grid-row:auto;margin-top:6px;justify-self:start}}
 .seg.tabs{margin-bottom:6px}
 .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}.lib .card{width:100%;height:auto;aspect-ratio:3/4.4}.card.unk{opacity:.45;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:10px}
+.cdxtabs{flex-wrap:wrap;gap:4px}.cdxtop{margin:-4px 0 8px;text-align:center;font-size:13px}
+.cdxi{width:40px;height:40px;flex:none;display:grid;place-items:center}.cdxi svg{width:36px;height:36px}
+.cdxs{filter:brightness(0);opacity:.55}.loot.unk.cdxu{opacity:.75}
+.cdxm{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.cdxe{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 6px;border-radius:10px;background:#0b2a3055;border:1px solid var(--line)}
+.cdxe .cdxsp{width:80px;height:80px;display:grid;place-items:center}.cdxe .cdxsp>svg{width:80px;height:80px;max-width:none}.cdxe .cdxsp *{animation-play-state:paused!important}
+.cdxe b{font-size:13px;margin-top:4px}.cdxe small{font-size:11.5px;opacity:.75}
+.cdxe.unk .cdxsp{filter:brightness(0) drop-shadow(0 0 1px #5aa5b0);opacity:.7}.cdxe.unk b{opacity:.6}
 .libr{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.loot.unk{opacity:.45}
 .prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.pg{padding:10px;border:1px solid var(--line);border-radius:12px}.pg b{display:block;color:var(--brass)}.pg span{font-size:12px;opacity:.8}
 .pg ul,.tidel,.hist{margin:6px 0 0;padding-left:18px;font-size:13px}.pg li,.tidel li{opacity:.5}.pg li.got,.tidel li.got{opacity:1;color:#bff7e6}
@@ -2525,7 +2533,7 @@ lantern:{n:'Brass Lantern',col:'#ffd75e',h:'marla',d:'At the start of each fight
 prism:{n:'Glass Prism',col:'#c9e8ff',h:'marla',d:'Whenever an enemy\u2019s hit misses, apply 2 Glow to it.'},
 mcharm:{n:'Moth Charm',col:'#e8d7b0',h:'marla',d:'At the start of each fight, apply 1 Dazzle to ALL enemies.'}
 });
-const relicOK=k=>!STARTERS.includes(k)&&!S.relics.includes(k)&&(!R[k].h||R[k].h===hero());
+const relicOK=k=>!STARTERS.includes(k)&&!S.relics.includes(k)&&(!R[k].h||R[k].h===hero())&&(typeof relOpen!=='function'||relOpen(k));
 Object.assign(RI,{
 tinder:`<ellipse cx="0" cy="17" rx="13" ry="2" fill="#0007"/><rect x="-14" y="-4" width="28" height="19" rx="2" fill="url(#gWood)" stroke="#2a1a04" stroke-width="1.6"/><rect x="-15" y="-9" width="30" height="7" rx="2" fill="url(#gBrass)" stroke="#4a2e08" stroke-width="1.4"/><rect x="-6" y="3" width="12" height="7" rx="1.5" fill="url(#gSteel)" stroke="#20292a"/><path d="M4-12l5-7M9-12l7-3M-1-13l-2-6" stroke="#ffd75e" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="-17" r="2.5" fill="#fff6c8"/>`,
 lantern:`<circle cx="0" cy="3" r="18" fill="url(#gGlow)"/><path d="M-7-16q7-9 14 0" stroke="url(#gBrass)" stroke-width="2.4" fill="none"/><path d="M-10-14h20l-3 5h-14z" fill="url(#gBrass)" stroke="#4a2e08" stroke-width="1.3"/><rect x="-9" y="-9" width="18" height="20" rx="3" fill="#fff3b0" stroke="#4a2e08" stroke-width="1.6"/><path d="M-3-9v20M3-9v20" stroke="#4a2e08" stroke-width="1.2"/><path d="M0 8q-5-5 0-12q5 7 0 12z" fill="#ff8a3c"/><rect x="-12" y="11" width="24" height="5" rx="2" fill="url(#gBrass)" stroke="#4a2e08" stroke-width="1.3"/>`,
@@ -2705,7 +2713,7 @@ function newRun(h='wren',opts={}){
  S={rs:opts.seed!=null?opts.seed:null,daily:opts.daily||null,tide:opts.daily?0:(opts.tide||0),screen:'map',hero:HEROES[h]?h:'wren',hp:H.hp,maxHp:H.hp,gold:99,deck:[],relics:H.relics.slice(),potions:[null,null],ch:1,map:genMap(),pos:null,path:[],stats:{depth:0,kills:0},combat:null,reward:null,shop:null,event:null,chest:null,modal:null,uid:0};
  S.sets={1:rnd(3),2:rnd(3),3:rnd(3)};S.map=genMap();
  H.deck.forEach(id=>S.deck.push(newCard(id)));
- const L=S.daily?1:lvlOf(S.hero);S.maxHp+=S.daily?0:hpBonus(S.hero);S.hp=S.maxHp;if(L>=5)S.potions[0]=pick(Object.keys(T));if(L>=7)S.gold+=50;if(L>=8){const p=Object.keys(R).filter(k=>relicOK(k)&&(R[k].t||'c')==='c');if(p.length){const r=pick(p);S.relics.push(r);R[r].on&&R[r].on()}}if(L>=10){const ix=S.deck.map((c,i)=>i).filter(i=>canUp(S.deck[i]));if(ix.length)upCard(pick(ix))}if(S.tide>=5)S.deck.push(newCard('sea'));
+ const L=S.daily?1:lvlOf(S.hero);S.maxHp+=S.daily?0:hpBonus(S.hero);S.hp=S.maxHp;if(L>=8)S.potions[0]=pick(Object.keys(T));if(L>=13)S.gold+=50;if(L>=17){const p=Object.keys(R).filter(k=>relicOK(k)&&(R[k].t||'c')==='c');if(p.length){const r=pick(p);S.relics.push(r);R[r].on&&R[r].on()}}if(L>=20){const ix=S.deck.map((c,i)=>i).filter(i=>canUp(S.deck[i]));if(ix.length)upCard(pick(ix))}if(S.tide>=5)S.deck.push(newCard('sea'));
  S.fathom=!S.daily&&!!META.fathom;S.stats.dmg=0;S.stats.big=0;S.stats.cd={};S.stats.turns=0;S.stats.bosses=0;
  showTitle=false;hasSave=true;markSeen();render();
 }
@@ -2737,10 +2745,20 @@ function enterNode(k){
 const METAK='tidewound-meta';
 const META=Object.assign({xp:{},wins:0,runs:0,maxTide:0,fathom:0,beatFathom:0,seen:{c:{},r:{}},best:{},hist:[]},(()=>{try{return JSON.parse(localStorage.getItem(METAK))||{}}catch(e){return{}}})());
 function saveMeta(){try{localStorage.setItem(METAK,JSON.stringify(META))}catch(e){}}
-const LVLX=[0,100,250,450,700,1000,1400,1900,2500,3200];
+const LVLX_OLD=[0,100,250,450,700,1000,1400,1900,2500,3200];
+/* 20 levels; each takes a bit more XP than the one before */
+const LVLX=[0,200,475,825,1250,1750,2325,2975,3700,4500,5375,6325,7350,8450,9625,10875,12200,13600,15075,16625];
 const lvlOf=h=>{const x=META.xp[h]||0;let l=1;for(let i=1;i<LVLX.length;i++)if(x>=LVLX[i])l=i+1;return l};
-const LOCK={seize:2,oxid:2,boilover:4,governor:4,wingst:2,mlamp:2,eternal:4,wildfire:4};
-const PERKS=[[2,'Unlocks 2 new cards'],[3,'+4 Max HP'],[4,'Unlocks 2 more cards'],[5,'Start every run with a random tonic'],[6,'+4 more Max HP'],[7,'Start every run with 50 more gold'],[8,'Start every run with a random common keepsake'],[9,'+4 more Max HP'],[10,'Start every run with one card already upgraded']];
+/* saves from before the 20 levels: keep each diver's level (and how far into it) on the new scale, and remember the old level so looks stay open */
+function migrateMeta(){if((META.xpv||0)>=2)return;META.lvOld=META.lvOld||{};for(const h in (META.xp||{})){const x=META.xp[h]||0;let l=1;for(let i=1;i<LVLX_OLD.length;i++)if(x>=LVLX_OLD[i])l=i+1;const lo=LVLX_OLD[l-1],hi=LVLX_OLD[l],f=hi?Math.max(0,Math.min(1,(x-lo)/(hi-lo))):0;META.lvOld[h]=Math.max(META.lvOld[h]||0,l);META.xp[h]=Math.round(LVLX[l-1]+f*(LVLX[l]-LVLX[l-1]))}META.xpv=2;saveMeta()}
+migrateMeta();
+const LOCK={seize:2,oxid:2,windup:4,shammer:4,geyser:6,breach:6,boilover:9,governor:9,pstorm:12,rbloom:12,anchor:16,safety:16,
+ wingst:2,swarm:2,mlamp:4,solar:4,afterb:6,beacon:6,eternal:9,wildfire:9,lighthouse:12,blackout:12,mqueen:16,eclipse:16,
+ fatal:2,pickp:2,hstorm:4,srun:4,ring:6,frenzy:6,plague:9,brew:9,kraken:12,vanish:12,taint:16,blacksail:16};
+/* keepsakes that join a diver's runs as that diver levels up */
+const RLOCK={valveh:3,lodestone:3,whistle:7,fhorn:7,clock:11,gauntlet:11,sextant:14,bloodcoral:14,orrery:18,prism:18};
+const relOpen=k=>!RLOCK[k]||lvlOf(hero())>=RLOCK[k];
+const PERKS=[[2,'Unlocks 2 new cards'],[3,'Unlocks 2 new keepsakes'],[4,'Unlocks 2 more cards'],[5,'+4 Max HP'],[6,'Unlocks 2 more cards'],[7,'Unlocks 2 more keepsakes'],[8,'Start every run with a random tonic'],[9,'Unlocks 2 more cards'],[10,'+4 more Max HP'],[11,'Unlocks 2 more keepsakes'],[12,'Unlocks 2 more cards'],[13,'Start every run with 50 more gold'],[14,'Unlocks 2 more keepsakes'],[15,'+4 more Max HP'],[16,'Unlocks the last 2 cards'],[17,'Start every run with a random common keepsake'],[18,'Unlocks the last 2 keepsakes'],[19,'Card rewards show 4 cards instead of 3'],[20,'Start every run with one card already upgraded']];
 /* ---------- skins: palette swaps of each diver, earned through play ---------- */
 const SKM={silver:{l:['#f4f8f9','#b7c3c6','#4f5d60'],r:['#ffffff','#cfd8da','#7f8e91','#3c484b'],d:'#2e383a'},
  verd:{l:['#c8f0d8','#5fae8a','#1f4a3a'],r:['#e2fff0','#7cc6a2','#357a5c','#1a3a2c'],d:'#16342a'},
@@ -2755,12 +2773,12 @@ const SKDEFS=Object.entries(SKM).map(([k,m])=>`<linearGradient id="gSkM_${k}" x1
 /* how each diver's cloth is drawn: its gradient and the flat colours that go with it */
 const SKCLOTH={wren:{g:'gTeal',hx:['#1f4f51','#1b4a4c','#0e2a2c']},marla:{g:'gCoat',hx:['#8a5a9a','#170a1e','#120818']},nix:{g:'gNixCoat',hx:['#2a3a3c','#3a4a4c','#0a1012']}};
 const SKINS={
- wren:[{id:'',n:'Classic diver'},{id:'iron',n:'Ironclad',m:'silver',c:'navy',lv:3},{id:'verd',n:'Verdigris',m:'verd',c:'olive',lv:6},{id:'black',n:'Black Tide',m:'iron',c:'crimson',lv:9},{id:'gild',n:'Gilded',m:'gold',c:'bone',win:1},{id:'abyss',n:'Abyssal',m:'abyss',c:'black',fat:1}],
- marla:[{id:'',n:'Classic lamplighter'},{id:'ember',n:'Ember',m:'copper',c:'crimson',lv:3},{id:'glass',n:'Sea Glass',m:'silver',c:'teal',lv:6},{id:'night',n:'Night Lamp',m:'iron',c:'navy',lv:9},{id:'gild',n:'Gilded',m:'gold',c:'bone',win:1},{id:'abyss',n:'Abyssal',m:'abyss',c:'black',fat:1}],
- nix:[{id:'',n:'Classic smuggler'},{id:'rust',n:'Rust Runner',m:'copper',c:'rust',lv:3},{id:'kelp',n:'Deep Kelp',m:'verd',c:'olive',lv:6},{id:'ghost',n:'Ghost Hook',m:'silver',c:'bone',lv:9},{id:'gild',n:'Gilded',m:'gold',c:'violet',win:1},{id:'abyss',n:'Abyssal',m:'abyss',c:'black',fat:1}]};
+ wren:[{id:'',n:'Classic diver'},{id:'iron',n:'Ironclad',m:'silver',c:'navy',lv:5,olv:3},{id:'verd',n:'Verdigris',m:'verd',c:'olive',lv:10,olv:6},{id:'black',n:'Black Tide',m:'iron',c:'crimson',lv:15,olv:9},{id:'gild',n:'Gilded',m:'gold',c:'bone',win:1},{id:'abyss',n:'Abyssal',m:'abyss',c:'black',fat:1}],
+ marla:[{id:'',n:'Classic lamplighter'},{id:'ember',n:'Ember',m:'copper',c:'crimson',lv:5,olv:3},{id:'glass',n:'Sea Glass',m:'silver',c:'teal',lv:10,olv:6},{id:'night',n:'Night Lamp',m:'iron',c:'navy',lv:15,olv:9},{id:'gild',n:'Gilded',m:'gold',c:'bone',win:1},{id:'abyss',n:'Abyssal',m:'abyss',c:'black',fat:1}],
+ nix:[{id:'',n:'Classic smuggler'},{id:'rust',n:'Rust Runner',m:'copper',c:'rust',lv:5,olv:3},{id:'kelp',n:'Deep Kelp',m:'verd',c:'olive',lv:10,olv:6},{id:'ghost',n:'Ghost Hook',m:'silver',c:'bone',lv:15,olv:9},{id:'gild',n:'Gilded',m:'gold',c:'violet',win:1},{id:'abyss',n:'Abyssal',m:'abyss',c:'black',fat:1}]};
 META.skin=META.skin||{};META.winH=META.winH||null;META.fatH=META.fatH||{};
 if(!META.winH){META.winH={};for(const r of META.hist||[])if(r.win&&!r.daily)META.winH[r.h]=(META.winH[r.h]||0)+1;for(const h in (META.tideH||{}))if(META.tideH[h]>0&&!META.winH[h])META.winH[h]=1}
-const skinOpen=(h,s)=>!s.lv&&!s.win&&!s.fat||(s.lv&&lvlOf(h)>=s.lv)||(s.win&&(META.winH[h]||0)>0)||(s.fat&&(META.fatH[h]||0)>0);
+const skinOpen=(h,s)=>!s.lv&&!s.win&&!s.fat||(s.lv&&lvlOf(h)>=s.lv)||(s.olv&&((META.lvOld||{})[h]||0)>=s.olv)||(s.win&&(META.winH[h]||0)>0)||(s.fat&&(META.fatH[h]||0)>0);
 const skinHow=s=>s.lv?'Reach level '+s.lv:s.win?'Win a dive':s.fat?'Beat Fathom':'';
 const skinOf=h=>{const id=META.skin[h]||'';const s=(SKINS[h]||[]).find(x=>x.id===id);return s&&skinOpen(h,s)?s:null};
 function skinSvg(h,svg,s){s=s===undefined?skinOf(h):s;if(!s||!s.id)return svg;if(HEROIMG[h])return paintSkinSvg(h,svg,s);const m=SKM[s.m],cl=SKCLOTH[h],c=SKC[s.c];
@@ -2770,10 +2788,13 @@ function skinSvg(h,svg,s){s=s===undefined?skinOf(h):s;if(!s||!s.id)return svg;if
  return svg.replace('<svg class="spr"',`<svg class="spr sk-${s.id}"`)}
 
 const cardOpen=k=>!LOCK[k]||lvlOf(hero())>=LOCK[k];
+const rwN=()=>S&&!S.daily&&lvlOf(hero())>=19?4:3;
 const TIDES=['No extra danger','Elites are 15% tougher','Bosses are 15% tougher','Every machine hits 1 harder','Air pockets heal 25% less','You start with 1 Seawater in your deck'];
 const tideNow=()=>S&&S.tide||0;
-function markSeen(){if(!S)return;let ch=0;for(const c of S.deck){const b=baseId(c.id);if(!META.seen.c[b]){META.seen.c[b]=1;ch=1}}for(const r of S.relics)if(!META.seen.r[r]){META.seen.r[r]=1;ch=1}if(ch)saveMeta()}
-function runXP(win){if(S.fathomBeat)return 300+(((S.ch||1)-1)*16+S.stats.depth)*10+150+(S.stats.bosses||0)*40;return (((S.ch||1)-1)*16+S.stats.depth)*10+(win?150:0)+(S.stats.bosses||0)*40}
+function markSeen(){if(!S)return;const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};sn.e=sn.e||{};let ch=0;const put=(o,k)=>{if(k&&!o[k]){o[k]=1;ch=1}};
+ for(const c of S.deck){put(sn.c,baseId(c.id));if(c.g)put(sn.g,c.g.k)}for(const r of S.relics)put(sn.r,r);for(const t of (S.potions||[]))if(t)put(sn.t,t);
+ if(S.combat)for(const e of S.combat.enemies||[])if(E[e.key])put(sn.e,e.key);if(ch)saveMeta()}
+function runXP(win){const d=((S.ch||1)-1)*16+Math.min(16,S.stats.depth||0);if(S.fathomBeat)return 200+d*6+100+(S.stats.bosses||0)*30;return d*6+(win?100:0)+(S.stats.bosses||0)*30}
 function endRun(win){
  if(!S||S.ended)return;S.ended=1;const h=hero(),before=lvlOf(h),xp=runXP(win),xp0=META.xp[h]||0,skB=(SKINS[h]||[]).filter(x=>skinOpen(h,x)).map(x=>x.id),tdB=tideOf(h),fB=META.fathom;
  META.xp[h]=(META.xp[h]||0)+xp;META.runs++;markSeen();
@@ -2784,7 +2805,7 @@ function endRun(win){
  META.hist.unshift({h,win:!!win,ch:S.ch||1,d:S.stats.depth,t:Date.now(),tide:S.tide||0});META.hist=META.hist.slice(0,12);
  S.xpGain=xp;S.xp0=xp0;S.lvlUp=lvlOf(h)>before?lvlOf(h):0;saveMeta();
  const U=[],L1=lvlOf(h);
- for(let l=before+1;l<=L1;l++){U.push({k:'lvl',l});Object.keys(LOCK).filter(c=>LOCK[c]===l&&C[c]&&(C[c].h===h||!C[c].h)).forEach(c=>U.push({k:'card',id:c}))}
+ for(let l=before+1;l<=L1;l++){U.push({k:'lvl',l});Object.keys(LOCK).filter(c=>LOCK[c]===l&&C[c]&&(C[c].h===h||!C[c].h)).forEach(c=>U.push({k:'card',id:c}));Object.keys(RLOCK).filter(r=>RLOCK[r]===l&&R[r]&&(!R[r].h||R[r].h===h)).forEach(r=>U.push({k:'relic',id:r}))}
  (SKINS[h]||[]).forEach(x=>{if(x.id&&!skB.includes(x.id)&&skinOpen(h,x))U.push({k:'skin',id:x.id})});
  if(!S.daily&&tideOf(h)>tdB)U.push({k:'tide',l:tideOf(h)});
  if(!fB&&META.fathom)U.push({k:'fathom'});
@@ -3017,7 +3038,7 @@ function vHome(){
   <h1 class="logo">Tidewound</h1><p class="sub">A deckbuilding descent into the drowned clockwork city</p>
   <div class="hm-btns">${hasSave&&S&&!S.ended?'<button class="pri big" data-act="cont">Continue run</button>':''}<button class="${hasSave&&S&&!S.ended?'ghost hmb':'pri big'}" data-act="new">New dive</button>
   <button class="ghost" data-act="daily">Daily challenge${META.best[todayKey()]!=null?` <small>best ${META.best[todayKey()]}</small>`:''}</button>
-  <div class="hm-row"><button class="ghost" data-act="panel" data-p="library">Card library</button><button class="ghost" data-act="panel" data-p="progress">Progress</button><button class="ghost" data-act="panel" data-p="settings">Settings</button></div>${csOn()&&!CSY.uid?'<button class="ghost cw-open" data-act="cs-open">Sign in or create account</button>':''}</div>
+  <div class="hm-row"><button class="ghost" data-act="panel" data-p="library">Codex</button><button class="ghost" data-act="panel" data-p="progress">Progress</button><button class="ghost" data-act="panel" data-p="settings">Settings</button></div>${csOn()&&!CSY.uid?'<button class="ghost cw-open" data-act="cs-open">Sign in or create account</button>':''}</div>
   <p class="hm-foot">${META.wins} win${META.wins===1?'':'s'} \u00b7 ${tideFoot()} \u00b7 ${META.fathom?'<b>Fathom waits at the bottom of your next dive</b>':toF+' more win'+(toF>1?'s':'')+' until Fathom rises'}</p>
  </div>${intro}${csWelcome()}</section>`;
 }
@@ -3030,7 +3051,7 @@ function vPick(){
  const tides=tideOf(pickSel)?`<div class="tides"><span>Tide</span>${Array.from({length:tideOf(pickSel)+1},(_,i)=>`<button class="${pickTide===i?'on':''}" data-act="tide" data-i="${i}" aria-pressed="${pickTide===i}">${i}</button>`).join('')}<p>${pickTide?TIDES.slice(1,pickTide+1).join('. ')+'.':TIDES[0]+'.'}</p></div>`:'';
  return `<section class="title pick">${pxScreen('pick',1)}<div class="pk-in"><h1>Choose your diver</h1><div class="hpicks n${HERO_ORDER().length}">${HERO_ORDER().map(tab).join('')}</div>${det}${tides}${META.fathom?'<p class="fathom-note">Fathom, the iron leviathan, waits at the bottom of this dive.</p>':''}<div class="pk-bar"><button class="ghost" data-act="pickback">Back</button><button class="pri big" data-act="go">Dive as ${H.n}</button></div></div></section>`;
 }
-const hpBonus=h=>(lvlOf(h)>=3?4:0)+(lvlOf(h)>=6?4:0)+(lvlOf(h)>=9?4:0);
+const hpBonus=h=>(lvlOf(h)>=5?4:0)+(lvlOf(h)>=10?4:0)+(lvlOf(h)>=15?4:0);
 function startDive(h,opts={}){
  const go=()=>{newRun(h,opts);scrollMap()};
  if(!canFx()){go();return}
@@ -3049,12 +3070,7 @@ function vPanel(){
   <div class="setrow"><b>Fight layout</b><span>Arena fans your hand along the bottom, with the piles in the corners and a lit floor under the fighters</span><div class="seg"><button class="${SET.lay2?'on':''}" data-act="set" data-k="lay2" data-v="1">Arena</button><button class="${SET.lay2?'':'on'}" data-act="set" data-k="lay2" data-v="0">Classic</button></div></div>
   <div class="setrow"><b>Art detail</b><span>Lighting and shading on fighters and cards, plus moving backgrounds. Detailed can stutter or flicker on phones, so phones start on Simple</span><div class="seg"><button class="${SET.art?'on':''}" data-act="set" data-k="art" data-v="1">Detailed</button><button class="${SET.art?'':'on'}" data-act="set" data-k="art" data-v="0">Simple</button></div></div>
   <div class="setrow"><b>End-turn warning</b><span>Ask before ending a turn with energy and playable cards left</span><div class="seg"><button class="${SET.warn?'on':''}" data-act="set" data-k="warn" data-v="1">On</button><button class="${SET.warn?'':'on'}" data-act="set" data-k="warn" data-v="0">Off</button></div></div>${csRow()}`;
- }else if(panel==='library'){
-  const cards=Object.keys(C).filter(k=>C[k].r>=-1&&C[k].t!=='J'&&!C[k].up),seenC=cards.filter(k=>META.seen.c[k]).length,rel=Object.keys(R),seenR=rel.filter(k=>META.seen.r[k]).length;
-  const grp=[['wren','Wren'],['marla','Marla'],...(HEROES.nix?[['nix','Nix']]:[]),['any','Neutral']];
-  h=`<h2>Card library</h2><div class="seg tabs"><button class="${libTab==='c'?'on':''}" data-act="libtab" data-v="c">Cards ${seenC}/${cards.length}</button><button class="${libTab==='r'?'on':''}" data-act="libtab" data-v="r">Keepsakes ${seenR}/${rel.length}</button></div>`+
-  (libTab==='c'?grp.map(([g,n])=>{const ks=cards.filter(k=>C[k].h===g);return ks.length?`<h3>${n}</h3><div class="lib">${ks.map((k,i)=>META.seen.c[k]?cardV({id:k},'lib',i,'big'):`<div class="card big unk"><span class="cn">???</span><span class="tx long"><span>Find it in a run${LOCK[k]?` (unlocks at ${C[k].h==='wren'?'Wren':C[k].h==='marla'?'Marla':'hero'} level ${LOCK[k]})`:''}</span></span></div>`).join('')}</div>`:''}).join(''):
-  `<div class="libr">${rel.map(k=>META.seen.r[k]?`<div class="loot">${relicIcon(k)}<span>${R[k].n}<small><i class="tier t-${R[k].t||'c'}">${relTier(k)}</i>${relD(k,1)}</small></span></div>`:`<div class="loot unk"><span>???<small>Not found yet</small></span></div>`).join('')}</div>`);
+ }else if(panel==='library'){h=codexV();
  }else if(panel==='progress'){
   h=`<h2>Progress</h2><div class="prog">${HERO_ORDER().map(hh=>{const L=lvlOf(hh);return `<div class="pg"><b>${HEROES[hh].n} \u00b7 level ${L} \u00b7 ${(SKINS[hh]||[]).filter(x=>skinOpen(hh,x)).length} of ${(SKINS[hh]||[]).length} looks</b><span>${META.xp[hh]||0} XP${LVLX[L]?' \u00b7 '+(LVLX[L]-(META.xp[hh]||0))+' to the next level':' \u00b7 top level'}</span><ul>${PERKS.map(([l,t])=>`<li class="${L>=l?'got':''}">Level ${l}: ${t}</li>`).join('')}</ul></div>`}).join('')}</div>
   <h3>The Tides</h3><p class="mute">Each hero unlocks their own Tides: beat all three chapters with a hero to unlock that hero\u2019s next Tide. Each Tide adds one danger on top of the last.</p><p class="mute">${HERO_ORDER().map(h=>HEROES[h].n+': Tide '+tideOf(h)).join(' \u00b7 ')}</p><ol class="tidel">${TIDES.slice(1).map((t,i)=>`<li class="${HERO_ORDER().some(h=>tideOf(h)>=i+1)?'got':''}">Tide ${i+1}: ${t}</li>`).join('')}</ol>
@@ -3219,7 +3235,7 @@ admiral:`<svg class="spr" viewBox="0 0 300 260">${shadow(150,254,120,8)}<path d=
 <circle cx="150" cy="70" r="30" fill="#0a0a12" stroke="#1a2430" stroke-width="4"/><path d="M110 56q40-40 80 0l-6-16q-34-24-68 0z" fill="#1a2430" stroke="url(#gBrass)" stroke-width="2.5"/><path d="M144 26h12l-6-10z" fill="url(#gBrass)"/><circle class="void" cx="140" cy="72" r="4" fill="#ff9b80"/><circle class="void" cx="160" cy="72" r="4" fill="#ff9b80"/><circle cx="150" cy="72" r="26" fill="url(#gRed)" opacity=".25"/>
 <path d="M120 100q30 14 60 0" stroke="url(#gBrass)" stroke-width="4" fill="none"/><path d="M112 98l-10 10M188 98l10 10" stroke="url(#gBrass)" stroke-width="3"/></svg>`
 });
-function startFight(keys,kind,row=0){
+function startFight(keys,kind,row=0){setTimeout(()=>{try{markSeen()}catch(e){}},0);
  const enemies=keys.map((key,i)=>{const d=E[key],hp=Math.round((d.hp[0]+rnd(d.hp[1]-d.hp[0]+1))*(d.boss?1:1+.05*Math.max(0,row-6))*(kind==='elite'?1.1*(tideNow()>=1?1.15:1):1)*(d.boss&&tideNow()>=2?1.15:1)),mi=d.start??rnd(d.moves.length);return{uid:'e'+i,key,hp,max:hp,block:0,st:{},mi,intent:{...d.moves[mi]}}});
  S.combat={kind,enemies,p:{uid:'p',block:0,st:{},pw:{}},draw:shuffle(S.deck.map(c=>({...c}))),hand:[],disc:[],sunk:[],energy:0,turn:0,sel:-1,look:null,pr:has('pvalve')?2:0,ovl:0};
  if(S.nextFight){Object.assign(S.combat,S.nextFight);S.nextFight=null}S.screen='combat';S.combat.fightAt=performance.now();S.combat.arena=((S.stats.depth||0)+(S.ch||1)*2)%4;
@@ -3362,15 +3378,15 @@ function winFight(){
  if(k.kind==='boss'){
   S.stats.bosses=(S.stats.bosses||0)+1;
   if((S.ch||1)<CH.length-1){const b=E[k.enemies[0].key].n;let gold=70+rnd(21);if(has('purse'))gold=Math.round(gold*1.5);if(has('greedcoin'))gold*=2;
-   S.reward={title:b+' falls silent',gold,cards:upRoll(rollCards(3,'elite'),1),potion:pick(Object.keys(T)),relic:null,relics:bossTrio(),graft:salvageFor(k),got:{},next:1};S.screen='reward';render();return}
-  if(S.fathom&&!S.fathomBeat&&k.enemies[0].key!=='fathom'){let gold=60;S.reward={title:E[k.enemies[0].key].n+' falls silent',gold,cards:upRoll(rollCards(3,'rare'),1),potion:pick(Object.keys(T)),relic:null,got:{},next:'fathom'};S.screen='reward';render();return}
+   S.reward={title:b+' falls silent',gold,cards:upRoll(rollCards(rwN(),'elite'),1),potion:pick(Object.keys(T)),relic:null,relics:bossTrio(),graft:salvageFor(k),got:{},next:1};S.screen='reward';render();return}
+  if(S.fathom&&!S.fathomBeat&&k.enemies[0].key!=='fathom'){let gold=60;S.reward={title:E[k.enemies[0].key].n+' falls silent',gold,cards:upRoll(rollCards(rwN(),'rare'),1),potion:pick(Object.keys(T)),relic:null,got:{},next:'fathom'};S.screen='reward';render();return}
   if(k.enemies[0].key==='fathom'){S.fathomBeat=1;META.fathom=0}
   endRun(1);S.screen='win';render();return}
  if(k.mb){let gold=100;if(has('purse'))gold=Math.round(gold*1.5);if(has('greedcoin'))gold*=2;S.stats.bosses=(S.stats.bosses||0);
-  S.reward={title:E[k.enemies[0].key].n+' falls silent',gold,cards:upRoll(rollCards(3,'rare'),1),potion:pick(Object.keys(T)),relic:null,relics:bossTrio(),graft:salvageFor(k),got:{}};S.screen='reward';render();return}
+  S.reward={title:E[k.enemies[0].key].n+' falls silent',gold,cards:upRoll(rollCards(rwN(),'rare'),1),potion:pick(Object.keys(T)),relic:null,relics:bossTrio(),graft:salvageFor(k),got:{}};S.screen='reward';render();return}
  const el=k.kind==='elite';
  let gold=el?25+rnd(11)+(k.champ?40:0):10+rnd(11);if(has('purse'))gold=Math.round(gold*1.5);if(has('greedcoin'))gold*=2;
- S.reward={title:k.champ?'The champion falls':el?'The elite falls':'You won the fight',gold,cards:upRoll(rollCards(3,k.champ?'rare':el?'elite':''),el),potion:(el||R01()<.4)?pick(Object.keys(T)):null,relic:el?(k.erel&&!S.relics.includes(k.erel)?k.erel:rollRelic('elite')):null,graft:salvageFor(k),got:{}};
+ S.reward={title:k.champ?'The champion falls':el?'The elite falls':'You won the fight',gold,cards:upRoll(rollCards(rwN(),k.champ?'rare':el?'elite':''),el),potion:(el||R01()<.4)?pick(Object.keys(T)):null,relic:el?(k.erel&&!S.relics.includes(k.erel)?k.erel:rollRelic('elite')):null,graft:salvageFor(k),got:{}};
  S.screen='reward';render();
 }
 function genShop(){
@@ -3479,7 +3495,7 @@ function intentText(e){
 }
 function stText(st){const k=Object.keys(st).filter(x=>st[x]);return k.length?' '+k.map(x=>`${SN[x]} ${st[x]}: ${SD[x]}.`).join(' '):''}
 function topbar(){
- return `<header class="top"><span class="stat hp">${ic('heart')}${S.hp}/${S.maxHp}</span><span class="stat gold">${ic('coin')}${S.gold}</span><span class="stat">${(S.ch||1)>1?'Ch '+S.ch+' \u00b7 ':''}<span class="dl">Depth </span>${S.stats.depth}/${(S.map.rows||8)+1}</span>
+ return `<header class="top"><span class="stat hp">${ic('heart')}${S.hp}/${S.maxHp}</span><span class="stat gold">${ic('coin')}${S.gold}</span><span class="stat">${(S.ch||1)>1?'Ch '+S.ch+' \u00b7 ':''}${S.stats.depth>(S.map.rows||8)+1||(S.combat&&S.combat.enemies.some(e=>e.key==='fathom'))?'The very bottom':`<span class="dl">Depth </span>${S.stats.depth}/${(S.map.rows||8)+1}`}</span>
  ${S.screen!=='map'&&S.map?'<button class="snd mapb" data-act="showmap" aria-label="Look at the map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.6"/></svg></button>':''}<button class="deckb" data-act="deck">Deck ${S.deck.length}</button><button class="snd gearb" data-act="panel" data-p="settings" aria-label="Settings"><svg viewBox="-12 -12 24 24"><path d="${gearD(0,0,10,8,3)}" fill="currentColor"/><circle r="3.5" fill="#0b2a30"/></svg></button><button class="snd menub" data-act="menu" aria-label="Run menu: save and quit, or abandon the run"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="snd ${Snd.isOn()?'':'off'}" data-act="snd" aria-label="Sound is ${Snd.isOn()?'on':'off'}. Tap to turn it ${Snd.isOn()?'off':'on'}."><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${Snd.isOn()?'<path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg></button>
  <span class="pots">${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}">${flask(T[t].col,t)}</button>`:'<span class="pot empty"></span>').join('')}</span>
  <span class="relics">${S.relics.map(id=>`<button class="relic" data-act="relic" data-id="${id}" data-tip="r:${id}" aria-label="${R[id].n}. Tap to see what it does.">${relicIcon(id)}</button>`).join('')}</span>${!showTitle&&S.screen==='map'?nextBar():''}</header>`;
@@ -3521,7 +3537,7 @@ function vCombat(){
  else if(k.ovl)info=`<span><b>Overload!</b> Your next card plays twice. Then the gauge empties and Wren takes ${P().pw.gov||has('scap')?'no':has('overcore')?'8':'4'} damage.</span>`;
  else if(S.stats.depth<=1&&k.turn<=1&&!mechWarn(null))info=`<span>Drag a card onto a target. Tap anything to read it.</span>`;
  else info=mechWarn(null)?`<span>${mechWarn(null).trim()}</span>`:'';
- const PA=SET.lay2&&!k.enemies.some(e=>e.key==='fathom')&&typeof paintArena==='function'?paintArena(arenaOf(k)[0],arenaOf(k)[1]):null;
+ const PA=SET.lay2&&typeof paintArena==='function'?paintArena(arenaOf(k)[0],arenaOf(k)[1]):null;
  const tdl=Math.min(9,ago(k.turnAt)),tst=tdl<1.2&&!k.eturn&&k.turn>1,fdl=Math.min(9,ago(k.fightAt));
  return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''} ${k.intro&&ago(k.intro.at)<2?'bintro':''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${PA?`<div class="paslot" data-k="${arenaOf(k)[0]}-${arenaOf(k)[1]}"></div>`:bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${tall&&!PA?vista(k):''}<div class="floor ch${arenaOf(k)[0]} a${arenaOf(k)[1]}${PA?' pfl':''}" aria-hidden="true">${PA?'':seabed(arenaOf(k)[0],arenaOf(k)[1])}</div><div class="vign" aria-hidden="true"></div>${PA?'':`<div class="atint t${arenaOf(k)[0]}${arenaOf(k)[1]}" aria-hidden="true"></div>`}${fdl<2.6&&k.kind!=='boss'&&!k.intro?`<div class="aname" style="--fd:-${Math.min(fdl,9).toFixed(2)}s">${ARENAS[arenaOf(k)[0]][arenaOf(k)[1]]}</div>`:''}${introV(k)}${bannerV(k)}
  <div class="belt"><span>Tonics</span>${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}. Drag it to drink it, or tap to read it.">${flask(T[t].col,t)}</button>`:'<span class="pot empty"></span>').join('')}</div>
@@ -3589,10 +3605,32 @@ function vChapter(){
 }
 function xpBarV(){if(S.daily||S.xp0==null)return '';const h=hero(),x1=META.xp[h]||0,x0=S.xp0,L=lvlOf(h),lo=LVLX[L-1]||0,hi=LVLX[L];if(!hi)return `<div class="xpbar max"><span>Level ${L} \u00b7 top level</span><i><em style="--a:100%;--b:100%"></em></i></div>`;
  const a=Math.max(0,(x0-lo)/(hi-lo)*100),b=Math.min(100,(x1-lo)/(hi-lo)*100);return `<div class="xpbar"><span>Level ${L} \u00b7 ${hi-x1} XP to level ${L+1}</span><i><em style="--a:${S.lvlUp?0:a.toFixed(1)}%;--b:${b.toFixed(1)}%"></em></i>${nextPrize(h,L+1)}</div>`}
+/* ---------- the codex: everything in the game, found or not ---------- */
+let cdxMap=null;
+function cdxWhere(){if(cdxMap)return cdxMap;const m={};for(const ch of [1,2,3]){const c=CH[ch];if(!c)continue;for(const st of (c.sets||[{pools:c.pools,boss:c.boss}])){if(st.boss&&!m[st.boss])m[st.boss]={ch,b:1};for(const tier in (st.pools||{}))for(const grp of st.pools[tier])for(const k of grp)if(!m[k])m[k]={ch,el:tier==='elite'}}}return cdxMap=m}
+const cdxCap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+function codexV(){const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};sn.e=sn.e||{};
+ const cards=Object.keys(C).filter(k=>C[k].r>=-1&&C[k].t!=='J'&&!C[k].up),rel=Object.keys(R),ton=Object.keys(T),parts=Object.keys(GK),W=cdxWhere(),
+  mach=Object.keys(E).filter(k=>!E[k].boss&&W[k]),boss=Object.keys(E).filter(k=>E[k].boss);
+ const cnt=(L,o)=>L.filter(k=>o[k]).length;
+ const tabs=[['c','Cards',cnt(cards,sn.c),cards.length],['r','Keepsakes',cnt(rel,sn.r),rel.length],['t','Tonics',cnt(ton,sn.t),ton.length],['g','Parts',cnt(parts,sn.g),parts.length],['e','Machines',cnt(mach,sn.e),mach.length],['b','Bosses',cnt(boss,sn.e),boss.length]];
+ if(!tabs.some(t=>t[0]===libTab))libTab='c';
+ let body='';const hn=h=>HEROES[h]?HEROES[h].n:'a diver';
+ if(libTab==='c'){const grp=[['wren','Wren'],['marla','Marla'],...(HEROES.nix?[['nix','Nix']]:[]),['any','Neutral']];
+  body=grp.map(([g,n])=>{const ks=cards.filter(k=>C[k].h===g);return ks.length?`<h3>${n}</h3><div class="lib">${ks.map((k,i)=>sn.c[k]?cardV({id:k},'lib',i,'big'):`<div class="card big unk"><span class="cn">???</span><span class="tx long"><span>${LOCK[k]?`Unlocks at ${hn(C[k].h)} level ${LOCK[k]}`:'Find it in a run'}</span></span></div>`).join('')}</div>`:''}).join('')}
+ else if(libTab==='r')body=`<div class="libr">${rel.map(k=>sn.r[k]?`<div class="loot">${relicIcon(k)}<span>${R[k].n}<small><i class="tier t-${R[k].t||'c'}">${relTier(k)}</i>${relD(k,1)}</small></span></div>`:`<div class="loot unk cdxu"><span class="cdxs">${relicIcon(k)}</span><span>???<small>${RLOCK[k]?`Unlocks at level ${RLOCK[k]}${R[k].h?' for '+hn(R[k].h):''}`:(R[k].t==='b'?'A boss keepsake':R[k].t==='s'?'Sold in shops':R[k].h?'Only for '+hn(R[k].h):'Find it in a run')}</small></span></div>`).join('')}</div>`;
+ else if(libTab==='t')body=`<div class="libr">${ton.map(k=>sn.t[k]?`<div class="loot"><span class="cdxi">${flask(T[k].col,k)}</span><span>${T[k].n}<small>${kwify(T[k].d)}</small></span></div>`:`<div class="loot unk cdxu"><span class="cdxi cdxs">${flask(T[k].col,k)}</span><span>???<small>Find it in a run</small></span></div>`).join('')}</div>`;
+ else if(libTab==='g'){const own={};for(const b in GFAM)if(E[b]&&E[b].boss)own[GFAM[b]]=b;
+  body=['c','u','r','b'].map(tr=>`<h3>${GTIER[tr]} parts</h3><div class="libr">${parts.filter(k=>GK[k].tier===tr).map(k=>{const g={k,l:1};return sn.g[k]?`<div class="loot"><span class="cdxi">${gIcon(g)}</span><span>${cdxCap(GK[k].p)}<small><i style="color:${GCOL[tr]}">${GTIER[tr]}</i> ${kwify(gCap(g))}.</small></span></div>`:`<div class="loot unk cdxu"><span class="cdxi cdxs">${gIcon(g)}</span><span>???<small>${tr==='b'&&own[k]?'Dropped by '+E[own[k]].n:tr==='c'?'Salvaged from elites':'Salvaged from elites and some events'}</small></span></div>`}).join('')}</div>`).join('')}
+ else{const L=libTab==='e'?mach:boss;
+  body=`<div class="cdxm">${L.map(k=>{const w=W[k],seen=sn.e[k],hint=libTab==='b'?(k==='fathom'?'Waits at the very bottom':w?'Boss of chapter '+w.ch:'Mystery boss behind a sealed door'):(w?'Chapter '+w.ch+(w.el?' elite':''):'');const tr=E[k].tr&&TR[E[k].tr];
+   return `<div class="cdxe${seen?'':' unk'}"><span class="cdxsp">${SPR[k]||''}</span><b>${seen?E[k].n.replace(/^The /,''):'???'}</b><small>${hint}${seen&&tr?' \u00b7 '+tr.n:''}</small></div>`}).join('')}</div>`}
+ return `<h2>Codex</h2><p class="mute cdxtop">Everything in the deep. Things you haven\u2019t found yet show as dark shapes.</p><div class="seg tabs cdxtabs">${tabs.map(([k,n,a,b])=>`<button class="${libTab===k?'on':''}" data-act="libtab" data-v="${k}">${n} ${a}/${b}</button>`).join('')}</div>${body}`}
 function nextPrize(h,l){const p=PERKS.find(q=>q[0]===l),sk=(SKINS[h]||[]).find(x=>x.lv===l);const t=[sk?'the '+sk.n+' look':'',p?p[1].charAt(0).toLowerCase()+p[1].slice(1):''].filter(Boolean).join(', and ');return t?`<small>Next: ${t}</small>`:''}
 function unlockV(){const U=S.unl||[],i=S.unlI||0;if(i>=U.length)return '';const u=U[i],h=hero(),last=i===U.length-1;let pic='',t='',d='',extra='';
  if(u.k==='lvl'){const p=PERKS.find(q=>q[0]===u.l);pic=`<div class="ul-lv"><span>Level</span><b>${u.l}</b></div>`;t=HEROES[h].n+' reached level '+u.l;d=p?p[1]+'.':'A new level.'}
  else if(u.k==='card'){pic=cardV({id:u.id},'none',0,'big');t='New card: '+C[u.id].n;d='It can now show up in '+HEROES[h].n+'\u2019s card rewards and shops.'}
+ else if(u.k==='relic'){pic=`<div class="ul-sk ul-rel">${relicIcon(u.id)}</div>`;t='New keepsake: '+R[u.id].n;d=kwify(R[u.id].d)+' It can now show up in '+HEROES[h].n+'\u2019s runs.'}
  else if(u.k==='skin'){const x=SKINS[h].find(y=>y.id===u.id);pic=`<div class="ul-sk">${idl(h,'sk:'+u.id)}</div>`;t='New look: '+x.n;d='Wear it from Choose your diver, or put it on now.';extra=`<button class="ghost" data-act="uwear" data-id="${u.id}">Wear it now</button>`}
  else if(u.k==='tide'){pic=`<div class="ul-lv tide"><span>Tide</span><b>${u.l}</b></div>`;t='Tide '+u.l+' is open';d=TIDES.slice(1,u.l+1).slice(-1)[0]+'. Pick it on Choose your diver when you want a harder dive.'}
  else if(u.k==='fathom'){pic=`<div class="ul-sk">${SPR.fathom||''}</div>`;t='Fathom rises';d='The iron leviathan waits at the bottom of your next dive.'}
@@ -3661,7 +3699,7 @@ const VISTA={
  <circle cx="330" cy="120" r="26" fill="url(#vg3)"/><path d="M330 120q-20-40-48-44" stroke="#0a1f2a" stroke-width="2" fill="none"/><circle cx="330" cy="120" r="4" fill="#c8f6ff"/>`
 };
 /* more arenas: each chapter has four, and fights along the map rotate through them */
-const ARENAS={1:['Clock Square','Flooded Market','Tram Depot','Canal Bridge'],2:['Smelter Floor','Pipe Gallery','Anvil Hall','Crucible Line'],3:['Leviathan Ribs','Coral Cathedral','Kelp Forest','Vent Trench']};
+const ARENAS={4:['The Trench Floor'],1:['Clock Square','Flooded Market','Tram Depot','Canal Bridge'],2:['Smelter Floor','Pipe Gallery','Anvil Hall','Crucible Line'],3:['Leviathan Ribs','Coral Cathedral','Kelp Forest','Vent Trench']};
 const VISTA2={
  '1-1':`<defs><radialGradient id="vl1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
  <path d="M0 86Q100 110 200 92T400 88" stroke="#0a3036" stroke-width="2" fill="none"/>
@@ -3712,7 +3750,7 @@ const VISTA2={
  ${[120,140,270,290].map((x,i)=>`<path d="M${x} 300v-${30+i%2*16}" stroke="#d8f0e8" stroke-width="4" stroke-linecap="round" opacity=".35"/><circle cx="${x}" cy="${270-i%2*16}" r="4" fill="#ff6a7a" opacity=".6"/>`).join('')}
  <circle cx="80" cy="120" r="24" fill="url(#vg3)"/><circle cx="80" cy="120" r="3.5" fill="#c8f6ff"/>`
 };
-const arenaOf=k=>{const c=(k.enemies&&k.enemies[0]&&k.enemies[0].key==='fathom')?3:Math.min(3,S.ch||1);return [c,(k.arena|0)%4]};
+const arenaOf=k=>{const fat=k.enemies&&k.enemies.some(e=>e.key==='fathom');if(fat&&SET.lay2)return [4,0];const c=fat?3:Math.min(3,S.ch||1);return [c,(k.arena|0)%4]};
 function vista(k){const[c,a]=arenaOf(k);return `<svg class="vista ch${c} a${a}" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="--vt:-${(performance.now()/1000).toFixed(2)}s">${a?VISTA2[c+'-'+a]:VISTA[c]}</svg>`}
 function fightKind(k){const c=(S.ch||1);if(k.enemies&&k.enemies[0]&&k.enemies[0].key==='fathom')return 'maw';if(c>2)return k.kind==='boss'?'heart':k.kind==='elite'?'abyssE':'abyss';if(k.kind==='boss')return c>1?'queen':'boss';if(c>1)return k.kind==='elite'?'forgeE':'forge';return k.kind==='fight'?(S.stats.depth>6?'deep':'fight'):k.kind}
 const VIEWS={chapter:vChapter,map:vMap,combat:vCombat,reward:vReward,rest:vRest,shop:vShop,event:vEvent,chest:vChest,win:()=>vEnd(1),over:()=>vEnd(0)};
@@ -3728,7 +3766,7 @@ function fitFloor(){if(!SET.lay2||!S||!S.combat||S.screen!=='combat'||showTitle|
 addEventListener('resize',()=>{if(S&&S.combat)fitFloor()});
 queueMicrotask(()=>{const r0=render;render=function(){const v=r0.apply(this,arguments);try{fitFloor()}catch(e){}try{syncArena()}catch(e){}return v}});
 /* the arena picture lives in its own layer outside the screen redraw, so playing a card never reloads, moves or restarts it */
-const AGR={1:['.80 0 0 0 .02','0 .93 0 0 .05','0 0 .97 0 .07','#9ff3ff'],2:['.97 0 0 0 .06','0 .84 0 0 .03','0 0 .72 0 .01','#ffc27a'],3:['.86 0 0 0 .04','0 .80 0 0 .03','0 0 .97 0 .08','#d9a8ff']};
+const AGR={4:['.84 0 0 0 .02','0 .90 0 0 .05','0 0 .96 0 .07','#9ff3ff'],1:['.80 0 0 0 .02','0 .93 0 0 .05','0 0 .97 0 .07','#9ff3ff'],2:['.97 0 0 0 .06','0 .84 0 0 .03','0 0 .72 0 .01','#ffc27a'],3:['.86 0 0 0 .04','0 .80 0 0 .03','0 0 .97 0 .08','#d9a8ff']};
 function arenaFront(c){const r=n=>{let h=(c*7919+n*104729)%233280;return h/233280};let m='';
  for(let i=0;i<14;i++){const x=(r(i)*100).toFixed(1),d=(9+r(i+40)*9).toFixed(1),dl=(-r(i+80)*18).toFixed(1),z=(1+r(i+120)*2.2).toFixed(1);m+=`<circle class="afm" cx="${x}%" cy="100%" r="${z}" style="animation-duration:${d}s;animation-delay:${dl}s"/>`}
  return `<svg class="afront" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><g class="afr"><path d="M18 0H30L46 100H22Z"/><path d="M58 0H64L74 100H60Z"/></g></svg><svg class="afront" aria-hidden="true" width="100%" height="100%"><g fill="none" stroke="${AGR[c][3]}" stroke-opacity=".55" stroke-width="1">${m}</g></svg>`}
@@ -4016,7 +4054,7 @@ kraken:{n:'Kraken Ink',t:'S',c:1,r:2,sink:1,h:'nix',d:'Apply 6 Venom to ALL enem
 hstorm:{n:'Hook Storm',t:'S',c:1,r:2,sink:1,h:'nix',d:'Add 4 Hooks to your hand. Sink.',s:'+4 Hooks',f:()=>addHooks(4)},
 srun:{n:'Smuggler\u2019s Run',t:'S',c:1,r:2,h:'nix',d:'Discard your whole hand. Draw that many cards, plus 2.',s:'Ditch hand, draw +2',f:()=>{const n=slipDiscard(S.combat.hand.length);draw(n+2)}}
 });
-Object.assign(LOCK,{bloom:2,brew:2,hstorm:4,srun:4});
+/* card unlock levels are all set in LOCK above */
 IDLE.nix=2.6;
 SPR.nix=`<svg class="spr" viewBox="0 0 130 160"><g class="bob">${shadow(64,152,38,7)}
 <path d="M50 112l-8 34h14l6-30M72 112l6 34h14l-6-34" fill="#1e2a2c" stroke="#0a1012" stroke-width="2"/>
@@ -4393,7 +4431,7 @@ Object.assign(C,{
  afterb:{n:'Afterburn',t:'A',c:1,tg:1,r:2,h:'marla',d:'Deal 6 damage. Its Glow burns once more right now.',s:'6 dmg, {G} burns now',f:t=>{hit(t,6);const g=t.st.glow||0;if(g&&t.hp>0)dealTo(t,g)}},
  tidepull:{n:'Tide Pull',t:'S',c:1,r:2,sink:1,h:'any',d:'Gain 1 energy. Draw 3 cards. Sink.',s:'+1 energy, draw 3',f:()=>{S.combat.energy++;draw(3)}}
 });
-Object.assign(LOCK,{plague:3,ring:3,fatal:2,shammer:2,solar:2,mqueen:3});
+/* card unlock levels are all set in LOCK above */
 Object.assign(CA,{
  plague:`<path d="M4 30q26-10 52 0l-6 8H10z" fill="url(#gWood)" stroke="#2a1a04" stroke-width="1.4"/><path d="M30 28V4" stroke="#2a1a04" stroke-width="2"/><path d="M30 6q16 4 18 18H30z" fill="#2a3a20" stroke="#0e1c08"/><circle cx="38" cy="16" r="4" fill="#7be05a"/><path d="M36 15l4 2M40 15l-4 2" stroke="#0e1c08" stroke-width="1"/>${[[12,22],[18,16],[50,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#7be05a" opacity=".6"/>`).join('')}`,
  vcut:`<path d="M8 34L48 6" stroke="url(#gSteel)" stroke-width="5" stroke-linecap="round"/><path d="M48 6l8-4-3 8z" fill="#e8fdff"/><path d="M14 30L42 10" stroke="#7be05a" stroke-width="2"/><path d="M44 26c1 3 2 4 2 5a2 2 0 0 1-4 0c0-1 1-2 2-5zM50 18c1 3 2 4 2 5a2 2 0 0 1-4 0c0-1 1-2 2-5z" fill="#7be05a"/>`,
@@ -6482,6 +6520,7 @@ const PXARENA={
  '3-0':['leviathan-ribs',.83,()=>PAX.rays([[250,80,.3]])+PAX.glows([[100,210,18],[406,230,16],[60,170,12],[470,180,14]],'paCoralV','paCor')+PAX.fish(5,60,180,1)+PAX.motes(14,'#8ff4ff')+PAX.caust('#9fdcff')+PAX.bubbles(10)],
  '3-1':['coral-cathedral',.84,()=>PAX.rays([[180,90,.45],[240,70,.35]])+PAX.glows([[100,110,16],[470,130,16],[330,75,12],[455,210,14]],'paCoralV','paCor')+PAX.fish(4,60,160,-1)+PAX.motes(10,'#d8b0ff')+PAX.bubbles(10)],
  '3-2':['kelp-forest',.85,()=>PAX.rays([[200,80,.3],[350,60,.25]])+PAX.motes(18,'#a8a0ff')+PAX.fish(6,50,200,1)+PAX.bubbles(12)],
+ '4-0':['fathom',.84,()=>PAX.rays([[250,70,.22]])+PAX.glows([[150,212,16],[440,96,10]],'paLavaG','paLav')+PAX.glows([[320,192,14],[228,186,10]],'paCoralV','paCor')+PAX.embers(8,130,170,210)+PAX.motes(16,'#8ff4ff')+PAX.bubbles(12)],
  '3-3':['vent-trench',.85,()=>PAX.glows([[256,170,18],[420,190,16],[120,230,14]],'paLavaG','paLav')+PAX.embers(14,220,450,200)+PAX.motes(10,'#8ff4ff')+PAX.bubbles(14)]
 };
 const PAC={};
@@ -6612,7 +6651,7 @@ async function csRest(method,q,body){const r=await fetch(CS.url+'/rest/v1/tidewo
 function csDeep(a,b){if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);if(typeof a==='boolean'||typeof b==='boolean')return !!a||!!b;
  if(Array.isArray(a)||Array.isArray(b)){const o=[...(Array.isArray(b)?b:[])],sn=new Set(o.map(x=>JSON.stringify(x)));for(const x of (Array.isArray(a)?a:[]))if(!sn.has(JSON.stringify(x)))o.push(x);return o}
  if(a&&b&&typeof a==='object'&&typeof b==='object'){const o={...b};for(const k in a)o[k]=k in b?csDeep(a[k],b[k]):a[k];return o}return a!==undefined&&a!==null?a:b}
-function csLoadIn(ch){try{if(ch.includes(METAK)){const m=JSON.parse(localStorage.getItem(METAK)||'{}');for(const k in m)META[k]=m[k]}
+function csLoadIn(ch){try{if(ch.includes(METAK)){const m=JSON.parse(localStorage.getItem(METAK)||'{}');for(const k in m)META[k]=m[k];migrateMeta()}
  if(ch.includes(SETK)){const st=JSON.parse(localStorage.getItem(SETK)||'{}');Object.assign(SET,st)}
  if(ch.includes(KEY)&&(showTitle||!S)){const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.screen&&s.map){const k=s.combat;if(k){delete k.fightAt;delete k.turnAt;delete k.banner;delete k.intro;(k.enemies||[]).forEach(e=>{delete e.dieAt})}S=s;hasSave=true}else if(!s){S=null;hasSave=false}}}catch(e){}}
 async function csSync(manual){if(!csOn()||!CSY.uid||csBusy||!navigator.onLine)return;csBusy=true;
@@ -6661,7 +6700,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 63</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 64</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
