@@ -3247,7 +3247,7 @@ async function endTurn(){
  for(const e of k.enemies){
   if(e.hp<=0)continue;
   if(trOf(e)!=='ward')e.block=0;
-  if(e.st.venom){const v=e.st.venom*(has('satchel')?2:1);e.hp=Math.max(0,e.hp-v);addFx(e.uid,'-'+v+' Venom','venomtick');if(e.hp<=0&&downed(e))S.stats.kills++;render();await sleep(320);if(e.hp<=0)continue}
+  if(e.st.venom){const v=e.st.venom*(has('satchel')?2:1);e.hp=Math.max(0,e.hp-v);addFx(e.uid,'-'+v+' Venom','venomtick');e.st.venom--;if(!e.st.venom)delete e.st.venom;if(e.hp<=0&&downed(e))S.stats.kills++;render();await sleep(320);if(e.hp<=0)continue}
   if(e.st.glow){const g=e.st.glow;e.hp=Math.max(0,e.hp-g);addFx(e.uid,'-'+g+' Glow','burn');if(e.hp<=0&&downed(e))S.stats.kills++;if(!P().pw.eternal&&!has('sunstone')){e.st.glow=Math.floor(g/2);if(!e.st.glow)delete e.st.glow}render();await sleep(320);if(e.hp<=0)continue}
   if(e.st.rust){e.hp=Math.max(0,e.hp-e.st.rust);addFx(e.uid,'-'+e.st.rust+' Rust','rot');if(e.hp<=0&&downed(e))S.stats.kills++;e.st.rust--;if(!e.st.rust)delete e.st.rust;render();await sleep(320);if(e.hp<=0)continue}
   const m=e.intent;S.stats.killer=E[e.key].n;
@@ -3833,11 +3833,11 @@ STI.mlamp='<path d="M-4-7h8l2 4v8l-2 3h-8l-2-3v-8z" fill="#3a2a40" stroke="#e0ac
 STI.trait='<path d="M0-9l3 6 6 1-4.5 4 1 6.5L0 5.5-5.5 8.5l1-6.5L-9-2l6-1z" fill="#ff6a4d" stroke="#3a0e08" stroke-width="1"/>';
 STI.boss='<path d="M-8 5V-3l-2-5 5 3 5-6 5 6 5-3-2 5v8z" fill="#e0ac45" stroke="#3a2a08" stroke-width="1"/>';
 /* ---------- Nix the smuggler: Venom, Hooks and Slip ---------- */
-HEROES.nix={n:'Nix',hp:64,relics:['vialbelt','dblbot'],deck:['hslash','hslash','hslash','hslash','duck','duck','duck','duck','eeltox','slip'],tag:'The smuggler',blurb:'A smuggler who runs eel venom through the drowned canals. Coats machines in Venom that never wears off, throws hooks that cost nothing, and gets paid when cargo is dumped.'};
-BUILDS.nix=[['Venom','Stack Venom that never wears off. Toxic Bloom doubles it and Venom Still keeps adding more every turn.'],['Hooks','Fill your hand with free Hooks. Barbed Hooks makes each one hit harder and Reel In grows with every Hook you throw.'],['Slip','Ditch cards on purpose. Cards with Slip fire their bonus when another card throws them away.']];
-SN.venom='Venom';SD.venom='loses that much HP at the start of its turn, and Venom never wears off';
-GL.Venom='At the start of its turn, the enemy loses HP equal to its Venom. Venom never wears off by itself.';
-GL.Hook='A free attack card. It deals 4 damage, then sinks.';
+HEROES.nix={n:'Nix',hp:64,relics:['vialbelt','dblbot'],deck:['hslash','hslash','hslash','hslash','duck','duck','duck','duck','eeltox','slip'],tag:'The smuggler',blurb:'A smuggler who runs eel venom through the drowned canals. Coats machines in Venom that eats at them every turn, throws hooks that cost nothing, and gets paid when cargo is dumped.'};
+BUILDS.nix=[['Venom','Stack Venom, which drops by 1 each time it bites. Toxic Bloom doubles it and Venom Still keeps adding more every turn.'],['Hooks','Fill your hand with free Hooks. Barbed Hooks makes each one hit harder and Reel In grows with every Hook you throw.'],['Slip','Ditch cards on purpose. Cards with Slip fire their bonus when another card throws them away.']];
+SN.venom='Venom';SD.venom='loses that much HP at the start of its turn, then its Venom drops by 1';
+GL.Venom='At the start of its turn, the enemy loses HP equal to its Venom. Then its Venom drops by 1.';
+GL.Hook='A free attack card. It deals 3 damage, then sinks.';
 GL.Slip='A bonus that fires only when another card makes you discard this one.';
 KW.push(['Venom','Venomed|Venom'],['Hook','Hooks|Hook'],['Slip','Slip']);
 STI.venom='<path d="M0-8C-5-1-7 2-7 4a7 7 0 0 0 14 0C7 2 5-1 0-8z" fill="#7be05a" stroke="#1c3a10" stroke-width="1"/><path d="M-3 3q3 3 6 0" stroke="#1c3a10" stroke-width="1.4" fill="none"/><circle cx="-2" cy="0" r="1" fill="#1c3a10"/><circle cx="2" cy="0" r="1" fill="#1c3a10"/>';
@@ -3871,7 +3871,7 @@ hslash:{n:'Hook Slash',t:'A',c:1,tg:1,r:-1,h:'nix',d:'Deal 6 damage.',s:'6 dmg',
 duck:{n:'Duck',t:'S',c:1,r:-1,h:'nix',d:'Gain 5 Block.',s:'5 Block',f:()=>gainB(5)},
 eeltox:{n:'Eel Toxin',t:'S',c:1,tg:1,r:-1,h:'nix',d:'Apply 4 Venom.',s:'4{V}',f:t=>apply(t,'venom',4)},
 slip:{n:'Slip Away',t:'S',c:1,r:-1,h:'nix',d:'Gain 3 Block. Discard 1 random card. Draw 2 cards.',s:'3 Block, ditch 1, draw 2',f:()=>{gainB(3);slipDiscard(1);draw(2)}},
-hook:{n:'Hook',t:'A',c:0,tg:1,r:-2,sink:1,h:'nix',d:'Deal 4 damage. Sink.',s:'4 dmg',now:()=>4+(P().pw.barb||0)+' dmg',f:t=>{hit(t,4+(P().pw.barb||0));S.combat.hooks=(S.combat.hooks||0)+1}},
+hook:{n:'Hook',t:'A',c:0,tg:1,r:-2,sink:1,h:'nix',d:'Deal 3 damage. Sink.',s:'3 dmg',now:()=>3+(P().pw.barb||0)+' dmg',f:t=>{hit(t,3+(P().pw.barb||0));S.combat.hooks=(S.combat.hooks||0)+1}},
 sting:{n:'Jelly Sting',t:'A',c:1,tg:1,r:0,h:'nix',d:'Deal 4 damage. Apply 2 Venom.',s:'4 dmg, 2{V}',f:t=>{hit(t,4);if(t.hp>0)apply(t,'venom',2)}},
 mist:{n:'Venom Mist',t:'S',c:1,r:0,h:'nix',d:'Apply 2 Venom to ALL enemies.',s:'2{V} to all',f:()=>alive().forEach(e=>apply(e,'venom',2))},
 laced:{n:'Laced Blade',t:'A',c:1,tg:1,r:0,h:'nix',d:'Deal 7 damage. If the enemy has Venom, apply 3 more.',s:'7 dmg, +3{V} if {V}',f:t=>{const v=t.st.venom>0;hit(t,7);if(v&&t.hp>0)apply(t,'venom',3)}},
@@ -3884,13 +3884,13 @@ shank:{n:'Hidden Shank',t:'A',c:1,tg:1,r:0,h:'nix',d:'Deal 8 damage. Slip: deal 
 bloom:{n:'Toxic Bloom',t:'S',c:2,tg:1,r:1,h:'nix',d:'Double the enemy\u2019s Venom.',s:'Double {V}',f:t=>{const v=t.st.venom||0;if(v){t.st.venom=v*2;addFx(t.uid,'+'+v+' Venom','st')}}},
 batch:{n:'Bad Batch',t:'A',c:1,tg:1,r:1,h:'nix',d:'The enemy loses HP equal to its Venom right now.',s:'{V} bites now',now:()=>'',f:t=>{const v=t.st.venom||0;if(v)dealTo(t,v)}},
 reel:{n:'Reel In',t:'A',c:1,tg:1,r:1,h:'nix',d:'Deal 4 damage, plus 3 for each Hook you played this turn.',s:'4 +3 per Hook',now:()=>4+3*hookN()+' dmg',f:t=>hit(t,4+3*hookN())},
-barbs:{n:'Barbed Hooks',t:'P',c:1,r:1,h:'nix',d:'Your Hooks deal 3 more damage.',s:'Hooks +3',f:()=>{P().pw.barb=(P().pw.barb||0)+3;addFx('p','Barbed Hooks','st')}},
+barbs:{n:'Barbed Hooks',t:'P',c:1,r:1,h:'nix',d:'Your Hooks deal 2 more damage.',s:'Hooks +2',f:()=>{P().pw.barb=(P().pw.barb||0)+2;addFx('p','Barbed Hooks','st')}},
 dropb:{n:'Dead Drop',t:'S',c:0,r:1,h:'nix',d:'Discard 1 random card. Gain 1 energy. Draw 1 card.',s:'Ditch 1, +1 energy, draw 1',f:()=>{slipDiscard(1);S.combat.energy++;draw(1)}},
 decoy:{n:'Decoy Crate',t:'S',c:1,r:1,h:'nix',d:'Gain 8 Block. Slip: gain 8 Block.',s:'8 Block. Slip: 8 Block',f:()=>gainB(8),slip:()=>gainB(8)},
 fence:{n:'Fence the Goods',t:'P',c:1,r:1,h:'nix',d:'Whenever a card makes you discard, deal 4 damage to a random enemy for each card discarded.',s:'4 random per ditch',f:()=>{P().pw.fence=(P().pw.fence||0)+4;addFx('p','Fence the Goods','st')}},
 brew:{n:'Venom Still',t:'P',c:2,r:2,h:'nix',d:'At the start of each turn, apply 2 Venom to ALL enemies.',s:'2{V} to all each turn',f:()=>{P().pw.brew=(P().pw.brew||0)+2;addFx('p','Venom Still','st')}},
 kraken:{n:'Kraken Ink',t:'S',c:1,r:2,sink:1,h:'nix',d:'Apply 6 Venom to ALL enemies. Sink.',s:'6{V} to all',f:()=>alive().forEach(e=>apply(e,'venom',6))},
-hstorm:{n:'Hook Storm',t:'S',c:1,r:2,sink:1,h:'nix',d:'Add 6 Hooks to your hand. Sink.',s:'+6 Hooks',f:()=>addHooks(6)},
+hstorm:{n:'Hook Storm',t:'S',c:1,r:2,sink:1,h:'nix',d:'Add 4 Hooks to your hand. Sink.',s:'+4 Hooks',f:()=>addHooks(4)},
 srun:{n:'Smuggler\u2019s Run',t:'S',c:1,r:2,h:'nix',d:'Discard your whole hand. Draw that many cards, plus 2.',s:'Ditch hand, draw +2',f:()=>{const n=slipDiscard(S.combat.hand.length);draw(n+2)}}
 });
 Object.assign(LOCK,{bloom:2,brew:2,hstorm:4,srun:4});
@@ -4251,8 +4251,8 @@ Object.assign(RI,{
 Object.assign(C,{
  plague:{n:'Plague Barge',t:'P',c:2,r:2,h:'nix',d:'When an enemy dies, its Venom spreads to ALL others.',s:'Dead enemies spread {V}',f:()=>{P().pw.plague=1;addFx('p','Plague Barge','st')}},
  vcut:{n:'Venom Cutter',t:'A',c:2,tg:1,r:2,h:'nix',d:'Deal 9 damage, plus the enemy\u2019s Venom.',s:'9 + its {V}',now:()=>'',f:t=>hit(t,9+(t&&t.st.venom||0))},
- frenzy:{n:'Fishing Frenzy',t:'S',c:0,r:2,h:'nix',d:'Throw every Hook in your hand at random enemies.',s:'Throw all Hooks',f:()=>{const k=S.combat;const hs=k.hand.filter(c=>c.id==='hook');k.hand=k.hand.filter(c=>c.id!=='hook');hs.forEach(c=>{const a=alive();if(a.length){const e=pick(a);hit(e,4+(P().pw.barb||0));if(P().pw.taint&&e.hp>0)apply(e,'venom',P().pw.taint)}k.hooks=(k.hooks||0)+1;k.sunk.push(c)})}},
- ring:{n:'Smuggling Ring',t:'P',c:2,r:2,h:'nix',d:'At the start of each turn, add 2 Hooks to your hand.',s:'+2 Hooks each turn',f:()=>{P().pw.ring=(P().pw.ring||0)+2;addFx('p','Smuggling Ring','st')}},
+ frenzy:{n:'Fishing Frenzy',t:'S',c:0,r:2,h:'nix',d:'Throw every Hook in your hand at random enemies.',s:'Throw all Hooks',f:()=>{const k=S.combat;const hs=k.hand.filter(c=>c.id==='hook');k.hand=k.hand.filter(c=>c.id!=='hook');hs.forEach(c=>{const a=alive();if(a.length){const e=pick(a);hit(e,3+(P().pw.barb||0));if(P().pw.taint&&e.hp>0)apply(e,'venom',P().pw.taint)}k.hooks=(k.hooks||0)+1;k.sunk.push(c)})}},
+ ring:{n:'Smuggling Ring',t:'P',c:2,r:2,h:'nix',d:'At the start of each turn, add 1 Hook to your hand.',s:'+1 Hook each turn',f:()=>{P().pw.ring=(P().pw.ring||0)+1;addFx('p','Smuggling Ring','st')}},
  taint:{n:'Tainted Barbs',t:'P',c:1,r:2,h:'nix',d:'Whenever you play a Hook, apply 1 Venom to its target.',s:'Hooks apply 1{V}',f:()=>{P().pw.taint=(P().pw.taint||0)+1;addFx('p','Tainted Barbs','st')}},
  vanish:{n:'Vanishing Act',t:'S',c:1,r:2,h:'nix',d:'Discard your hand. Gain 4 Block per card discarded.',s:'Ditch hand, 4 Block each',f:()=>{const n=slipDiscard(S.combat.hand.length);if(n)gainB(4*n)}},
  blacksail:{n:'Black Sails',t:'S',c:2,r:2,sink:1,h:'nix',d:'Apply 4 Venom to ALL enemies. Add 3 Hooks. Draw 1. Sink.',s:'4{V} all, +3 Hooks, draw 1',f:()=>{alive().forEach(e=>apply(e,'venom',4));addHooks(3);draw(1)}},
@@ -4693,6 +4693,9 @@ Object.assign(C.mcall,{d:'Gain 2 Moths. Draw 1 card.',s:'+2{M}, draw 1',f:()=>{a
 Object.assign(C.fan,{d:'Double the enemy\u2019s Glow. Draw 1 card.',s:'Double {G}, draw 1',f:t=>{const g=t.st.glow||0;if(g){t.st.glow=g*2;addFx(t.uid,'+'+g+' Glow','st')}draw(1)}});
 Object.assign(C.mqueen,{d:'Your Moths deal 2 more damage and apply 1 Glow when they bite. Gain 2 Moths.',s:'{M} +2 dmg and {G}, +2{M}'});
 for(const id of Object.keys(C))mkUp(id);
+/* Nix balance (v55): upgraded Barbed Hooks and Smuggling Ring keep their cost and get the old strength back */
+if(C['barbs+'])Object.assign(C['barbs+'],{c:C.barbs.c,uk:'num',d:'Your Hooks deal 3 more damage.',s:'Hooks +3',f:()=>{P().pw.barb=(P().pw.barb||0)+3;addFx('p','Barbed Hooks','st')}});
+if(C['ring+'])Object.assign(C['ring+'],{c:C.ring.c,uk:'num',d:'At the start of each turn, add 2 Hooks to your hand.',s:'+2 Hooks each turn',f:()=>{P().pw.ring=(P().pw.ring||0)+2;addFx('p','Smuggling Ring','st')}});
 const canUp=c=>!!C[c.id+'+'];
 const baseId=id=>(C[id]&&C[id].base)||id;
 const upOK=(k,id)=>!C[id].up;
@@ -6361,7 +6364,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 54</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 55</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
