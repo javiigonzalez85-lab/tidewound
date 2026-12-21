@@ -1223,6 +1223,11 @@ html.calm #arenaF{display:none}
 .bless .bkpic{width:100%;aspect-ratio:16/9;background-size:cover;background-position:50% 35%;image-rendering:pixelated;border-radius:inherit}
 @media(min-width:560px){.bless .choices{grid-template-columns:repeat(3,1fr)!important;max-width:980px;display:grid}.bless .bkpic{height:38vh;aspect-ratio:auto}}@media(max-height:760px){.bless .bkpic{height:28vh;aspect-ratio:auto}.bless .lead{margin-bottom:8px}}
 .bless .choice.bcost{border-color:#ff9b80aa}.bless .choice b{display:block}
+.s-combat .field>.player{translate:0 var(--pdrop,0px)}
+.card .upb{position:absolute;z-index:4;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:#2f9e57;border:2px solid #c8ffd8;color:#fff;font:900 18px/19px system-ui,sans-serif;text-align:center;box-shadow:0 2px 6px #000a;pointer-events:none}
+.hand.sm .card .upb,.card.sm .upb{width:19px;height:19px;font-size:15px;line-height:15px}
+.card.up{outline:2px solid #7cf29acc;outline-offset:1px}
+.pix .idl.i-wren,.pix .idl.i-marla,.pix .idl.i-nix{animation:none!important}
 </style>
 </head>
 <body>
@@ -3479,7 +3484,7 @@ function cardV(c,act,i,cls=''){
  const sel=act==='hand'&&k.sel===i;
  const tl=d.d.length+(c.g?gCap(c.g).length+3:0);
  const hc=d.t==='J'?'':{wren:'hW',marla:'hM',nix:'hN'}[d.h||(d.base&&C[d.base]&&C[d.base].h)]||'hX';
- return `<button class="card t${d.t} ${hc} r${Math.max(-1,Math.min(2,d.r??0))} ${d.up?'up':''} ${c.g?'grafted':''} ${tl>95?'lt3':tl>70?'lt2':tl>52?'lt1':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-u="${c.u||''}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}"><span class="cost">${d.c}</span>${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&k.ovl&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art${cpxK(c.id)?' px':''}"><i class="abk" aria-hidden="true"></i>${cpxK(c.id)?cpxImg(c.id):CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${act==='hand'?liveDmg(c,d,kwify(d.d),1):kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'?liveDmg(c,d,d.now&&d.now()!==''?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s),0):ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
+ return `<button class="card t${d.t} ${hc} r${Math.max(-1,Math.min(2,d.r??0))} ${d.up?'up':''} ${c.g?'grafted':''} ${tl>95?'lt3':tl>70?'lt2':tl>52?'lt1':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-u="${c.u||''}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}"><span class="cost">${d.c}</span>${d.up?'<span class="upb" aria-hidden="true">+</span>':''}${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&k.ovl&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art${cpxK(c.id)?' px':''}"><i class="abk" aria-hidden="true"></i>${cpxK(c.id)?cpxImg(c.id):CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${act==='hand'?liveDmg(c,d,kwify(d.d),1):kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'?liveDmg(c,d,d.now&&d.now()!==''?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s),0):ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
 }
 const STI={
  str:'<path d="M0-8l7 8H3v8h-6V0h-4z" fill="#ff8a5c" stroke="#5a1a08" stroke-width="1"/>',
@@ -3870,13 +3875,17 @@ function fitFloor(){if(!SET.lay2||!S||!S.combat||S.screen!=='combat'||showTitle|
   if(top<0)return;const h=Math.round(fr.bottom-top-14);if(h>40&&h<fr.height){FLH[key]=h;fl.style.height=h+'px';f.style.setProperty('--flh',h+'px');try{syncArena()}catch(e){}}},1300)}
 addEventListener('resize',()=>{if(S&&S.combat)fitFloor()});
 /* keep every enemy on screen: if the row of machines is wider than the space beside the diver, shrink the row to fit */
+/* the diver stands on the seabed: drop the hero (sprite, name and health) so the feet meet the arena's floor line; enemies keep floating */
+function fitDiver(){const pl=document.querySelector('.s-combat .field>.player'),pi=document.querySelector('#arenaL .paimg'),B=document.body;if(!pl||!pi)return;
+ const sp=pl.querySelector('.spr');if(!sp)return;const cur=parseFloat(B.style.getPropertyValue('--pdrop'))||0,pr=pi.getBoundingClientRect();if(pr.height<50)return;const fy=parseFloat(getComputedStyle(pi).getPropertyValue('--fy'))||.85,floor=pr.top+fy*pr.height,sr=sp.getBoundingClientRect(),feet=sr.bottom-sr.height*.056;
+ let d=Math.round(cur+floor-feet);d=Math.max(0,Math.min(120,d));if(Math.abs(d-cur)>1)B.style.setProperty('--pdrop',d+'px')}
 let lastScrF=null;
 function fitFoes(){const f=document.querySelector('.s-combat .field'),fo=f&&f.querySelector('.foes');if(!fo)return;fo.style.scale='';
  const cs=getComputedStyle(f),avail=f.clientWidth-parseFloat(cs.paddingRight||0)-fo.offsetLeft;let need=0;for(const e of fo.children)if(e.offsetWidth)need=Math.max(need,e.offsetLeft+e.offsetWidth);
  if(need>avail+1&&avail>40){fo.style.transformOrigin='0 100%';fo.style.scale=String(Math.max(.55,avail/need))}}
 addEventListener('resize',()=>{try{fitFoes()}catch(e){}});
 let hovEl=null,hovT=0;document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target&&e.target.closest&&e.target.closest('button:not([disabled]),.node.av,.hand .card');if(!b||b===hovEl)return;hovEl=b;const n=performance.now();if(n-hovT<70)return;hovT=n;Snd.sfx('hover')});
-queueMicrotask(()=>{const r0=render;render=function(){const v=r0.apply(this,arguments);try{fitFloor()}catch(e){}try{fitFoes()}catch(e){}if(S&&S.screen==='combat')syncArenaLater();try{const sc=S&&!showTitle&&!pickHero?S.screen:null;if(sc!==lastScrF){if(sc==="reward")Snd.sfx("reward");else if(sc==="map"&&lastScrF&&!/^(map|chapter|bless)$/.test(lastScrF))Snd.sfx("nodeDone")}lastScrF=sc}catch(e){}try{syncArena()}catch(e){}return v}});
+queueMicrotask(()=>{const r0=render;render=function(){const v=r0.apply(this,arguments);try{fitFloor()}catch(e){}try{fitFoes()}catch(e){}try{fitDiver()}catch(e){}if(S&&S.screen==='combat')syncArenaLater();try{const sc=S&&!showTitle&&!pickHero?S.screen:null;if(sc!==lastScrF){if(sc==="reward")Snd.sfx("reward");else if(sc==="map"&&lastScrF&&!/^(map|chapter|bless)$/.test(lastScrF))Snd.sfx("nodeDone")}lastScrF=sc}catch(e){}try{syncArena()}catch(e){}return v}});
 /* the arena picture lives in its own layer outside the screen redraw, so playing a card never reloads, moves or restarts it */
 const AGR={4:['.84 0 0 0 .02','0 .90 0 0 .05','0 0 .96 0 .07','#9ff3ff'],1:['.80 0 0 0 .02','0 .93 0 0 .05','0 0 .97 0 .07','#9ff3ff'],2:['.97 0 0 0 .06','0 .84 0 0 .03','0 0 .72 0 .01','#ffc27a'],3:['.86 0 0 0 .04','0 .80 0 0 .03','0 0 .97 0 .08','#d9a8ff']};
 function arenaFront(c){const r=n=>{let h=(c*7919+n*104729)%233280;return h/233280};let m='';
@@ -3895,7 +3904,7 @@ function syncArena(){let L=document.getElementById('arenaL');const f=document.qu
 }
 addEventListener('resize',()=>{try{syncArena()}catch(e){}});
 /* the fight area slides in when a fight starts; line the arena picture up again once it has settled */
-let asyncT=0;function syncArenaLater(){clearTimeout(asyncT);asyncT=setTimeout(()=>{try{syncArena()}catch(_){}},1100)}
+let asyncT=0;function syncArenaLater(){clearTimeout(asyncT);asyncT=setTimeout(()=>{try{syncArena()}catch(_){}try{fitDiver()}catch(_){}},1100)}
 document.addEventListener('animationend',e=>{const t=e.target;if(t&&t.classList&&(t.classList.contains('field')||t.id==='app'))try{syncArena()}catch(_){}});
 /* smooth redraws: a redraw rebuilds the screen, so moves in progress carry on where they were, looping idle motion keeps its place, and hand cards slide to their new spots */
 const FXC=/^(pose-|lunge$|hit$|guard$|buff$|burn$|rot$|roar$|ovlhit$|quake$)/;
@@ -6818,7 +6827,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 74</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 75</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
