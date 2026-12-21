@@ -2878,7 +2878,7 @@ function markSeen(){if(!S)return;const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};
  if(S.combat)for(const e of S.combat.enemies||[])if(E[e.key])put(sn.e,e.key);if(ch)saveMeta()}
 function runXP(win){const d=((S.ch||1)-1)*16+Math.min(16,Math.round((S.stats.depth||0)*16/((S.map&&S.map.rows||15)+1)));if(S.fathomBeat)return 200+d*6+100+(S.stats.bosses||0)*30;return d*6+(win?100:0)+(S.stats.bosses||0)*30}
 function endRun(win){
- if(!S||S.ended)return;S.ended=1;const h=hero(),before=lvlOf(h),xp=runXP(win),xp0=META.xp[h]||0,skB=(SKINS[h]||[]).filter(x=>skinOpen(h,x)).map(x=>x.id),tdB=tideOf(h),fB=META.fathom,hoB=Object.keys(HEROES).filter(heroOpen);
+ if(!S||S.ended)return;S.ended=1;const h=hero(),before=lvlOf(h),xp=S.fun?0:runXP(win),xp0=META.xp[h]||0,skB=(SKINS[h]||[]).filter(x=>skinOpen(h,x)).map(x=>x.id),tdB=tideOf(h),fB=META.fathom,hoB=Object.keys(HEROES).filter(heroOpen);
  META.xp[h]=(META.xp[h]||0)+xp;META.runs++;markSeen();
  if(win&&!S.daily&&!S.fun){META.wins++;META.maxTide=Math.max(META.maxTide,Math.min(TIDES.length-1,(S.tide||0)+1));tideOf(h);META.tideH[h]=Math.max(tideOf(h),Math.min(TIDES.length-1,(S.tide||0)+1));if(META.wins%3===0)META.fathom=1}
  if(win&&!S.daily&&!S.fun)META.winH[h]=(META.winH[h]||0)+1;
@@ -2892,6 +2892,7 @@ function endRun(win){
  if(!S.daily&&!S.fun&&tideOf(h)>tdB)U.push({k:'tide',l:tideOf(h)});
  if(!fB&&META.fathom)U.push({k:'fathom'});
  Object.keys(HEROES).forEach(x=>{if(!hoB.includes(x)&&heroOpen(x)){META.hOpen=META.hOpen||{};META.hOpen[x]=1;U.unshift({k:'hero',id:x})}});if(U.some(u=>u.k==='hero'))saveMeta();
+ if(S.fun)U.length=0;
  S.unl=U;S.unlI=0;if(U.length)setTimeout(()=>Snd.sfx('sparkle'),700);
 }
 function dailyScore(win){return ((S.ch||1)-1)*160+S.stats.depth*10+S.stats.kills*5+(win?500:0)+Math.max(0,S.hp)}
@@ -3132,7 +3133,7 @@ function vPick(){
  const H=HEROES[pickSel];
  const det=`<div class="hp-det" aria-live="polite"><p class="hp-tag">${H.tag}</p><p class="hp-bl">${kwify(H.blurb)}</p>${BUILDS[pickSel]?`<ul class="hp-bu">${BUILDS[pickSel].map(([n,d])=>`<li><b>${n}</b>${d.split('.')[0]}.</li>`).join('')}</ul>`:''}<p class="hp-st"><b>${H.hp+hpBonus(pickSel)} HP</b> \u00b7 starts with ${H.relics.map(r=>R[r].n).join(' and ')}</p>${skinRow(pickSel)}</div>`;
  const tides=tideOf(pickSel)?`<div class="tides"><span>Tide</span>${Array.from({length:tideOf(pickSel)+1},(_,i)=>`<button class="${pickTide===i?'on':''}" data-act="tide" data-i="${i}" aria-pressed="${pickTide===i}">${i}</button>`).join('')}<p>${pickTide?TIDES.slice(1,pickTide+1).join('. ')+'.':TIDES[0]+'.'}</p></div>`:'';
- const twv=funPick?`<div class="twists"><h2>Twists</h2><p class="mute">Pick up to 3, or let the sea choose. Fun dives earn XP but don\u2019t count toward Tides or Fathom.</p><div class="twg">${TWISTS.map(([id,n,u,c])=>`<button class="twc ${funTw.includes(id)?'on':''}" data-act="twt" data-id="${id}" aria-pressed="${funTw.includes(id)}"><b>${n}</b><span>${u}</span><i>${c}</i></button>`).join('')}</div><button class="ghost" data-act="twr">Random twist</button></div>`:'';
+ const twv=funPick?`<div class="twists"><h2>Twists</h2><p class="mute">Pick up to 3, or let the sea choose. Fun dives are just for fun: they earn no XP and don\u2019t count toward levels, unlocks, Tides or Fathom.</p><div class="twg">${TWISTS.map(([id,n,u,c])=>`<button class="twc ${funTw.includes(id)?'on':''}" data-act="twt" data-id="${id}" aria-pressed="${funTw.includes(id)}"><b>${n}</b><span>${u}</span><i>${c}</i></button>`).join('')}</div><button class="ghost" data-act="twr">Random twist</button></div>`:'';
  return `<section class="title pick ${funPick?'fun':''}">${pxScreen('pick',1)}<div class="pk-in"><h1>${funPick?'Fun dive':'Choose your diver'}</h1><div class="hpicks n${HERO_ORDER().length}">${HERO_ORDER().map(tab).join('')}</div>${det}${tides}${twv}${META.fathom&&!funPick?'<p class="fathom-note">Fathom, the iron leviathan, waits at the bottom of this dive.</p>':''}<div class="pk-bar"><button class="ghost" data-act="pickback">Back</button><button class="pri big" data-act="go">${funPick?(funTw.length?'Dive with '+funTw.length+' twist'+(funTw.length>1?'s':''):'Dive with a random twist'):'Dive as '+H.n}</button></div></div></section>`;
 }
 const hpBonus=h=>(lvlOf(h)>=5?4:0)+(lvlOf(h)>=10?4:0)+(lvlOf(h)>=15?4:0);
@@ -3689,7 +3690,7 @@ function vChapter(){
  <p class="lead small">${S.chHeal?`You catch your breath on the way down and heal ${S.chHeal} HP.`:'You catch your breath on the way down.'} New machines wait below, and ${E[c.boss].n} waits at the bottom.</p>
  <button class="pri big" data-act="tomap">Dive on</button></section>`;
 }
-function xpBarV(){if(S.daily||S.xp0==null)return '';const h=hero(),x1=META.xp[h]||0,x0=S.xp0,L=lvlOf(h),lo=LVLX[L-1]||0,hi=LVLX[L];if(!hi)return `<div class="xpbar max"><span>Level ${L} \u00b7 top level</span><i><em style="--a:100%;--b:100%"></em></i></div>`;
+function xpBarV(){if(S.daily||S.fun||S.xp0==null)return '';const h=hero(),x1=META.xp[h]||0,x0=S.xp0,L=lvlOf(h),lo=LVLX[L-1]||0,hi=LVLX[L];if(!hi)return `<div class="xpbar max"><span>Level ${L} \u00b7 top level</span><i><em style="--a:100%;--b:100%"></em></i></div>`;
  const a=Math.max(0,(x0-lo)/(hi-lo)*100),b=Math.min(100,(x1-lo)/(hi-lo)*100);return `<div class="xpbar"><span>Level ${L} \u00b7 ${hi-x1} XP to level ${L+1}</span><i><em style="--a:${S.lvlUp?0:a.toFixed(1)}%;--b:${b.toFixed(1)}%"></em></i>${nextPrize(h,L+1)}</div>`}
 /* ---------- the codex: everything in the game, found or not ---------- */
 let cdxMap=null;
@@ -3800,7 +3801,7 @@ function vEnd(win){
  ${S.fun?`<p class="mute">Fun dive \u00b7 ${(S.tw||[]).map(TWN).join(', ')}</p>`:''}
  ${S.daily?`<p class="dscore">Daily score <b>${S.dailyScore||0}</b>${META.best[S.daily]!=null?` \u00b7 today\u2019s best ${META.best[S.daily]}`:''}</p>`:''}
  <div class="stats"><div><b>${S.ch||1}</b>Chapter reached</div><div><b>${st.depth}</b>Depth reached</div><div><b>${st.kills}</b>Machines stopped</div><div><b>${st.dmg||0}</b>Damage dealt</div><div><b>${st.big||0}</b>Biggest hit${st.bigc?`<small>${C[st.bigc].n}</small>`:''}</div><div><b>${bc?C[bc[0]].n:'None'}</b>Best card${bc?`<small>${bc[1]} damage</small>`:''}</div><div><b>${st.turns||0}</b>Turns played</div><div><b>${S.deck.length}</b>Cards in deck</div></div>
- <p class="xpline">${HN()} earned <b>${S.xpGain||0} XP</b>${S.lvlUp?` and reached <b>level ${S.lvlUp}</b>: ${(PERKS.find(p=>p[0]===S.lvlUp)||[0,''])[1]}`:` \u00b7 level ${L}`}.${win&&!S.daily&&tideOf(hero())>(S.tide||0)?` <b>Tide ${tideOf(hero())}</b> is open.`:''}${win&&META.fathom&&!S.fathomBeat?' <b>Fathom rises on your next dive.</b>':''}</p>
+ <p class="xpline">${S.fun?'Fun dives earn no XP, so levels and unlocks stay as they were.':`${HN()} earned <b>${S.xpGain||0} XP</b>${S.lvlUp?` and reached <b>level ${S.lvlUp}</b>: ${(PERKS.find(p=>p[0]===S.lvlUp)||[0,''])[1]}`:` \u00b7 level ${L}`}.${win&&!S.daily&&tideOf(hero())>(S.tide||0)?` <b>Tide ${tideOf(hero())}</b> is open.`:''}${win&&META.fathom&&!S.fathomBeat?' <b>Fathom rises on your next dive.</b>':''}`}</p>
  ${xpBarV()}
  <div class="row"><button class="ghost" data-act="home">Home</button><button class="pri big" data-act="new">Dive again</button></div>${unlockV()}</section>`;
 }
@@ -6889,7 +6890,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 78</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 79</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
