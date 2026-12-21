@@ -1207,17 +1207,17 @@ html.calm #arenaF{display:none}
 
 /* tall phones (normal phones and Javi's folded screen): bigger fighters, and a shorter arena picture that fades into the dark water above */
 @media(max-aspect-ratio:7/10) and (max-width:600px){
- .s-combat .field .player .spr{height:clamp(110px,19vh,240px);max-width:40vw}
- .s-combat .field .foes.n1 .spr{height:clamp(110px,19vh,240px);max-width:48vw}
- .s-combat .field .foes.n2 .spr{height:clamp(90px,15vh,200px);max-width:30vw}
- .s-combat .field .foes.n3 .spr{height:clamp(80px,12.5vh,170px);max-width:31vw}
- .s-combat .field .foes.n3>.ent:nth-child(2) .spr{height:clamp(72px,11vh,150px)}
- .s-combat .field .ent.boss .spr{height:clamp(140px,25vh,320px);max-width:60vw}
+ .s-combat .field .player .spr{height:clamp(96px,16.5vh,210px);max-width:36vw}
+ .s-combat .field .foes.n1 .spr{height:clamp(96px,16.5vh,210px);max-width:43vw}
+ .s-combat .field .foes.n2 .spr{height:clamp(80px,13vh,175px);max-width:27vw}
+ .s-combat .field .foes.n3 .spr{height:clamp(70px,11vh,150px);max-width:28vw}
+ .s-combat .field .foes.n3>.ent:nth-child(2) .spr{height:clamp(64px,9.7vh,132px)}
+ .s-combat .field .ent.boss .spr{height:clamp(124px,22vh,280px);max-width:54vw}
  .s-combat .field .foes.n2>.ent:nth-child(2){margin-bottom:7vh}
  .s-combat .hp{width:clamp(70px,20vw,120px)}
  .paimg{--hi:calc(100vw/1.5*1.45)!important}
  .pablur{display:block!important;position:absolute;inset:-30px;background-size:cover;background-position:50% 0;filter:blur(10px) brightness(.75) saturate(1.1)}
- .paimg .pabg{-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+ .paimg .pabg,.paimg .parefl,.paimg>svg{-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
  #arenaL{background:linear-gradient(#020a0d,#06222a 70%,#0a2f37)}
 }
 .pablur{display:none}
@@ -6814,7 +6814,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 69</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 70</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
