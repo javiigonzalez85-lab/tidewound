@@ -1223,11 +1223,21 @@ html.calm #arenaF{display:none}
 .bless .bkpic{width:100%;aspect-ratio:16/9;background-size:cover;background-position:50% 35%;image-rendering:pixelated;border-radius:inherit}
 @media(min-width:560px){.bless .choices{grid-template-columns:repeat(3,1fr)!important;max-width:980px;display:grid}.bless .bkpic{height:38vh;aspect-ratio:auto}}@media(max-height:760px){.bless .bkpic{height:28vh;aspect-ratio:auto}.bless .lead{margin-bottom:8px}}
 .bless .choice.bcost{border-color:#ff9b80aa}.bless .choice b{display:block}
-.s-combat .field>.player{translate:0 var(--pdrop,0px)}
+body.arenaon #arenaL .paimg{translate:0 calc(-1 * var(--pshift,0px));transition:top .45s ease,translate .4s ease}
 .card .upb{position:absolute;z-index:4;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:#2f9e57;border:2px solid #c8ffd8;color:#fff;font:900 18px/19px system-ui,sans-serif;text-align:center;box-shadow:0 2px 6px #000a;pointer-events:none}
 .hand.sm .card .upb,.card.sm .upb{width:19px;height:19px;font-size:15px;line-height:15px}
 .card.up{outline:2px solid #7cf29acc;outline-offset:1px}
 .pix .idl.i-wren,.pix .idl.i-marla,.pix .idl.i-nix{animation:none!important}
+.field>.player .bob,.field>.player .idl{animation:none!important;transform:none!important}
+.field>.player .spr.pix ellipse{opacity:1;transform:scale(1.15,1.6);transform-box:fill-box;transform-origin:center}
+/* big computer screens: scale the fight and menus up with the screen (phones and the foldable are untouched) */
+body.deskz .top{zoom:calc(1.3*var(--dz,1))}
+body.deskz .s-combat .field .ent{zoom:var(--dz,1)}
+body.deskz.lay2 .s-combat main>.field{padding-bottom:calc((var(--cw,90px)*1.56 + 116px)*var(--dz,1))!important}
+body.deskz .s-combat .hand,body.deskz .s-combat .ctrl,body.deskz .s-combat .belt,body.deskz .s-combat .info{zoom:var(--dz,1)}
+body.deskz .panel,body.deskz .modal>div,body.deskz .scene{zoom:var(--dz,1)}
+body.deskz .mapwrap,body.deskz .title .hm,body.deskz .cswel .cw-box{zoom:var(--dz,1)}
+body.deskz .bless .bkpic{height:calc(34vh / var(--dz,1))!important;aspect-ratio:auto}
 </style>
 </head>
 <body>
@@ -3877,8 +3887,14 @@ addEventListener('resize',()=>{if(S&&S.combat)fitFloor()});
 /* keep every enemy on screen: if the row of machines is wider than the space beside the diver, shrink the row to fit */
 /* the diver stands on the seabed: drop the hero (sprite, name and health) so the feet meet the arena's floor line; enemies keep floating */
 function fitDiver(){const pl=document.querySelector('.s-combat .field>.player'),pi=document.querySelector('#arenaL .paimg'),B=document.body;if(!pl||!pi)return;
- const sp=pl.querySelector('.spr');if(!sp)return;const cur=parseFloat(B.style.getPropertyValue('--pdrop'))||0,pr=pi.getBoundingClientRect();if(pr.height<50)return;const fy=parseFloat(getComputedStyle(pi).getPropertyValue('--fy'))||.85,floor=pr.top+fy*pr.height,sr=sp.getBoundingClientRect(),feet=sr.bottom-sr.height*.056;
- let d=Math.round(cur+floor-feet);d=Math.max(0,Math.min(120,d));if(Math.abs(d-cur)>1)B.style.setProperty('--pdrop',d+'px')}
+ const sp=pl.querySelector('.spr');if(!sp||getComputedStyle(pl).animationName!=='none'&&pl.closest('.fstart')&&ago(S.combat&&S.combat.fightAt||0)<1)return;const cur=parseFloat(B.style.getPropertyValue('--pshift'))||0,pr=pi.getBoundingClientRect();if(pr.height<50)return;
+ const fy=parseFloat(getComputedStyle(pi).getPropertyValue('--fy'))||.85,floor=pr.top+fy*pr.height,sr=sp.getBoundingClientRect(),feet=sr.bottom-sr.height*.045;
+ const ap=parseFloat((getComputedStyle(pi).translate||'').split(' ')[1])||0;let d=Math.round(floor-ap-feet);d=Math.max(-80,Math.min(160,d));if(Math.abs(d-cur)>1)B.style.setProperty('--pshift',d+'px')}
+/* big computer screens: --dz grows with the screen past 1280x800, only for a mouse on a wide screen */
+function deskZoom(){const B=document.body;if(!B)return;const mq=matchMedia('(hover:hover) and (pointer:fine) and (min-width:1000px) and (min-aspect-ratio:5/4)').matches;const z=mq?Math.max(1,Math.min(2.2,Math.min(innerWidth/1280,innerHeight/800))):1;
+ if(z>1.04){B.classList.add('deskz');document.documentElement.style.setProperty('--dz',z.toFixed(3))}else{B.classList.remove('deskz');document.documentElement.style.removeProperty('--dz')}}
+addEventListener('resize',deskZoom);setTimeout(deskZoom,0);
+setInterval(()=>{try{if(S&&S.screen==='combat'&&!showTitle&&!document.hidden)fitDiver()}catch(_){}},700);
 let lastScrF=null;
 function fitFoes(){const f=document.querySelector('.s-combat .field'),fo=f&&f.querySelector('.foes');if(!fo)return;fo.style.scale='';
  const cs=getComputedStyle(f),avail=f.clientWidth-parseFloat(cs.paddingRight||0)-fo.offsetLeft;let need=0;for(const e of fo.children)if(e.offsetWidth)need=Math.max(need,e.offsetLeft+e.offsetWidth);
@@ -3904,7 +3920,7 @@ function syncArena(){let L=document.getElementById('arenaL');const f=document.qu
 }
 addEventListener('resize',()=>{try{syncArena()}catch(e){}});
 /* the fight area slides in when a fight starts; line the arena picture up again once it has settled */
-let asyncT=0;function syncArenaLater(){clearTimeout(asyncT);asyncT=setTimeout(()=>{try{syncArena()}catch(_){}try{fitDiver()}catch(_){}},1100)}
+let asyncT=0;function syncArenaLater(){if(asyncT)return;asyncT=setTimeout(()=>{asyncT=0;try{syncArena()}catch(_){}try{fitDiver()}catch(_){}setTimeout(()=>{try{fitDiver()}catch(_){}},350)},1100)}
 document.addEventListener('animationend',e=>{const t=e.target;if(t&&t.classList&&(t.classList.contains('field')||t.id==='app'))try{syncArena()}catch(_){}});
 /* smooth redraws: a redraw rebuilds the screen, so moves in progress carry on where they were, looping idle motion keeps its place, and hand cards slide to their new spots */
 const FXC=/^(pose-|lunge$|hit$|guard$|buff$|burn$|rot$|roar$|ovlhit$|quake$)/;
@@ -6827,7 +6843,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 75</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 76</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
