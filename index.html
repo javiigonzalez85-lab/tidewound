@@ -1221,6 +1221,9 @@ html.calm #arenaF{display:none}
  #arenaL{background:linear-gradient(#020a0d,#06222a 70%,#0a2f37)}
 }
 .pablur{display:none}
+.bless .bkpic{width:100%;aspect-ratio:16/9;background-size:cover;background-position:50% 35%;image-rendering:pixelated;border-radius:inherit}
+@media(min-width:560px){.bless .choices{grid-template-columns:repeat(3,1fr)!important;max-width:980px;display:grid}.bless .bkpic{height:38vh;aspect-ratio:auto}}@media(max-height:760px){.bless .bkpic{height:28vh;aspect-ratio:auto}.bless .lead{margin-bottom:8px}}
+.bless .choice.bcost{border-color:#ff9b80aa}.bless .choice b{display:block}
 </style>
 </head>
 <body>
@@ -2705,17 +2708,18 @@ function draw(n){const k=S.combat;for(let i=0;i<n;i++){if(k.hand.length>=10)brea
 function calcE(e,base){let d=base+(e.st.str||0)+(tideNow()>=3?1:0);if(e.st.weak)d=Math.floor(d*.75);if(P().st.exp)d=Math.floor(d*1.5);return Math.max(0,d)}
 function hurtP(d){const p=P(),b=Math.min(p.block,d);p.block-=b;d-=b;S.hp=Math.max(0,S.hp-d);if(d>0&&SET.buzz!==0){try{navigator.vibrate&&navigator.vibrate(d>=12?[30,40,30]:20)}catch(_){}}addFx('p',d>0?'-'+d:'Blocked',d>0?'dmg':'blk');if(has('snail')&&S.combat&&!S.combat.snail&&S.hp>0&&S.hp<S.maxHp/2){S.combat.snail=1;gainB(12)}if(S.hp<=0&&has('valveh')&&!S.valveUsed){S.valveUsed=1;S.hp=Math.ceil(S.maxHp*.3);addFx('p','Heart Valve! +'+S.hp+' HP','heal')}}
 function tick(x){for(const k of['weak','exp'])if(x.st[k]){x.st[k]--;if(!x.st[k])delete x.st[k]}}
+function potRoll(){const c=S.potC==null?.4:S.potC,hit=R01()<c;S.potC=hit?Math.max(0,c-.1):Math.min(1,c+.1);return hit}
 function givePot(id){const i=S.potions.indexOf(null);if(i<0)return false;S.potions[i]=id;return true}
 function gainRelic(id){S.relics.push(id);R[id].on&&R[id].on();toast(`${R[id].n}: ${R[id].d}${R[id].bad?' Downside: '+R[id].bad:''}`)}
 const STARTERS=['boiler','pvalve','tinder','lantern'];
-function rollCards(n,mode){const ids=Object.keys(C).filter(k=>C[k].r>=0&&C[k].h===hero()&&cardOpen(k)&&!C[k].up),out=[];let g=0;while(out.length<n&&g++<300){let r;if(mode==='rare')r=2;else{const x=R01()*100,el=mode==='elite';r=x<(el?24:10)?2:x<(el?62:42)?1:0}const pool=ids.filter(k=>C[k].r===r&&!out.includes(k));if(pool.length)out.push(pick(pool))}if(has('sirenp')&&mode!=='rare'&&out.length&&!out.some(k=>C[k].r===2)){const rp=ids.filter(k=>C[k].r===2&&!out.includes(k));if(rp.length)out[out.length-1]=pick(rp)}return out}
+function rollCards(n,mode){const ids=Object.keys(C).filter(k=>C[k].r>=0&&C[k].h===hero()&&cardOpen(k)&&!C[k].up),out=[];let g=0;while(out.length<n&&g++<300){let r;if(mode==='rare')r=2;else{const x=R01()*100,el=mode==='elite';r=x<(el?24:10)?2:x<(el?62:42)?1:0}let pool=ids.filter(k=>C[k].r===r&&!out.includes(k));if(!pool.length&&mode==='rare')pool=ids.filter(k=>C[k].r===1&&!out.includes(k));if(pool.length)out.push(pick(pool))}if(has('sirenp')&&mode!=='rare'&&out.length&&!out.some(k=>C[k].r===2)){const rp=ids.filter(k=>C[k].r===2&&!out.includes(k));if(rp.length)out[out.length-1]=pick(rp)}return out}
 
 const MROWS=15,MCOLS=7,BOSSK=MROWS+',3';
 function genMap(){
  const nodes={},edges=[],key=(r,c)=>r+','+c,he=(a,b)=>edges.some(e=>e[0]===a&&e[1]===b);
  const s4=shuffle([0,1,2,3,4,5,6]).slice(0,4),starts=s4.concat([pick(s4),pick(s4)]);
  for(const s of starts){let c=s;for(let r=0;r<MROWS;r++){const k=key(r,c);nodes[k]=nodes[k]||{r,c,t:null,jx:R01()*2-1,jy:R01()*2-1};if(r<MROWS-1){let nc=clamp(c+rnd(3)-1,0,MCOLS-1);if(nc===c+1&&he(key(r,c+1),key(r+1,c)))nc=c;if(nc===c-1&&he(key(r,c-1),key(r+1,c)))nc=c;if(!he(k,key(r+1,nc)))edges.push([k,key(r+1,nc)]);c=nc}}}
- const roll=r=>{const x=R01();if(r>=4&&x<.15)return'elite';if(x<.3)return'event';if(x<.4)return'shop';if(r>=3&&x<.5)return'rest';return'fight'};
+ const roll=r=>{const x=R01();if(r>=4&&x<.1)return'elite';if(x<.32)return'event';if(x<.38)return'shop';if(r>=3&&x<.5)return'rest';return'fight'};
  for(const n of Object.values(nodes))n.t=n.r===0||n.r===1?'fight':n.r===6?'chest':n.r===MROWS-1?'rest':roll(n.r);
  // no two rests or two shops in a row on one path
  for(const[a,b]of edges){const A=nodes[a],B=nodes[b];if(B.r<MROWS-1&&B.r!==6&&(B.t==='rest'||B.t==='shop'||B.t==='elite')&&A.t===B.t)B.t='fight'}
@@ -2728,15 +2732,16 @@ function avail(){if(!S.pos)return Object.values(S.map.nodes).filter(n=>n.r===0).
 function newRun(h='wren',opts={}){
  const H=HEROES[h]||HEROES.wren;
  S=null;
- S={rs:opts.seed!=null?opts.seed:null,daily:opts.daily||null,tide:opts.daily?0:(opts.tide||0),screen:'map',hero:HEROES[h]?h:'wren',hp:H.hp,maxHp:H.hp,gold:99,deck:[],relics:H.relics.slice(),potions:[null,null],ch:1,map:genMap(),pos:null,path:[],stats:{depth:0,kills:0},combat:null,reward:null,shop:null,event:null,chest:null,modal:null,uid:0};
+ S={rs:opts.seed!=null?opts.seed:null,daily:opts.daily||null,tide:opts.daily?0:(opts.tide||0),screen:'map',hero:HEROES[h]?h:'wren',hp:H.hp,maxHp:H.hp,gold:99,deck:[],relics:H.relics.slice(),potions:[null,null,null],ch:1,map:genMap(),pos:null,path:[],stats:{depth:0,kills:0},combat:null,reward:null,shop:null,event:null,chest:null,modal:null,uid:0};
  S.sets={1:rnd(3),2:rnd(3),3:rnd(3)};S.map=genMap();
  H.deck.forEach(id=>S.deck.push(newCard(id)));
  const L=S.daily?1:lvlOf(S.hero);S.maxHp+=S.daily?0:hpBonus(S.hero);S.hp=S.maxHp;if(L>=8)S.potions[0]=pick(Object.keys(T));if(L>=13)S.gold+=50;if(L>=17){const p=Object.keys(R).filter(k=>relicOK(k)&&(R[k].t||'c')==='c');if(p.length){const r=pick(p);S.relics.push(r);R[r].on&&R[r].on()}}if(L>=20){const ix=S.deck.map((c,i)=>i).filter(i=>canUp(S.deck[i]));if(ix.length)upCard(pick(ix))}if(S.tide>=5)S.deck.push(newCard('sea'));
  S.fathom=!S.daily&&!!META.fathom;S.stats.dmg=0;S.stats.big=0;S.stats.cd={};S.stats.turns=0;S.stats.bosses=0;
+ blessStart(1);
  showTitle=false;hasSave=true;markSeen();render();
 }
 function nextChapter(){const miss=S.maxHp-S.hp,h=Math.ceil(miss*.75);S.hp+=h;S.ch=(S.ch||1)+1;S.map=genMap();S.pos=null;S.path=[];S.stats.depth=0;S.chHeal=h;Object.assign(S,{screen:'chapter',reward:null,event:null,shop:null,chest:null,modal:null});render()}
-function toMap(){if(S.reward&&S.reward.next==='fathom'){S.reward=null;S.stats.depth=17;startFight(['fathom'],'boss');render();return}if(S.reward&&S.reward.next){nextChapter();return}S.back=S.screen==='shop'&&S.shop?{s:'shop',v:S.shop}:S.screen==='reward'&&S.reward&&!S.reward.next&&rewardLeft(S.reward)?{s:'reward',v:S.reward}:null;Object.assign(S,{screen:'map',reward:null,event:null,shop:null,chest:null,modal:null});render()}
+function toMap(){if(S.screen==='chapter'&&(S.ch||1)>1&&(S.ch||1)<=3&&(!S.bless||S.bless.ch!==S.ch)){blessStart(S.ch);render();return}if(S.reward&&S.reward.next==='fathom'){S.reward=null;S.stats.depth=17;startFight(['fathom'],'boss');render();return}if(S.reward&&S.reward.next){nextChapter();return}S.back=S.screen==='shop'&&S.shop?{s:'shop',v:S.shop}:S.screen==='reward'&&S.reward&&!S.reward.next&&rewardLeft(S.reward)?{s:'reward',v:S.reward}:null;Object.assign(S,{screen:'map',reward:null,event:null,shop:null,chest:null,modal:null});render()}
 
 /* every fight draws a fresh group: this chapter's own machines first, then the other machines of the same chapter, never a group already met this dive, and never one that shares a machine with the last fight */
 function pickFight(tier){const c=CH[(S&&S.ch)||1]||CH[1],own=chap().pools,sets=c.sets?c.sets.map(x=>x.pools):[own];
@@ -2747,6 +2752,13 @@ function pickFight(tier){const c=CH[(S&&S.ch)||1]||CH[1],own=chap().pools,sets=c
  if(!pool.length)pool=cand.filter(g=>!seen.has(key(g)));
  if(!pool.length)pool=cand.length?cand:own[tier];
  const g=pick(pool);S.fseen=[...(S.fseen||[]),key(g)].slice(-40);S.lastFoes=[...new Set(g)];return g}
+/* an Unknown room is usually an event, but it can hide a fight (likelier each time it doesn't), a shop or a chest */
+function unkSurprise(n){if(S.daily&&false)return false;const f=S.unkF==null?.1:S.unkF,x=R01();
+ if(x<f){S.unkF=.1;S.unkHit='fight';toast('It was a trap: machines wait in the dark.');startFight(pickFight(n.r<3?'easy':'hard'),'fight',n.r);return true}
+ S.unkF=Math.min(.5,f+.1);
+ if(x<f+.03){S.unkHit='shop';toast('Lights in the dark: Ottilie has set up shop here.');genShop();return true}
+ if(x<f+.05){S.unkHit='chest';toast('Hidden in the dark: a sea chest.');S.chest={open:0,relic:null};S.screen='chest';return true}
+ return false}
 function enterNode(k){
  S.back=null;const n=S.map.nodes[k];S.pos=k;S.path.push(k);S.stats.depth=n.r+1;
  const P2=chap().pools;
@@ -2756,6 +2768,7 @@ function enterNode(k){
  else if(n.t==='rest')S.screen='rest';
  else if(n.t==='shop')genShop();
  else if(n.t==='chest'){S.chest={open:0,relic:null};S.screen='chest'}
+ else if(n.t==='event'&&unkSurprise(n)){}
  else if(n.t==='event'){const ch=Math.min(3,S.ch||1),seen=S.evSeen=S.evSeen||[],all=Object.keys(EV).filter(x=>!EV[x].c||EV[x].c===ch);let pool=all.filter(x=>!seen.includes(x));if(!pool.length)pool=all;const ek=pick(pool);seen.push(ek);S.event={k:ek,res:null};evPre();S.screen='event'}
  render();
 }
@@ -3406,7 +3419,7 @@ function winFight(){
   S.reward={title:E[k.enemies[0].key].n+' falls silent',gold,cards:upRoll(rollCards(rwN(),'rare'),1),potion:pick(Object.keys(T)),relic:null,relics:bossTrio(),graft:salvageFor(k),got:{}};S.screen='reward';render();return}
  const el=k.kind==='elite';
  let gold=el?25+rnd(11)+(k.champ?40:0):10+rnd(11);if(has('purse'))gold=Math.round(gold*1.5);if(has('greedcoin'))gold*=2;
- S.reward={title:k.champ?'The champion falls':el?'The elite falls':'You won the fight',gold,cards:upRoll(rollCards(rwN(),k.champ?'rare':el?'elite':''),el),potion:(el||R01()<.4)?pick(Object.keys(T)):null,relic:el?(k.erel&&!S.relics.includes(k.erel)?k.erel:rollRelic('elite')):null,graft:salvageFor(k),got:{}};
+ S.reward={title:k.champ?'The champion falls':el?'The elite falls':'You won the fight',gold,cards:upRoll(rollCards(rwN(),k.champ?'rare':el?'elite':''),el),potion:(el||potRoll())?pick(Object.keys(T)):null,relic:el?(k.erel&&!S.relics.includes(k.erel)?k.erel:rollRelic('elite')):null,graft:salvageFor(k),got:{}};
  S.screen='reward';render();
 }
 function genShop(){
@@ -3416,7 +3429,7 @@ function genShop(){
  const rs=[];for(let i=0;i<8&&rs.length<2;i++){const r=rollRelic('shop');if(r&&!rs.includes(r))rs.push(r)}
  const relics=rs.map(id=>({id,p:pr(relPrice(id)),sold:0}));
  const pots=shuffle(Object.keys(T)).slice(0,2).map(id=>({id,p:pr(35+rnd(15)),sold:0}));
- S.shop={cards,ncards,relics,pots,rm:has('token')?0:pr(55),rmDone:0,up:pr(75),upDone:0};S.screen='shop';
+ S.shop={cards,ncards,relics,pots,rm:has('token')?0:pr(75+25*(S.rmN||0)),rmDone:0,up:pr(75),upDone:0};S.screen='shop';
 }
 function evDone(t){S.event.res=t;S.modal=null;render()}
 
@@ -3583,8 +3596,8 @@ function vReward(){
 }
 function vRest(){
  return `<section class="scene"><div class="pic wide">${ART.rest()}</div>
- <h1>Air pocket</h1><p class="lead">A dome of trapped air with a lantern still burning. You can do one thing here.</p>
- <div class="choices"><button class="choice" data-act="rheal" ${has('furnace')?'disabled':''}><b>Rest</b><span>${has('furnace')?'Your Furnace Heart won\u2019t let you rest':'Heal '+Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1))+' HP'}</span></button><button class="choice" data-act="rscrap"><b>Scrap a card</b><span>Remove a card from your deck</span></button><button class="choice" data-act="rup" ${S.deck.some(canUp)?'':'disabled'}><b>Upgrade a card</b><span>Make one card stronger for the rest of this dive</span></button></div></section>`;
+ <h1>Air pocket</h1><p class="lead">A dome of trapped air with a lantern still burning. You can rest or work on one card.</p>
+ <div class="choices"><button class="choice" data-act="rheal" ${has('furnace')?'disabled':''}><b>Rest</b><span>${has('furnace')?'Your Furnace Heart won\u2019t let you rest':'Heal '+Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1))+' HP'}</span></button><button class="choice" data-act="rup" ${S.deck.some(canUp)?'':'disabled'}><b>Upgrade a card</b><span>Make one card stronger for the rest of this dive</span></button></div>${has('furnace')&&!S.deck.some(canUp)?'<button class="pri big" data-act="tomap">Dive on</button>':''}</section>`;
 }
 function vShop(){
  const s=S.shop,ware=(arr,kind)=>arr.map((w,i)=>{const icon=kind==='card'||kind==='ncard'?cardV(pv({id:w.id}),'buy',i,'big').replace('data-act="buy"',`data-act="buy" data-kind="${kind}"`):`<button class="loot" data-act="buy" data-kind="${kind}" data-i="${i}">${kind==='relic'?relicIcon(w.id):flask(T[w.id].col,w.id)}<span>${kind==='relic'?R[w.id].n:T[w.id].n}<small>${kind==='relic'?relD(w.id,1):T[w.id].d}</small></span></button>`;return `<div class="ware ${w.sold?'sold':''}">${icon}<span class="price ${S.gold<w.p?'no':''}">${ic('coin')}${w.p}</span></div>`}).join('');
@@ -3646,6 +3659,76 @@ function codexV(){const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};sn.e=sn.e||{};
   body=`<div class="cdxm">${L.map(k=>{const w=W[k],seen=sn.e[k],hint=libTab==='b'?(k==='fathom'?'Waits at the very bottom':w?'Boss of chapter '+w.ch:'Mystery boss behind a sealed door'):(w?'Chapter '+w.ch+(w.el?' elite':''):'');const tr=E[k].tr&&TR[E[k].tr];
    return `<div class="cdxe${seen?'':' unk'}"><span class="cdxsp">${SPR[k]||''}</span><b>${seen?E[k].n.replace(/^The /,''):'???'}</b><small>${hint}${seen&&tr?' \u00b7 '+tr.n:''}</small></div>`}).join('')}</div>`}
  return `<h2>Codex</h2><p class="mute cdxtop">Everything in the deep. Things you haven\u2019t found yet show as dark shapes.</p><div class="seg tabs cdxtabs">${tabs.map(([k,n,a,b])=>`<button class="${libTab===k?'on':''}" data-act="libtab" data-v="${k}">${n} ${a}/${b}</button>`).join('')}</div>${body}`}
+/* ---------- blessings: the Tidekeeper at the start of every dive, and a Keeper at the start of chapters 2 and 3.
+   Each chapter has 5 sets of 3 gifts (small, medium, big with a catch); every screen draws each of its 3 gifts from a random set, so dives mix them ---------- */
+const BKEEP={1:{n:'The Tidekeeper',d:'A shell as big as a house stirs on the seabed. Two pale eyes open. \u201cEvery diver gets one gift from me. Choose.\u201d'},
+ 2:{n:'The Foundry Keeper',d:'An old furnace giant steps out of the smoke, its belly glowing like a hearth. \u201cYou made it this far. Take something for the heat below.\u201d'},
+ 3:{n:'The Trench Keeper',d:'A huge pale creature drifts out of the dark, lanterns swaying from its arms. \u201cFew come this deep. I will give you one thing.\u201d'}};
+const BSETS={
+ 1:[['hp8','rm1','rare3c'],['gold100','pick3','rkeepHp'],['up2','ckeep','gold250c'],['tonic2','partE','rm2hp'],['gold60t','tonic3','up5c']],
+ 2:[['hp15','rare3up','rkeep2c'],['gold200','rkeep','gold350c'],['up4','bpart','up6c'],['heal2t','ckeep2','rm3hp'],['rm2','rm1up2','hp30c']],
+ 3:[['hp20','rare3up','rkeep2c'],['gold250','rkeep','gold400c'],['up5','bpart','upallc'],['heal3t','bkeep3','rm3hp'],['rm2','rm1up3','hp40c']]};
+const bUp=n=>{const out=[];for(let i=0;i<n;i++){const ix=S.deck.map((c,j)=>canUp(c)?j:-1).filter(j=>j>=0);if(!ix.length)break;const nm=upCard(pick(ix));if(nm)out.push(nm)}return out.length?(out.length>3?out.length+' cards':out.join(' and ')):'nothing, since every card is already upgraded'};
+const bRel=t=>{const p=Object.keys(R).filter(k=>relicOK(k)&&(R[k].t||'c')===t);if(!p.length){S.gold+=60;return '60 gold'}const r=pick(p);gainRelic(r);return R[r].n};
+const bPot=n=>{const out=[];for(let i=0;i<n;i++){const t=pick(Object.keys(T));if(givePot(t))out.push(T[t].n)}return out.length?out.join(' and '):'nothing, since your tonic slots are full'};
+const bMax=n=>{S.maxHp+=n;S.hp+=n};const bCurse=()=>{S.deck.push(newCard('growth'));return C.growth.n};
+const bCards=(title,mode,up)=>{let ids=upRoll(rollCards(3,mode));if(up)ids=ids.map(id=>C[id+'+']&&!C[id].up?id+'+':id);S.reward={title,gold:0,cards:ids,got:{}};S.screen='reward';return null};
+const bParts=(title,boss)=>{if(!S.deck.some(canGraft)){S.gold+=80;return '80 gold, since no card can take a part'}let G;
+ if(boss){const own=[];for(const b in GFAM)if(E[b]&&E[b].boss&&GK[GFAM[b]]&&GK[GFAM[b]].tier==='b')own.push(b);G=shuffle(own).slice(0,3).map(b=>mkGraft(b,0,GFAM[b]))}
+ else G=shuffle(Object.keys(GK).filter(x=>GK[x].tier==='u'||GK[x].tier==='r')).slice(0,3).map(kind=>({k:kind,l:GK[kind].tier==='r'?1:2,n:'Keeper\u2019s '+GK[kind].p,key:'ev'}));
+ S.reward={title,gold:0,graft:G,got:{}};S.screen='reward';return null};
+const bRm=(n,after)=>{if(S.deck.length<=n+3){S.gold+=50*n;return (50*n)+' gold, since your deck is already small'}S.bless.rm={left:n,done:0,after:after||0};S.modal={k:'remove',from:'bless'};return null};
+const BOPT={
+ hp8:{t:'Gain 8 max HP.',f:()=>{bMax(8);return '8 more max HP'}},
+ gold100:{t:'Gain 100 gold.',f:()=>{S.gold+=100;return '100 gold'}},
+ up2:{t:'Upgrade 2 random cards.',f:()=>'an upgrade for '+bUp(2)},
+ tonic2:{t:'Get 2 random tonics.',f:()=>bPot(2)},
+ gold60t:{t:'Gain 60 gold and a random tonic.',f:()=>{S.gold+=60;return '60 gold and '+bPot(1)}},
+ rm1:{t:'Remove a card you choose.',f:()=>bRm(1)},
+ pick3:{t:'Choose 1 of 3 cards.',f:()=>bCards('A gift from the Tidekeeper','',0)},
+ ckeep:{t:'Get a random common keepsake.',f:()=>bRel('c')},
+ partE:{t:'Salvage 1 of 3 parts.',f:()=>bParts('The Tidekeeper\u2019s spare parts',0)},
+ tonic3:{t:'Fill your tonic slots with random tonics.',f:()=>bPot(3)},
+ rare3c:{t:'Choose 1 of 3 rare cards. Add a Barnacle Growth curse.',f:()=>{bCurse();return bCards('A rare gift, with barnacles','rare',0)}},
+ rkeepHp:{t:'Get a random rare keepsake. Lose 7 max HP.',f:()=>{S.maxHp-=7;S.hp=Math.min(S.hp,S.maxHp);return bRel('r')+', for 7 max HP'}},
+ gold250c:{t:'Gain 250 gold. Add a Barnacle Growth curse.',f:()=>{S.gold+=250;bCurse();return '250 gold and a Barnacle Growth'}},
+ rm2hp:{t:'Remove 2 cards you choose. Lose 7 max HP.',f:()=>bRm(2,7)},
+ up5c:{t:'Upgrade 5 random cards. Add a Barnacle Growth curse.',f:()=>{bCurse();return 'an upgrade for '+bUp(5)+', and a Barnacle Growth'}},
+ hp15:{t:'Gain 15 max HP and heal to full.',f:()=>{bMax(15);S.hp=S.maxHp;return '15 more max HP and full health'}},
+ hp20:{t:'Gain 20 max HP and heal to full.',f:()=>{bMax(20);S.hp=S.maxHp;return '20 more max HP and full health'}},
+ gold200:{t:'Gain 200 gold.',f:()=>{S.gold+=200;return '200 gold'}},
+ gold250:{t:'Gain 250 gold.',f:()=>{S.gold+=250;return '250 gold'}},
+ up4:{t:'Upgrade 4 random cards.',f:()=>'an upgrade for '+bUp(4)},
+ up5:{t:'Upgrade 5 random cards.',f:()=>'an upgrade for '+bUp(5)},
+ heal2t:{t:'Heal to full and get 2 random tonics.',f:()=>{S.hp=S.maxHp;return 'full health and '+bPot(2)}},
+ heal3t:{t:'Heal to full and fill your tonic slots.',f:()=>{S.hp=S.maxHp;return 'full health and '+bPot(3)}},
+ rm2:{t:'Remove 2 cards you choose.',f:()=>bRm(2)},
+ rare3up:{t:'Choose 1 of 3 rare cards, already upgraded.',f:()=>bCards('A rare gift, already upgraded','rare',1)},
+ rkeep:{t:'Get a random rare keepsake.',f:()=>bRel('r')},
+ bpart:{t:'Salvage 1 of 3 boss parts.',f:()=>bParts('Boss parts from the Keeper',1)},
+ ckeep2:{t:'Get 2 random common keepsakes.',f:()=>bRel('c')+' and '+bRel('c')},
+ bkeep3:{t:'Choose 1 of 3 boss keepsakes.',f:()=>{const rl=bossTrio();if(!rl.length){S.gold+=150;return '150 gold'}S.reward={title:'A boss keepsake from the Keeper',gold:0,relics:rl,got:{}};S.screen='reward';return null}},
+ rm1up2:{t:'Remove a card you choose. Upgrade 2 random cards.',f:()=>{const u=bUp(2);return bRm(1)}},
+ rm1up3:{t:'Remove a card you choose. Upgrade 3 random cards.',f:()=>{const u=bUp(3);return bRm(1)}},
+ rkeep2c:{t:'Get 2 random rare keepsakes. Add a Barnacle Growth curse.',f:()=>{bCurse();return bRel('r')+' and '+bRel('r')+', and a Barnacle Growth'}},
+ gold350c:{t:'Gain 350 gold. Add a Barnacle Growth curse.',f:()=>{S.gold+=350;bCurse();return '350 gold and a Barnacle Growth'}},
+ gold400c:{t:'Gain 400 gold. Add a Barnacle Growth curse.',f:()=>{S.gold+=400;bCurse();return '400 gold and a Barnacle Growth'}},
+ up6c:{t:'Upgrade 6 random cards. Add a Barnacle Growth curse.',f:()=>{bCurse();return 'an upgrade for '+bUp(6)+', and a Barnacle Growth'}},
+ upallc:{t:'Upgrade every card you can. Add 2 Barnacle Growth curses.',f:()=>{const u=bUp(60);bCurse();bCurse();return 'an upgrade for every card, and 2 Barnacle Growths'}},
+ rm3hp:{t:'Remove 3 cards you choose. Lose 10 max HP.',f:()=>bRm(3,10)},
+ hp30c:{t:'Gain 30 max HP. Add a Barnacle Growth curse.',f:()=>{bMax(30);bCurse();return '30 more max HP and a Barnacle Growth'}},
+ hp40c:{t:'Gain 40 max HP. Add a Barnacle Growth curse.',f:()=>{bMax(40);bCurse();return '40 more max HP and a Barnacle Growth'}}};
+const BTIER=['A small gift','A bigger gift','A great gift, with a cost'];
+function blessRoll(ch){const sets=BSETS[ch]||BSETS[1],picks=[];for(let s=0;s<3;s++){const pool=shuffle(sets.map(x=>x[s]).filter(id=>!picks.includes(id)&&BOPT[id]));picks.push(pool[0])}return picks}
+function blessStart(ch){S.bless={ch,o:blessRoll(ch),done:0};S.screen='bless'}
+function blessDone(got){if(S.bless){S.bless.done=1;S.bless.rm=null}S.modal=null;if(got)toast('The '+((BKEEP[S.bless&&S.bless.ch]||BKEEP[1]).n.replace(/^The /,''))+' gives you '+got+'.');if(S.screen==='bless')S.screen='map';render()}
+function blessPick(i){const b=S.bless;if(!b||b.done)return;const id=b.o[i],o=BOPT[id];if(!o)return;b.took=id;const r=o.f();if(r===null){if(S.screen!=='bless'){b.done=1}render();return}blessDone(r)}
+function blessRmDone(){const b=S.bless;if(!b||!b.rm)return;b.rm.done++;b.rm.left--;if(b.rm.left>0){S.modal={k:'remove',from:'bless',lock:1};render();return}const a=b.rm.after;if(a){S.maxHp-=a;S.hp=Math.min(S.hp,S.maxHp)}blessDone(b.rm.done+' card'+(b.rm.done>1?'s':'')+' removed'+(a?', for '+a+' max HP':''))}
+function vBless(){const b=S.bless,k=BKEEP[b.ch]||BKEEP[1];
+ return `<section class="scene bless"><div class="pic wide"><div class="bkpic" style="background-image:url(${PXI('keeper-'+(b.ch||1))})"></div></div>
+ <p class="kicker">${b.ch>1?'Chapter '+b.ch:'Before the dive'}</p><h1>${k.n}</h1><p class="lead">${k.d}</p>
+ <div class="choices">${b.o.map((id,i)=>`<button class="choice${i===2?' bcost':''}" data-act="bless" data-i="${i}"><b>${BTIER[i]}</b><span>${kwify(BOPT[id].t)}</span></button>`).join('')}</div></section>`}
+
 function nextPrize(h,l){const p=PERKS.find(q=>q[0]===l),sk=(SKINS[h]||[]).find(x=>x.lv===l);const t=[sk?'the '+sk.n+' look':'',p?p[1].charAt(0).toLowerCase()+p[1].slice(1):''].filter(Boolean).join(', and ');return t?`<small>Next: ${t}</small>`:''}
 function unlockV(){const U=S.unl||[],i=S.unlI||0;if(i>=U.length)return '';const u=U[i],h=hero(),last=i===U.length-1;let pic='',t='',d='',extra='';
  if(u.k==='lvl'){const p=PERKS.find(q=>q[0]===u.l);pic=`<div class="ul-lv"><span>Level</span><b>${u.l}</b></div>`;t=HEROES[h].n+' reached level '+u.l;d=p?p[1]+'.':'A new level.'}
@@ -3678,7 +3761,7 @@ function vModal(){
  }else if(m.k==='map'){
   h=`<div class="mapmodal">${vMap().replace(/data-act="(node|locked)"/g,'data-act="none"').replace('Choose where to dive next','Where you are in this chapter').replace('Choose your first stop','Where you are in this chapter')}</div><button class="ghost" data-act="close">Close</button>`;
  }else if(m.k==='remove'){
-  h=`<h2>Choose a card to scrap</h2><p class="mute">It leaves your deck for the rest of this dive.</p><div class="grid">${S.deck.map((c,i)=>cardV(c,'rm',i,'big')).join('')}</div><button class="ghost" data-act="close">Cancel</button>`;
+  h=`<h2>Choose a card to scrap</h2><p class="mute">It leaves your deck for the rest of this dive.</p><div class="grid">${S.deck.map((c,i)=>cardV(c,'rm',i,'big')).join('')}</div>${m.lock?'':'<button class="ghost" data-act="close">Cancel</button>'}`;
  }else if(m.k==='pot'){
   const t=T[S.potions[m.i]],can=(S.screen==='combat'&&!busy)||t.any;
   h=`<h2>${t.n}</h2><p>${kwify(t.d)}</p>${gloss(t.d)}${can?(S.screen==='combat'?'<p class="mute">You can also drag it from the belt onto '+(t.tg?'the machines':HN())+'.</p>':''):'<p class="mute">You can drink this during a fight.</p>'}<div class="row">${can?'<button class="pri" data-act="potuse">Drink</button>':''}<button class="ghost" data-act="potdrop">Pour out</button><button class="ghost" data-act="close">Keep it</button></div>`;
@@ -3773,7 +3856,7 @@ const VISTA2={
 const arenaOf=k=>{const fat=k.enemies&&k.enemies.some(e=>e.key==='fathom');if(fat&&SET.lay2)return [4,0];const c=fat?3:Math.min(3,S.ch||1);return [c,(k.arena|0)%4]};
 function vista(k){const[c,a]=arenaOf(k);return `<svg class="vista ch${c} a${a}" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="--vt:-${(performance.now()/1000).toFixed(2)}s">${a?VISTA2[c+'-'+a]:VISTA[c]}</svg>`}
 function fightKind(k){const c=(S.ch||1);if(k.enemies&&k.enemies[0]&&k.enemies[0].key==='fathom')return 'maw';if(c>2)return k.kind==='boss'?'heart':k.kind==='elite'?'abyssE':'abyss';if(k.kind==='boss')return c>1?'queen':'boss';if(c>1)return k.kind==='elite'?'forgeE':'forge';return k.kind==='fight'?(S.stats.depth>6?'deep':'fight'):k.kind}
-const VIEWS={chapter:vChapter,map:vMap,combat:vCombat,reward:vReward,rest:vRest,shop:vShop,event:vEvent,chest:vChest,win:()=>vEnd(1),over:()=>vEnd(0)};
+const VIEWS={bless:vBless,chapter:vChapter,map:vMap,combat:vCombat,reward:vReward,rest:vRest,shop:vShop,event:vEvent,chest:vChest,win:()=>vEnd(1),over:()=>vEnd(0)};
 
 let lastScr=null,introT=0,lastSting=null;
 const FLH={};let flT=0;
@@ -3922,6 +4005,7 @@ function act(a,ds){
  case'uwear':META.skin[hero()]=ds.id;saveMeta();Snd.sfx('sparkle');S.unlI=(S.unlI||0)+1;render();break;
  case'cont':showTitle=false;render();if(S.screen==='map')scrollMap();break;
  case'node':if(avail().includes(ds.k))enterNode(ds.k);break;
+ case'bless':blessPick(+ds.i);break;
  case'hand':{if(busy)return;const i=+ds.i;if(k.sel===i)trySel();else{k.sel=i;k.look=null;render()}break}
  case'tgt':{const i=+ds.i;if(!busy&&k.sel>=0&&C[k.hand[k.sel].id].tg)trySel(i);else{k.sel=-1;k.look=i;render()}break}
  case'me':if(k){k.sel=-1;k.look='p';render()}break;
@@ -3963,7 +4047,7 @@ function act(a,ds){
  case'showmap':S.modal={k:'map'};render();break;
  case'goback':if(S.back){S.screen=S.back.s;S[S.back.s]=S.back.v;S.back=null;render()}break;
  case'rm':{const c=S.deck.splice(+ds.i,1)[0],from=S.modal.from,msg=S.modal.msg;S.modal=null;toast(`${C[c.id].n} was scrapped.`);
-  if(from==='shop'){S.gold-=S.shop.rm;S.shop.rmDone=1;render()}else if(from==='event')evDone(msg?`You give up your ${C[c.id].n}. ${msg}`:`The tinkerer takes your ${C[c.id].n} apart and hums happily.`);else{toMap();scrollMap()}break}
+  if(from==='bless'){blessRmDone()}else if(from==='shop'){S.gold-=S.shop.rm;S.shop.rmDone=1;S.rmN=(S.rmN||0)+1;render()}else if(from==='event')evDone(msg?`You give up your ${C[c.id].n}. ${msg}`:`The tinkerer takes your ${C[c.id].n} apart and hums happily.`);else{toMap();scrollMap()}break}
  case'buy':{const s=S.shop,arr=ds.kind==='card'?s.cards:ds.kind==='ncard'?(s.ncards||[]):ds.kind==='relic'?s.relics:s.pots,w=arr[+ds.i];if(w.sold)return;if(S.gold<w.p){toast('Not enough gold.');return}
   if(ds.kind==='pot'&&!givePot(w.id)){toast('Your tonic slots are full.');return}
   S.gold-=w.p;w.sold=1;Snd.sfx('coin');if(ds.kind==='card'||ds.kind==='ncard'){S.deck.push(newCard(w.id));toast(`${C[w.id].n} joined your deck.`)}else if(ds.kind==='relic')gainRelic(w.id);render();break}
@@ -6720,7 +6804,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 67</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 68</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
