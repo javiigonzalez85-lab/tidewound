@@ -501,7 +501,7 @@ button{transition:transform .08s,filter .12s}button:active:not(:disabled){transf
 @media(max-width:520px){.setrow{grid-template-columns:1fr}.setrow .seg{grid-column:1;grid-row:auto;margin-top:6px;justify-self:start}}
 .seg.tabs{margin-bottom:6px}
 .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}.lib .card{width:100%;height:auto;aspect-ratio:3/4.4}.card.unk{opacity:.45;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:10px}
-.cdxtabs{flex-wrap:wrap;gap:4px}.cdxtop{margin:-4px 0 8px;text-align:center;font-size:13px}
+.cdxtabs{flex-wrap:wrap;gap:6px;border:0;border-radius:0;overflow:visible;justify-content:center}.cdxtabs button{border:1px solid var(--line);border-radius:999px;padding:7px 12px;white-space:nowrap}.cdxtabs button.on{border-color:#e0ac45}.cdxtop{margin:-4px 0 8px;text-align:center;font-size:13px}
 .cdxi{width:40px;height:40px;flex:none;display:grid;place-items:center}.cdxi svg{width:36px;height:36px}
 .cdxs{filter:brightness(0);opacity:.55}.loot.unk.cdxu{opacity:.75}
 .cdxm{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
@@ -1215,9 +1215,8 @@ html.calm #arenaF{display:none}
  .s-combat .field .ent.boss .spr{height:clamp(124px,22vh,280px);max-width:54vw}
  .s-combat .field .foes.n2>.ent:nth-child(2){margin-bottom:7vh}
  .s-combat .hp{width:clamp(70px,20vw,120px)}
- .paimg{--hi:calc(100vw/1.5*1.45)!important}
+ .paimg{--hi:max(calc((100% - var(--flh0) - 14px)/var(--fy)),calc(100vw/1.7778))!important}
  .pablur{display:block!important;position:absolute;inset:-30px;background-size:cover;background-position:50% 0;filter:blur(10px) brightness(.75) saturate(1.1)}
- .paimg .pabg,.paimg .parefl,.paimg>svg{-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
  #arenaL{background:linear-gradient(#020a0d,#06222a 70%,#0a2f37)}
 }
 .pablur{display:none}
@@ -3895,6 +3894,8 @@ function syncArena(){let L=document.getElementById('arenaL');const f=document.qu
  const fl=f.style.getPropertyValue('--flh'),cw=f.style.getPropertyValue('--cw');{const F=document.getElementById('arenaF'),fh=Math.round(r.height-(parseFloat(fl)||200)+40);if(F){const t=px(r.top),hh=Math.max(60,fh)+'px';if(F.style.top!==t)F.style.top=t;if(F.style.height!==hh)F.style.height=hh}}if(fl&&st.getPropertyValue('--flh')!==fl)st.setProperty('--flh',fl);if(cw&&st.getPropertyValue('--cw')!==cw)st.setProperty('--cw',cw);
 }
 addEventListener('resize',()=>{try{syncArena()}catch(e){}});
+/* the fight area slides in when a fight starts; line the arena picture up again once it has settled */
+document.addEventListener('animationend',e=>{const t=e.target;if(t&&t.classList&&(t.classList.contains('field')||t.id==='app'))try{syncArena()}catch(_){}});
 /* smooth redraws: a redraw rebuilds the screen, so moves in progress carry on where they were, looping idle motion keeps its place, and hand cards slide to their new spots */
 const FXC=/^(pose-|lunge$|hit$|guard$|buff$|burn$|rot$|roar$|ovlhit$|quake$)/;
 const finA=a=>a.animationName&&a.effect&&isFinite(a.effect.getComputedTiming().endTime);
@@ -6814,7 +6815,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 70</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 71</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
