@@ -2716,7 +2716,7 @@ function gainRelic(id){S.relics.push(id);try{Snd.sfx('relic')}catch(e){}R[id].on
 const STARTERS=['boiler','pvalve','tinder','lantern'];
 function rollCards(n,mode){const ids=Object.keys(C).filter(k=>C[k].r>=0&&C[k].h===hero()&&cardOpen(k)&&!C[k].up),out=[];let g=0;while(out.length<n&&g++<300){let r;if(mode==='rare')r=2;else{const x=R01()*100,el=mode==='elite';r=x<(el?24:10)?2:x<(el?62:42)?1:0}let pool=ids.filter(k=>C[k].r===r&&!out.includes(k));if(!pool.length&&mode==='rare')pool=ids.filter(k=>C[k].r===1&&!out.includes(k));if(pool.length)out.push(pick(pool))}if(has('sirenp')&&mode!=='rare'&&out.length&&!out.some(k=>C[k].r===2)){const rp=ids.filter(k=>C[k].r===2&&!out.includes(k));if(rp.length)out[out.length-1]=pick(rp)}return out}
 
-const MROWS=15,MCOLS=7,BOSSK=MROWS+',3';
+const MROWS=12,MCOLS=7,BOSSK=MROWS+',3';
 function genMap(){
  const nodes={},edges=[],key=(r,c)=>r+','+c,he=(a,b)=>edges.some(e=>e[0]===a&&e[1]===b);
  const s4=shuffle([0,1,2,3,4,5,6]).slice(0,4),starts=s4.concat([pick(s4),pick(s4)]);
@@ -2743,7 +2743,7 @@ function newRun(h='wren',opts={}){
  showTitle=false;hasSave=true;markSeen();render();
 }
 function nextChapter(){const miss=S.maxHp-S.hp,h=Math.ceil(miss*.75);S.hp+=h;S.ch=(S.ch||1)+1;S.map=genMap();S.pos=null;S.path=[];S.stats.depth=0;S.chHeal=h;Object.assign(S,{screen:'chapter',reward:null,event:null,shop:null,chest:null,modal:null});render()}
-function toMap(){if(S.screen==='chapter'&&(S.ch||1)>1&&(S.ch||1)<=3&&(!S.bless||S.bless.ch!==S.ch)){blessStart(S.ch);render();return}if(S.reward&&S.reward.next==='fathom'){META.fathom=0;try{saveMeta()}catch(e){}S.reward=null;S.stats.depth=17;startFight(['fathom'],'boss');render();return}if(S.reward&&S.reward.next){nextChapter();return}S.back=S.screen==='shop'&&S.shop?{s:'shop',v:S.shop}:S.screen==='reward'&&S.reward&&!S.reward.next&&rewardLeft(S.reward)?{s:'reward',v:S.reward}:null;Object.assign(S,{screen:'map',reward:null,event:null,shop:null,chest:null,modal:null});render()}
+function toMap(){if(S.screen==='chapter'&&(S.ch||1)>1&&(S.ch||1)<=3&&(!S.bless||S.bless.ch!==S.ch)){blessStart(S.ch);render();return}if(S.reward&&S.reward.next==='fathom'){META.fathom=0;try{saveMeta()}catch(e){}S.reward=null;S.stats.depth=(S.map&&S.map.rows||MROWS)+2;startFight(['fathom'],'boss');render();return}if(S.reward&&S.reward.next){nextChapter();return}S.back=S.screen==='shop'&&S.shop?{s:'shop',v:S.shop}:S.screen==='reward'&&S.reward&&!S.reward.next&&rewardLeft(S.reward)?{s:'reward',v:S.reward}:null;Object.assign(S,{screen:'map',reward:null,event:null,shop:null,chest:null,modal:null});render()}
 
 /* every fight draws a fresh group: this chapter's own machines first, then the other machines of the same chapter, never a group already met this dive, and never one that shares a machine with the last fight */
 function pickFight(tier){const c=CH[(S&&S.ch)||1]||CH[1],own=chap().pools,sets=c.sets?c.sets.map(x=>x.pools):[own];
@@ -2827,7 +2827,7 @@ const tideNow=()=>S&&S.tide||0;
 function markSeen(){if(!S)return;const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};sn.e=sn.e||{};let ch=0;const put=(o,k)=>{if(k&&!o[k]){o[k]=1;ch=1}};
  for(const c of S.deck){put(sn.c,baseId(c.id));if(c.g)put(sn.g,c.g.k)}for(const r of S.relics)put(sn.r,r);for(const t of (S.potions||[]))if(t)put(sn.t,t);
  if(S.combat)for(const e of S.combat.enemies||[])if(E[e.key])put(sn.e,e.key);if(ch)saveMeta()}
-function runXP(win){const d=((S.ch||1)-1)*16+Math.min(16,S.stats.depth||0);if(S.fathomBeat)return 200+d*6+100+(S.stats.bosses||0)*30;return d*6+(win?100:0)+(S.stats.bosses||0)*30}
+function runXP(win){const d=((S.ch||1)-1)*16+Math.min(16,Math.round((S.stats.depth||0)*16/((S.map&&S.map.rows||15)+1)));if(S.fathomBeat)return 200+d*6+100+(S.stats.bosses||0)*30;return d*6+(win?100:0)+(S.stats.bosses||0)*30}
 function endRun(win){
  if(!S||S.ended)return;S.ended=1;const h=hero(),before=lvlOf(h),xp=runXP(win),xp0=META.xp[h]||0,skB=(SKINS[h]||[]).filter(x=>skinOpen(h,x)).map(x=>x.id),tdB=tideOf(h),fB=META.fathom;
  META.xp[h]=(META.xp[h]||0)+xp;META.runs++;markSeen();
@@ -6815,7 +6815,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 72</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 73</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
