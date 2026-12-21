@@ -3876,7 +3876,7 @@ function fitFoes(){const f=document.querySelector('.s-combat .field'),fo=f&&f.qu
  if(need>avail+1&&avail>40){fo.style.transformOrigin='0 100%';fo.style.scale=String(Math.max(.55,avail/need))}}
 addEventListener('resize',()=>{try{fitFoes()}catch(e){}});
 let hovEl=null,hovT=0;document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target&&e.target.closest&&e.target.closest('button:not([disabled]),.node.av,.hand .card');if(!b||b===hovEl)return;hovEl=b;const n=performance.now();if(n-hovT<70)return;hovT=n;Snd.sfx('hover')});
-queueMicrotask(()=>{const r0=render;render=function(){const v=r0.apply(this,arguments);try{fitFloor()}catch(e){}try{fitFoes()}catch(e){}try{const sc=S&&!showTitle&&!pickHero?S.screen:null;if(sc!==lastScrF){if(sc==="reward")Snd.sfx("reward");else if(sc==="map"&&lastScrF&&!/^(map|chapter|bless)$/.test(lastScrF))Snd.sfx("nodeDone")}lastScrF=sc}catch(e){}try{syncArena()}catch(e){}return v}});
+queueMicrotask(()=>{const r0=render;render=function(){const v=r0.apply(this,arguments);try{fitFloor()}catch(e){}try{fitFoes()}catch(e){}if(S&&S.screen==='combat')syncArenaLater();try{const sc=S&&!showTitle&&!pickHero?S.screen:null;if(sc!==lastScrF){if(sc==="reward")Snd.sfx("reward");else if(sc==="map"&&lastScrF&&!/^(map|chapter|bless)$/.test(lastScrF))Snd.sfx("nodeDone")}lastScrF=sc}catch(e){}try{syncArena()}catch(e){}return v}});
 /* the arena picture lives in its own layer outside the screen redraw, so playing a card never reloads, moves or restarts it */
 const AGR={4:['.84 0 0 0 .02','0 .90 0 0 .05','0 0 .96 0 .07','#9ff3ff'],1:['.80 0 0 0 .02','0 .93 0 0 .05','0 0 .97 0 .07','#9ff3ff'],2:['.97 0 0 0 .06','0 .84 0 0 .03','0 0 .72 0 .01','#ffc27a'],3:['.86 0 0 0 .04','0 .80 0 0 .03','0 0 .97 0 .08','#d9a8ff']};
 function arenaFront(c){const r=n=>{let h=(c*7919+n*104729)%233280;return h/233280};let m='';
@@ -3895,6 +3895,7 @@ function syncArena(){let L=document.getElementById('arenaL');const f=document.qu
 }
 addEventListener('resize',()=>{try{syncArena()}catch(e){}});
 /* the fight area slides in when a fight starts; line the arena picture up again once it has settled */
+let asyncT=0;function syncArenaLater(){clearTimeout(asyncT);asyncT=setTimeout(()=>{try{syncArena()}catch(_){}},1100)}
 document.addEventListener('animationend',e=>{const t=e.target;if(t&&t.classList&&(t.classList.contains('field')||t.id==='app'))try{syncArena()}catch(_){}});
 /* smooth redraws: a redraw rebuilds the screen, so moves in progress carry on where they were, looping idle motion keeps its place, and hand cards slide to their new spots */
 const FXC=/^(pose-|lunge$|hit$|guard$|buff$|burn$|rot$|roar$|ovlhit$|quake$)/;
@@ -6647,7 +6648,9 @@ const PX_ELITE=new Set(['sentinel','pump','lampwatch','drainmaw','verger','choir
 const PX_FILE={wraith:'glowwraith',ediver:'diver',epress:'press'};
 function pxSheet(name,cls,x,y,w,st){const d=PXD.sh[name];if(!d)return '';
  return `<svg class="pxs ${cls}" x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" width="${(+w).toFixed(1)}" height="${(+w).toFixed(1)}" style="width:${(+w).toFixed(1)}px;height:${(+w).toFixed(1)}px;max-width:none;max-height:none" viewBox="0 0 ${d.F} ${d.F}" overflow="hidden"><image class="pxf" href="${PXI(name)}" x="0" y="0" width="${d.F*d.n}" height="${d.F}" preserveAspectRatio="none"${st?` style="${st}"`:''}/></svg>`}
-function pxHero(h){const I=PXD.sh[h+'-idle'];if(!I)return null;const bb=I.bb,s=146/(bb[3]-bb[1]),w=I.F*s,x=63-((bb[0]+bb[2])/2)*s,y=151-bb[3]*s;
+/* retro 16-bit divers (Dec 21 test): used in place of the older pixel divers when present */
+Object.assign(PXD.sh,{"rwren-idle":{"F":216,"n":8,"bb":[15,12,201,204]},"rwren-attack":{"F":216,"n":8,"bb":[15,12,201,204]},"rwren-block":{"F":216,"n":10,"bb":[15,12,201,204]},"rwren-power":{"F":216,"n":10,"bb":[15,12,201,204]},"rmarla-idle":{"F":216,"n":8,"bb":[12,12,204,204]},"rmarla-attack":{"F":216,"n":8,"bb":[12,12,204,204]},"rmarla-block":{"F":216,"n":10,"bb":[12,12,204,204]},"rmarla-power":{"F":216,"n":10,"bb":[12,12,204,204]},"rnix-idle":{"F":216,"n":8,"bb":[12,12,204,204]},"rnix-attack":{"F":216,"n":8,"bb":[12,12,204,204]},"rnix-block":{"F":216,"n":10,"bb":[12,12,204,204]},"rnix-power":{"F":216,"n":10,"bb":[12,12,204,204]}});
+function pxHero(h0){const h=PXD.sh['r'+h0+'-idle']?'r'+h0:h0;const I=PXD.sh[h+'-idle'];if(!I)return null;const bb=I.bb,s=146/(bb[3]-bb[1]),w=I.F*s,x=63-((bb[0]+bb[2])/2)*s,y=151-bb[3]*s;
  return `<svg class="spr painted pix" viewBox="0 0 130 160"><g class="bob">${shadow(62,152,40,7)}${pxSheet(h+'-idle','pxi',x,y,w)}${pxSheet(h+'-attack','pxk',x,y,w)}${pxSheet(h+'-block','pxa2',x,y,w)}${pxSheet(h+'-power','pxa3',x,y,w)}</g></svg>`}
 function pxEnemy(k){const f=PX_FILE[k]||k,an=PXD.sh[f+'-idle'],d=PXD.en[f];if(!d&&!an)return null;
  const bb=an?an.bb:d.bb,el=PX_ELITE.has(k),sc=el?1:.8,bh=bb[3]-bb[1],vh=bh/sc+4,vw=Math.max(bb[2]-bb[0]+10,vh*.55),cx=(bb[0]+bb[2])/2,vy=bb[3]+3-vh;
@@ -6745,7 +6748,7 @@ ART.rest=()=>pxPic('rest');
 ART.shop=()=>pxPic('shop',`<img class="pxotti" src="${PXI('ottilie')}" alt="">`);
 /* maps: the chapter's painted sea floor, with bubbles */
 mapBack=function(W,H){const ch=Math.min(3,S&&S.ch||1);return `<image href="${PXI('map-ch'+ch)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" style="image-rendering:pixelated"/><rect width="${W}" height="${H}" fill="#021014" opacity=".28"/><g>${[...Array(12).keys()].map(i=>{const x=(i*97+31)%W,d=8+i%5*2;return `<circle class="mBub" cx="${x}" cy="${H-10}" r="${2+i%4}" fill="none" stroke="#dffcff" stroke-opacity=".6" stroke-width="1.4" style="animation-duration:${d}s;animation-delay:-${(i*1.7)%d}s"/>`}).join('')}</g>`};
-setTimeout(()=>{try{for(const n of ['home-wide','home-tall','pick-wide','pick-tall','wren-idle','marla-idle','nix-idle','map-ch1'])new Image().src=PXI(n)}catch(e){}},1200);
+setTimeout(()=>{try{for(const n of ['home-wide','home-tall','pick-wide','pick-tall','rwren-idle','rmarla-idle','rnix-idle','map-ch1'])new Image().src=PXI(n)}catch(e){}},1200);
 /* ---------- cloud save: sign in with email to keep levels, looks, settings and the current dive on every device (Supabase, same project as the reading shelf) ---------- */
 /* the game's own Supabase project, kept apart from the reading shelf (filled in once it exists) */
 const CS={url:'https://hczuqjsrbxosjdhjyxlr.supabase.co',key:'sb_publishable_5ABFtZLZVeDkUWOQnEU6Mw_niCD88d1',keys:[KEY,METAK,SETK,'tidewound-sound'],sk:'tidewound-cloud'};
@@ -6815,7 +6818,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 73</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 74</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
