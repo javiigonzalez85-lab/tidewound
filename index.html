@@ -2294,7 +2294,10 @@ const Snd=(()=>{
   else{// moan: hollow wind through a wreck
    const f=(80+R()*60)*base;hush(t,dur,.35,'bandpass',f*4,8,f*2.5,1,out);osc('triangle',f,f*.75,t,dur,.25,out,f*1.2);osc('sine',f*1.5,f*1.1,t+.2,dur*.9,.12,out)}
  }catch(e){}}
- function sfx(n){if(!ctx||!on||ctx.state!=='running'||!SFX[n])return;try{SFX[n](ctx.currentTime+.01)}catch(e){}}
+ /* Javi's own sound effects (sfx/*.mp3) play in place of the built-in ones; the built-in sound is the fallback until a file loads */
+ const SMP={ui:['click',.5],card:['card-play',.6],draw:['card-draw',.32],coin:['gold',.55],menuOpen:['menu-open',.42],menuClose:['menu-close',.42],nodePick:['node-pick',.5],nodeDone:['node-done',.42],reward:['reward',.5],relic:['relic',.55],upgrade:['upgrade',.55],hover:['hover',.22]},BUF={};let smpLoading=false;
+ function loadSmp(){if(smpLoading||!ctx)return;smpLoading=true;for(const n in SMP)fetch('sfx/'+SMP[n][0]+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((ok,no)=>ctx.decodeAudioData(a,ok,no))).then(b=>{BUF[n]=b}).catch(()=>{})}
+ function sfx(n){if(!ctx||!on||ctx.state!=='running')return;loadSmp();if(BUF[n]){try{const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=BUF[n];g.gain.value=SMP[n][1];src.connect(g);g.connect(master);src.start(ctx.currentTime+.005)}catch(e){}return}if(!SFX[n])return;try{SFX[n](ctx.currentTime+.01)}catch(e){}}
  // background sound for fights: a low hum, slow water, clock ticks, drips and the odd creak of metal
  /* ---------- music: original generated tracks, one per place ---------- */
  let musB=null,fxB=null,mus=null;
@@ -2710,7 +2713,7 @@ function hurtP(d){const p=P(),b=Math.min(p.block,d);p.block-=b;d-=b;S.hp=Math.ma
 function tick(x){for(const k of['weak','exp'])if(x.st[k]){x.st[k]--;if(!x.st[k])delete x.st[k]}}
 function potRoll(){const c=S.potC==null?.4:S.potC,hit=R01()<c;S.potC=hit?Math.max(0,c-.1):Math.min(1,c+.1);return hit}
 function givePot(id){const i=S.potions.indexOf(null);if(i<0)return false;S.potions[i]=id;return true}
-function gainRelic(id){S.relics.push(id);R[id].on&&R[id].on();toast(`${R[id].n}: ${R[id].d}${R[id].bad?' Downside: '+R[id].bad:''}`)}
+function gainRelic(id){S.relics.push(id);try{Snd.sfx('relic')}catch(e){}R[id].on&&R[id].on();toast(`${R[id].n}: ${R[id].d}${R[id].bad?' Downside: '+R[id].bad:''}`)}
 const STARTERS=['boiler','pvalve','tinder','lantern'];
 function rollCards(n,mode){const ids=Object.keys(C).filter(k=>C[k].r>=0&&C[k].h===hero()&&cardOpen(k)&&!C[k].up),out=[];let g=0;while(out.length<n&&g++<300){let r;if(mode==='rare')r=2;else{const x=R01()*100,el=mode==='elite';r=x<(el?24:10)?2:x<(el?62:42)?1:0}let pool=ids.filter(k=>C[k].r===r&&!out.includes(k));if(!pool.length&&mode==='rare')pool=ids.filter(k=>C[k].r===1&&!out.includes(k));if(pool.length)out.push(pick(pool))}if(has('sirenp')&&mode!=='rare'&&out.length&&!out.some(k=>C[k].r===2)){const rp=ids.filter(k=>C[k].r===2&&!out.includes(k));if(rp.length)out[out.length-1]=pick(rp)}return out}
 
@@ -3867,7 +3870,14 @@ function fitFloor(){if(!SET.lay2||!S||!S.combat||S.screen!=='combat'||showTitle|
   f.querySelectorAll('.ent .spr').forEach(sp=>{const r=sp.getBoundingClientRect();if(r.height>8&&r.width>8)top=Math.max(top,r.bottom-r.height*.05)});
   if(top<0)return;const h=Math.round(fr.bottom-top-14);if(h>40&&h<fr.height){FLH[key]=h;fl.style.height=h+'px';f.style.setProperty('--flh',h+'px');try{syncArena()}catch(e){}}},1300)}
 addEventListener('resize',()=>{if(S&&S.combat)fitFloor()});
-queueMicrotask(()=>{const r0=render;render=function(){const v=r0.apply(this,arguments);try{fitFloor()}catch(e){}try{syncArena()}catch(e){}return v}});
+/* keep every enemy on screen: if the row of machines is wider than the space beside the diver, shrink the row to fit */
+let lastScrF=null;
+function fitFoes(){const f=document.querySelector('.s-combat .field'),fo=f&&f.querySelector('.foes');if(!fo)return;fo.style.scale='';
+ const cs=getComputedStyle(f),avail=f.clientWidth-parseFloat(cs.paddingRight||0)-fo.offsetLeft;let need=0;for(const e of fo.children)if(e.offsetWidth)need=Math.max(need,e.offsetLeft+e.offsetWidth);
+ if(need>avail+1&&avail>40){fo.style.transformOrigin='0 100%';fo.style.scale=String(Math.max(.55,avail/need))}}
+addEventListener('resize',()=>{try{fitFoes()}catch(e){}});
+let hovEl=null,hovT=0;document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target&&e.target.closest&&e.target.closest('button:not([disabled]),.node.av,.hand .card');if(!b||b===hovEl)return;hovEl=b;const n=performance.now();if(n-hovT<70)return;hovT=n;Snd.sfx('hover')});
+queueMicrotask(()=>{const r0=render;render=function(){const v=r0.apply(this,arguments);try{fitFloor()}catch(e){}try{fitFoes()}catch(e){}try{const sc=S&&!showTitle&&!pickHero?S.screen:null;if(sc!==lastScrF){if(sc==="reward")Snd.sfx("reward");else if(sc==="map"&&lastScrF&&!/^(map|chapter|bless)$/.test(lastScrF))Snd.sfx("nodeDone")}lastScrF=sc}catch(e){}try{syncArena()}catch(e){}return v}});
 /* the arena picture lives in its own layer outside the screen redraw, so playing a card never reloads, moves or restarts it */
 const AGR={4:['.84 0 0 0 .02','0 .90 0 0 .05','0 0 .96 0 .07','#9ff3ff'],1:['.80 0 0 0 .02','0 .93 0 0 .05','0 0 .97 0 .07','#9ff3ff'],2:['.97 0 0 0 .06','0 .84 0 0 .03','0 0 .72 0 .01','#ffc27a'],3:['.86 0 0 0 .04','0 .80 0 0 .03','0 0 .97 0 .08','#d9a8ff']};
 function arenaFront(c){const r=n=>{let h=(c*7919+n*104729)%233280;return h/233280};let m='';
@@ -3990,8 +4000,8 @@ function act(a,ds){
  case'go':pickHero=false;startDive(pickSel,{tide:pickTide});break;
  case'daily':{panel=null;const hs=HERO_ORDER();const sd=seedFrom('tidewound-'+todayKey());startDive(hs[sd%hs.length],{daily:todayKey(),seed:sd});break}
  case'skipintro':introDone=true;{let tries=0;const go=()=>{if(Snd.ok()){Snd.sfx('open');return}if(++tries<8)setTimeout(go,120)};setTimeout(go,60)}{const i=document.getElementById('intro');const w=()=>{const h=csWelcome(),hm=document.querySelector('.home');if(h&&hm&&!document.querySelector('.cswel'))hm.insertAdjacentHTML('beforeend',h)};if(i){i.classList.add('out');setTimeout(()=>{i.remove();w()},500)}else w()}break;
- case'panel':Snd.sfx('ui');panel=ds.p;render();break;
- case'panelx':panel=null;render();break;
+ case'panel':Snd.sfx('menuOpen');panel=ds.p;render();break;
+ case'panelx':Snd.sfx('menuClose');panel=null;render();break;
  case'libtab':Snd.sfx('ui');libTab=ds.v;render();break;
  case'set':Snd.sfx('ui');{const v=ds.v;if(ds.k==='snd'){if((v==='1')!==Snd.isOn())Snd.toggle()}else if(ds.k==='speed')SET.speed=+v;else SET[ds.k]=+v;saveSet();for(const k in BGC)delete BGC[k];render();break}
  case'endno':confirmEnd=false;render();break;
@@ -4004,7 +4014,7 @@ function act(a,ds){
  case'uskip':S.unlI=(S.unl||[]).length;render();break;
  case'uwear':META.skin[hero()]=ds.id;saveMeta();Snd.sfx('sparkle');S.unlI=(S.unlI||0)+1;render();break;
  case'cont':showTitle=false;render();if(S.screen==='map')scrollMap();break;
- case'node':if(avail().includes(ds.k))enterNode(ds.k);break;
+ case'node':if(avail().includes(ds.k)){Snd.sfx('nodePick');enterNode(ds.k)}break;
  case'bless':blessPick(+ds.i);break;
  case'hand':{if(busy)return;const i=+ds.i;if(k.sel===i)trySel();else{k.sel=i;k.look=null;render()}break}
  case'tgt':{const i=+ds.i;if(!busy&&k.sel>=0&&C[k.hand[k.sel].id].tg)trySel(i);else{k.sel=-1;k.look=i;render()}break}
@@ -4012,13 +4022,13 @@ function act(a,ds){
  case'play':trySel();break;
  case'end':{const k=S.combat;if(SET.warn&&k&&!busy&&k.energy>0&&k.hand.some(c=>C[c.id].c<=k.energy&&C[c.id].t!=='J')){confirmEnd=true;render();break}endTurn();break}
  case'pile':S.modal={k:'pile',p:ds.p};render();break;
- case'deck':S.modal={k:'deck'};render();break;
+ case'deck':Snd.sfx('menuOpen');S.modal={k:'deck'};render();break;
  case'relic':break;
  case'pot':S.modal={k:'pot',i:+ds.i};render();break;
  case'potuse':useTonic(S.modal.i);break;
  case'snd':Snd.toggle();render();toast(Snd.isOn()?'Sound on.':'Sound off.');break;
  case'potdrop':S.potions[S.modal.i]=null;S.modal=null;render();break;
- case'close':if(S.modal&&S.modal.k==='upgrade')upView=false;S.modal=null;render();break;
+ case'close':Snd.sfx('menuClose');if(S.modal&&S.modal.k==='upgrade')upView=false;S.modal=null;render();break;
  case'none':break;
  case'locked':toast('You can\u2019t reach that stop yet. Tap one of the red buttons under the top bar.');break;
  case'rescue':document.getElementById('oops').hidden=true;busy=false;if(!S)newRun();else{showTitle=false;S.combat=null;toMap();scrollMap()}break;
@@ -4027,7 +4037,7 @@ function act(a,ds){
  case'rrelic':gainRelic(S.reward.relic);S.reward.got.relic=1;render();break;
  case'rboss':gainRelic(S.reward.relics[+ds.i]);S.reward.got.relic=1;render();break;
  case'rbskip':S.reward.got.relic=1;render();break;
- case'menu':if(S&&(S.screen==='win'||S.screen==='over')){act('home',ds);break}if(busy){toast('Wait a moment for the machines to finish moving.');break}Snd.sfx('ui');panel='menu';render();break;
+ case'menu':if(S&&(S.screen==='win'||S.screen==='over')){act('home',ds);break}if(busy){toast('Wait a moment for the machines to finish moving.');break}Snd.sfx('menuOpen');panel='menu';render();break;
  case'savequit':panel=null;save();showTitle=true;pickHero=false;render();toast('Run saved. Tap Continue run to pick it back up.');break;
  case'cs-skip':try{localStorage.setItem(CSW,'1')}catch(e){}csOpenW=false;csMsg='';render();break;case'cs-open':csOpenW=true;csMsg='';render();break;case'cs-in':csSignIn(false);break;case'cs-new':csSignIn(true);break;case'cs-out':csSignOut();break;case'cs-sync':csSync(true);break;
  case'abandon':if(busy)break;panel=null;S.abandoned=1;S.combat=null;endRun(0);try{localStorage.removeItem(KEY)}catch(e){}S=null;saved=null;hasSave=false;showTitle=false;pickHero=true;render();toast('Run abandoned. Pick a hero for a new dive.');break;
@@ -4044,7 +4054,7 @@ function act(a,ds){
  case'gft':{const c=S.deck[+ds.i],G=rGrafts(S.reward);if(c&&G.length){c.g={...G[S.reward.gsel||0]};S.reward.got.graft=1;Snd.sfx('clank');toast(`The ${c.g.n} is bolted onto ${C[c.id].n}.`)}S.modal=null;render();break}
  case'upc':{const from=S.modal&&S.modal.from,msg=S.modal&&S.modal.msg,n=upCard(+ds.i);S.modal=null;upView=false;if(n)toast(n+' was upgraded.');if(from==='shop'){S.gold-=S.shop.up||75;S.shop.upDone=1;render()}else if(from==='event'&&S.event)evDone((msg?msg+' ':'')+(n?'You upgrade '+n+'.':''));else{toMap();scrollMap()}break}
  case'buyup':{const s=S.shop;if(s.upDone)return;s.up=s.up||75;if(S.gold<s.up){toast('Not enough gold.');return}if(!S.deck.some(canUp)){toast('Every card in your deck is already upgraded.');return}upView=true;S.modal={k:'upgrade',from:'shop'};render();break}
- case'showmap':S.modal={k:'map'};render();break;
+ case'showmap':Snd.sfx('menuOpen');S.modal={k:'map'};render();break;
  case'goback':if(S.back){S.screen=S.back.s;S[S.back.s]=S.back.v;S.back=null;render()}break;
  case'rm':{const c=S.deck.splice(+ds.i,1)[0],from=S.modal.from,msg=S.modal.msg;S.modal=null;toast(`${C[c.id].n} was scrapped.`);
   if(from==='bless'){blessRmDone()}else if(from==='shop'){S.gold-=S.shop.rm;S.shop.rmDone=1;S.rmN=(S.rmN||0)+1;render()}else if(from==='event')evDone(msg?`You give up your ${C[c.id].n}. ${msg}`:`The tinkerer takes your ${C[c.id].n} apart and hums happily.`);else{toMap();scrollMap()}break}
@@ -5052,7 +5062,7 @@ if(C['ring+'])Object.assign(C['ring+'],{c:C.ring.c,uk:'num',d:'At the start of e
 const canUp=c=>!!C[c.id+'+'];
 const baseId=id=>(C[id]&&C[id].base)||id;
 const upOK=(k,id)=>!C[id].up;
-function upCard(i){const c=S.deck[i];if(!c||!canUp(c))return null;const from=C[c.id].n;c.id=c.id+'+';Snd.sfx('sparkle');return from}
+function upCard(i){const c=S.deck[i];if(!c||!canUp(c))return null;const from=C[c.id].n;c.id=c.id+'+';Snd.sfx('upgrade');return from}
 
 /* ---------- Tides: each hero unlocks their own ---------- */
 function tideOf(h){
@@ -6804,7 +6814,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 68</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 69</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
