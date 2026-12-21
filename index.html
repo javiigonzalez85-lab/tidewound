@@ -476,6 +476,7 @@ button{transition:transform .08s,filter .12s}button:active:not(:disabled){transf
 .in-tap{position:absolute;bottom:24px;font-size:12px;opacity:.6}
 .pick .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .hpicks.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hpick.lk{cursor:default;border-color:#5a6a7066}.hpick.lk:hover{transform:none}.hpick.lk .hp-art{filter:brightness(0) drop-shadow(0 0 6px #7cc6d066);opacity:.75}.hpick.lk b{color:#9aa8ad}.hpick.lk i{color:#c9b98a}
 .hpick.on{border-color:#ffd75e;box-shadow:0 0 0 2px #ffd75e66,0 0 26px #ffd75e33;transform:translateY(-3px)}
 .hpick .hp-art svg{height:clamp(80px,18vh,150px);width:auto}
 .xpb{display:block;width:80%;height:5px;border-radius:3px;background:#0b2a30;overflow:hidden}.xpb em{display:block;height:100%;background:linear-gradient(90deg,#6fd0b6,#ffd75e)}
@@ -1228,7 +1229,12 @@ body.arenaon #arenaL .paimg{translate:0 calc(-1 * var(--pshift,0px));transition:
 .hand.sm .card .upb,.card.sm .upb{width:19px;height:19px;font-size:15px;line-height:15px}
 .card.up{outline:2px solid #7cf29acc;outline-offset:1px}
 .pix .idl.i-wren,.pix .idl.i-marla,.pix .idl.i-nix{animation:none!important}
-.field>.player .bob,.field>.player .idl{animation:none!important;transform:none!important}
+.field>.player .bob{animation:none!important;transform:none!important}
+/* divers stand on the floor: they breathe in place (feet stay put) on top of their idle frames */
+.field>.player .idl{animation:dBreathe 2.2s ease-in-out infinite!important;transform-box:fill-box!important;transform-origin:50% 100%!important}
+@keyframes dBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.965)}}
+.field>.player .pxi .pxf{animation-duration:.8s}
+html.calm .field>.player .idl,.ent.dead .idl{animation:none!important}
 .field>.player .spr.pix ellipse{opacity:1;transform:scale(1.15,1.6);transform-box:fill-box;transform-origin:center}
 /* big computer screens: scale the fight and menus up with the screen (phones and the foldable are untouched) */
 body.deskz .top{zoom:calc(1.3*var(--dz,1))}
@@ -2800,6 +2806,12 @@ const lvlOf=h=>{const x=META.xp[h]||0;let l=1;for(let i=1;i<LVLX.length;i++)if(x
 /* saves from before the 20 levels: keep each diver's level (and how far into it) on the new scale, and remember the old level so looks stay open */
 function migrateMeta(){if((META.xpv||0)>=2)return;META.lvOld=META.lvOld||{};for(const h in (META.xp||{})){const x=META.xp[h]||0;let l=1;for(let i=1;i<LVLX_OLD.length;i++)if(x>=LVLX_OLD[i])l=i+1;const lo=LVLX_OLD[l-1],hi=LVLX_OLD[l],f=hi?Math.max(0,Math.min(1,(x-lo)/(hi-lo))):0;META.lvOld[h]=Math.max(META.lvOld[h]||0,l);META.xp[h]=Math.round(LVLX[l-1]+f*(LVLX[l]-LVLX[l-1]))}META.xpv=2;saveMeta()}
 migrateMeta();
+/* divers unlock by level: Wren from the start, Marla when any diver reaches level 5, Nix at level 10. Saves that already have dives keep every diver open. */
+const HUNL={marla:5,nix:10};
+const topLvl=()=>Math.max(1,...Object.keys(HEROES).map(lvlOf));
+const heroOpen=h=>!HUNL[h]||topLvl()>=HUNL[h]||!!(META.hOpen&&META.hOpen[h]);
+function migHero(){if(META.hOpen)return;META.hOpen={};if((META.runs||0)>0||Object.values(META.xp||{}).some(v=>v>0))for(const h in HUNL)META.hOpen[h]=1;saveMeta()}
+migHero();
 const LOCK={seize:2,oxid:2,windup:4,shammer:4,geyser:6,breach:6,boilover:9,governor:9,pstorm:12,rbloom:12,anchor:16,safety:16,
  wingst:2,swarm:2,mlamp:4,solar:4,afterb:6,beacon:6,eternal:9,wildfire:9,lighthouse:12,blackout:12,mqueen:16,eclipse:16,
  fatal:2,pickp:2,hstorm:4,srun:4,ring:6,frenzy:6,plague:9,brew:9,kraken:12,vanish:12,taint:16,blacksail:16};
@@ -2844,7 +2856,7 @@ function markSeen(){if(!S)return;const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};
  if(S.combat)for(const e of S.combat.enemies||[])if(E[e.key])put(sn.e,e.key);if(ch)saveMeta()}
 function runXP(win){const d=((S.ch||1)-1)*16+Math.min(16,Math.round((S.stats.depth||0)*16/((S.map&&S.map.rows||15)+1)));if(S.fathomBeat)return 200+d*6+100+(S.stats.bosses||0)*30;return d*6+(win?100:0)+(S.stats.bosses||0)*30}
 function endRun(win){
- if(!S||S.ended)return;S.ended=1;const h=hero(),before=lvlOf(h),xp=runXP(win),xp0=META.xp[h]||0,skB=(SKINS[h]||[]).filter(x=>skinOpen(h,x)).map(x=>x.id),tdB=tideOf(h),fB=META.fathom;
+ if(!S||S.ended)return;S.ended=1;const h=hero(),before=lvlOf(h),xp=runXP(win),xp0=META.xp[h]||0,skB=(SKINS[h]||[]).filter(x=>skinOpen(h,x)).map(x=>x.id),tdB=tideOf(h),fB=META.fathom,hoB=Object.keys(HEROES).filter(heroOpen);
  META.xp[h]=(META.xp[h]||0)+xp;META.runs++;markSeen();
  if(win&&!S.daily){META.wins++;META.maxTide=Math.max(META.maxTide,Math.min(TIDES.length-1,(S.tide||0)+1));tideOf(h);META.tideH[h]=Math.max(tideOf(h),Math.min(TIDES.length-1,(S.tide||0)+1));if(META.wins%3===0)META.fathom=1}
  if(win&&!S.daily)META.winH[h]=(META.winH[h]||0)+1;
@@ -2857,6 +2869,7 @@ function endRun(win){
  (SKINS[h]||[]).forEach(x=>{if(x.id&&!skB.includes(x.id)&&skinOpen(h,x))U.push({k:'skin',id:x.id})});
  if(!S.daily&&tideOf(h)>tdB)U.push({k:'tide',l:tideOf(h)});
  if(!fB&&META.fathom)U.push({k:'fathom'});
+ Object.keys(HEROES).forEach(x=>{if(!hoB.includes(x)&&heroOpen(x)){META.hOpen=META.hOpen||{};META.hOpen[x]=1;U.unshift({k:'hero',id:x})}});if(U.some(u=>u.k==='hero'))saveMeta();
  S.unl=U;S.unlI=0;if(U.length)setTimeout(()=>Snd.sfx('sparkle'),700);
 }
 function dailyScore(win){return ((S.ch||1)-1)*160+S.stats.depth*10+S.stats.kills*5+(win?500:0)+Math.max(0,S.hp)}
@@ -3093,7 +3106,7 @@ function vHome(){
 function skinRow(h){const L=SKINS[h]||[];if(!L.length)return '';const cur=(skinOf(h)||{id:''}).id,n=L.filter(x=>skinOpen(h,x)).length;
  return `<div class="skins"><p class="sk-h">Looks <small>${n} of ${L.length} unlocked</small></p><div class="sk-row">${L.map(x=>{const o=skinOpen(h,x);return `<button class="sk ${o?'':'lk'} ${cur===x.id?'on':''}" ${o?`data-act="skin" data-id="${x.id}"`:'data-act="sklock" data-id="'+x.id+'"'} aria-pressed="${cur===x.id}" aria-label="${x.n}${o?'':', locked: '+skinHow(x)}"><span class="sk-art">${skinSvg(h,SPR[h],x)}</span><b>${x.n}</b>${o?'':`<i>${skinHow(x)}</i>`}</button>`}).join('')}</div></div>`}
 function vPick(){
- const tab=h=>{const H=HEROES[h],L=lvlOf(h),x=META.xp[h]||0,nx=LVLX[L]||null,px=LVLX[L-1]||0;return `<button class="hpick ${pickSel===h?'on':''}" data-act="hero" data-id="${h}" aria-label="Choose ${H.n}" aria-pressed="${pickSel===h}"><span class="hp-art">${idl(h,'pk'+h)}</span><b>${H.n}</b><i>Level ${L}</i><span class="xpb"><em style="width:${nx?Math.min(100,(x-px)/(nx-px)*100):100}%"></em></span></button>`};
+ const tab=h=>{if(!heroOpen(h)){const H=HEROES[h];return `<button class="hpick lk" data-act="hlock" data-id="${h}" aria-label="${H.n}, locked: unlocks when any diver reaches level ${HUNL[h]}"><span class="hp-art">${idl(h,'pk'+h)}</span><b>${H.n}</b><i>\u{1F512} Unlocks at level ${HUNL[h]}</i><span class="xpb"><em style="width:${Math.min(100,topLvl()/HUNL[h]*100)}%"></em></span></button>`}const H=HEROES[h],L=lvlOf(h),x=META.xp[h]||0,nx=LVLX[L]||null,px=LVLX[L-1]||0;return `<button class="hpick ${pickSel===h?'on':''}" data-act="hero" data-id="${h}" aria-label="Choose ${H.n}" aria-pressed="${pickSel===h}"><span class="hp-art">${idl(h,'pk'+h)}</span><b>${H.n}</b><i>Level ${L}</i><span class="xpb"><em style="width:${nx?Math.min(100,(x-px)/(nx-px)*100):100}%"></em></span></button>`};
  const H=HEROES[pickSel];
  const det=`<div class="hp-det" aria-live="polite"><p class="hp-tag">${H.tag}</p><p class="hp-bl">${kwify(H.blurb)}</p>${BUILDS[pickSel]?`<ul class="hp-bu">${BUILDS[pickSel].map(([n,d])=>`<li><b>${n}</b>${d.split('.')[0]}.</li>`).join('')}</ul>`:''}<p class="hp-st"><b>${H.hp+hpBonus(pickSel)} HP</b> \u00b7 starts with ${H.relics.map(r=>R[r].n).join(' and ')}</p>${skinRow(pickSel)}</div>`;
  const tides=tideOf(pickSel)?`<div class="tides"><span>Tide</span>${Array.from({length:tideOf(pickSel)+1},(_,i)=>`<button class="${pickTide===i?'on':''}" data-act="tide" data-i="${i}" aria-pressed="${pickTide===i}">${i}</button>`).join('')}<p>${pickTide?TIDES.slice(1,pickTide+1).join('. ')+'.':TIDES[0]+'.'}</p></div>`:'';
@@ -3753,6 +3766,7 @@ function unlockV(){const U=S.unl||[],i=S.unlI||0;if(i>=U.length)return '';const 
  else if(u.k==='relic'){pic=`<div class="ul-sk ul-rel">${relicIcon(u.id)}</div>`;t='New keepsake: '+R[u.id].n;d=kwify(R[u.id].d)+' It can now show up in '+HEROES[h].n+'\u2019s runs.'}
  else if(u.k==='skin'){const x=SKINS[h].find(y=>y.id===u.id);pic=`<div class="ul-sk">${idl(h,'sk:'+u.id)}</div>`;t='New look: '+x.n;d='Wear it from Choose your diver, or put it on now.';extra=`<button class="ghost" data-act="uwear" data-id="${u.id}">Wear it now</button>`}
  else if(u.k==='tide'){pic=`<div class="ul-lv tide"><span>Tide</span><b>${u.l}</b></div>`;t='Tide '+u.l+' is open';d=TIDES.slice(1,u.l+1).slice(-1)[0]+'. Pick it on Choose your diver when you want a harder dive.'}
+ else if(u.k==='hero'){pic=`<div class="ul-sk ul-hero">${idl(u.id,'nh'+u.id)}</div>`;t='New diver: '+HEROES[u.id].n;d=HEROES[u.id].tag.replace(/[.!?]?$/,'.')+' Choose '+HEROES[u.id].n+' on your next dive.'}
  else if(u.k==='fathom'){pic=`<div class="ul-sk">${SPR.fathom||''}</div>`;t='Fathom rises';d='The iron leviathan waits at the bottom of your next dive.'}
  return `<div class="unlk" role="dialog" aria-label="Unlocked"><div class="ul-in" style="--n:${i}"><div class="ul-rays"></div><p class="ul-k">Unlocked${U.length>1?` \u00b7 ${i+1} of ${U.length}`:''}</p><div class="ul-pic">${pic}</div><h2>${t}</h2><p>${d}</p><div class="row">${extra}<button class="pri" data-act="unext">${last?'Done':'Next'}</button></div>${U.length-i>2?'<button class="ul-skip" data-act="uskip">Skip the rest</button>':''}</div></div>`}
 function vEnd(win){
@@ -3886,12 +3900,16 @@ function fitFloor(){if(!SET.lay2||!S||!S.combat||S.screen!=='combat'||showTitle|
 addEventListener('resize',()=>{if(S&&S.combat)fitFloor()});
 /* keep every enemy on screen: if the row of machines is wider than the space beside the diver, shrink the row to fit */
 /* the diver stands on the seabed: drop the hero (sprite, name and health) so the feet meet the arena's floor line; enemies keep floating */
+/* the floor is measured a few times while a fight settles, then locked, so card plays, hits and moves never shift the background */
+let fdKey='',fdN=0;
 function fitDiver(){const pl=document.querySelector('.s-combat .field>.player'),pi=document.querySelector('#arenaL .paimg'),B=document.body;if(!pl||!pi)return;
+ const key=[innerWidth,innerHeight,S&&S.combat&&S.combat.fightAt,B.className.includes('lay2'),B.className.includes('deskz')].join();if(key!==fdKey){fdKey=key;fdN=0}if(fdN>=5)return;
+ if(/pose-|lunge|\bhit\b|dying|dead/.test(pl.className)||pl.closest('.fstart')&&ago(S.combat&&S.combat.fightAt||0)<1.2)return;
  const sp=pl.querySelector('.spr');if(!sp||getComputedStyle(pl).animationName!=='none'&&pl.closest('.fstart')&&ago(S.combat&&S.combat.fightAt||0)<1)return;const cur=parseFloat(B.style.getPropertyValue('--pshift'))||0,pr=pi.getBoundingClientRect();if(pr.height<50)return;
  const fy=parseFloat(getComputedStyle(pi).getPropertyValue('--fy'))||.85,floor=pr.top+fy*pr.height,sr=sp.getBoundingClientRect(),feet=sr.bottom-sr.height*.045;
- const ap=parseFloat((getComputedStyle(pi).translate||'').split(' ')[1])||0;let d=Math.round(floor-ap-feet);d=Math.max(-80,Math.min(160,d));if(Math.abs(d-cur)>1)B.style.setProperty('--pshift',d+'px')}
+ const ap=parseFloat((getComputedStyle(pi).translate||'').split(' ')[1])||0;let d=Math.round(floor-ap-feet);d=Math.max(-80,Math.min(160,d));fdN++;if(Math.abs(d-cur)>1)B.style.setProperty('--pshift',d+'px');else fdN+=2}
 /* big computer screens: --dz grows with the screen past 1280x800, only for a mouse on a wide screen */
-function deskZoom(){const B=document.body;if(!B)return;const mq=matchMedia('(hover:hover) and (pointer:fine) and (min-width:1000px) and (min-aspect-ratio:5/4)').matches;const z=mq?Math.max(1,Math.min(2.2,Math.min(innerWidth/1280,innerHeight/800))):1;
+function deskZoom(){const B=document.body;if(!B)return;const ua=navigator.userAgent||'',mob=/Android|iPhone|iPad|iPod|Mobi|Silk|KFAPWI/i.test(ua)||(navigator.maxTouchPoints||0)>0&&/Macintosh/.test(ua),mm=q=>!!(window.matchMedia&&matchMedia(q).matches),mq=!mob&&mm('(hover:hover) and (pointer:fine) and (min-width:1000px) and (min-aspect-ratio:5/4)')&&!mm('(any-pointer:coarse)')&&(screen.width||0)>=1000;const z=mq?Math.max(1,Math.min(2.2,Math.min(innerWidth/1280,innerHeight/800))):1;
  if(z>1.04){B.classList.add('deskz');document.documentElement.style.setProperty('--dz',z.toFixed(3))}else{B.classList.remove('deskz');document.documentElement.style.removeProperty('--dz')}}
 addEventListener('resize',deskZoom);setTimeout(deskZoom,0);
 setInterval(()=>{try{if(S&&S.screen==='combat'&&!showTitle&&!document.hidden)fitDiver()}catch(_){}},700);
@@ -4021,11 +4039,12 @@ function save(){
 function act(a,ds){
  const k=S&&S.combat;
  switch(a){
- case'new':pickHero=true;panel=null;if(!HEROES[pickSel])pickSel='wren';pickTide=Math.min(pickTide,tideOf(pickSel));render();break;
- case'hero':Snd.sfx('ui');pickSel=ds.id;pickTide=Math.min(pickTide,tideOf(pickSel));render();break;
+ case'new':pickHero=true;panel=null;if(!HEROES[pickSel]||!heroOpen(pickSel))pickSel='wren';pickTide=Math.min(pickTide,tideOf(pickSel));render();break;
+ case'hlock':{const hh=HEROES[ds.id];if(hh)toast(hh.n+' unlocks when any diver reaches level '+HUNL[ds.id]+'. Your best is level '+topLvl()+'.');break}
+ case'hero':if(!heroOpen(ds.id))break;Snd.sfx('ui');pickSel=ds.id;pickTide=Math.min(pickTide,tideOf(pickSel));render();break;
  case'tide':Snd.sfx('ui');pickTide=+ds.i;render();break;
- case'go':pickHero=false;startDive(pickSel,{tide:pickTide});break;
- case'daily':{panel=null;const hs=HERO_ORDER();const sd=seedFrom('tidewound-'+todayKey());startDive(hs[sd%hs.length],{daily:todayKey(),seed:sd});break}
+ case'go':if(!heroOpen(pickSel))pickSel='wren';pickHero=false;startDive(pickSel,{tide:pickTide});break;
+ case'daily':{panel=null;const hs=HERO_ORDER().filter(heroOpen);const sd=seedFrom('tidewound-'+todayKey());startDive(hs[sd%hs.length],{daily:todayKey(),seed:sd});break}
  case'skipintro':introDone=true;{let tries=0;const go=()=>{if(Snd.ok()){Snd.sfx('open');return}if(++tries<8)setTimeout(go,120)};setTimeout(go,60)}{const i=document.getElementById('intro');const w=()=>{const h=csWelcome(),hm=document.querySelector('.home');if(h&&hm&&!document.querySelector('.cswel'))hm.insertAdjacentHTML('beforeend',h)};if(i){i.classList.add('out');setTimeout(()=>{i.remove();w()},500)}else w()}break;
  case'panel':Snd.sfx('menuOpen');panel=ds.p;render();break;
  case'panelx':Snd.sfx('menuClose');panel=null;render();break;
@@ -6794,7 +6813,7 @@ async function csRest(method,q,body){const r=await fetch(CS.url+'/rest/v1/tidewo
 function csDeep(a,b){if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);if(typeof a==='boolean'||typeof b==='boolean')return !!a||!!b;
  if(Array.isArray(a)||Array.isArray(b)){const o=[...(Array.isArray(b)?b:[])],sn=new Set(o.map(x=>JSON.stringify(x)));for(const x of (Array.isArray(a)?a:[]))if(!sn.has(JSON.stringify(x)))o.push(x);return o}
  if(a&&b&&typeof a==='object'&&typeof b==='object'){const o={...b};for(const k in a)o[k]=k in b?csDeep(a[k],b[k]):a[k];return o}return a!==undefined&&a!==null?a:b}
-function csLoadIn(ch){try{if(ch.includes(METAK)){const m=JSON.parse(localStorage.getItem(METAK)||'{}');for(const k in m)META[k]=m[k];migrateMeta()}
+function csLoadIn(ch){try{if(ch.includes(METAK)){const m=JSON.parse(localStorage.getItem(METAK)||'{}');for(const k in m)META[k]=m[k];migrateMeta();if(!m.hOpen){delete META.hOpen};migHero()}
  if(ch.includes(SETK)){const st=JSON.parse(localStorage.getItem(SETK)||'{}');Object.assign(SET,st)}
  if(ch.includes(KEY)&&(showTitle||!S)){const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.screen&&s.map){const k=s.combat;if(k){delete k.fightAt;delete k.turnAt;delete k.banner;delete k.intro;(k.enemies||[]).forEach(e=>{delete e.dieAt})}S=s;hasSave=true}else if(!s){S=null;hasSave=false}}}catch(e){}}
 async function csSync(manual){if(!csOn()||!CSY.uid||csBusy||!navigator.onLine)return;csBusy=true;
@@ -6843,7 +6862,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 76</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 77</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
