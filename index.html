@@ -2766,7 +2766,7 @@ function newRun(h='wren',opts={}){
  S.fun=opts.fun&&!opts.daily?1:0;S.tw=S.fun&&opts.tw&&opts.tw.length?opts.tw.slice(0,3):null;S.sets={1:rnd(3),2:rnd(3),3:rnd(3)};S.map=genMap();
  H.deck.forEach(id=>S.deck.push(newCard(id)));
  const L=S.daily?1:lvlOf(S.hero);S.maxHp+=S.daily?0:hpBonus(S.hero);S.hp=S.maxHp;if(L>=8)S.potions[0]=pick(Object.keys(T));if(L>=13)S.gold+=50;if(L>=17){const p=Object.keys(R).filter(k=>relicOK(k)&&(R[k].t||'c')==='c');if(p.length){const r=pick(p);S.relics.push(r);R[r].on&&R[r].on()}}if(L>=20){const ix=S.deck.map((c,i)=>i).filter(i=>canUp(S.deck[i]));if(ix.length)upCard(pick(ix))}if(S.tide>=5)S.deck.push(newCard('sea'));
- S.fathom=!S.daily&&!S.fun&&!!META.fathom;S.stats.dmg=0;S.stats.big=0;S.stats.cd={};S.stats.turns=0;S.stats.bosses=0;
+ S.fathom=!S.daily&&!S.fun&&!!META.fathom;if(S.fathom){META.fathom=0;saveMeta()}/* the Fathom chance is used by this dive, win or lose */S.stats.dmg=0;S.stats.big=0;S.stats.cd={};S.stats.turns=0;S.stats.bosses=0;
  if(S.fun)twStart();
  if(tw('hoard')){S.bless={ch:1,o:[],done:1};S.screen='map'}else blessStart(1);
  showTitle=false;hasSave=true;markSeen();render();
@@ -6890,7 +6890,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 80</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 81</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
