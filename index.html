@@ -1440,6 +1440,51 @@ html.calm .wpic .wbb{display:none}
 .s-shop .sfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
 .s-shop .sfoot .upt{margin:0;flex:0 0 auto}
 .s-shop .sleave{margin:0;padding:8px 22px;white-space:nowrap}
+.field.bwait .foes .ent{opacity:0}
+
+/*V106*/
+.achpop{position:fixed;left:50%;top:-140px;transform:translateX(-50%);z-index:120;display:flex;gap:10px;align-items:center;background:linear-gradient(#2a1a06,#160c02);border:3px solid #000;box-shadow:inset 0 0 0 2px #ffd35a,4px 4px 0 #000,0 0 22px #ffb34766;padding:8px 14px 8px 10px;min-width:min(86vw,340px);max-width:92vw;pointer-events:none;transition:top .45s cubic-bezier(.2,1.4,.4,1)}
+.achpop.on{top:calc(env(safe-area-inset-top,0px) + 10px)}
+.achpop svg{width:40px;height:auto;flex:0 0 auto;filter:drop-shadow(0 0 6px #ffd35a)}
+.achpop small{display:block;font:800 10px "Courier New",monospace;color:#ffd35a;letter-spacing:1px;text-transform:uppercase}
+.achpop b{display:block;font:900 17px "Courier New",monospace;color:#fff;text-shadow:2px 2px 0 #000}
+.achpop span{display:block;font:700 12px system-ui;color:#cfe}
+html.calm .achpop{transition:opacity .3s;top:10px;opacity:0}html.calm .achpop.on{opacity:1}
+.tshelf{background:linear-gradient(#3a230e,#24150a);border:3px solid #000;box-shadow:inset 0 0 0 2px #7a4a1a;padding:8px 10px 2px;margin:6px 0}
+.tshelf .trow{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 2px 4px;border-bottom:6px solid #5e3d0e;box-shadow:0 3px 0 #000;margin-bottom:8px}
+.tshelf .tro{background:none;border:0;padding:2px;cursor:pointer;display:grid;place-items:center;min-height:44px}
+.tshelf .tro svg{width:clamp(30px,8vw,46px);height:auto}
+.tshelf .tro.off svg{filter:brightness(0) opacity(.45)}
+.tshelf .tro.on svg{filter:drop-shadow(0 0 5px #ffd35a88)}
+.tshelf .tro.sel{outline:2px solid #ffd35a;outline-offset:1px}
+.tinfo{min-height:40px;text-align:center;font:700 13px/1.35 "Courier New",monospace;color:#f6e9c4;background:#0008;border:2px solid #000;padding:6px 8px;margin-bottom:10px}
+.tinfo b{color:#ffd35a}
+.s-shop .shop1 .sinfo.eoffer{max-height:none;overflow:visible}
+.ebtns .ghost{background:#2a1606;color:#f6e9c4;border-color:#000}.ebtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.ebtns button{padding:6px 10px;font-size:12px;min-height:32px}
+.top .ejar{position:relative;overflow:visible}
+.top .ejar svg{width:70%;height:70%}
+.top .ejar.full{background:#1a3a40;border-radius:4px 4px 8px 8px;box-shadow:inset 0 0 0 2px #7fd0c0}
+.top .ejar .jarI{display:block;width:80%;height:80%;margin:10%}
+.top .ejar .jarI svg{width:100%;height:100%}
+.top .ejar i{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);font:900 8px system-ui;font-style:normal;background:#ffd35a;color:#2a1606;border:1px solid #000;padding:0 3px;white-space:nowrap;border-radius:4px;pointer-events:none}
+.loot.ehold{box-shadow:inset 0 0 0 2px #ffd35a88}
+.loot.ehold .jarI{flex:0 0 auto;width:46px;height:46px;display:grid;place-items:center;background:#1a3a40;border:2px solid #000;border-radius:6px 6px 12px 12px;box-shadow:inset 0 0 0 2px #7fd0c0}
+.loot.ehold .jarI svg{width:90%;height:90%}
+.hm-btns .lkd{opacity:.6}
+.trnote{max-width:520px;margin:4px auto 8px;text-align:center}
+.scene.trench .trpic{position:relative;aspect-ratio:16/7;background:center/cover no-repeat;image-rendering:pixelated;border-radius:10px;overflow:hidden;border:2px solid #000}
+.scene.trench .trg{position:absolute;right:4%;top:8%;bottom:8%;width:22px;background:linear-gradient(#1c6a78,#06222a 60%,#010608);border:2px solid #000;box-shadow:inset 0 0 0 2px #2e5a58}
+.scene.trench .trg .mk{position:absolute;left:-6px;right:-6px;height:4px;background:#ffd35a;box-shadow:0 0 8px #ffd35a}
+.scene.trench .trg .rec{position:absolute;left:-9px;right:-9px;border-top:2px dashed #ff8a7a}
+.scene.trench .trdv{position:absolute;left:8%;bottom:4%;width:26%;max-width:150px}
+.scene.trench .trdv svg,.scene.trench .trdv img{width:100%;height:auto}
+.trinfo{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.trinfo>div{background:#0b2328;border:2px solid #000;box-shadow:inset 0 0 0 1px #2e5a58;padding:6px 12px;min-width:140px;text-align:center}
+.trinfo small{display:block;color:#9fc8c0;font-size:11px}.trinfo b{color:#ffe7a0}
+.trwarn{color:#ff8a7a;font-weight:800;text-align:center;margin:4px 0}
+.tbrd{margin:4px auto 10px;border-collapse:collapse}.tbrd td{padding:3px 10px;border-bottom:1px solid #2e5a58}.tbrd tr.me td{color:#ffd35a}
+.lead.tdep b{color:#ffd35a}
+.belt .pot{position:relative}.belt .pot::after{content:'';position:absolute;right:1px;top:1px;width:8px;height:8px;border-radius:50%;background:#b98cff;border:1px solid #000;box-shadow:0 0 4px #b98cff}
 </style>
 </head>
 <body>
@@ -3025,10 +3070,10 @@ function newRun(h='wren',opts={}){
  const H=HEROES[h]||HEROES.wren;
  S=null;
  S={rs:opts.seed!=null?opts.seed:null,daily:opts.daily||null,tide:opts.daily?0:(opts.tide||0),screen:'map',hero:HEROES[h]?h:'wren',hp:H.hp,maxHp:H.hp,gold:99,deck:[],relics:H.relics.slice(),potions:[null,null,null],ch:1,map:genMap(),pos:null,path:[],stats:{depth:0,kills:0},combat:null,reward:null,shop:null,event:null,chest:null,modal:null,uid:0};
- S.fun=opts.fun&&!opts.daily?1:0;S.tw=(S.fun||S.daily)&&opts.tw&&opts.tw.length?opts.tw.slice(0,3):null;S.sets={1:rnd(3),2:rnd(3),3:rnd(3)};S.map=genMap();if(!S.daily&&!S.fun&&META.wreck){S.wreck={...META.wreck};delete META.wreck;try{saveMeta()}catch(e){}}
+ S.fun=opts.fun&&!opts.daily?1:0;if(opts.trench&&!opts.daily){S.trench={d:0,best:META.tBest||0};S.tide=0}S.tw=(S.fun||S.daily)&&opts.tw&&opts.tw.length?opts.tw.slice(0,3):null;S.sets={1:rnd(3),2:rnd(3),3:rnd(3)};S.map=genMap();if(!S.daily&&!S.fun&&!S.trench&&META.wreck){S.wreck={...META.wreck};delete META.wreck;try{saveMeta()}catch(e){}}
  H.deck.forEach(id=>S.deck.push(newCard(id)));
  const L=S.daily?1:lvlOf(S.hero);S.maxHp+=S.daily?0:hpBonus(S.hero);S.hp=S.maxHp;if(L>=8)S.potions[0]=pick(Object.keys(T));if(L>=13)S.gold+=50;if(L>=17){const p=Object.keys(R).filter(k=>relicOK(k)&&(R[k].t||'c')==='c');if(p.length){const r=pick(p);S.relics.push(r);R[r].on&&R[r].on()}}if(L>=20){const ix=S.deck.map((c,i)=>i).filter(i=>canUp(S.deck[i]));if(ix.length)upCard(pick(ix))}if(S.tide>=5)S.deck.push(newCard('sea'));
- S.fathom=!S.daily&&!S.fun&&fPend();if(S.fathom){META.fUsed=(META.fUsed||0)+1;saveMeta()}/* the Fathom chance is used by this dive, win or lose */S.stats.dmg=0;S.stats.big=0;S.stats.cd={};S.stats.turns=0;S.stats.bosses=0;
+ S.fathom=!S.daily&&!S.fun&&!S.trench&&fPend();if(S.fathom){META.fUsed=(META.fUsed||0)+1;saveMeta()}/* the Fathom chance is used by this dive, win or lose */S.stats.dmg=0;S.stats.big=0;S.stats.cd={};S.stats.turns=0;S.stats.bosses=0;
  if(S.fun)twStart();
  if(tw('hoard')){S.bless={ch:1,o:[],done:1};S.screen='map'}else blessStart(1);
  showTitle=false;hasSave=true;markSeen();render();
@@ -3142,7 +3187,7 @@ function markSeen(){if(!S)return;const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};
 function runXP(win){const d=((S.ch||1)-1)*16+Math.min(16,Math.round((S.stats.depth||0)*16/((S.map&&S.map.rows||15)+1)));if(S.fathomBeat)return 200+d*6+100+(S.stats.bosses||0)*30;return d*6+(win?100:0)+(S.stats.bosses||0)*30}
 function endRun(win){
  if(!S||S.ended)return;S.ended=1;const h=hero(),before=lvlOf(h),xp=S.fun?0:runXP(win),xp0=META.xp[h]||0,skB=(SKINS[h]||[]).filter(x=>skinOpen(h,x)).map(x=>x.id),tdB=tideOf(h),fB=fPend(),hoB=Object.keys(HEROES).filter(heroOpen);
- META.xp[h]=(META.xp[h]||0)+xp;META.runs++;markSeen();try{if(!win&&!S.daily&&!S.fun)mkWreck()}catch(e){}S.endAt=null;
+ META.xp[h]=(META.xp[h]||0)+xp;META.runs++;markSeen();try{if(!win&&!S.daily&&!S.fun&&!S.trench)mkWreck()}catch(e){}S.endAt=null;
  if(win&&!S.daily&&!S.fun){META.wins++;META.maxTide=Math.max(META.maxTide,Math.min(TIDES.length-1,(S.tide||0)+1));tideOf(h);META.tideH[h]=Math.max(tideOf(h),Math.min(TIDES.length-1,(S.tide||0)+1));}
  if(win&&!S.daily&&!S.fun)META.winH[h]=(META.winH[h]||0)+1;
  if(S.fathomBeat){META.beatFathom=(META.beatFathom||0)+1;META.fatH[h]=(META.fatH[h]||0)+1}
@@ -3311,8 +3356,12 @@ function fightIntro(){
  const pn=k.enemies.length===2&&k.enemies[0].nm&&k.enemies[1].nm?k.enemies[0].nm+' and '+k.enemies[1].nm:null;
  k.intro={at:performance.now(),n:pn||E[e.key].n,q:bz?BQ[e.key]||'':'',s:k.mb?'Mystery boss':k.champ?'Champion':bz?(e.key==='fathom'?'From the deepest dark':'Master of '+((CH[S.ch||1]||{}).n||'the deep').replace(/^The /,'the ')):'Elite'};
  if(!bz){banner(k.mb?'Mystery boss: '+E[e.key].n:k.champ?'Champion: '+E[e.key].n:bz?E[e.key].n:'Elite: '+(pn||E[e.key].n),t?t.n+': '+t.d.split('.')[0]+'.':'');k.banner.dl=2.6}
- if(bz){k.intro.big=1;try{Snd.juice('rumble')}catch(_){}setTimeout(()=>{if(S&&S.combat===k&&canFx())bossBubbles()},300);setTimeout(()=>{if(S&&S.combat===k){try{Snd.juice('slam')}catch(_){}if(canFx())quake()}},1250)}
- setTimeout(()=>{if((S&&S.combat===k))Snd.growl(e.key,bz)},bz?1350:420);
+ if(bz){k.intro.big=1;k.intro.wait=1;k.intro.at=performance.now()+1e7;
+  /* wait until the arena art is in and the screen is running smoothly, so a slow first frame can't swallow the intro */
+  const t0=performance.now();let last=t0,calm=0;const go=()=>{if(!S||S.combat!==k||!k.intro)return;delete k.intro.wait;k.intro.at=performance.now();k.fightAt=performance.now();render();try{Snd.juice('rumble')}catch(_){}setTimeout(()=>{if(S&&S.combat===k&&canFx())bossBubbles()},300);setTimeout(()=>{if(S&&S.combat===k){try{Snd.juice('slam')}catch(_){}if(canFx())quake()}},1250);setTimeout(()=>{if(S&&S.combat===k)Snd.growl(e.key,bz)},1350)};
+  const tick=now=>{if(!S||S.combat!==k)return;const gap=now-last;last=now;calm=gap<90?calm+1:0;const ready=!document.body.classList.contains('arwait')&&calm>=4&&document.querySelector('.s-combat .field');if(ready||now-t0>2600)go();else requestAnimationFrame(tick)};
+  if(typeof requestAnimationFrame==='function'&&canFx())requestAnimationFrame(tick);else go()}
+ else setTimeout(()=>{if((S&&S.combat===k))Snd.growl(e.key,bz)},420);
 }
 /* arena floor: a seabed the fighters stand on, drawn per chapter and arena */
 const FLOORC={};
@@ -3388,8 +3437,8 @@ function vHome(){
  return `<section class="title home">${pxScreen('home')}<div class="hm">
   <h1 class="logo">Tidewound</h1><p class="sub">A deckbuilding descent into the drowned clockwork city</p>
   <div class="hm-btns">${hasSave&&S&&!S.ended?'<button class="pri big" data-act="cont">Continue run</button>':''}<button class="${hasSave&&S&&!S.ended?'ghost hmb':'pri big'}" data-act="new">New dive</button>
-  <button class="ghost" data-act="daily">Daily challenge${META.best[todayKey()]!=null?` <small>best ${META.best[todayKey()]}</small>`:''}</button><button class="ghost" data-act="fun">Fun dive <small>pick twists</small></button>
-  <div class="hm-row"><button class="ghost" data-act="panel" data-p="library">Codex</button><button class="ghost" data-act="panel" data-p="progress">Progress</button><button class="ghost" data-act="panel" data-p="settings">Settings</button></div>${csOn()&&!CSY.uid?'<button class="ghost cw-open" data-act="cs-open">Sign in or create account</button>':''}</div>
+  <button class="ghost" data-act="daily">Daily challenge${META.best[todayKey()]!=null?` <small>best ${META.best[todayKey()]}</small>`:''}</button><button class="ghost" data-act="fun">Fun dive <small>pick twists</small></button><button class="ghost ${trOpen()?'':'lkd'}" data-act="trench">Endless Trench <small>${trOpen()?(META.tBest?'best '+tMeters(META.tBest)+' m':'new mode'):'beat Fathom to open'}</small></button>
+  <div class="hm-row"><button class="ghost" data-act="panel" data-p="library">Codex</button><button class="ghost" data-act="panel" data-p="progress">Progress</button><button class="ghost" data-act="panel" data-p="trophies">Trophies</button><button class="ghost" data-act="panel" data-p="settings">Settings</button></div>${csOn()&&!CSY.uid?'<button class="ghost cw-open" data-act="cs-open">Sign in or create account</button>':''}</div>
   <p class="hm-foot">${META.wins} win${META.wins===1?'':'s'} \u00b7 ${tideFoot()} \u00b7 ${fPend()?'<b>Fathom waits at the bottom of your next dive</b>':toF+' more win'+(toF>1?'s':'')+' until Fathom rises'}</p>
  </div>${intro}${csWelcome()}</section>`;
 }
@@ -3401,13 +3450,13 @@ function vPick(){
  const det=`<div class="hp-det" aria-live="polite"><p class="hp-tag">${H.tag}</p>${H.lore?`<p class="hp-lore">${H.lore}</p>`:''}<p class="hp-bl">${kwify(H.blurb)}</p>${BUILDS[pickSel]?`<ul class="hp-bu">${BUILDS[pickSel].map(([n,d])=>`<li><b>${n}</b>${d.split('.')[0]}.</li>`).join('')}</ul>`:''}<p class="hp-st"><b>${H.hp+hpBonus(pickSel)} HP</b> \u00b7 starts with ${H.relics.map(r=>R[r].n).join(' and ')}</p>${skinRow(pickSel)}</div>`;
  const tides=tideOf(pickSel)?`<div class="tides"><span>Tide</span>${Array.from({length:tideOf(pickSel)+1},(_,i)=>`<button class="${pickTide===i?'on':''}" data-act="tide" data-i="${i}" aria-pressed="${pickTide===i}">${i}</button>`).join('')}<p>${pickTide?TIDES.slice(1,pickTide+1).join('. ')+'.':TIDES[0]+'.'}</p></div>`:'';
  const twv=funPick?`<div class="twists"><h2>Twists</h2><p class="mute">Pick up to 3, or let the sea choose. Fun dives are just for fun: they earn no XP and don\u2019t count toward levels, unlocks, Tides or Fathom.</p><div class="twg">${TWISTS.map(([id,n,u,c])=>`<button class="twc ${funTw.includes(id)?'on':''}" data-act="twt" data-id="${id}" aria-pressed="${funTw.includes(id)}"><b>${n}</b><span>${u}</span><i>${c}</i></button>`).join('')}</div><button class="ghost" data-act="twr">Random twist</button></div>`:'';
- return `<section class="title pick ${funPick?'fun':''}">${pxScreen('pick',1)}<div class="pk-in"><h1>${funPick?'Fun dive':'Choose your diver'}</h1><div class="hpicks n${HERO_ORDER().length}">${HERO_ORDER().map(tab).join('')}</div>${det}${tides}${twv}${fPend()&&!funPick?'<p class="fathom-note">Fathom, the iron leviathan, waits at the bottom of this dive.</p>':''}<div class="pk-bar"><button class="ghost" data-act="pickback">Back</button><button class="pri big" data-act="go">${funPick?(funTw.length?'Dive with '+funTw.length+' twist'+(funTw.length>1?'s':''):'Dive with a random twist'):'Dive as '+H.n}</button></div></div></section>`;
+ return `<section class="title pick ${funPick?'fun':''}">${pxScreen('pick',1)}<div class="pk-in"><h1>${trPick?'Endless Trench':funPick?'Fun dive':'Choose your diver'}</h1>${trPick?'<p class="mute trnote">Sink one fight at a time. Every 5 depths the pressure rises and monsters get tougher. There\u2019s no boss: dive until you fall and beat your depth record.</p>':''}<div class="hpicks n${HERO_ORDER().length}">${HERO_ORDER().map(tab).join('')}</div>${det}${trPick?'':tides}${twv}${fPend()&&!funPick&&!trPick?'<p class="fathom-note">Fathom, the iron leviathan, waits at the bottom of this dive.</p>':''}<div class="pk-bar"><button class="ghost" data-act="pickback">Back</button><button class="pri big" data-act="go">${trPick?'Sink as '+H.n:funPick?(funTw.length?'Dive with '+funTw.length+' twist'+(funTw.length>1?'s':''):'Dive with a random twist'):'Dive as '+H.n}</button></div></div></section>`;
 }
 const hpBonus=h=>(lvlOf(h)>=5?4:0)+(lvlOf(h)>=10?4:0)+(lvlOf(h)>=15?4:0);
 function startDive(h,opts={}){
  const go=()=>{newRun(h,opts);scrollMap()};
  if(!canFx()){go();return}
- const o=document.createElement('div');o.className='divefx';o.innerHTML='<i></i>'.repeat(18)+'<b>'+(opts.daily?'Daily dive':'Dive!')+'</b>';document.body.appendChild(o);
+ const o=document.createElement('div');o.className='divefx';o.innerHTML='<i></i>'.repeat(18)+'<b>'+(opts.daily?'Daily dive':opts.trench?'Sink!':'Dive!')+'</b>';document.body.appendChild(o);
  setTimeout(go,700/SET.speed);setTimeout(()=>o.remove(),1500/SET.speed);
 }
 function vPanel(){try{return vPanel0()}catch(e){try{console.warn(e)}catch(_){}return `<div class="panelbg" data-act="panelx"></div><div class="panel" role="dialog"><p>This page couldn\u2019t open just now.</p><button class="pri" data-act="panelx">Done</button></div>`}}
@@ -3427,6 +3476,7 @@ function vPanel0(){
   <div class="setrow"><b>End-turn warning</b><span>Ask before ending a turn with energy and playable cards left</span><div class="seg"><button class="${SET.warn?'on':''}" data-act="set" data-k="warn" data-v="1">On</button><button class="${SET.warn?'':'on'}" data-act="set" data-k="warn" data-v="0">Off</button></div></div>${csRow()}`;
  }else if(panel==='daily'){h=dailyPanelV();
  }else if(panel==='library'){h=codexV();
+ }else if(panel==='trophies'){h=trophyV();
  }else if(panel==='progress'){
   h=`<h2>Progress</h2><div class="prog">${HERO_ORDER().map(hh=>{const L=lvlOf(hh);return `<div class="pg"><b>${HEROES[hh].n} \u00b7 level ${L} \u00b7 ${(SKINS[hh]||[]).filter(x=>skinOpen(hh,x)).length} of ${(SKINS[hh]||[]).length} looks</b><span>${META.xp[hh]||0} XP${LVLX[L]?' \u00b7 '+(LVLX[L]-(META.xp[hh]||0))+' to the next level':' \u00b7 top level'}</span><ul>${PERKS.map(([l,t])=>`<li class="${L>=l?'got':''}">Level ${l}: ${t}</li>`).join('')}</ul></div>`}).join('')}</div>
   <h3>The Tides</h3><p class="mute">Each hero unlocks their own Tides: beat all three chapters with a hero to unlock that hero\u2019s next Tide. Each Tide adds one danger on top of the last.</p><p class="mute">${HERO_ORDER().map(h=>HEROES[h].n+': Tide '+tideOf(h)).join(' \u00b7 ')}</p><ol class="tidel">${TIDES.slice(1).map((t,i)=>`<li class="${HERO_ORDER().some(h=>tideOf(h)>=i+1)?'got':''}">Tide ${i+1}: ${t}</li>`).join('')}</ol>
@@ -3856,10 +3906,10 @@ function intentText(e){
 }
 function stText(st){const k=Object.keys(st).filter(x=>st[x]);return k.length?' '+k.map(x=>`${SN[x]} ${st[x]}: ${SD[x]}.`).join(' '):''}
 function topbar(){
- return `<header class="top"><span class="stat hp">${ic('heart')}${S.hp}/${S.maxHp}</span><span class="stat gold">${ic('coin')}${S.gold}</span><span class="stat">${(S.ch||1)>1?'Ch '+S.ch+' \u00b7 ':''}${S.stats.depth>(S.map.rows||8)+1||(S.combat&&S.combat.enemies.some(e=>e.key==='fathom'))?'The very bottom':`<span class="dl">Depth </span>${S.stats.depth}/${(S.map.rows||8)+1}`}</span>
- ${S.screen!=='map'&&S.map?'<button class="snd mapb" data-act="showmap" aria-label="Look at the map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.6"/></svg></button>':''}<button class="deckb" data-act="deck">Deck ${S.deck.length}</button><button class="snd gearb" data-act="panel" data-p="settings" aria-label="Settings"><svg viewBox="-12 -12 24 24"><path d="${gearD(0,0,10,8,3)}" fill="currentColor"/><circle r="3.5" fill="#0b2a30"/></svg></button><button class="snd menub" data-act="menu" aria-label="Run menu: save and quit, or abandon the run"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="snd ${Snd.isOn()?'':'off'}" data-act="snd" aria-label="Sound is ${Snd.isOn()?'on':'off'}. Tap to turn it ${Snd.isOn()?'off':'on'}."><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${Snd.isOn()?'<path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg></button>
+ return `<header class="top"><span class="stat hp">${ic('heart')}${S.hp}/${S.maxHp}</span><span class="stat gold">${ic('coin')}${S.gold}</span><span class="stat">${S.trench?`<span class="dl">Trench </span>depth ${S.trench.d} \u00b7 ${tMeters(S.trench.d)} m`:`${(S.ch||1)>1?'Ch '+S.ch+' \u00b7 ':''}${S.stats.depth>(S.map.rows||8)+1||(S.combat&&S.combat.enemies.some(e=>e.key==='fathom'))?'The very bottom':`<span class="dl">Depth </span>${S.stats.depth}/${(S.map.rows||8)+1}`}`}</span>
+ ${S.screen!=='map'&&S.map&&!S.trench?'<button class="snd mapb" data-act="showmap" aria-label="Look at the map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.6"/></svg></button>':''}<button class="deckb" data-act="deck">Deck ${S.deck.length}</button><button class="snd gearb" data-act="panel" data-p="settings" aria-label="Settings"><svg viewBox="-12 -12 24 24"><path d="${gearD(0,0,10,8,3)}" fill="currentColor"/><circle r="3.5" fill="#0b2a30"/></svg></button><button class="snd menub" data-act="menu" aria-label="Run menu: save and quit, or abandon the run"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="snd ${Snd.isOn()?'':'off'}" data-act="snd" aria-label="Sound is ${Snd.isOn()?'on':'off'}. Tap to turn it ${Snd.isOn()?'off':'on'}."><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${Snd.isOn()?'<path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg></button>
  <span class="pots">${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}">${flask(T[t].col,t)}</button>`:'<span class="pot empty"></span>').join('')}</span>
- <span class="relics">${S.relics.map(id=>`<button class="relic" data-act="relic" data-id="${id}" data-tip="r:${id}" aria-label="${R[id].n}. Tap to see what it does.">${relicIcon(id)}</button>`).join('')}</span>${!showTitle&&S.screen==='map'?nextBar():''}</header>`;
+ <span class="relics">${errJar()}${S.relics.map(id=>`<button class="relic" data-act="relic" data-id="${id}" data-tip="r:${id}" aria-label="${R[id].n}. Tap to see what it does.">${relicIcon(id)}</button>`).join('')}</span>${!showTitle&&S.screen==='map'?nextBar():''}</header>`;
 }
 function nextBar(){
  const side=c=>((S.map.cols||5)>5?['far left','left','mid-left','middle','mid-right','right','far right']:['far left','left','middle','right','far right'])[c]||'',N=S.map.nodes;
@@ -3886,7 +3936,7 @@ function vMap(){
 }
 function vCombat(){
  const k=S.combat,p=k.p,sc=k.sel>=0?k.hand[k.sel]:null,sd=sc&&C[sc.id],aim=!!(sd&&sd.tg&&sd.c<=k.energy&&!busy);
- const W=clamp(vw(),320,1240),IH=innerHeight||800,tall=IH/W>1.45,cw=clamp(Math.round(Math.min(W*.18,IH*.13)),60,108),n=k.hand.length,ov=n>1?Math.min(8,(W-30-n*cw)/(n-1)):0;
+ const W=clamp(vw(),320,1240),IH=innerHeight||800,tall=IH/W>1.45,cw=clamp(Math.round(Math.min(W*.195,IH*.142)),66,116),n=k.hand.length,ov=n>1?Math.min(8,(W-30-n*cw)/(n-1)):0;
  let info;
  if(acting)info=`<span><b>${acting}</b></span>`;
  else if(busy)info=alive().length?'The monsters are moving…':'The last one sinks.';
@@ -3900,12 +3950,12 @@ function vCombat(){
  else info=mechWarn(null)?`<span>${mechWarn(null).trim()}</span>`:'';
  const PA=SET.lay2&&typeof paintArena==='function'?paintArena(arenaOf(k)[0],arenaOf(k)[1]):null;
  const tdl=Math.min(9,ago(k.turnAt)),tst=tdl<1.2&&!k.eturn&&k.turn>1,fdl=Math.min(9,ago(k.fightAt));
- return `<div class="field ${k.eturn?'eturn':''} ${k.enemies.some(e=>e.p2&&e.hp>0)?'p2w':''} ${fdl<1.1?'fstart':''} ${k.intro&&ago(k.intro.at)<(k.intro.big?2.4:2)?(k.intro.big?'bintro2':'bintro'):''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${PA?`<div class="paslot" data-k="${arenaOf(k)[0]}-${arenaOf(k)[1]}"></div>`:bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${tall&&!PA?vista(k):''}<div class="floor ch${arenaOf(k)[0]} a${arenaOf(k)[1]}${PA?' pfl':''}" aria-hidden="true">${PA?'':seabed(arenaOf(k)[0],arenaOf(k)[1])}</div><div class="vign" aria-hidden="true"></div>${PA?'':`<div class="atint t${arenaOf(k)[0]}${arenaOf(k)[1]}" aria-hidden="true"></div>`}${fdl<2.6&&k.kind!=='boss'&&!k.intro?`<div class="aname" style="--fd:-${Math.min(fdl,9).toFixed(2)}s">${ARENAS[arenaOf(k)[0]][arenaOf(k)[1]]}</div>`:''}${introV(k)}${bannerV(k)}
+ return `<div class="field ${k.eturn?'eturn':''} ${k.enemies.some(e=>e.p2&&e.hp>0)?'p2w':''} ${fdl<1.1?'fstart':''} ${k.intro&&k.intro.wait?'bwait':k.intro&&ago(k.intro.at)<(k.intro.big?2.4:2)?(k.intro.big?'bintro2':'bintro'):''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${PA?`<div class="paslot" data-k="${arenaOf(k)[0]}-${arenaOf(k)[1]}"></div>`:bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${tall&&!PA?vista(k):''}<div class="floor ch${arenaOf(k)[0]} a${arenaOf(k)[1]}${PA?' pfl':''}" aria-hidden="true">${PA?'':seabed(arenaOf(k)[0],arenaOf(k)[1])}</div><div class="vign" aria-hidden="true"></div>${PA?'':`<div class="atint t${arenaOf(k)[0]}${arenaOf(k)[1]}" aria-hidden="true"></div>`}${fdl<2.6&&k.kind!=='boss'&&!k.intro?`<div class="aname" style="--fd:-${Math.min(fdl,9).toFixed(2)}s">${ARENAS[arenaOf(k)[0]][arenaOf(k)[1]]}</div>`:''}${introV(k)}${bannerV(k)}
  <div class="belt"><span>Tonics</span>${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}. Drag it to drink it, or tap to read it.">${flask(T[t].col,t)}</button>`:'<span class="pot empty"></span>').join('')}</div>
  <button class="ent player ${stCls(p.st)} ${tst?'tstart':''}" id="ent-p" data-act="me" aria-label="You">${idl(hero(),'p')}${aura(p.st,p.pw)}<span class="nm">${HN()}</span>${hpv(S.hp,S.maxHp,p.block)}${busy?'':incomingV(k)}${stv(p.st,p.pw,hero()==='wren'?k:null)}</button>
  <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>{const dv=e.hp<=0?deathV(e):null;return `<button class="ent ${E[e.key].boss?'boss':''} ${e.p2&&e.hp>0?'p2':''} ${typeof RXG!=='undefined'&&RXG.has(e.key)?'gnd':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?(dv?dv.cls:'dead'):''} ${aim&&e.hp>0?'aim':''}" ${dv?`style="${dv.st}"`:''} id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${e.nm||E[e.key].n}">${e.p2&&e.hp>0?'<i class="p2e" aria-hidden="true"></i>':''}${e.hp>0?intentV(e):''}${e.hp>0?mechV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${e.nm||E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}${dv?dv.fx:''}</button>`}).join('')}</div></div>
  <div class="info ${info?'':'quiet'}">${info}</div>
- <div class="hand ${cw<100?'sm':''}" style="--cw:${cw}px;--ov:${ov.toFixed(1)}px;--ov2:${(n>1?Math.min(-cw*.2,(W-120-n*cw)/(n-1)):0).toFixed(1)}px">${k.hand.map((c,i)=>{const t=i-(n-1)/2,st=Math.min(5,26/Math.max(n,1));return cardV(c,'hand',i).replace('<button class="card',`<button style="--fr:${(t*st).toFixed(2)}deg;--fy:${(t*t*cw*.014).toFixed(1)}px" class="card`)}).join('')||'<span class="mute">No cards in hand</span>'}</div>
+ <div class="hand" style="--cw:${cw}px;--ov:${ov.toFixed(1)}px;--ov2:${(n>1?Math.min(-cw*.2,(W-120-n*cw)/(n-1)):0).toFixed(1)}px">${k.hand.map((c,i)=>{const t=i-(n-1)/2,st=Math.min(5,26/Math.max(n,1));return cardV(c,'hand',i).replace('<button class="card',`<button style="--fr:${(t*st).toFixed(2)}deg;--fy:${(t*t*cw*.014).toFixed(1)}px" class="card`)}).join('')||'<span class="mute">No cards in hand</span>'}</div>
  <div class="ctrl" style="--cw:${cw}px"><div class="orb ${k.energy?'':'zero'} ${tst?'refill':''}" style="--td:-${Math.min(tdl,9).toFixed(2)}s" aria-label="Energy">${k.energy}/${k.emax||3}</div><button class="pile" data-act="pile" data-p="draw" aria-label="Draw pile, ${k.draw.length} cards"><span class="pico"><svg viewBox="0 0 30 36" aria-hidden="true"><rect x="7" y="2" width="20" height="28" rx="3" fill="#0e3a40" stroke="#6fd0b6" stroke-width="1.5"/><rect x="4" y="5" width="20" height="28" rx="3" fill="#124850" stroke="#6fd0b6" stroke-width="1.5"/><rect x="1" y="8" width="20" height="27" rx="3" fill="#1a5a62" stroke="#bff3e6" stroke-width="1.6"/><path d="M6 21l5-6 5 6-5 6z" fill="#e0ac45"/></svg></span><span class="ptx">Draw</span> <b>${k.draw.length}</b></button><button class="pile" data-act="pile" data-p="disc" aria-label="Discard pile, ${k.disc.length} cards"><span class="pico"><svg viewBox="0 0 30 36" aria-hidden="true"><rect x="5" y="6" width="20" height="27" rx="3" fill="#3a1a16" stroke="#ff8a6a" stroke-width="1.5" transform="rotate(-12 15 20)"/><rect x="5" y="6" width="20" height="27" rx="3" fill="#4a2018" stroke="#ffb49a" stroke-width="1.6" transform="rotate(8 15 20)"/><path d="M11 16l8 8M19 16l-8 8" stroke="#ffcf9a" stroke-width="2" stroke-linecap="round"/></svg></span><span class="ptx">Discard</span> <b>${k.disc.length}</b></button><button class="pri ${k.eturn?'foe':''}" data-act="end" ${busy?'disabled':''}>${k.eturn?'Enemy turn':'End turn'}</button></div>`;
 }
 /* Show upgrades: a switch that shows each card as its upgraded (+) version, only for looking */
@@ -3918,6 +3968,7 @@ function vReward(){
  if(w.potion&&!w.got.pot)o.push(`<button class="loot" data-act="rpot">${flask(T[w.potion].col,w.potion)}<span>${T[w.potion].n}<small>${T[w.potion].d}</small></span></button>`);
  if(w.relic&&!w.got.relic)o.push(`<button class="loot" data-act="rrelic">${relicIcon(w.relic)}<span>${R[w.relic].n}<small>${relD(w.relic,1)}</small></span></button>`);
  {const G=rGrafts(w);if(G.length&&!w.got.graft&&S.deck.some(canGraft)){const g0=G[0];o.push(`<button class="loot salv" data-act="rgraft"><span class="sp">${SPR[g0.key]||''}<span class="gb">${gIcon(g0)}</span></span><span>${G.length>1?'Salvage a part':'Salvage the '+g0.n}<small>${G.length>1?'Pick 1 of '+G.length+': '+G.map(g=>g.n).join(', ')+'. Bolt it onto one of your cards.':'Bolt it onto one of your cards. '+gCap(g0)+'.'}</small></span></button>`)}}
+ {const hg=errHoldG(w);if(hg)o.push(`<button class="loot ehold" data-act="rhold"><span class="jarI">${SPR[hg.key]||''}</span><span>Hold the ${hg.n} for Ottilie<small>Keep it in a jar for her errand instead of grafting it. She pays at her next shop.</small></span></button>`)}
  const bossk=w.relics&&w.relics.length&&!w.got.relic?`<h2>Choose a boss keepsake</h2><p class="mute">Each one is strong, but comes with a downside.</p><div class="loots bossk">${w.relics.map((id,i)=>`<button class="loot boss" data-act="rboss" data-i="${i}">${relicIcon(id)}<span>${R[id].n}<small>${relD(id,1)}</small></span></button>`).join('')}</div><button class="ghost" data-act="rbskip">Take none</button>`:'';
  const cards=w.cards&&w.cards.length&&!w.got.card?`<h2>Add a card to your deck</h2>${upToggle()}<div class="pick">${w.cards.map((id,i)=>`<div class="rwc${C[id].r===2?' jr2':''}${rwCls(w,i)}">${C[id].up?'<span class="uptag">Upgraded</span>':''}${cardV(pv({id}),'rcard',i,'big')}</div>`).join('')}</div>${tw('net')?'<p class="mute">Wide Net: pick one of these cards to dive on.</p>':'<button class="ghost" data-act="rskip">Skip the card</button>'}`:'';
  return `<section class="scene"><h1>${w.title}</h1>${o.length?`<div class="loots">${o.join('')}</div>`:''}${bossk}${cards}<button class="pri big" data-act="tomap" ${tw('net')&&w.cards&&w.cards.length&&!w.got.card?'disabled':''}>Dive on</button></section>`;
@@ -4105,6 +4156,8 @@ function vModal(){
  if(m.k==='deck'||m.k==='pile'){
   const list=m.k==='deck'?S.deck:m.p==='draw'?[...S.combat.draw].sort((a,b)=>C[a.id].n.localeCompare(C[b.id].n)):S.combat.disc;
   h=`<h2>${m.k==='deck'?'Your deck':m.p==='draw'?'Draw pile':'Discard pile'}</h2>${m.p==='draw'?'<p class="mute">Shown in A to Z order.</p>':''}<div class="grid">${list.map((c,i)=>cardV(pv(c),'none',i,'big')).join('')||'<p class="mute">Empty.</p>'}</div><div class="sfoot">${upToggle()}<button class="ghost" data-act="close">Close</button></div>`;
+ }else if(m.k==='egift'){
+  h=`<h2>Ottilie\u2019s back room</h2><p class="mute">Pick one rare card for free.</p><div class="pick">${(m.ids||[]).map((id,i)=>cardV(pv({id}),'egpick',i,'big')).join('')}</div>`;
  }else if(m.k==='graft'){
   h=graftModal();
  }else if(m.k==='upgrade'){
@@ -4207,7 +4260,7 @@ const VISTA2={
 const arenaOf=k=>{const fat=k.enemies&&k.enemies.some(e=>e.key==='fathom');if(fat&&SET.lay2)return [4,0];const c=fat?3:Math.min(3,S.ch||1);return [c,(k.arena|0)%4]};
 function vista(k){const[c,a]=arenaOf(k);return `<svg class="vista ch${c} a${a}" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="--vt:-${(performance.now()/1000).toFixed(2)}s">${a?VISTA2[c+'-'+a]:VISTA[c]}</svg>`}
 function fightKind(k){const c=(S.ch||1);if(k.enemies&&k.enemies[0]&&k.enemies[0].key==='fathom')return 'maw';if(c>2)return k.kind==='boss'?'heart':k.kind==='elite'?'abyssE':'abyss';if(k.kind==='boss')return c>1?'queen':'boss';if(c>1)return k.kind==='elite'?'forgeE':'forge';return k.kind==='fight'?(S.stats.depth>6?'deep':'fight'):k.kind}
-const VIEWS={bless:vBless,chapter:vChapter,map:vMap,combat:vCombat,reward:vReward,rest:vRest,shop:vShop,event:vEvent,chest:vChest,win:()=>vEnd(1),over:()=>vEnd(0)};
+const VIEWS={trench:()=>vTrench(),bless:vBless,chapter:vChapter,map:vMap,combat:vCombat,reward:vReward,rest:vRest,shop:vShop,event:vEvent,chest:vChest,win:()=>vEnd(1),over:()=>vEnd(0)};
 
 let lastScr=null,introT=0,lastSting=null;
 const FLH=(()=>{try{return JSON.parse(localStorage.getItem('tw_flh')||'{}')}catch(e){return {}}})();let flT=0,awT=0;
@@ -4314,7 +4367,7 @@ function render(){
  fxRest(fxS);loopSync(app);handSlide(hR);
  
  runFx();dealFx();
- Snd.scene(scr==='combat'&&S.combat?fightKind(S.combat):scr==='title'?'home':scr==='pick'?'menu':scr==='shop'?'shop':scr==='rest'?'rest':scr==='win'||scr==='over'?null:['map','event','reward','chest','chapter','wreck'].includes(scr)?((S.ch||1)>2?'map3':(S.ch||1)>1?'map2':'map'):null,scr==='combat'&&S.combat&&S.combat.enemies.some(e=>e.p2&&e.hp>0)?`x2:${S.combat.enemies.find(e=>e.p2&&e.hp>0).key}:1:${Math.min(3,S.ch||1)}`:scr==='combat'&&S.combat&&(S.combat.kind==='boss'||S.combat.kind==='elite')&&S.combat.enemies[0]?`x:${S.combat.enemies[0].key}:${S.combat.kind==='boss'?1:0}:${Math.min(3,S.ch||1)}`:null);
+ Snd.scene(scr==='combat'&&S.combat?fightKind(S.combat):scr==='title'?'home':scr==='pick'?'menu':scr==='shop'?'shop':scr==='rest'?'rest':scr==='win'||scr==='over'?null:['map','event','reward','chest','chapter','wreck','trench'].includes(scr)?((S.ch||1)>2?'map3':(S.ch||1)>1?'map2':'map'):null,scr==='combat'&&S.combat&&S.combat.enemies.some(e=>e.p2&&e.hp>0)?`x2:${S.combat.enemies.find(e=>e.p2&&e.hp>0).key}:1:${Math.min(3,S.ch||1)}`:scr==='combat'&&S.combat&&(S.combat.kind==='boss'||S.combat.kind==='elite')&&S.combat.enemies[0]?`x:${S.combat.enemies[0].key}:${S.combat.kind==='boss'?1:0}:${Math.min(3,S.ch||1)}`:null);
  if((scr==='win'||scr==='over')&&lastSting!==S){lastSting=S;Snd.sting(scr==='win')}
  if(!busy&&S)save();
 }
@@ -4398,12 +4451,12 @@ function save(){
 function act(a,ds){
  const k=S&&S.combat;
  switch(a){
- case'new':pickHero=true;funPick=false;panel=null;if(!HEROES[pickSel]||!heroOpen(pickSel))pickSel='wren';pickTide=tideOf(pickSel);render();break;
+ case'new':pickHero=true;funPick=false;trPick=false;panel=null;if(!HEROES[pickSel]||!heroOpen(pickSel))pickSel='wren';pickTide=tideOf(pickSel);render();break;
  case'hlock':{const hh=HEROES[ds.id];if(hh)toast(hh.n+' unlocks when any diver reaches level '+HUNL[ds.id]+'. Your best is level '+topLvl()+'.');break}
  case'hero':if(!heroOpen(ds.id))break;Snd.sfx('ui');pickSel=ds.id;pickTide=tideOf(pickSel);render();break;
  case'tide':Snd.sfx('ui');pickTide=+ds.i;render();break;
- case'go':if(!heroOpen(pickSel))pickSel='wren';pickHero=false;if(funPick){const t=funTw.length?funTw.slice():[pick(TWISTS)[0]];funPick=false;startDive(pickSel,{tide:pickTide,fun:1,tw:t});setTimeout(()=>{try{0}catch(_){}},900/SET.speed)}else startDive(pickSel,{tide:pickTide});break;
- case'fun':pickHero=true;funPick=true;panel=null;if(!HEROES[pickSel]||!heroOpen(pickSel))pickSel='wren';pickTide=Math.min(pickTide,tideOf(pickSel));render();break;
+ case'go':if(!heroOpen(pickSel))pickSel='wren';pickHero=false;if(trPick){trPick=false;funPick=false;startDive(pickSel,{trench:1});break}if(funPick){const t=funTw.length?funTw.slice():[pick(TWISTS)[0]];funPick=false;startDive(pickSel,{tide:pickTide,fun:1,tw:t});setTimeout(()=>{try{0}catch(_){}},900/SET.speed)}else startDive(pickSel,{tide:pickTide});break;
+ case'fun':pickHero=true;funPick=true;trPick=false;panel=null;if(!HEROES[pickSel]||!heroOpen(pickSel))pickSel='wren';pickTide=Math.min(pickTide,tideOf(pickSel));render();break;
  case'twt':{Snd.sfx('ui');const id=ds.id,i=funTw.indexOf(id);if(i>=0)funTw.splice(i,1);else if(funTw.length<3)funTw.push(id);else toast('Pick up to 3 twists. Tap one to take it off.');render();break}
  case'twr':{Snd.sfx('ui');const o=TWISTS.map(t=>t[0]).filter(x=>!(funTw.length===1&&funTw[0]===x));funTw=[pick(o)];render();break}
  case'daily':{panel='daily';DLY.msg='';render();dailyLoad();break}
@@ -4418,7 +4471,7 @@ function act(a,ds){
  case'endno':confirmEnd=false;render();break;
  case'endyes':confirmEnd=false;render();endTurn();break;
  case'home':if(S&&(S.screen==='win'||S.screen==='over')){S=null;hasSave=false}showTitle=true;pickHero=false;render();break;
- case'pickback':pickHero=false;funPick=false;render();break;
+ case'pickback':pickHero=false;funPick=false;trPick=false;render();break;
  case'skin':Snd.sfx('ui');META.skin[pickSel]=ds.id;saveMeta();render();break;
  case'sklock':{const x=(SKINS[pickSel]||[]).find(y=>y.id===ds.id);if(x)toast(x.n+': '+skinHow(x)+' with '+HEROES[pickSel].n+' to unlock this look.');break}
  case'unext':Snd.sfx('ui');S.unlI=(S.unlI||0)+1;render();if(S.unl&&S.unlI<S.unl.length)setTimeout(()=>Snd.sfx('sparkle'),120);break;
@@ -5046,7 +5099,8 @@ function mkUp(id){
   o.s=(b.s||'').replace(/^(\d+) \+/,(m,n)=>/\bDeal \d+ damage/.test(b.d)?(+n+3)+' +':m).replace(/(\d+) dmg/g,(m,n)=>(+n+3)+' dmg').replace(/(\d+) Block/g,(m,n)=>(+n+3)+' Block').replace(/(\d+)\{([A-Z])\}/g,(m,n,l)=>(+n+1)+'{'+l+'}').replace(/(\d+) (Weak|Exposed)/g,(m,n,s)=>(+n+1)+' '+s);
   o.f=t=>{const k=S.combat,p=k.upOn;k.upOn=1;try{b.f(t)}finally{k.upOn=p}};
   if(b.now)o.now=()=>String(b.now()).replace(/(\d+) dmg/,(m,n)=>(+n+3)+' dmg');
- }else if(b.c>0){o.uk='cost';o.c=b.c-1}
+ }else if(b.c>0&&/Add (\d+) Hooks? to your hand/.test(b.d)){o.uk='hook';const hm=b.d.match(/Add (\d+) Hooks? to your hand/),n=+hm[1]+1;o.d=b.d.replace(hm[0],`Add ${n} Hooks to your hand`);o.s=(b.s||'').replace(/\+(\d+) Hooks?/,'+'+n+' Hooks');o.f=t=>{b.f(t);if(S.combat)addHooks(1)}}
+ else if(b.c>0){o.uk='cost';o.c=b.c-1}
  else{o.uk='draw';const dm=b.d.match(/^Draw (\d+) cards?\./);o.d=dm?b.d.replace(dm[0],`Draw ${+dm[1]+1} cards.`):b.d.endsWith(' Sink.')?b.d.slice(0,-6)+' Draw 1 card. Sink.':b.d+' Draw 1 card.';o.s=dm?(b.s||'').replace(/[Dd]raw (\d+)/,(m,n)=>'Draw '+(+n+1)):(b.s||'')+', draw 1';o.f=t=>{b.f(t);if(S.combat)draw(1)}}
  C[id+'+']=o;if(CA[id])CA[id+'+']=CA[id];if(MOVES[id])MOVES[id+'+']=MOVES[id];
 }
@@ -7111,7 +7165,7 @@ try{mbArt()}catch(e){}
 /* retro roster (Dec 21): every enemy is a new creature drawn in the 16-bit style of the divers. Each new creature takes over an older enemy's moves (names change, moves stay), and creatures that walk stand on the floor like the divers */
 const RX={"admiral":[128,128,[1,0,126,127],"747de8"],"alphahound":[64,64,[0,1,64,64],"6ce1fc"],"angler":[64,64,[0,0,64,64],"ca9656"],"anvil":[64,64,[1,0,64,64],"084133"],"bellows":[128,128,[1,0,128,127],"694f44"],"bellringer":[128,128,[0,1,127,127],"259c6a"],"bosun":[64,64,[0,0,64,64],"2c9ac4"],"buoy":[64,64,[0,0,64,64],"6fc6d7"],"cantor":[64,64,[0,0,64,64],"30816e"],"cart":[64,64,[0,0,64,64],"fe9bea"],"ccrab":[64,64,[0,11,64,52],"0e77f4"],"choirengine":[128,128,[0,1,128,127],"52d4b8"],"cinder":[64,64,[0,0,64,63],"3f0aa8"],"clock":[128,128,[0,0,128,126],"9e735c"],"cogd":[64,64,[0,0,64,64],"b7cb5e"],"crab":[64,64,[0,0,64,61],"357631"],"crucible":[64,64,[0,0,64,64],"a5ebce"],"cslime":[64,64,[0,0,64,64],"51bd31"],"deckhand":[64,64,[0,0,64,64],"f84f81"],"diver":[64,64,[0,0,64,64],"cda40c"],"diver2":[64,64,[0,0,64,64],"8bb85f"],"drainmaw":[64,64,[0,0,64,64],"f77ed2"],"drownedheart":[128,128,[0,0,127,128],"33df86"],"eel":[64,64,[2,0,64,64],"f85839"],"engine":[128,128,[0,0,127,127],"8cf9bf"],"fathom":[128,128,[0,0,127,127],"719654"],"gargoyle":[64,64,[0,0,64,64],"b9cadd"],"gearwright":[128,128,[0,0,128,127],"ff98f3"],"golem":[64,64,[0,0,64,64],"f76bd9"],"gsmith":[64,64,[0,0,64,63],"8522c4"],"gull":[64,64,[0,13,64,49],"e4691f"],"hopper":[64,64,[0,0,64,64],"838dc5"],"hound":[64,64,[0,10,64,52],"14af7e"],"imp":[64,64,[0,0,64,64],"e650e9"],"jelly":[64,64,[0,0,63,64],"cf31e3"],"krane":[128,128,[0,0,127,127],"f760cb"],"lamplighter":[128,128,[0,1,127,125],"8cd287"],"lamprey":[64,64,[0,0,64,63],"8a4e60"],"ldiver":[64,64,[0,0,64,63],"162a2c"],"lure":[64,64,[0,1,64,60],"161f8b"],"moth":[64,64,[0,0,64,64],"e77211"],"oeel":[64,64,[0,5,64,64],"1d7742"],"press":[64,64,[0,0,64,64],"570f41"],"rat":[64,64,[0,0,64,64],"0ee29a"],"rigspider":[64,64,[1,0,64,64],"04cfa1"],"saw":[64,64,[0,0,64,64],"b8420d"],"sentinel":[64,64,[0,0,64,64],"68fe81"],"shellk":[64,64,[0,0,64,64],"563d38"],"siren":[128,128,[1,0,126,127],"204063"],"slag":[128,128,[0,0,127,127],"1f8b74"],"smelter":[64,64,[0,0,64,64],"7365e4"],"spinner":[64,64,[0,0,64,64],"fa9e37"],"spring":[64,64,[0,0,64,64],"b3438f"],"squid":[64,64,[0,1,64,64],"590b53"],"stevedore":[64,64,[1,0,64,64],"4e389f"],"tongs":[64,64,[1,0,55,64],"d51668"],"tug":[64,64,[0,0,64,64],"c167f9"],"urchin":[64,64,[0,0,64,64],"eeb9eb"],"verger":[64,64,[0,0,64,64],"b76638"],"warden":[64,64,[0,0,64,64],"46e63b"],"wisp":[64,64,[0,12,64,50],"3c355c"]};
 const RXN={"crab":"Barnacle Crab","eel":"Cutlass Eel","rat":"Bilge Slime","urchin":"Valve Puffer","golem":"Anchor Ghoul","gull":"Coral Maw","lamprey":"Lantern Jelly","gargoyle":"Skeleton Sailor","stevedore":"Old Diver","buoy":"Powder Monkey","diver2":"Drowned Deckhand","cslime":"Coral Slime","sentinel":"Harpoon Diver","drainmaw":"Kraken Spawn","verger":"Ghost Bosun","tug":"Mimic Chest","engine":"Captain Dreadwake","bellringer":"The Bell Kraken","krane":"Mother Slime","cinder":"Magma Slime","hound":"Magma Shark","moth":"Ember Eel","hopper":"Slag Toad","press":"Furnace Diver","imp":"Oil Slime","cart":"Furnace Crab","tongs":"Charred Skeleton","cogd":"Scald Shrimp","saw":"Molten Ray","spring":"Bubble Slime","gsmith":"Ghost Smith","crucible":"Crucible Slime","alphahound":"Lava Eel Matriarch","smelter":"Skeleton Foreman","anvil":"Anvil Turtle","bellows":"The Bellows Dragon","slag":"Slag Mother","gearwright":"The Forge Kraken","lure":"Abyss Angler","squid":"Vampire Squid","jelly":"Siphon Jelly","spinner":"Void Slime","diver":"Drowned Diver","oeel":"Abyss Eel","wisp":"Bone Fish","shellk":"Deep Isopod","deckhand":"Skeleton Harpooner","ccrab":"Ghost Shark","rigspider":"Gulper Eel","ldiver":"Lost Diver","warden":"Abyssal Hydra","angler":"Anvilhead","cantor":"Siren Sister","bosun":"Phantom Admiral","clock":"The Clockheart","siren":"The Drowned Siren","admiral":"Admiral of the Deep","lamplighter":"Ghost Lamplighter","choirengine":"The Drowned Choir","drownedheart":"The Sunken Heart","fathom":"Fathom, the Iron Serpent"};
-const RXG=new Set(["crab", "rat", "golem", "gargoyle", "stevedore", "cslime", "sentinel", "tug", "krane", "cinder", "hopper", "press", "imp", "cart", "tongs", "spring", "crucible", "smelter", "anvil", "slag", "bellows", "spinner", "shellk", "deckhand", "admiral", "bosun"]);
+const RXG=new Set(["crab", "rat", "golem", "gargoyle", "stevedore", "cslime", "sentinel", "tug", "krane", "cinder", "hopper", "press", "imp", "cart", "tongs", "spring", "crucible", "smelter", "anvil", "slag", "bellows", "spinner", "shellk", "deckhand", "admiral", "bosun", "engine"]);
 const RXDROP=["pump", "lampwatch", "choir", "weathercock", "minelayer", "hauler", "epress", "stoker", "cauldron", "pyre", "matriarch", "pendulum", "ediver", "matron", "echoshell", "wraith", "figurehead", "quartermaster"];
 function rxSvg(k){const d=RX[k];if(!d)return null;const W=d[0],H=d[1],bb=d[2],boss=!!(E[k]&&E[k].boss)||k==='fathom',el=boss||PX_ELITE.has(k),sc=el?1:.82,g=RXG.has(k),bh=bb[3]-bb[1],gap=g?0:bh*.16,vh=bh/sc+3+gap,vw=Math.max(bb[2]-bb[0]+6,vh*.55),cx=(bb[0]+bb[2])/2,vy=bb[3]+2+gap-vh,sw=(bb[2]-bb[0])*(g?.52:.4),sy=bb[3]+gap+.8;
  return `<svg class="spr pix rx${boss?' pxb nok nod':''}${g?' gnd':''}" viewBox="${(cx-vw/2).toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}"><ellipse class="rxsh" cx="${cx.toFixed(1)}" cy="${sy.toFixed(1)}" rx="${sw.toFixed(1)}" ry="${Math.max(2.4,bh*.055).toFixed(1)}" fill="#000" opacity="${g?.72:.62}"/><image href="art/rx-${k}-${d[3]}.webp" x="0" y="0" width="${W}" height="${H}" style="image-rendering:pixelated"/></svg>`}
@@ -7282,7 +7336,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 105</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 106</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -7456,7 +7510,7 @@ ldiver:'Lost his way in the trench. Now he wants company.'
 function meetNew(keys){const L=META.lore||{};return (keys||[]).filter((x,i,a)=>E[x]&&!L[x]&&a.indexOf(x)===i)}
 function meetSched(k,keys,kind){const t0=performance.now();const tick=()=>{if(!S||S.combat!==k||S.screen!=='combat')return;const w=(performance.now()-t0)/1000;
  const bn=k.banner&&k.banner.t!=='Your turn'&&k.banner.t!=='Enemy turn'?ago(k.banner.at)-(k.banner.dl||0):9,ib=k.intro?ago(k.intro.at):9;
- const ready=ago(k.fightAt)>=1.5&&bn>2.4&&ib>(k.intro&&k.intro.big?3.4:0)&&!document.querySelector('.modal,.ovl,#tut');
+ const ready=!(k.intro&&k.intro.wait)&&ago(k.fightAt)>=1.5&&bn>2.4&&ib>(k.intro&&k.intro.big?3.4:0)&&!document.querySelector('.modal,.ovl,#tut');
  if(ready||w>8){if(document.querySelector('.modal'))return setTimeout(tick,400);try{meetShow(keys.slice(0,3))}catch(e){}}else setTimeout(tick,200)};setTimeout(tick,600)}
 function meetShow(keys){if(!keys.length||document.getElementById('meet'))return;const fx=canFx(),tm=[];let i=0,dn=false,busy=false,cur=null;
  const o=document.createElement('div');o.id='meet';if(!fx)o.className='calm';o.setAttribute('role','dialog');document.body.appendChild(o);document.body.classList.add('meetfrz');
@@ -7567,6 +7621,104 @@ function ttTarget(){const a=alive();if(!a.length)return null;return a.slice().so
 let recapK=null;function recapRun(){if(!S||(S.screen!=='win'&&S.screen!=='over')||!S.endAt||showTitle){if(!S||(S.screen!=='win'&&S.screen!=='over'))recapK=null;return}if(recapK===S.endAt)return;recapK=S.endAt;if(!canFx())return;
  document.querySelectorAll('.end .rhelm,.end .rscroll,.end .rscroll .stats>div,.end .dboard .dfh').forEach(el=>{try{el.getAnimations().forEach(a=>{a.cancel();a.play()})}catch(e){}})}
 {const r1=render;render=function(){const out=r1.apply(this,arguments);try{recapRun()}catch(e){}return out}}
+
+/* every hand card shows its whole text, salvaged part included: shrink the words a little, then the picture, until it all fits */
+function handFit(){const cs=document.querySelectorAll('.s-combat .hand .card');for(const c of cs){const t=c.querySelector('.tx.long'),a=c.querySelector('.art');if(!t)continue;{const y=c.querySelector('.ty');if(y)y.style.display=''}t.style.fontSize='';t.style.lineHeight='';if(a)a.style.height='';if(a)a.style.flex='';
+ if(t.scrollHeight<=t.clientHeight+1)continue;let fs=parseFloat(getComputedStyle(t).fontSize)||12,g=0;t.style.lineHeight='1.12';
+ while(t.scrollHeight>t.clientHeight+1&&fs>9&&g++<12){fs-=.5;t.style.fontSize=fs+'px'}
+ if(a&&t.scrollHeight>t.clientHeight+1){let h=a.offsetHeight;const mn=c.clientHeight*.2;a.style.flex='0 0 auto';g=0;while(t.scrollHeight>t.clientHeight+1&&h>mn&&g++<30){h-=3;a.style.height=h+'px'}}
+ if(t.scrollHeight>t.clientHeight+1){const y=c.querySelector('.ty');if(y)y.style.display='none';if(a){let h=a.offsetHeight;g=0;while(t.scrollHeight>t.clientHeight+1&&h>c.clientHeight*.12&&g++<20){h-=3;a.style.height=h+'px'}}}
+ if(t.scrollHeight>t.clientHeight+1){g=0;while(t.scrollHeight>t.clientHeight+1&&fs>7.5&&g++<6){fs-=.5;t.style.fontSize=fs+'px'}}}}
+{const r3=render;render=function(){const out=r3.apply(this,arguments);try{if(S&&S.screen==='combat')handFit()}catch(e){}return out}}
+addEventListener('resize',()=>{try{if(S&&S.screen==='combat')handFit()}catch(e){}});
+
+/* ================= v106: achievements, Ottilie's errands, the Endless Trench ================= */
+let trPick=false;
+const tMeters=d=>d*85+(d*37%23);
+const trOpen=()=>!!(META.beatFathom||META.trOpen);
+/* ---------- achievements ---------- */
+const ACH=[['first','First Dive','Win your first fight.','b'],['salv','Salvager','Graft your first salvage part.','b'],['shop','Window Shopper','Buy something from Ottilie.','b'],['clean','Clean Hands','Win a fight without losing any HP.','b'],['bottoms','Bottoms Up','Drink 10 tonics.','b'],['bell','Bell Silencer','Beat the Bellringer.','b'],
+ ['splash','Big Splash','Deal 40 damage with one hit.','s'],['kit','Full Kit','Hold 5 keepsakes at once.','s'],['combo','Combo','Play 10 cards in one turn.','s'],['surf','Surfaced','Win a run.','s'],['bronze','Bronze Trim','Get a card to 50 plays.','s'],['daily','Daily Diver','Finish 7 daily dives.','s'],['graft5','Graft Master','Graft 5 parts in one run.','s'],['errand','Errand Runner','Finish 3 of Ottilie\u2019s errands.','s'],
+ ['three','Three Divers','Win a run with Wren, Marla and Nix.','g'],['tide5','Tide Turner','Win a run on Tide 5.','g'],['fathom','Fathom Slayer','Beat the Fathom trench fight.','g'],['thin','Thin Deck','Win a run with 15 cards or fewer.','g'],['lungs','Iron Lungs','Win a run without resting at an air pocket.','g'],['noheal','No Heals','Win a run without healing at all.','g']];
+const ACHC={b:['#e0a066','#8a5226'],s:['#eef2f4','#8a96a0'],g:['#ffe38a','#c88a20']};
+const cupSvg=t=>{const [a,b]=ACHC[t]||ACHC.b;return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14v5a7 7 0 0 1-14 0z" fill="${a}" stroke="#000" stroke-width="1.5"/><path d="M9 7H5v2a4 4 0 0 0 4 4M23 7h4v2a4 4 0 0 1-4 4" fill="none" stroke="${b}" stroke-width="2"/><rect x="14" y="16" width="4" height="5" fill="${b}" stroke="#000"/><rect x="10" y="21" width="12" height="4" fill="${a}" stroke="#000" stroke-width="1.5"/><path d="M12 7v4" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/></svg>`};
+META.ach=META.ach||{};META.ac=META.ac||{};
+let achQ=[],achBusy=false,trSel=null;
+function achGet(id){if(!META.ach||META.ach[id])return;const a=ACH.find(x=>x[0]===id);if(!a)return;META.ach[id]=Date.now();try{saveMeta()}catch(e){}achQ.push(a);achNext()}
+function achNext(){if(achBusy||!achQ.length||!document.body)return;achBusy=true;const a=achQ.shift(),el=document.createElement('div');el.className='achpop t'+a[3];el.setAttribute('role','status');
+ el.innerHTML=`${cupSvg(a[3])}<div><small>Achievement earned</small><b>${a[1]}</b><span>${a[2]}</span></div>`;document.body.appendChild(el);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));try{Snd.sfx('chime')}catch(_){}
+ setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{el.remove();achBusy=false;achNext()},450)},3000)}
+function achRetro(){try{const M=META;const set=id=>{if(!M.ach[id])M.ach[id]=1};
+ if((M.runs||0)>0)set('first');if((M.wins||0)>0)set('surf');const w=M.winH||{};if(w.wren&&w.marla&&w.nix)set('three');if((M.hist||[]).some(h=>h.win&&(h.tide||0)>=5&&!h.fun))set('tide5');
+ if(M.beatFathom)set('fathom');if(M.plays&&Object.values(M.plays).some(v=>v>=50))set('bronze');if(Object.keys(M.best||{}).length>=7)set('daily');if((M.ac.ton||0)>=10)set('bottoms');if((M.ac.err||0)>=3)set('errand');saveMeta()}catch(e){}}
+achRetro();
+function trophyV(){const got=ACH.filter(a=>META.ach[a[0]]).length,sel=ACH.find(a=>a[0]===trSel);let rows='';for(let r=0;r<ACH.length;r+=5)rows+=`<div class="trow">${ACH.slice(r,r+5).map(a=>`<button class="tro ${META.ach[a[0]]?'on':'off'} ${trSel===a[0]?'sel':''}" data-act="trophy" data-id="${a[0]}" aria-label="${a[1]}${META.ach[a[0]]?'':', not earned yet'}">${cupSvg(a[3])}</button>`).join('')}</div>`;
+ return `<h2>Trophy wall</h2><p class="mute">${got} of ${ACH.length} earned</p><div class="tshelf">${rows}</div><div class="tinfo">${sel?`<b>${sel[1]}${META.ach[sel[0]]?'':' (not yet)'}</b><br>${sel[2]}`:'Tap a trophy to see how to earn it.'}</div><button class="pri" data-act="panelx">Done</button>`}
+/* ---------- Ottilie's errands ---------- */
+function errEligible(){return S&&!S.errand&&!S.daily&&!S.trench&&(S.errCh!==(S.ch||1))&&(S.stats.depth||0)<10}
+function errTarget(){try{const P2=chap().pools;const gs=shuffle((P2.elite||[]).slice());for(const g of gs){const arr=Array.isArray(g)?g:[g];const k=arr.find(x=>E[x]&&!E[x].boss);if(k)return k}}catch(e){}return null}
+function errHoldG(w){if(!S||!S.errand||S.errand.held||!w||w.got.graft)return null;let G=[];try{G=rGrafts(w)}catch(e){}return G.find(g=>g&&g.key===S.errand.key)||null}
+function errJar(){const e=S&&S.errand;if(!e)return '';return `<button class="relic ejar ${e.held?'full':''}" data-act="errtip" aria-label="Ottilie\u2019s errand">${e.held?`<span class="jarI">${SPR[e.key]||''}</span><i>For Ottilie</i>`:'<svg viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" fill="#e8d7a8" stroke="#000"/><path d="M5 5h6M5 7h6M5 9h4" stroke="#6a3a14"/><circle cx="12" cy="12" r="2.5" fill="#c0392b" stroke="#000"/></svg>'}</button>`}
+function errName(){const e=S.errand;return e?E[e.key].n.replace(/^The /,''):''}
+/* ---------- endless trench ---------- */
+const TRB={rows:null,err:'',at:0};
+function trPress(){return S&&S.trench?1+.15*Math.floor(Math.max(0,S.trench.d-1)/5):1}
+function trNext(d){return d%6===0?'shop':d%3===0?'rest':d%4===0?'elite':'fight'}
+const TRN={fight:'A fight',elite:'An elite fight',rest:'An air pocket',shop:'Ottilie\u2019s shop'};
+function trBoard(){if(typeof dlyOk!=='function'||!dlyOk()||TRB.busy||performance.now()-TRB.at<20000&&TRB.rows)return;TRB.busy=true;TRB.at=performance.now();dbRpc('tw_trench_board',{}).then(r=>{TRB.rows=r||[];TRB.err=''}).catch(e=>{TRB.err=e.message}).finally(()=>{TRB.busy=false;if(S&&S.screen==='trench')render()})}
+function vTrench(){const T0=S.trench,d=T0.d,nx=d+1,best=Math.max(META.tBest||0,0),pr=trPress(),np=1+.15*Math.floor(Math.max(0,nx-1)/5),top=Math.min(94,6+d*2.6),rt=Math.min(94,6+best*2.6);trBoard();
+ const brd=TRB.rows&&TRB.rows.length?`<table class="tbrd">${TRB.rows.slice(0,8).map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}.</td><td>${r.me?'You':String(r.name||'Diver').replace(/[<>&]/g,'')}</td><td>${tMeters(r.depth|0)} m</td></tr>`).join('')}</table>`:TRB.err?`<p class="mute">${TRB.err}</p>`:'';
+ return `<section class="scene trench"><div class="pic wide trpic" style="background-image:url(art/px-arena-r1-vent-trench.webp);filter:brightness(${Math.max(.42,1-d*.025).toFixed(2)})"><div class="trg"><i class="rec" style="top:${rt}%"></i><i class="mk" style="top:${top}%"></i></div><div class="trdv">${idl(hero(),'trench')}</div></div>
+ <h1>Endless Trench</h1><p class="lead">${d?`You\u2019re at depth ${d}, ${tMeters(d)} metres down.`:'The trench opens beneath you.'} ${best?`Your record is depth ${best} (${tMeters(best)} m).`:'Set your first record.'}</p>
+ <div class="trinfo"><div><small>Next stop</small><b>${TRN[trNext(nx)]}</b></div><div><small>Pressure</small><b>${np>1?'+'+Math.round((np-1)*100)+'% monster health and damage':'Normal'}</b></div></div>
+ ${np>pr?'<p class="trwarn">The pressure rises at the next depth.</p>':''}<button class="pri big" data-act="tdive">Sink to depth ${nx}</button>${brd?`<h2>Trench board</h2>${brd}`:''}</section>`}
+function trDive(){const T0=S.trench;if(!T0||S.ended)return;const d=++T0.d;S.stats.depth=d;S.ch=Math.min(3,1+Math.floor((d-1)/8));S.back=null;const t=trNext(d);
+ if(t==='fight')startFight(pickFight(d<3?'easy':'hard'),'fight',Math.min(12,d));else if(t==='elite')startFight(pick(chap().pools.elite),'elite',8);else if(t==='rest')S.screen='rest';else genShop();render()}
+/* ---------- wrappers ---------- */
+{const o=startFight;startFight=function(keys,kind,row){const r=o.apply(this,arguments);try{const k=S.combat;if(k){k.hp0=S.hp;if(S.trench){const f=trPress();if(f>1)k.enemies.forEach(e=>{e.hp=e.max=Math.round(e.max*f)})}}}catch(e){}return r}}
+{const o=calcE;calcE=function(e,base){const d=o.apply(this,arguments);return S&&S.trench?Math.round(d*trPress()):d}}
+{const o=hurtP;hurtP=function(d){const h=S.hp,r=o.apply(this,arguments);try{if(S.combat&&S.hp<h)S.combat.hurt=1}catch(e){}return r}}
+{const o=heal;heal=function(n){const h=S.hp,r=o.apply(this,arguments);try{if(S.hp>h)S.stats.healed=1}catch(e){}return r}}
+{const o=winFight;winFight=function(){const k=S&&S.combat;try{if(k){achGet('first');if(!k.hurt&&S.hp>=(k.hp0||0))achGet('clean');if(k.kind==='boss'&&k.enemies.some(e=>e.key==='bellringer'))achGet('bell')}}catch(e){}return o.apply(this,arguments)}}
+{const o=endRun;endRun=function(win){const was=S&&S.ended;const r=o.apply(this,arguments);try{if(S&&!was){
+ if(win){achGet('surf');const w=META.winH||{};if(w.wren&&w.marla&&w.nix)achGet('three');if((S.tide||0)>=5&&!S.fun)achGet('tide5');if(S.deck.length<=15)achGet('thin');if(!S.stats.rested)achGet('lungs');if(!S.stats.healed)achGet('noheal')}
+ if(S.fathomBeat)achGet('fathom');if(S.daily&&Object.keys(META.best||{}).length>=7)achGet('daily');
+ if(S.trench){const d=S.trench.d;S.trench.rec=d>(META.tBest||0);META.tBest=Math.max(META.tBest||0,d);saveMeta();if(typeof dlyOk==='function'&&dlyOk()&&d>0)dbRpc('tw_trench_submit',{p_depth:d,p_diver:hero()}).then(()=>{TRB.at=0}).catch(()=>{})}}}catch(e){}return r}}
+{const o=useTonic;useTonic=function(i,tw){const had=S&&S.potions[i];const r=o.apply(this,arguments);try{if(had&&!S.potions[i]){META.ac.ton=(META.ac.ton||0)+1;saveMeta();if(META.ac.ton>=10)achGet('bottoms')}}catch(e){}return r}}
+{const o=playCard;playCard=function(i,t){const k=S&&S.combat,n0=k?k.hand.length:0,r=o.apply(this,arguments);try{if(k&&k.hand.length<n0){if(k.tcT!==k.turn){k.tcT=k.turn;k.tc=0}k.tc++;if(k.tc>=10)achGet('combo');if(META.plays&&Object.values(META.plays).some(v=>v>=50))achGet('bronze')}}catch(e){}return r}}
+{const o=gainRelic;gainRelic=function(id){const r=o.apply(this,arguments);try{if(S.relics.length>=5)achGet('kit')}catch(e){}return r}}
+{const o=genShop;genShop=function(){const r=o.apply(this,arguments);try{if(S.shop&&errEligible()&&R01()<.6){const k=errTarget();if(k)S.shop.offer=k}}catch(e){}return r}}
+{const o=nextChapter;nextChapter=function(){try{if(S.errand&&!S.errand.held){toast('Ottilie\u2019s errand for the '+errName()+' ran out with the chapter.');S.errand=null}}catch(e){}return o.apply(this,arguments)}}
+{const o=act;act=function(a,ds){ds=ds||{};
+ switch(a){
+  case'trench':if(!trOpen()){toast('The Endless Trench opens after you beat Fathom at the bottom of a dive.');return}pickHero=true;funPick=false;trPick=true;panel=null;if(!HEROES[pickSel]||!heroOpen(pickSel))pickSel='wren';render();return;
+  case'tdive':trDive();return;
+  case'trophy':trSel=ds.id;try{Snd.sfx('ui')}catch(_){}render();return;
+  case'erryes':{const s=S.shop;if(!s||!s.offer)return;S.errand={key:s.offer,ch:S.ch||1};s.offer=null;s.msg=`<b>Deal!</b>Bring me a part from the ${errName()}. Salvage it after you beat it, and keep it for me.`;S.errCh=S.ch||1;try{Snd.sfx('ui')}catch(_){}render();setTimeout(()=>{try{ottReact('happy')}catch(_){}},0);return}
+  case'errno':{const s=S.shop;if(!s)return;s.offer=null;S.errCh=S.ch||1;s.msg='Suit yourself, diver.';render();return}
+  case'errtip':{const e=S.errand;if(!e)return;toast(e.held?`You\u2019re holding the ${e.held.n} for Ottilie. Hand it in at her next shop for a free rare card or 40% off.`:`Ottilie wants a part from the ${errName()}. Beat it, then hold its part for her instead of grafting it.`);return}
+  case'rhold':{const w=S.reward,g=errHoldG(w);if(!g)return;S.errand.held={...g};w.got.graft=1;try{Snd.sfx('clank')}catch(_){}toast('The '+g.n+' goes in a jar for Ottilie.');render();return}
+  case'errcard':{const s=S.shop,e=S.errand;if(!s||!e||!e.held)return;const ids=rollCards(3,'rare');S.modal={k:'egift',ids};errDone();render();return}
+  case'errdisc':{const s=S.shop,e=S.errand;if(!s||!e||!e.held)return;const cut=x=>Math.max(1,Math.round(x*.6));[s.cards,s.ncards||[],s.relics,s.pots].forEach(a=>a.forEach(w=>{if(!w.sold)w.p=cut(w.p)}));s.rm=cut(s.rm);s.up=cut(s.up||75);s.disc=1;errDone();s.msg='<b>A deal\u2019s a deal!</b>Everything here is 40% off for you today.';render();setTimeout(()=>{try{ottReact('happy')}catch(_){}},0);return}
+  case'egpick':{const m=S.modal;if(!m||m.k!=='egift')return;const id=m.ids[+ds.i];if(id)S.deck.push(newCard(id));S.modal=null;if(S.shop)S.shop.msg='<b>Pleasure doing business!</b>Enjoy the card.';try{Snd.sfx('relic')}catch(_){}render();setTimeout(()=>{try{ottReact('happy')}catch(_){}},0);return}
+ }
+ const gd0=S&&S.reward&&S.reward.got&&S.reward.got.graft,sh0=S&&S.shop&&(S.shop.boughtAny||S.shop.rmDone||S.shop.upDone),ek=S&&S.errand&&!S.errand.held?S.errand.key:null,gs=S&&S.reward?S.reward.gsel:null;
+ const r=o.apply(this,arguments);
+ try{if(a==='gft'&&S&&S.reward&&S.reward.got.graft&&!gd0){S.stats.grafts=(S.stats.grafts||0)+1;achGet('salv');if(S.stats.grafts>=5)achGet('graft5');if(ek){const G=rGrafts(S.reward),g=G[gs||0];if(g&&g.key===ek){S.errand=null;toast('You grafted the part Ottilie wanted, so her errand ends.')}}}
+  if(a==='rheal'){S.stats.rested=1}
+  if(S&&S.shop&&!sh0&&(S.shop.boughtAny||S.shop.rmDone||S.shop.upDone))achGet('shop')}catch(e){}
+ return r}}
+function errDone(){const e=S.errand;S.errand=null;S.errCh=S.ch||1;META.ac.err=(META.ac.err||0)+1;saveMeta();if(META.ac.err>=3)achGet('errand');try{Snd.sfx('coin')}catch(_){}}
+/* shop bubble: errand offer or hand-in */
+{const o=vShop;vShop=function(){let h=o.apply(this,arguments);try{const s=S.shop;let msg=null;
+ if(S.errand&&S.errand.held&&!s.disc)msg=`<b>Ooh! Is that my ${S.errand.held.n}?</b>Hand it over and pick your reward:<span class="ebtns"><button class="pri" data-act="errcard">Free rare card</button><button class="ghost" data-act="errdisc">40% off this shop</button></span>`;
+ else if(s.offer&&!S.errand){const n=E[s.offer]?E[s.offer].n.replace(/^The /,''):'';msg=`<b>Psst, diver.</b>Bring me a part from the ${n} this chapter and I\u2019ll make it worth your while.<span class="ebtns"><button class="pri" data-act="erryes">Take the errand</button><button class="ghost" data-act="errno">No thanks</button></span>`}
+ if(msg)h=h.replace(/<div class="sinfo">[\s\S]*?<\/div><span class="sgold">/,`<div class="sinfo eoffer">${msg}</div><span class="sgold">`)}catch(e){}return h}}
+VIEWS.shop=()=>vShop();
+/* trench: never show the chapter map */
+{const o=render;render=function(){try{if(S&&S.trench&&!S.ended&&(S.screen==='map'||S.screen==='chapter'))S.screen='trench'}catch(e){}const r=o.apply(this,arguments);try{if(S&&S.stats&&(S.stats.big||0)>=40)achGet('splash')}catch(e){}return r}}
+{const o=vEnd;vEnd=function(win){let h=o.apply(this,arguments);try{if(S&&S.trench){const d=S.trench.d;h=h.replace('<p class="lead">',`<p class="lead tdep"><b>Depth ${d}, ${tMeters(d)} metres down.</b> ${S.trench.rec?'A new trench record!':'Your record: depth '+(META.tBest||d)+'.'}</p><p class="lead">`)}}catch(e){}return h}}
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
 </script>
