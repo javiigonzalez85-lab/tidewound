@@ -2803,7 +2803,7 @@ function hurtP(d){const p=P(),b=Math.min(p.block,d);p.block-=b;d-=b;S.hp=Math.ma
 function tick(x){for(const k of['weak','exp'])if(x.st[k]){x.st[k]--;if(!x.st[k])delete x.st[k]}}
 function potRoll(){const c=S.potC==null?.4:S.potC,hit=R01()<c;S.potC=hit?Math.max(0,c-.1):Math.min(1,c+.1);return hit}
 function givePot(id){const i=S.potions.indexOf(null);if(i<0)return false;S.potions[i]=id;return true}
-function gainRelic(id){S.relics.push(id);try{Snd.sfx('relic')}catch(e){}R[id].on&&R[id].on();toast(`${R[id].n}: ${R[id].d}${R[id].bad?' Downside: '+R[id].bad:''}`)}
+function gainRelic(id){S.relics.push(id);try{Snd.sfx('relic')}catch(e){}R[id].on&&R[id].on()}/*TOASTFIX2*/
 const STARTERS=['boiler','pvalve','tinder','lantern'];
 function rollCards(n,mode){const ids=Object.keys(C).filter(k=>C[k].r>=0&&(C[k].h===hero()||tw('cross')&&HEROES[C[k].h])&&cardOpen(k)&&!C[k].up),out=[];let g=0;while(out.length<n&&g++<300){let r;if(mode==='rare')r=2;else{const x=R01()*100,el=mode==='elite';r=x<(el?24:10)?2:x<(el?62:42)?1:0}let pool=ids.filter(k=>C[k].r===r&&!out.includes(k));if(!pool.length&&mode==='rare')pool=ids.filter(k=>C[k].r===1&&!out.includes(k));if(pool.length)out.push(pick(pool))}if(has('sirenp')&&mode!=='rare'&&out.length&&!out.some(k=>C[k].r===2)){const rp=ids.filter(k=>C[k].r===2&&!out.includes(k));if(rp.length)out[out.length-1]=pick(rp)}return out}
 
@@ -2858,10 +2858,10 @@ function pickFight(tier){const c=CH[(S&&S.ch)||1]||CH[1],own=chap().pools,sets=c
  const g=pick(pool);S.fseen=[...(S.fseen||[]),key(g)].slice(-40);S.lastFoes=[...new Set(g)];return g}
 /* an Unknown room is usually an event, but it can hide a fight (likelier each time it doesn't), a shop or a chest */
 function unkSurprise(n){if(S.daily&&false)return false;const f=S.unkF==null?.1:S.unkF,x=R01();
- if(x<f){S.unkF=.1;S.unkHit='fight';toast('It was a trap: monsters wait in the dark.');startFight(pickFight(n.r<3?'easy':'hard'),'fight',n.r);return true}
+ if(x<f){S.unkF=.1;S.unkHit='fight';0;startFight(pickFight(n.r<3?'easy':'hard'),'fight',n.r);return true}
  S.unkF=Math.min(.5,f+.1);
- if(x<f+.03){S.unkHit='shop';toast('Lights in the dark: Ottilie has set up shop here.');genShop();return true}
- if(x<f+.05){S.unkHit='chest';toast('Hidden in the dark: a sea chest.');S.chest={open:0,relic:null};S.screen='chest';return true}
+ if(x<f+.03){S.unkHit='shop';0;genShop();return true}
+ if(x<f+.05){S.unkHit='chest';0;S.chest={open:0,relic:null};S.screen='chest';return true}
  return false}
 function enterNode(k){
  S.back=null;const n=S.map.nodes[k];S.pos=k;S.path.push(k);S.stats.depth=n.r+1;
@@ -4148,7 +4148,7 @@ function act(a,ds){
  case'hlock':{const hh=HEROES[ds.id];if(hh)toast(hh.n+' unlocks when any diver reaches level '+HUNL[ds.id]+'. Your best is level '+topLvl()+'.');break}
  case'hero':if(!heroOpen(ds.id))break;Snd.sfx('ui');pickSel=ds.id;pickTide=Math.min(pickTide,tideOf(pickSel));render();break;
  case'tide':Snd.sfx('ui');pickTide=+ds.i;render();break;
- case'go':if(!heroOpen(pickSel))pickSel='wren';pickHero=false;if(funPick){const t=funTw.length?funTw.slice():[pick(TWISTS)[0]];funPick=false;startDive(pickSel,{tide:pickTide,fun:1,tw:t});setTimeout(()=>{try{toast('Twists: '+t.map(TWN).join(', '))}catch(_){}},900/SET.speed)}else startDive(pickSel,{tide:pickTide});break;
+ case'go':if(!heroOpen(pickSel))pickSel='wren';pickHero=false;if(funPick){const t=funTw.length?funTw.slice():[pick(TWISTS)[0]];funPick=false;startDive(pickSel,{tide:pickTide,fun:1,tw:t});setTimeout(()=>{try{0}catch(_){}},900/SET.speed)}else startDive(pickSel,{tide:pickTide});break;
  case'fun':pickHero=true;funPick=true;panel=null;if(!HEROES[pickSel]||!heroOpen(pickSel))pickSel='wren';pickTide=Math.min(pickTide,tideOf(pickSel));render();break;
  case'twt':{Snd.sfx('ui');const id=ds.id,i=funTw.indexOf(id);if(i>=0)funTw.splice(i,1);else if(funTw.length<3)funTw.push(id);else toast('Pick up to 3 twists. Tap one to take it off.');render();break}
  case'twr':{Snd.sfx('ui');const o=TWISTS.map(t=>t[0]).filter(x=>!(funTw.length===1&&funTw[0]===x));funTw=[pick(o)];render();break}
@@ -4180,7 +4180,7 @@ function act(a,ds){
  case'relic':break;
  case'pot':S.modal={k:'pot',i:+ds.i};render();break;
  case'potuse':useTonic(S.modal.i);break;
- case'snd':Snd.toggle();render();toast(Snd.isOn()?'Sound on.':'Sound off.');break;
+ case'snd':Snd.toggle();render();0;break;
  case'potdrop':S.potions[S.modal.i]=null;S.modal=null;render();break;
  case'close':Snd.sfx('menuClose');if(S.modal&&S.modal.k==='upgrade')upView=false;S.modal=null;render();break;
  case'none':break;
@@ -4192,29 +4192,29 @@ function act(a,ds){
  case'rboss':gainRelic(S.reward.relics[+ds.i]);S.reward.got.relic=1;render();break;
  case'rbskip':S.reward.got.relic=1;render();break;
  case'menu':if(S&&(S.screen==='win'||S.screen==='over')){act('home',ds);break}if(busy){toast('Wait a moment for the monsters to finish moving.');break}Snd.sfx('menuOpen');panel='menu';render();break;
- case'savequit':panel=null;save();showTitle=true;pickHero=false;render();toast('Run saved. Tap Continue run to pick it back up.');break;
+ case'savequit':panel=null;save();showTitle=true;pickHero=false;render();0;break;
  case'cs-skip':try{localStorage.setItem(CSW,'1')}catch(e){}csOpenW=false;csMsg='';render();break;case'cs-open':csOpenW=true;csMsg='';render();break;case'cs-in':csSignIn(false);break;case'cs-new':csSignIn(true);break;case'cs-out':csDelAsk=false;csSignOut();break;case'cs-del':csDelAsk=true;csMsg='';render();break;case'cs-del-no':csDelAsk=false;render();break;case'cs-del-yes':csDelete();break;case'cs-sync':csSync(true);break;
- case'abandon':if(busy)break;panel=null;S.abandoned=1;S.combat=null;endRun(0);try{localStorage.removeItem(KEY)}catch(e){}S=null;saved=null;hasSave=false;showTitle=false;pickHero=true;render();toast('Run abandoned. Pick a hero for a new dive.');break;
+ case'abandon':if(busy)break;panel=null;S.abandoned=1;S.combat=null;endRun(0);try{localStorage.removeItem(KEY)}catch(e){}S=null;saved=null;hasSave=false;showTitle=false;pickHero=true;render();0;break;
  case'upview':{const sel=['.sheet','main','#app'],keep=sel.map(q=>{const e=document.querySelector(q);return e?e.scrollTop:0}),wy=window.scrollY||0;upView=!upView;render();sel.forEach((q,i)=>{const e=document.querySelector(q);if(e){if(q==='.sheet')e.style.animation='none';e.scrollTop=keep[i]}});window.scrollTo(0,wy);break}
- case'rcard':{const id=S.reward.cards[+ds.i];S.deck.push(newCard(id));S.reward.got.card=1;toast(`${C[id].n} joined your deck.`);render();break}
+ case'rcard':{const id=S.reward.cards[+ds.i];S.deck.push(newCard(id));S.reward.got.card=1;0;render();break}
  case'rskip':S.reward.got.card=1;render();break;
  case'tomap':toMap();scrollMap();break;
- case'rheal':if(has('furnace'))break;heal(Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1)));toast('You rest and heal.');toMap();scrollMap();break;
+ case'rheal':if(has('furnace'))break;heal(Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1)));0;toMap();scrollMap();break;
  case'rscrap':S.modal={k:'remove',from:'rest'};render();break;
  case'rup':upView=true;S.modal={k:'upgrade',from:'rest'};render();break;
  case'rgraft':S.reward.gsel=rGrafts(S.reward).length>1?null:0;S.modal={k:'graft'};render();break;
  case'gpick':Snd.sfx('ui');S.reward.gsel=+ds.i;render();break;
  case'gback':S.reward.gsel=null;render();break;
- case'gft':{const c=S.deck[+ds.i],G=rGrafts(S.reward);if(c&&G.length){c.g={...G[S.reward.gsel||0]};S.reward.got.graft=1;Snd.sfx('clank');toast(`The ${c.g.n} is bolted onto ${C[c.id].n}.`)}S.modal=null;render();break}
- case'upc':{const from=S.modal&&S.modal.from,msg=S.modal&&S.modal.msg,n=upCard(+ds.i);S.modal=null;upView=false;if(n)toast(n+' was upgraded.');if(from==='shop'){S.gold-=S.shop.up||75;S.shop.upDone=1;render()}else if(from==='event'&&S.event)evDone((msg?msg+' ':'')+(n?'You upgrade '+n+'.':''));else{toMap();scrollMap()}break}
+ case'gft':{const c=S.deck[+ds.i],G=rGrafts(S.reward);if(c&&G.length){c.g={...G[S.reward.gsel||0]};S.reward.got.graft=1;Snd.sfx('clank');0}S.modal=null;render();break}
+ case'upc':{const from=S.modal&&S.modal.from,msg=S.modal&&S.modal.msg,n=upCard(+ds.i);S.modal=null;upView=false;if(n)0;if(from==='shop'){S.gold-=S.shop.up||75;S.shop.upDone=1;render()}else if(from==='event'&&S.event)evDone((msg?msg+' ':'')+(n?'You upgrade '+n+'.':''));else{toMap();scrollMap()}break}
  case'buyup':{const s=S.shop;if(s.upDone)return;s.up=s.up||75;if(S.gold<s.up){toast('Not enough gold.');return}if(!S.deck.some(canUp)){toast('Every card in your deck is already upgraded.');return}upView=true;S.modal={k:'upgrade',from:'shop'};render();break}
  case'showmap':Snd.sfx('menuOpen');S.modal={k:'map'};render();break;
  case'goback':if(S.back){S.screen=S.back.s;S[S.back.s]=S.back.v;S.back=null;render()}break;
- case'rm':{const c=S.deck.splice(+ds.i,1)[0],from=S.modal.from,msg=S.modal.msg;S.modal=null;toast(`${C[c.id].n} was scrapped.`);
+ case'rm':{const c=S.deck.splice(+ds.i,1)[0],from=S.modal.from,msg=S.modal.msg;S.modal=null;0;
   if(from==='bless'){blessRmDone()}else if(from==='shop'){S.gold-=S.shop.rm;S.shop.rmDone=1;S.rmN=(S.rmN||0)+1;render()}else if(from==='event')evDone(msg?`You give up your ${C[c.id].n}. ${msg}`:`The tinkerer takes your ${C[c.id].n} apart and hums happily.`);else{toMap();scrollMap()}break}
  case'buy':{const s=S.shop,arr=ds.kind==='card'?s.cards:ds.kind==='ncard'?(s.ncards||[]):ds.kind==='relic'?s.relics:s.pots,w=arr[+ds.i];if(w.sold)return;if(S.gold<w.p){toast('Not enough gold.');return}
   if(ds.kind==='pot'&&!givePot(w.id)){toast('Your tonic slots are full.');return}
-  S.gold-=w.p;w.sold=1;Snd.sfx('coin');if(ds.kind==='card'||ds.kind==='ncard'){S.deck.push(newCard(w.id));toast(`${C[w.id].n} joined your deck.`)}else if(ds.kind==='relic')gainRelic(w.id);render();break}
+  S.gold-=w.p;w.sold=1;Snd.sfx('coin');if(ds.kind==='card'||ds.kind==='ncard'){S.deck.push(newCard(w.id));0}else if(ds.kind==='relic')gainRelic(w.id);render();break}
  case'buyrm':if(S.shop.rmDone)return;if(S.gold<S.shop.rm){toast('Not enough gold.');return}S.modal={k:'remove',from:'shop'};render();break;
  case'ev':{const b0={r:S.relics.slice(),p:S.potions.slice(),d:S.deck.map(c=>c.u)};EV[S.event.k].ch[+ds.i].f();if(S.event&&S.screen==='event')S.event.got={r:S.relics.filter(x=>!b0.r.includes(x)),p:S.potions.filter((x,i)=>x&&x!==b0.p[i]),c:S.deck.filter(c=>!b0.d.includes(c.u)).map(c=>c.id)};render();break}
  case'open':S.chest.open=1;S.chest.at=Date.now();Snd.sfx('chime');setTimeout(()=>Snd.sfx('sparkle'),1250);S.chest.relic=rollRelic('chest');if(S.chest.relic)gainRelic(S.chest.relic);else S.gold+=60;render();break;
@@ -6963,7 +6963,7 @@ async function csSync(manual){if(!csOn()||!CSY.uid||csBusy||!navigator.onLine)re
    if(v!==lv){ch.push(k);if(v==null)csRm.call(localStorage,k);else csRaw.call(localStorage,k,v);CSY.t[k]=t}}}finally{csApplying=false}
   if(ch.length)csLoadIn(ch);
   await csRest('POST','',{user_id:CSY.uid,data:out,updated_at:new Date().toISOString()});
-  CSY.last=Date.now();CSY.err='';csSave();if(manual)toast('Your progress is saved to the cloud.');if(ch.length&&(showTitle||pickHero))render();
+  CSY.last=Date.now();CSY.err='';csSave();if(manual)0;if(ch.length&&(showTitle||pickHero))render();
  }catch(e){CSY.err=e.message;csSave();if(manual)toast(e.message)}
  finally{csBusy=false;if(panel==='settings'){const a=document.activeElement;if(!a||!/^(INPUT)$/.test(a.tagName))render()}}}
 async function csSignIn(create){const em=((document.getElementById('cs-em')||{}).value||'').trim(),pw=(document.getElementById('cs-pw')||{}).value||'';
@@ -7000,7 +7000,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 91</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 92</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
