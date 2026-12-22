@@ -1392,6 +1392,52 @@ html.calm .wpic .wbb{display:none}
 .shopgrid.sitems .ware .loot>svg,.shopgrid.sitems .ware .loot>.ri,.shopgrid.sitems .ware .loot>img{flex:0 0 auto;width:40px;height:40px}
 .shopgrid.sitems .ware .loot>span{min-width:0;width:100%;overflow-wrap:anywhere;hyphens:auto;font-size:15px;line-height:1.2}
 .shopgrid.sitems .ware .loot small{font-size:12.5px;line-height:1.3;margin-top:3px}
+
+/*SHOP1*/
+.s-shop .shop1{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:var(--kh,140px) 1fr auto auto;gap:8px;width:100%;max-width:1300px;margin:0 auto;padding:4px;box-sizing:border-box;overflow:hidden}
+.s-shop .shop1.land{grid-template-columns:var(--kw,27%) 1fr;grid-template-rows:1fr auto auto}
+.s-shop .shop1 .skeep{position:relative;width:100%!important;height:100%;margin:0;border-radius:10px;overflow:hidden;border:2px solid #000;box-shadow:inset 0 0 0 2px #5e3d0e}
+.s-shop .shop1.land .skeep{grid-row:1/4}
+.s-shop .shop1 .skeep .pxroom{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.s-shop .shop1 .skeep .pxbgi{background-size:cover!important;background-position:center 30%!important}
+.s-shop .shop1 .skeep>svg{position:absolute;inset:0;width:100%;height:100%}
+.s-shop .shop1:not(.land) .skeep .pxotti{left:4%;transform:none;bottom:2%;width:auto;height:92%}
+.s-shop .shop1.land .skeep .pxotti{width:84%;bottom:max(46px,7%)}
+.s-shop .shop1 .sinfo{position:absolute;z-index:4;background:#f6e9c4;color:#2a1606;border:2px solid #000;border-radius:8px;padding:6px 9px;font:700 clamp(11px,1.9vw,14px)/1.3 'Courier New',monospace;box-shadow:2px 2px 0 #000;max-height:70%;overflow:hidden}
+.s-shop .shop1:not(.land) .sinfo{left:calc(4% + var(--kh,140px)*.95);right:3%;top:50%;transform:translateY(-50%)}
+.s-shop .shop1.land .sinfo{left:6%;right:6%;top:4%}
+.s-shop .shop1 .sinfo b{display:block;color:#7a3a00}
+.s-shop .shop1 .sinfo{transition:opacity .2s}.s-shop .shop1 .skeep:has(.ottb) .sinfo{opacity:0}
+.s-shop .shop1 .sgold{position:absolute;right:6px;bottom:6px;z-index:4;display:flex;align-items:center;gap:4px;font:900 15px 'Courier New',monospace;color:#ffd35a;text-shadow:2px 2px 0 #000;background:#000a;padding:2px 8px;border-radius:10px}
+.s-shop .shop1 .sgold svg{width:14px;height:14px}
+.s-shop .shop1 .skeep .upt{position:absolute;left:6px;bottom:6px;z-index:4;margin:0;transform:scale(.85);transform-origin:left bottom;background:#000c}
+.s-shop .shop1.land .skeep .upt{left:6px;transform:scale(.8);transform-origin:left bottom;bottom:6px}
+.s-shop .shop1 .ottb{z-index:6}
+.s-shop .scards1{display:grid;grid-template-columns:repeat(var(--cols,3),var(--cw,120px));gap:24px 12px;justify-content:center;align-content:center;min-height:0;padding-bottom:12px}
+.s-shop .scards1 .ware{position:relative;width:var(--cw);display:block}
+.s-shop .scards1 .ware .card{width:var(--cw)!important;height:calc(var(--cw)/.72)!important;min-height:0!important;margin:0!important;font-size:calc(16px*var(--cf,1))}
+.s-shop .scards1 .ware .card .cn{font-size:calc(13px*var(--cf,1))!important}
+.s-shop .scards1 .ware .card .tx{font-size:calc(11.5px*var(--cf,1))!important}
+.s-shop .scards1 .ware .price{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:3px;background:#0a1a1e;border:2px solid #000;border-radius:10px;padding:0 7px;font:900 13px system-ui;color:#ffd35a;white-space:nowrap}
+.s-shop .scards1 .ware .price svg,.s-shop .sitems1 .price svg{width:12px;height:12px}
+.s-shop .price.no{color:#ff8a7a!important}
+.s-shop .scards1 .ware.neut::before{content:'Neutral';position:absolute;right:-4px;top:-8px;z-index:7;font:800 9px system-ui;letter-spacing:.5px;background:#3a4448;color:#e8f3ef;border:1px solid #000;border-radius:6px;padding:0 4px}
+.s-shop .ware.sold,.s-shop .stile.sold{filter:grayscale(1) brightness(.55);pointer-events:none}
+.s-shop .scards1 .ware.sold::after{content:'SOLD';position:absolute;left:50%;top:45%;transform:translate(-50%,-50%) rotate(-14deg);font:900 18px 'Courier New',monospace;color:#ff6a4a;border:3px solid #ff6a4a;padding:0 5px;background:#000b;z-index:8}
+.s-shop .sitems1{display:flex;gap:6px;justify-content:center;min-width:0}
+.s-shop .stile{position:relative;flex:1 1 0;max-width:150px;min-width:0;height:var(--iH,62px);background:#0d2226;border:2px solid #000;border-radius:8px;box-shadow:inset 0 0 0 1px #2e5a58;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 2px;color:#cfe;cursor:pointer}
+.s-shop .shop1.land .stile{height:78px}
+.s-shop .stile>svg,.s-shop .stile>.ri,.s-shop .stile>img{height:28px;width:auto;max-width:36px;flex:0 0 auto}
+.s-shop .stile .sn{font:700 11px/1.15 system-ui;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:none}
+.s-shop .shop1.wn .stile .sn{display:block}
+.s-shop .stile .price{display:flex;align-items:center;gap:3px;font:900 12px system-ui;color:#ffd35a}
+.s-shop .stile.on{box-shadow:inset 0 0 0 2px #ffd35a,0 0 10px #ffd35a88}
+.s-shop .stile.scrap{background:#2a1010;box-shadow:inset 0 0 0 2px #e0443a88}.s-shop .stile.scrap .sn{color:#ffb0a0}
+.s-shop .stile.upg{background:#0e2a18;box-shadow:inset 0 0 0 2px #3fbf6a88}.s-shop .stile.upg .sn{color:#a8ffc0}
+.s-shop .stile.scrap.on,.s-shop .stile.upg.on{box-shadow:inset 0 0 0 2px #ffd35a,0 0 10px #ffd35a88}
+.s-shop .sfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+.s-shop .sfoot .upt{margin:0;flex:0 0 auto}
+.s-shop .sleave{margin:0;padding:8px 22px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -3872,13 +3918,26 @@ function vRest(){
  <div class="choices"><button class="choice" data-act="rheal" ${has('furnace')?'disabled':''}><b>Rest</b><span>${has('furnace')?'Your Furnace Heart won\u2019t let you rest':'Heal '+Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1))+' HP'}</span></button>${tw('kit')?'':`<button class="choice" data-act="rup" ${S.deck.some(canUp)?'':'disabled'}><b>Upgrade a card</b><span>Make one card stronger for the rest of this dive</span></button>`}</div>${has('furnace')&&(tw('kit')||!S.deck.some(canUp))?'<button class="pri big" data-act="tomap">Dive on</button>':''}</section>`;
 }
 function vShop(){
- const s=S.shop,ware=(arr,kind)=>arr.map((w,i)=>{const icon=kind==='card'||kind==='ncard'?cardV(pv({id:w.id}),'buy',i,'big').replace('data-act="buy"',`data-act="buy" data-kind="${kind}"`):`<button class="loot" data-act="buy" data-kind="${kind}" data-i="${i}">${kind==='relic'?relicIcon(w.id):flask(T[w.id].col,w.id)}<span>${kind==='relic'?R[w.id].n:T[w.id].n}<small>${kind==='relic'?relD(w.id,1):T[w.id].d}</small></span></button>`;return `<div class="ware ${w.sold?'sold':''}">${icon}<span class="price ${S.gold<w.p?'no':''}">${ic('coin')}${w.p}</span></div>`}).join('');
- return `<section class="scene"><div class="pic wide">${ART.shop()}</div>
- <h1>Ottilie's Salvage</h1><p class="lead">An octopus in a top hat sells what the tide brings in. You have ${S.gold} gold.</p>
- ${upToggle()}<div class="shopgrid scards"><h3>${HN()}’s cards</h3>${ware(s.cards,'card')}</div>${s.ncards&&s.ncards.length?`<div class="shopgrid scards"><h3>Neutral cards, only sold here</h3>${ware(s.ncards,'ncard')}</div>`:''}
- <div class="sect shopgrid sitems">${ware(s.relics,'relic')}${ware(s.pots,'pot')}<div class="ware ${s.rmDone?'sold':''}"><button class="loot" data-act="buyrm">${ic('gear')}<span>Scrap service<small>Remove a card from your deck</small></span></button><span class="price ${S.gold<s.rm?'no':''}">${ic('coin')}${s.rm}</span></div><div class="ware ${s.upDone?'sold':''}"><button class="loot" data-act="buyup">${ic('gear')}<span>Upgrade service<small>Make one card stronger</small></span></button><span class="price ${S.gold<(s.up||75)?'no':''}">${ic('coin')}${s.up||75}</span></div></div>
- <button class="pri big" data-act="tomap">Leave the shop</button></section>`;
+ const s=S.shop,cardW=(arr,kind)=>arr.map((w,i)=>`<div class="ware ${w.sold?'sold':''}${kind==='ncard'?' neut':''}">${cardV(pv({id:w.id}),'buy',i,'').replace('data-act="buy"',`data-act="buy" data-kind="${kind}"`)}<span class="price ${S.gold<w.p?'no':''}">${ic('coin')}${w.p}</span></div>`).join('');
+ const tile=(key,kind,i,icon,name,p,sold,cls='')=>`<button class="stile${cls?' '+cls:''}${sold?' sold':''}${s.sel===key?' on':''}" data-act="ssel" data-k="${key}" data-kind="${kind}" data-i="${i}" aria-label="${name}, ${p} gold">${icon}<span class="sn">${name}</span><span class="price ${S.gold<p?'no':''}">${ic('coin')}${p}</span></button>`;
+ const items=[...s.relics.map((w,i)=>tile('r'+i,'relic',i,relicIcon(w.id),R[w.id].n,w.p,w.sold)),...s.pots.map((w,i)=>tile('p'+i,'pot',i,flask(T[w.id].col,w.id),T[w.id].n,w.p,w.sold)),
+  tile('rm','rm',0,SCRAPI,'Scrap service',s.rm,s.rmDone,'scrap'),tile('up','up',0,UPGI,'Upgrade service',s.up||75,s.upDone,'upg')].join('');
+ return `<section class="scene shop1"><div class="pic skeep">${ART.shop()}<div class="sinfo">${s.msg||'Welcome, diver! Tap a card to buy it. Tap anything else once to hear about it.'}</div><span class="sgold">${ic('coin')}${S.gold}</span></div>
+ <div class="scards1">${cardW(s.cards,'card')}${s.ncards&&s.ncards.length?cardW(s.ncards,'ncard'):''}</div>
+ <div class="sitems1">${items}</div>
+ <div class="sfoot">${upToggle()}<button class="ghost sleave" data-act="tomap">Leave the shop</button></div></section>`;
 }
+const SCRAPI='<svg class="svi" viewBox="0 0 24 28" aria-hidden="true"><rect x="3" y="2" width="18" height="24" rx="3" fill="#d9d0b8" stroke="#000" stroke-width="1.5"/><rect x="6" y="5" width="12" height="8" fill="#8a7c5c"/><path d="M5 6L19 24M19 6L5 24" stroke="#e0443a" stroke-width="3.2" stroke-linecap="round"/></svg>';
+const UPGI='<svg class="svi" viewBox="0 0 24 28" aria-hidden="true"><rect x="3" y="2" width="18" height="24" rx="3" fill="#d9d0b8" stroke="#000" stroke-width="1.5"/><rect x="6" y="5" width="12" height="8" fill="#8a7c5c"/><path d="M12 25V12M6.5 17L12 11l5.5 6" stroke="#3fbf6a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+function shopFit(){const sec=document.querySelector('.s-shop .shop1');if(!sec)return;let top=0;for(let e=sec;e;e=e.offsetParent)top+=e.offsetTop;top-=scrollY;const H=Math.max(380,Math.floor(innerHeight-top-6)),W=sec.clientWidth;sec.style.height=H+'px';
+ const G=12,nc=sec.querySelectorAll('.scards1 .ware').length||6,lH=44,opts=nc<=5?[[2,3],[3,2],[5,1]]:[[2,3],[3,2],[4,2],[6,1]];
+ const fit=(aw,ah)=>{let b=null;for(const [c,r] of opts){if(c*r<nc)continue;const w=Math.min((aw-(c-1)*G)/c,((ah-(r-1)*(G+12)-12)/r)*.72);if(!b||w>b[2])b=[c,r,w]}return b};
+ const kwL=Math.round(W*.27),bL=fit(W-kwL-24,H-84-lH-28),khP=Math.round(H*(W/H<.6?.17:.19)),ahP=H-khP-68-lH-30,bP=fit(W-8,ahP);
+ const land=W/H>1.25||(W/H>.8&&bL[2]>bP[2]*1.12),b=land?bL:bP;
+ const cw=Math.max(70,Math.floor(Math.min(b[2],230)));let kh=0;if(!land){kh=khP;const used=b[1]*(cw/.72)+(b[1]-1)*(G+12)+12;kh+=Math.max(0,Math.floor((ahP-used)*.8))}
+ sec.style.setProperty('--kw',kwL+'px');sec.style.setProperty('--kh',kh+'px');sec.style.setProperty('--cw',cw+'px');sec.style.setProperty('--cols',b[0]);sec.style.setProperty('--cf',Math.max(.62,Math.min(1.05,cw/160)).toFixed(2));sec.classList.toggle('land',land);const iw=land?W-kwL-24:W-8;sec.classList.toggle('wn',(iw-6*(sec.querySelectorAll('.stile').length-1))/sec.querySelectorAll('.stile').length>=108)}
+{const r2=render;render=function(){const out=r2.apply(this,arguments);try{shopFit();if(S&&S.screen==='shop')setTimeout(()=>{try{shopFit()}catch(e){}},700)}catch(e){}return out}}
+addEventListener('resize',()=>{try{shopFit()}catch(e){}});
 /* a choice that hands out a curse or junk card says what that card does, so the player knows the cost */
 function evExplain(t){const out=[];for(const k in C){const d=C[k];if(d.t!=='J'||d.up||!d.n||out.some(x=>x[0]===d.n))continue;if(t.includes(d.n))out.push([d.n,d.d])}
  for(const k in R){const d=R[k];if(d.n&&t.includes(d.n)&&!out.some(x=>x[0]===d.n))out.push([d.n,d.d+(d.bad?' Downside: '+d.bad:'')])}
@@ -4398,7 +4457,7 @@ function act(a,ds){
  case'gback':S.reward.gsel=null;render();break;
  case'gft':{const ci=+ds.i,c=S.deck[ci],G=rGrafts(S.reward);let fxm=false;if(c&&G.length){c.g={...G[S.reward.gsel||0]};S.reward.got.graft=1;fxm=canFx();if(!fxm)Snd.sfx('clank')}S.modal=null;render();if(fxm)try{graftMoment(c)}catch(e){Snd.sfx('clank')}break}
  case'upc':{const from=S.modal&&S.modal.from,msg=S.modal&&S.modal.msg,n=upCard(+ds.i);S.modal=null;upView=false;if(n)0;if(from==='shop'){S.gold-=S.shop.up||75;S.shop.upDone=1;render()}else if(from==='event'&&S.event)evDone((msg?msg+' ':'')+(n?'You upgrade '+n+'.':''));else if(canFx()&&S.screen==='rest'&&n){restTinker(S.deck[+ds.i])}else{toMap();scrollMap()}break}
- case'buyup':{const s=S.shop;if(s.upDone)return;s.up=s.up||75;if(S.gold<s.up){toast('Not enough gold.');return}if(!S.deck.some(canUp)){toast('Every card in your deck is already upgraded.');return}upView=true;S.modal={k:'upgrade',from:'shop'};render();break}
+ case'buyup':{const s=S.shop;if(s.upDone)return;s.up=s.up||75;if(S.gold<s.up){if(!ottReact('no'))toast('Not enough gold.');return}if(!S.deck.some(canUp)){toast('Every card in your deck is already upgraded.');return}upView=true;S.modal={k:'upgrade',from:'shop'};render();break}
  case'showmap':Snd.sfx('menuOpen');S.modal={k:'map'};render();break;
  case'goback':if(S.back){S.screen=S.back.s;S[S.back.s]=S.back.v;S.back=null;render()}break;
  case'rm':{const c=S.deck.splice(+ds.i,1)[0],from=S.modal.from,msg=S.modal.msg;S.modal=null;0;
@@ -4406,6 +4465,7 @@ function act(a,ds){
  case'buy':{const s=S.shop,arr=ds.kind==='card'?s.cards:ds.kind==='ncard'?(s.ncards||[]):ds.kind==='relic'?s.relics:s.pots,w=arr[+ds.i];if(w.sold)return;if(S.gold<w.p){if(!ottReact('no'))toast('Not enough gold.');return}
   if(ds.kind==='pot'&&!givePot(w.id)){toast('Your tonic slots are full.');return}
   S.gold-=w.p;w.sold=1;s.boughtAny=1;Snd.sfx('coin');setTimeout(()=>ottReact('happy'),0);if(ds.kind==='card'||ds.kind==='ncard'){S.deck.push(newCard(w.id));0}else if(ds.kind==='relic')gainRelic(w.id);render();break}
+ case'ssel':{const s=S.shop;if(!s)break;const key=ds.k;if(s.sel===key){s.sel=null;s.msg='';if(ds.kind==='rm'){act('buyrm',ds);break}if(ds.kind==='up'){act('buyup',ds);break}act('buy',ds);break}s.sel=key;const w=ds.kind==='relic'?s.relics[+ds.i]:ds.kind==='pot'?s.pots[+ds.i]:null;s.msg=ds.kind==='rm'?`<b>Scrap service</b>Remove a card from your deck. ${s.rm} gold. Tap again to buy.`:ds.kind==='up'?`<b>Upgrade service</b>Make one card stronger. ${s.up||75} gold. Tap again to buy.`:w?`<b>${ds.kind==='relic'?R[w.id].n:T[w.id].n}</b>${ds.kind==='relic'?relD(w.id,1):T[w.id].d} ${w.p} gold. Tap again to buy.`:'';try{sfx('card')}catch(_){}render();break}
  case'buyrm':if(S.shop.rmDone)return;if(S.gold<S.shop.rm){if(!ottReact('no'))toast('Not enough gold.');return}S.modal={k:'remove',from:'shop'};render();break;
  case'ev':{const b0={r:S.relics.slice(),p:S.potions.slice(),d:S.deck.map(c=>c.u)};EV[S.event.k].ch[+ds.i].f();if(S.event&&S.screen==='event')S.event.got={r:S.relics.filter(x=>!b0.r.includes(x)),p:S.potions.filter((x,i)=>x&&x!==b0.p[i]),c:S.deck.filter(c=>!b0.d.includes(c.u)).map(c=>c.id)};render();break}
  case'open':S.chest.open=1;S.chest.at=Date.now();Snd.sfx('chime');setTimeout(()=>Snd.sfx('sparkle'),1250);S.chest.relic=rollRelic('chest');if(S.chest.relic)gainRelic(S.chest.relic);else S.gold+=60;render();break;
@@ -7212,7 +7272,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 103</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 104</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
