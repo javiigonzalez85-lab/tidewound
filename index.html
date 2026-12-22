@@ -1263,6 +1263,7 @@ body.deskz .bless .bkpic{height:calc(34vh / var(--dz,1))!important;aspect-ratio:
 /*BANDFIX*/.paimg.px{--hi:max(calc((100% - var(--flh0) - 14px + max(0px, calc(-1 * var(--pshift,0px))))/var(--fy)),calc(100vw/1.7778))!important}.paimg.px .pabg{-webkit-mask-image:linear-gradient(#000 0,#000 88%,transparent 100%)!important;mask-image:linear-gradient(#000 0,#000 88%,transparent 100%)!important}
 .setrow.cloud .csdel{grid-column:1/-1;margin:6px 0 0;color:#ffb4a6}.setrow.cloud button.danger{background:#7a1f1a;border-color:#d0574a;color:#fff}
 /*IDLEFIX*/@keyframes pxLoop{from{transform:translateX(0)}to{transform:translateX(-100%)}}.pxi .pxf{animation:pxLoop 1s steps(8,jump-end) infinite!important}.field>.player .idl{animation:none!important}
+#toast{left:auto!important;right:10px!important;transform:none!important;top:var(--tt,auto)!important;bottom:var(--tb,12px)!important;max-width:min(60vw,300px)!important;font-size:13px!important;line-height:1.3;padding:7px 11px!important;border-radius:10px!important;text-align:left}
 </style>
 </head>
 <body>
@@ -4129,7 +4130,11 @@ function oneFx(f,seen,played){
  s.className='float f-'+f.c;s.textContent=f.t;s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height*.3+(n-1)*24)+'px';
  document.body.appendChild(s);setTimeout(()=>s.remove(),1300);
 }
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+let tt;/*TOASTFIX*/function toastSpot(t){const hit=()=>{const r=t.getBoundingClientRect();for(const e of document.querySelectorAll('#app button,#app [data-act],#app .card,#app .hand,.panel button')){if(e===t||!e.getClientRects().length||getComputedStyle(e).visibility==='hidden')continue;const b=e.getBoundingClientRect();if(b.width<2||b.height<2)continue;if(b.left<r.right-2&&b.right>r.left+2&&b.top<r.bottom-2&&b.bottom>r.top+2)return true}return false};
+ t.style.setProperty('--tt','auto');t.style.setProperty('--tb','12px');if(!hit())return;
+ const tb=document.querySelector('#app .top,#app header,.topbar'),y=tb?Math.round(tb.getBoundingClientRect().bottom)+8:70;t.style.setProperty('--tt',y+'px');t.style.setProperty('--tb','auto');if(!hit())return;
+ const pans=[...document.querySelectorAll('#app .relics,#app .pots,#app .tonics')].map(e=>e.getBoundingClientRect().bottom),y2=Math.max(y,...pans.map(v=>Math.round(v)+8));t.style.setProperty('--tt',y2+'px')}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');try{toastSpot(t)}catch(e){}clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 function save(){
  try{saved=JSON.parse(JSON.stringify(S))}catch(e){}
  try{if(S.screen==='win'||S.screen==='over')localStorage.removeItem(KEY);else localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
@@ -4973,7 +4978,7 @@ const maxHp=n=>{S.maxHp=Math.max(10,S.maxHp+n);S.hp=n>0?S.hp+n:Math.min(S.hp,S.m
 const curse=(id,n=1)=>{for(let i=0;i<n;i++)S.deck.push(newCard(id))};
 const keep=()=>{const r=preRelic();if(r){gainRelic(r);return 'the '+R[r].n}S.gold+=60;return '60 gold'};
 const tonic=()=>{const t=preTonic(),an=(/^[AEIOU]/.test(T[t].n)?'an ':'a ')+T[t].n;return givePot(t)?an:an+', but your tonic slots are full, so it floats away'};
-const upR=n=>{const out=[],pu=(PRE()||{}).up||[];for(let i=0;i<n;i++){const ix=S.deck.map((c,j)=>canUp(c)?j:-1).filter(j=>j>=0);if(!ix.length)break;const nm=upCard(ix.includes(pu[i])?pu[i]:pick(ix));if(nm)out.push(nm)}return out.length?out.join(' and '):'nothing, since every card is already upgraded'};
+const upR=n=>{const out=[],pu=(PRE()||{}).up||[];for(let i=0;i<n;i++){const ix=S.deck.map((c,j)=>canUp(c)?j:-1).filter(j=>j>=0);if(!ix.length)break;const nm=upCard(ix.includes(pu[i])?pu[i]:pick(ix));if(nm)out.push(nm)}if(out.length)setTimeout(()=>toast('Upgraded: '+out.join(', ')),400);return out.length?out.join(' and '):'nothing, since every card is already upgraded'};
 const morph=n=>{const out=[],pm=(PRE()||{}).morph||[];for(let i=0;i<n;i++){const ix=S.deck.map((c,j)=>C[c.id].t!=='J'&&C[c.id].r>=-1?j:-1).filter(j=>j>=0);if(!ix.length)break;const q=pm[i],ok=q&&ix.includes(q[0]),j=ok?q[0]:pick(ix),old=C[S.deck[j].id].n,nw=ok?q[1]:rollCards(1)[0];if(!nw)break;S.deck[j]={...S.deck[j],id:nw};out.push(old+' into '+C[nw].n)}return out.length?out.join(', and '):'nothing'};
 const pickCards=(title,n,mode)=>{S.reward={title,gold:0,cards:n===3&&PRE()?preCards(mode):upRoll(rollCards(n,mode)),got:{}};S.screen='reward'};
 const fightE=()=>{const r=preRelic();S.event=null;S.nextFight={erel:r};startFight(pick(chap().pools.elite),'elite',S.stats.depth||8)};
@@ -6995,7 +7000,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 90</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 91</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
