@@ -1376,6 +1376,11 @@ html.calm .wpic .wbb{display:none}
 .dboard .drr{display:flex;align-items:center;gap:8px;background:#0d2226;border:2px solid #000;padding:5px 8px;font-size:13px}
 .dboard .drr.me{box-shadow:inset 0 0 0 2px #ffd35a}.dboard .drr b{color:#ffd35a;width:18px}.dboard .drr span{flex:1}.dboard .drr small{display:block;color:#7fb0a8;font-size:10px}.dboard .drr i{font-style:normal;font-weight:900;color:#7ff}
 .dbrag{margin:4px 0 0;font-weight:800;color:#ffe7a0}
+
+/*JUICE11*/
+.sheet .ttw{margin:8px 0;padding:8px 10px;border:2px solid #000;box-shadow:inset 0 0 0 2px #c58aff;background:#140c22;border-radius:6px;text-align:left}
+.sheet .ttw b{color:#e0b0ff}.sheet .ttw b i{font-style:normal;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#04141a;background:#c58aff;padding:0 4px;border:1px solid #000;margin-left:4px;vertical-align:middle}
+.sheet .ttw p{margin:4px 0 6px}
 </style>
 </head>
 <body>
@@ -2886,7 +2891,7 @@ blackout:`<rect x="4" y="4" width="52" height="32" rx="4" fill="#05060a" opacity
 wildfire:`${[[12,36,1],[28,36,1.3],[44,36,1.1]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0c-7 0-8-7-3-11c1 3 2 3 2 1c0-5 2-8 4-10c1 5 6 7 5 12c0 5-4 8-8 8z" fill="#ff6a4d"/>`).join('')}<path d="M6 14q24-14 48 0" stroke="#ffd75e" stroke-width="2" fill="none" stroke-dasharray="3 3"/>`,
 lighthouse:`<path d="M26 38l2-24h8l2 24z" fill="#f3ead2" stroke="#4a2e08" stroke-width="1.4"/><path d="M27 32h10M28 24h8" stroke="#c4532f" stroke-width="3"/><rect x="26" y="6" width="12" height="8" rx="1" fill="#fff3b0" stroke="#4a2e08" stroke-width="1.4"/><path d="M32 10L60 0V22zM32 10L4 2V18z" fill="#fff3b0" opacity=".45"/><path d="M0 38q30-6 60 0" stroke="#6fd0b6" stroke-width="2" fill="none"/>`
 });
-async function tonicMove(id){if(!canFx())return;try{const w=wrenC();pose('pose-drink',620);Snd.sfx('tonic');pop(V.flask(T[id].col,id),w&&{x:w.x+w.w*.2,y:w.y-w.h*.25},{size:44,rot:-60,from:.8,to:1,d:520});await sleep(380);if(TONIC_FX[id])await TONIC_FX[id]()}catch(e){}}
+async function tonicMove(id,twist){if(!canFx())return;try{const w=wrenC();pose('pose-drink',620);Snd.sfx('tonic');pop(V.flask(T[id].col,id),w&&{x:w.x+w.w*.2,y:w.y-w.h*.25},{size:44,rot:-60,from:.8,to:1,d:520});await sleep(380);if(twist){const tg=TTW[id]&&TTW[id].tg?ttTarget():null;try{const el=document.querySelector(tg?'#ent-'+tg.uid:'.foes')||document.querySelector('#ent-p');if(TTW[id].n==='Throw it'&&el){const r=el.getBoundingClientRect();pop(V.flask(T[id].col,id),{x:r.left+r.width/2,y:r.top+r.height*.45},{size:52,rot:200,from:.6,to:1.2,d:420});await sleep(360);if(canFx())quake()}else{const p=document.querySelector('#ent-p');if(p)p.animate([{filter:'none'},{filter:`drop-shadow(0 0 14px ${T[id].col}) brightness(1.3)`},{filter:'none'}],{duration:800})}}catch(_){}return}if(TONIC_FX[id])await TONIC_FX[id]()}catch(e){}}
 // cards flying: into the hand from the draw pile, and from the hand to the discard pile
 function flyClone(el,to,{s=.3,rot=0,o=0,d=320,delay=0}={}){
  if(!el||!to||!canFx())return;const r=el.getBoundingClientRect();if(!r.width)return;
@@ -2927,7 +2932,7 @@ function draw(n){const k=S.combat;for(let i=0;i<n;i++){if(k.hand.length>=10)brea
 function calcE(e,base){let d=base+(e.st.str||0)+(tideNow()>=3?1:0);if(e.st.weak)d=Math.floor(d*.75);if(P().st.exp)d=Math.floor(d*1.5);if(tw('glass'))d=Math.floor(d*1.25);return Math.max(0,d)}
 function hurtP(d){const p=P(),b=Math.min(p.block,d);p.block-=b;d-=b;S.hp=Math.max(0,S.hp-d);if(d>0&&SET.buzz!==0){try{navigator.vibrate&&navigator.vibrate(d>=12?[30,40,30]:20)}catch(_){}}addFx('p',d>0?'-'+d:'Blocked',d>0?'dmg':'blk');if(has('snail')&&S.combat&&!S.combat.snail&&S.hp>0&&S.hp<S.maxHp/2){S.combat.snail=1;gainB(12)}if(S.hp<=0&&has('valveh')&&!S.valveUsed){S.valveUsed=1;S.hp=Math.ceil(S.maxHp*.3);addFx('p','Heart Valve! +'+S.hp+' HP','heal')}}
 function tick(x){for(const k of['weak','exp'])if(x.st[k]){x.st[k]--;if(!x.st[k])delete x.st[k]}}
-function potRoll(){const c=S.potC==null?.4:S.potC,hit=R01()<c;S.potC=hit?Math.max(0,c-.1):Math.min(1,c+.1);return hit}
+function potRoll(){const c=S.potC==null?.25:Math.min(.6,S.potC),hit=R01()<c;S.potC=hit?Math.max(0,c-.15):Math.min(.6,c+.05);return hit}
 function givePot(id){const i=S.potions.indexOf(null);if(i<0)return false;S.potions[i]=id;return true}
 function gainRelic(id){S.relics.push(id);try{Snd.sfx('relic')}catch(e){}R[id].on&&R[id].on()}/*TOASTFIX2*/
 const STARTERS=['boiler','pvalve','tinder','lantern'];
@@ -3560,7 +3565,7 @@ async function playCard(i,t){
  render();
  try{await cardMove(c.id,t)}catch(e){}
  if((!S||S.combat!==k)){busy=false;acting=null;return}
- const twice=!!k.ovl;
+ const ovl0=!!k.ovl,brw0=!!k.brw,twice=ovl0||brw0;
  try{
   if(twice)k.dbl=1;
   const hp0=k.enemies.reduce((a,e)=>a+Math.max(0,e.hp),0),al0=alive().length;
@@ -3577,22 +3582,24 @@ async function playCard(i,t){
     try{await cardMove(c.id,t2)}catch(e){}
     if((S&&S.combat===k))d.f(t2);
    }
-   if((S&&S.combat===k))endOverload();
+   if((S&&S.combat===k)){if(ovl0)endOverload();if(brw0)k.brw=0}
   }
  }finally{k.dbl=0;(d.t==='P'||d.sink?k.sunk:k.disc).push(c);busy=false;acting=null}
  if((S&&S.combat===k))bellowsTick();
  render();afterAction();
 }
-async function useTonic(i){
+async function useTonic(i,twist){
  const id=S.potions[i],t=T[id];if(!t)return;
  const inFight=!!(S.combat&&S.screen==='combat');
  if(inFight&&busy)return;
+ if(twist&&(!inFight||!TTW[id]))return;
  S.potions[i]=null;S.modal=null;
  if(!inFight){Snd.sfx('tonic');t.f();render();return}
  const k=S.combat;busy=true;acting=t.n;render();
- try{await tonicMove(id)}catch(e){}
+ if(twist)acting=t.n+': '+TTW[id].n.toLowerCase();
+ try{await tonicMove(id,twist)}catch(e){}
  if((!S||S.combat!==k)){busy=false;acting=null;return}
- try{t.f()}finally{busy=false;acting=null}
+ try{if(twist){const tw2=TTW[id];tw2.f(tw2.tg?ttTarget():null);Snd.sfx('tonic')}else t.f()}finally{busy=false;acting=null}
  render();afterAction();
 }
 function trySel(ti){
@@ -3671,7 +3678,7 @@ function winFight(){
   S.reward={title:E[k.enemies[0].key].n+' falls silent',gold,cards:upRoll(rollCards(rwN(),'rare'),1),potion:pick(Object.keys(T)),relic:null,relics:bossTrio(),graft:salvageFor(k),got:{}};S.screen='reward';render();return}
  const el=k.kind==='elite';
  let gold=el?25+rnd(11)+(k.champ?40:0):10+rnd(11);if(has('purse'))gold=Math.round(gold*1.5);if(has('greedcoin'))gold*=2;if(tw('gold'))gold*=2;
- S.reward={title:k.champ?'The champion falls':el?'The elite falls':'You won the fight',gold,cards:upRoll(rollCards(rwN(),k.champ?'rare':el?'elite':''),el),potion:(el||potRoll()||tw('brew')&&R01()<.4)?pick(Object.keys(T)):null,relic:el&&!tw('scrap')?(k.erel&&!S.relics.includes(k.erel)?k.erel:rollRelic('elite')):null,graft:salvageFor(k),got:{}};
+ S.reward={title:k.champ?'The champion falls':el?'The elite falls':'You won the fight',gold,cards:upRoll(rollCards(rwN(),k.champ?'rare':el?'elite':''),el),potion:((el?R01()<.5:potRoll())||tw('brew')&&R01()<.4)?pick(Object.keys(T)):null,relic:el&&!tw('scrap')?(k.erel&&!S.relics.includes(k.erel)?k.erel:rollRelic('elite')):null,graft:salvageFor(k),got:{}};
  S.screen='reward';render();
 }
 function genShop(){
@@ -3729,7 +3736,7 @@ function cardV(c,act,i,cls=''){
  const sel=act==='hand'&&k.sel===i;
  const tl=d.d.length+(c.g?gCap(c.g).length+3:0);
  const hc=d.t==='J'?'':{wren:'hW',marla:'hM',nix:'hN'}[d.h||(d.base&&C[d.base]&&C[d.base].h)]||'hX';
- return `<button class="card t${d.t} ${hc} r${Math.max(-1,Math.min(2,d.r??0))} ${d.up?'up':''} ${c.g?'grafted':''} ${d.t!=='J'&&META.plays&&META.plays[baseId(c.id)]>=50?'mast':''} ${tl>95?'lt3':tl>70?'lt2':tl>52?'lt1':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-u="${c.u||''}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}">${d.t!=='J'&&META.plays&&META.plays[baseId(c.id)]>=50?'<i class="mrv" aria-hidden="true"></i>':''}<span class="cost">${d.c}</span>${d.up?'<span class="upb" aria-hidden="true">+</span>':''}${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&k.ovl&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art${cpxK(c.id)?' px':''}"><i class="abk" aria-hidden="true"></i>${cpxK(c.id)?cpxImg(c.id):CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${act==='hand'?liveDmg(c,d,kwify(d.d),1):kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'?liveDmg(c,d,d.now&&d.now()!==''?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s),0):ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
+ return `<button class="card t${d.t} ${hc} r${Math.max(-1,Math.min(2,d.r??0))} ${d.up?'up':''} ${c.g?'grafted':''} ${d.t!=='J'&&META.plays&&META.plays[baseId(c.id)]>=50?'mast':''} ${tl>95?'lt3':tl>70?'lt2':tl>52?'lt1':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-u="${c.u||''}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}">${d.t!=='J'&&META.plays&&META.plays[baseId(c.id)]>=50?'<i class="mrv" aria-hidden="true"></i>':''}<span class="cost">${d.c}</span>${d.up?'<span class="upb" aria-hidden="true">+</span>':''}${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&(k.ovl||k.brw)&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art${cpxK(c.id)?' px':''}"><i class="abk" aria-hidden="true"></i>${cpxK(c.id)?cpxImg(c.id):CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${act==='hand'?liveDmg(c,d,kwify(d.d),1):kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'?liveDmg(c,d,d.now&&d.now()!==''?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s),0):ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
 }
 const STI={
  str:'<path d="M0-8l7 8H3v8h-6V0h-4z" fill="#ff8a5c" stroke="#5a1a08" stroke-width="1"/>',
@@ -3845,7 +3852,7 @@ function vReward(){
  if(w.relic&&!w.got.relic)o.push(`<button class="loot" data-act="rrelic">${relicIcon(w.relic)}<span>${R[w.relic].n}<small>${relD(w.relic,1)}</small></span></button>`);
  {const G=rGrafts(w);if(G.length&&!w.got.graft&&S.deck.some(canGraft)){const g0=G[0];o.push(`<button class="loot salv" data-act="rgraft"><span class="sp">${SPR[g0.key]||''}<span class="gb">${gIcon(g0)}</span></span><span>${G.length>1?'Salvage a part':'Salvage the '+g0.n}<small>${G.length>1?'Pick 1 of '+G.length+': '+G.map(g=>g.n).join(', ')+'. Bolt it onto one of your cards.':'Bolt it onto one of your cards. '+gCap(g0)+'.'}</small></span></button>`)}}
  const bossk=w.relics&&w.relics.length&&!w.got.relic?`<h2>Choose a boss keepsake</h2><p class="mute">Each one is strong, but comes with a downside.</p><div class="loots bossk">${w.relics.map((id,i)=>`<button class="loot boss" data-act="rboss" data-i="${i}">${relicIcon(id)}<span>${R[id].n}<small>${relD(id,1)}</small></span></button>`).join('')}</div><button class="ghost" data-act="rbskip">Take none</button>`:'';
- const cards=w.cards&&w.cards.length&&!w.got.card?`<h2>Add a card to your deck</h2>${upToggle()}<div class="pick">${w.cards.map((id,i)=>`<div class="rwc${C[id].r===2?' jr2':''}">${C[id].up?'<span class="uptag">Upgraded</span>':''}${cardV(pv({id}),'rcard',i,'big')}</div>`).join('')}</div>${tw('net')?'<p class="mute">Wide Net: pick one of these cards to dive on.</p>':'<button class="ghost" data-act="rskip">Skip the card</button>'}`:'';
+ const cards=w.cards&&w.cards.length&&!w.got.card?`<h2>Add a card to your deck</h2>${upToggle()}<div class="pick">${w.cards.map((id,i)=>`<div class="rwc${C[id].r===2?' jr2':''}${rwCls(w,i)}">${C[id].up?'<span class="uptag">Upgraded</span>':''}${cardV(pv({id}),'rcard',i,'big')}</div>`).join('')}</div>${tw('net')?'<p class="mute">Wide Net: pick one of these cards to dive on.</p>':'<button class="ghost" data-act="rskip">Skip the card</button>'}`:'';
  return `<section class="scene"><h1>${w.title}</h1>${o.length?`<div class="loots">${o.join('')}</div>`:''}${bossk}${cards}<button class="pri big" data-act="tomap" ${tw('net')&&w.cards&&w.cards.length&&!w.got.card?'disabled':''}>Dive on</button></section>`;
 }
 function vRest(){
@@ -4027,7 +4034,7 @@ function vModal(){
   h=`<h2>Choose a card to scrap</h2><p class="mute">It leaves your deck for the rest of this dive.</p><div class="grid">${S.deck.map((c,i)=>cardV(c,'rm',i,'big')).join('')}</div>${m.lock?'':'<button class="ghost" data-act="close">Cancel</button>'}`;
  }else if(m.k==='pot'){
   const t=T[S.potions[m.i]],can=(S.screen==='combat'&&!busy)||t.any;
-  h=`<h2>${t.n}</h2><p>${kwify(t.d)}</p>${gloss(t.d)}${can?(S.screen==='combat'?'<p class="mute">You can also drag it from the belt onto '+(t.tg?'the monsters':HN())+'.</p>':''):'<p class="mute">You can drink this during a fight.</p>'}<div class="row">${can?'<button class="pri" data-act="potuse">Drink</button>':''}<button class="ghost" data-act="potdrop">Pour out</button><button class="ghost" data-act="close">Keep it</button></div>`;
+  h=`<h2>${t.n}</h2><p>${kwify(t.d)}</p>${gloss(t.d)}${can?(S.screen==='combat'?'<p class="mute">You can also drag it from the belt onto '+(t.tg?'the monsters':HN())+'.</p>':''):'<p class="mute">You can drink this during a fight.</p>'}${S.screen==='combat'&&TTW[S.potions[m.i]]?`<div class="ttw"><b>Or ${TTW[S.potions[m.i]].n.toLowerCase()} <i>twist</i></b><p>${kwify(TTW[S.potions[m.i]].d)}</p>${can?`<button class="ghost" data-act="potuse" data-tw="1">${TTW[S.potions[m.i]].n}</button>`:''}</div>`:''}<div class="row">${can?`<button class="pri" data-act="potuse">${t.tg?'Throw':'Drink'}</button>`:''}<button class="ghost" data-act="potdrop">Pour out</button><button class="ghost" data-act="close">Keep it</button></div>`;
  }
  return `<div class="modal" data-act="close"><div class="sheet" data-act="none" role="dialog" aria-modal="true">${h}</div></div>`;
 }
@@ -4351,7 +4358,7 @@ function act(a,ds){
  case'deck':Snd.sfx('menuOpen');S.modal={k:'deck'};render();break;
  case'relic':break;
  case'pot':S.modal={k:'pot',i:+ds.i};render();break;
- case'potuse':useTonic(S.modal.i);break;
+ case'potuse':useTonic(S.modal.i,ds.tw==='1');break;
  case'snd':Snd.toggle();render();0;break;
  case'potdrop':S.potions[S.modal.i]=null;S.modal=null;render();break;
  case'close':Snd.sfx('menuClose');if(S.modal&&S.modal.k==='upgrade')upView=false;S.modal=null;render();break;
@@ -4576,7 +4583,7 @@ function tipHTML(code){
  if(kind==='c'){const d=C[a];if(!d)return'';const ex=d.t==='P'?['Power']:d.t==='J'?['Junk']:[];if(d.k)ex.push(PKN[d.k]);const live=d.now&&S&&S.combat&&S.screen==='combat'?`<p class="tk">Right now: ${d.now()}${S.combat.ovl?', and it plays twice':''}</p>`:'';return `<h4>${d.n}</h4><p class="tk">${TN[d.t]} \u00b7 costs ${d.c} energy${d.k?' \u00b7 '+PKN[d.k]:''}</p><p>${kwify(d.d)}</p>${live}${d.t!=='J'?(()=>{const n=(META.plays||{})[baseId(a)]||0;return `<p class="tk">Played ${n} time${n===1?'':'s'}${n>=50?' \u00b7 bronze trim earned':' \u00b7 bronze trim at 50'}</p>`})():''}${gloss(d.d,ex)}`}
  if(kind==='r'){const r=R[a];if(!r)return'';return `<h4>${r.n}</h4><p class="tk">${relTier(a)} keepsake \u00b7 always working</p><p>${kwify(r.d)}${a==='valveh'&&S&&S.valveUsed?' Used up this run.':''}</p>${r.bad?`<p class="bad">Downside: ${kwify(r.bad)}</p>`:''}${gloss(r.d+' '+(r.bad||''))}`}
  if(kind==='g'){const P_=GK[a];if(!P_)return'';const g={k:a,l:+b||1},tr=gTr(g);return `<h4>${P_.p.replace(/^./,c=>c.toUpperCase())}</h4><p class="tk">${GTIER[P_.tier]} salvage part${tr==='draw'?' \u00b7 when drawn':tr==='end'?' \u00b7 end of turn':tr==='kill'?' \u00b7 on a finishing blow':''}</p><p>Bolt it onto a card. ${kwify(gCap(g))}.</p>${gloss(gText(g))}`}
- if(kind==='p'){const t=T[a];if(!t)return'';return `<h4>${t.n}</h4><p class="tk">Tonic \u00b7 used up when you drink it</p><p>${kwify(t.d)}</p>${gloss(t.d)}<p class="tk">${S&&S.screen==='combat'?`Drag it onto ${t.tg?'the monsters':HN()}, or tap it to drink.`:t.any?'You can drink this now or in a fight.':'You can drink this during a fight.'}</p>`}
+ if(kind==='p'){const t=T[a];if(!t)return'';const _tw=TTW[a]?`<p class="tk">Twist: ${TTW[a].n.toLowerCase()}. ${kwify(TTW[a].d)}</p>`:'';return `<h4>${t.n}</h4><p class="tk">Tonic \u00b7 used up when you drink it</p><p>${kwify(t.d)}</p>${gloss(t.d)}${S&&S.screen==='combat'?_tw:''}<p class="tk">${S&&S.screen==='combat'?`Drag it onto ${t.tg?'the monsters':HN()}, or tap it to drink.`:t.any?'You can drink this now or in a fight.':'You can drink this during a fight.'}</p>`}
  if(kind==='s'){const n=+b;
   if(a==='block')return `<h4>Block ${n}</h4><p>${GL.Block}</p>`;
   if(a==='plating')return `<h4>Barnacle Plating ${n}</h4><p>Gain ${n} <u class="kw">Block</u> at the end of each of your turns.</p>${gloss('Block')}`;
@@ -7193,7 +7200,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 100</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 101</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -7235,7 +7242,7 @@ let mapLitK=null;
 function mapLit(){if(!S||S.screen!=='map'||showTitle)return;const key=(S.ch||1)+':'+(S.pos||'');if(mapLitK===key)return;mapLitK=key;if(!canFx())return;
  const av=[...document.querySelectorAll('svg.map .node.av')];av.forEach((g,i)=>{g.classList.add('mlhide');setTimeout(()=>{g.classList.remove('mlhide');g.classList.add('mpop');try{Snd.juice('lite',i)}catch(e){}setTimeout(()=>g.classList.remove('mpop'),500)},280+i*190)})}
 function jSparks(x){const r=x.getBoundingClientRect();for(let i=0;i<16;i++){const p=document.createElement('div');p.className='jspark';p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height/2)+'px';document.body.appendChild(p);const a=Math.random()*Math.PI*2,d=r.width*.5+Math.random()*50;p.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px))`,opacity:0}],{duration:650,easing:'ease-out'}).onfinish=()=>p.remove();setTimeout(()=>p.remove(),900)}}
-function lootFx(){const w=S&&S.screen==='reward'&&!showTitle&&S.reward;if(!w||w.fxd)return;w.fxd=1;if(!canFx())return;
+function lootFx(){const w=S&&S.screen==='reward'&&!showTitle&&S.reward;if(!w||w.fxd){if(w&&canFx())rwPick();return}w.fxd=1;if(!canFx())return;
  const gb=document.querySelector('[data-act="rgold"]'),gs=document.querySelector('.top .stat.gold');let t=250;
  if(w.gold&&!w.got.gold&&gb&&gs){const amt=w.gold,from=S.gold;S.gold+=amt;w.got.gold=1;gb.removeAttribute('data-act');gb.classList.add('jgone');
   const n=Math.min(24,Math.max(6,amt)),gr=gb.getBoundingClientRect(),tr=gs.getBoundingClientRect();let got=0;
@@ -7246,16 +7253,21 @@ function lootFx(){const w=S&&S.screen==='reward'&&!showTitle&&S.reward;if(!w||w.
   setTimeout(()=>{bump(S.gold);if(gb.isConnected)gb.remove();try{save()}catch(e){}},n*45+760);t=n*45+820}
  const rw=[...document.querySelectorAll('.pick .rwc')];
  if(!rw.length||!w.cards||w.got.card)return;
+ const st={dropped:0,flipped:0};RVW.set(w,st);
  rw.forEach(x=>x.classList.add('jfd','jpre'));
+ const live=i=>document.querySelectorAll('.pick .rwc')[i];const on=()=>S&&S.reward===w&&S.screen==='reward'&&!w.got.card;
  (async()=>{await sleep(t);
-  for(const x of rw){if(!x.isConnected)return;x.classList.remove('jpre');x.animate([{transform:'translateY(-70px) rotate(-6deg)',opacity:0},{transform:'translateY(6px)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:320,easing:'ease-out'});try{Snd.juice('drop')}catch(e){}await sleep(130)}
+  for(let i=0;i<w.cards.length;i++){if(!on())return;const x=live(i);st.dropped=i+1;if(!x)continue;x.classList.remove('jpre');x.animate([{transform:'translateY(-70px) rotate(-6deg)',opacity:0},{transform:'translateY(6px)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:320,easing:'ease-out'});try{Snd.juice('drop')}catch(e){}await sleep(130)}
   await sleep(420);
-  for(let i=0;i<rw.length;i++){const x=rw[i];if(!x.isConnected)return;const id=w.cards[i],rare=!!(C[id]&&C[id].r===2);if(rare)await sleep(300);
-   await x.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:130,easing:'ease-in',fill:'forwards'}).finished;x.classList.remove('jfd');if(rare)x.classList.add('jrare');try{Snd.juice('flip')}catch(e){}
-   const a2=x.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:150,easing:'ease-out',fill:'forwards'});await a2.finished;try{a2.cancel()}catch(_){}
-   if(rare){await sleep(260);try{Snd.juice('rare')}catch(e){}jSparks(x)}await sleep(rare?420:300)}})();
- const pk=document.querySelector('.pick');if(pk&&!pk.__j){pk.__j=1;pk.addEventListener('click',ev=>{const b=ev.target&&ev.target.closest&&ev.target.closest('[data-act="rcard"]');if(!b||b.__go)return;const x=b.closest('.rwc');if(!x||x.classList.contains('jfd')){ev.stopPropagation();ev.preventDefault();return}
-  ev.stopPropagation();ev.preventDefault();rw.forEach(y=>y.classList.toggle('jdim',y!==x));x.classList.add('jpicked');try{Snd.juice('pick')}catch(e){}setTimeout(()=>{b.__go=1;b.click()},330)},true)}}
+  for(let i=0;i<w.cards.length;i++){if(!on()){st.flipped=99;return}const id=w.cards[i],rare=!!(C[id]&&C[id].r===2);if(rare)await sleep(300);
+   let x=live(i);if(x)await x.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:130,easing:'ease-in',fill:'forwards'}).finished;st.flipped=i+1;x=live(i);if(!x)continue;x.classList.remove('jfd');if(rare)x.classList.add('jrare');try{Snd.juice('flip')}catch(e){}
+   x.getAnimations().forEach(a=>{try{a.cancel()}catch(_){}});const a2=x.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:150,easing:'ease-out',fill:'forwards'});await a2.finished;try{a2.cancel()}catch(_){}
+   if(rare){await sleep(260);try{Snd.juice('rare')}catch(e){}jSparks(x)}await sleep(rare?420:300)}st.flipped=99})();
+ rwPick()}
+function rwPick(){const pk=document.querySelector('.pick');if(pk&&!pk.__j){pk.__j=1;pk.addEventListener('click',ev=>{const b=ev.target&&ev.target.closest&&ev.target.closest('[data-act="rcard"]');if(!b||b.__go)return;const x=b.closest('.rwc');if(!x||x.classList.contains('jfd')){ev.stopPropagation();ev.preventDefault();return}
+  ev.stopPropagation();ev.preventDefault();document.querySelectorAll('.pick .rwc').forEach(y=>y.classList.toggle('jdim',y!==x));x.classList.add('jpicked');try{Snd.juice('pick')}catch(e){}setTimeout(()=>{b.__go=1;b.click()},330)},true)}}
+const RVW=new WeakMap();
+function rwCls(w,i){const st=w&&RVW.get(w);if(!st)return '';return (i>=st.flipped?' jfd':'')+(i>=st.dropped?' jpre':'')}
 function lowHp(){const on=!!(S&&!showTitle&&S.screen&&S.screen!=='over'&&S.screen!=='win'&&S.hp>0&&S.maxHp&&S.hp<S.maxHp*.25);if(!document.body)return false;document.body.classList.toggle('lowhp',on);if(!document.getElementById('lowhp')){const el=document.createElement('div');el.id='lowhp';el.setAttribute('aria-hidden','true');document.body.appendChild(el)}try{Snd.muffle(on)}catch(e){}if(on&&!lhRun){lhRun=true;setTimeout(lhBeat,1500)}return on}
 let lhN=0,lhRun=false;function lhBeat(){try{if(!lowHp()){lhRun=false;return}if(S.screen==='combat'&&!document.hidden){lhN++;if(!SET.calm||lhN%2===0)Snd.juice('heart')}}catch(e){}setTimeout(lhBeat,1500)}
 {const r0=render;render=function(){const out=r0.apply(this,arguments);try{lootFx()}catch(e){}try{mapLit()}catch(e){}try{lowHp()}catch(e){}return out}}
@@ -7440,6 +7452,18 @@ function dailyBoardV(d){if(!(typeof csOn==='function'&&csOn()))return '';if(!CSY
  return `<div class="dboard"><div class="dcol">${[0,13,26,39].map(x=>`<div class="dtk" style="top:${4+x/mx*90}%">${x?'chapter '+(x/13+1>3?'end':x/13+1):'surface'}</div>`).join('')}${b.slice(0,6).map((r,i)=>`<div class="dfh" style="left:${4+(i%3)*30}%;top:${4+dTot(r)/mx*90}%;--i:${i}"><img src="${HELM[r.diver]||HELM.wren}" alt="" style="filter:drop-shadow(0 0 4px ${cols[i%cols.length]})"><span style="color:${cols[i%cols.length]}">${r.me?'You':r.name}</span></div>`).join('')}</div>
  <div class="drk"><h4>Today\u2019s depths</h4>${b.slice(0,8).map((r,i)=>`<div class="drr${r.me?' me':''}"><b>${i+1}</b><span>${r.me?'You':r.name}<small>chapter ${r.ch}, depth ${r.depth}${r.win?', won':''}</small></span><i>${r.score}</i></div>`).join('')}
  ${beat.length?`<p class="dbrag">You beat ${beat.slice(0,3).join(', ')} today.</p>`:ahead.length===0&&b.length>1&&me?'<p class="dbrag">You\u2019re on top today.</p>':''}</div></div>`}
+
+
+/*JUICE11 tonic twists*/
+const TTW={
+ scald:{n:'Drink it',d:'Lose 6 HP, but gain 3 Strength for the rest of the fight.',f:()=>{loseHP(6,'Scald');const p=P();p.st.str=(p.st.str||0)+3;addFx('p','+3 Strength','st')}},
+ brine:{n:'Drink it',d:'Become Weak for 2 turns, but gain 15 Block and your next card plays twice.',f:()=>{apply(P(),'weak',2);gainB(15);S.combat.brw=1;addFx('p','Next card \u00d72','st')}},
+ iron:{n:'Throw it',tg:1,d:'Deal 8 damage to one enemy and give it 2 Exposed. You get no Block.',f:t=>{if(!t)return;dealTo(t,8);if(t.hp>0)apply(t,'exp',2)}},
+ spark:{n:'Throw it',d:'Deal 6 damage to ALL enemies, and each one misses its next hit. You get no energy.',f:()=>alive().forEach(e=>{dealTo(e,6);if(e.hp>0)e.st.daz=(e.st.daz||0)+1})},
+ kelpt:{n:'Throw it',tg:1,d:'Tangle one enemy so it skips its next attack, but it heals 10 HP.',f:t=>{if(!t)return;t.hp=Math.min(t.max,t.hp+10);addFx(t.uid,'+10','heal');t.st.daz=(t.st.daz||0)+Math.max(1,(t.intent&&t.intent.atk&&t.intent.hits)||1);addFx(t.uid,'Tangled','st')}},
+ clear:{n:'Throw it',d:'ALL enemies lose their Block and get 1 Exposed, but you discard a random card.',f:()=>{alive().forEach(e=>{e.block=0;apply(e,'exp',1)});const k=S.combat;if(k.hand.length){const c=k.hand.splice(rnd(k.hand.length),1)[0];k.disc.push(c);addFx('p','Discarded '+C[c.id].n,'st')}}}
+};
+function ttTarget(){const a=alive();if(!a.length)return null;return a.slice().sort((x,y)=>y.hp-x.hp)[0]}
 
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
