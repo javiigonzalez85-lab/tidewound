@@ -1490,6 +1490,22 @@ body:not(.lowfx) .card.ambo{animation:ambG 1.6s ease-in-out infinite}
 @keyframes ambG{50%{box-shadow:0 0 0 2px #ffe9a0,0 0 20px 5px rgba(255,207,74,.75)}}
 /*V108 jump*/.s-combat .foes .ent,.s-combat .field>.player{padding-bottom:26px!important;position:relative}
 .s-combat .foes .ent>.sts,.s-combat .field>.player>.sts{position:absolute!important;left:-12px;right:-12px;top:calc(100% - 25px);margin:0!important;justify-content:center;z-index:4}
+/*V109 roomy*/@media(max-aspect-ratio:7/10) and (max-width:600px){
+ .s-combat .field .player .spr{height:clamp(80px,12.5vh,150px)!important;max-width:28vw!important}
+ .s-combat .foes .ent .spr{height:clamp(56px,10vh,125px)!important;max-width:24vw!important}
+ .s-combat .foes.n3 .ent .spr{height:clamp(48px,8vh,100px)!important;max-width:19vw!important}
+ .s-combat .field .foes{justify-content:flex-end!important;margin-left:auto!important;column-gap:8px!important;flex:0 1 auto!important;width:auto!important;padding-left:11vw!important}
+ .s-combat .field .foes.n3{column-gap:2px!important;padding-left:7vw!important}
+ .s-combat .foes .ent{flex:0 0 auto!important;min-width:0!important;max-width:30vw}
+ .s-combat .foes.n3 .ent{max-width:24vw}
+ .s-combat .foes .ent .mech{font-size:.68em!important;white-space:normal!important;max-width:26vw;line-height:1.15;padding:2px 6px!important}
+ .s-combat .foes.n3 .ent .mech{max-width:22vw}
+ .s-combat .foes .ent .hp,.s-combat .field>.player .hp{width:min(24vw,118px)!important;min-width:0!important}
+ .s-combat .foes.n3 .ent .hp{width:20vw!important}
+ .s-combat .foes .ent .intent{transform:scale(.88)}
+ .s-combat .foes .ent.boss .spr{height:clamp(84px,14.5vh,175px)!important;max-width:42vw!important}
+ .s-combat .foes .ent.boss{max-width:46vw}
+}
 </style>
 </head>
 <body>
@@ -7342,7 +7358,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 108</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 109</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
