@@ -10,7 +10,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 
-<meta name="claude:search" content="Tidewound is an original roguelike deckbuilder card game set in a drowned clockwork city. Pick a hero, dive down a branching map, play cards to fight machines, collect keepsakes and level up between runs. Dark sea colours with brass machinery, animated fighters and a daily challenge.">
+<meta name="claude:search" content="Tidewound is an original roguelike deckbuilder card game set in a drowned clockwork city. Pick a hero, dive down a branching map, play cards to fight sea monsters, collect keepsakes and level up between runs. Dark sea colours with brass machinery, animated fighters and a daily challenge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
@@ -1238,7 +1238,7 @@ body.arenaon #arenaL .paimg{translate:0 calc(-1 * var(--pshift,0px));transition:
 .pix .idl.i-wren,.pix .idl.i-marla,.pix .idl.i-nix{animation:none!important}
 .field>.player .bob{animation:none!important;transform:none!important}
 /* new walking creatures stand still on the floor and breathe like the divers; swimmers and ghosts keep floating */
-.foes .ent.gnd .bob{animation:none!important;transform:none!important}.arena.boss::after{display:none!important}.foes .ent .nm,.foes .ent .hpb,.field>.player .nm{position:relative;z-index:3}.pablur{filter:blur(10px) brightness(.95) saturate(1.05)!important}.paimg.px .pabg{-webkit-mask-image:linear-gradient(transparent 0,#000 7%,#000 88%,transparent 100%)!important;mask-image:linear-gradient(transparent 0,#000 7%,#000 88%,transparent 100%)!important}.s-combat .field>.player .spr.pix>ellipse{fill:#000!important;opacity:.7!important;transform:translateY(3px) scale(1.5,1.5)!important}@media (max-aspect-ratio:3/5){.paimg.px{--hi:calc(100vw*1.3)!important}}.foes.n3.g3row{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2px;min-width:0!important;flex:1 1 0!important;width:auto!important}.foes.n3.g3row .sts,.foes.n3.g3row .intent{flex-wrap:wrap;justify-content:center;max-width:100%}.foes.n3.g3row>.ent{grid-row:1!important;grid-column:auto!important;margin-bottom:0!important;min-width:0;max-width:100%}.foes.n3.g3row .spr{max-width:21vw}.foes.n3.g3row .ent .nm{white-space:normal;font-size:.9em;line-height:1.1}
+.foes .ent.gnd .bob{animation:none!important;transform:none!important}.arena.boss::after{display:none!important}.foes .ent .nm,.foes .ent .hpb,.field>.player .nm{position:relative;z-index:3}#toast{bottom:auto!important;top:38%!important}.in-gear{display:block;margin:0 auto}.pk-bar{background:linear-gradient(#0000,#04141ae6 40%);padding-top:14px}.pablur{display:none!important}.paimg.px .pabg{-webkit-mask-image:linear-gradient(transparent 0,#000 14%,#000 88%,transparent 100%)!important;mask-image:linear-gradient(transparent 0,#000 14%,#000 88%,transparent 100%)!important}#arenaL .paimg{transition:opacity .35s ease!important}#app.s-combat.enter main{animation:enterO .38s ease-out}@keyframes enterO{from{opacity:0}}body.arwait #arenaL .paimg{opacity:0!important}.s-combat .field>.player .spr.pix>ellipse{fill:#000!important;opacity:.7!important;transform:translateY(3px) scale(1.5,1.5)!important}@media (max-aspect-ratio:3/5){.paimg.px{--hi:calc(100vw*1.3)!important}}.foes.n3.g3row{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2px;min-width:0!important;flex:1 1 0!important;width:auto!important}.foes.n3.g3row .sts,.foes.n3.g3row .intent{flex-wrap:wrap;justify-content:center;max-width:100%}.foes.n3.g3row>.ent{grid-row:1!important;grid-column:auto!important;margin-bottom:0!important;min-width:0;max-width:100%}.foes.n3.g3row .spr{max-width:21vw}.foes.n3.g3row .ent .nm{white-space:normal;font-size:.9em;line-height:1.1}
 .foes .ent.gnd .idl{animation:dBreathe 2.6s ease-in-out infinite!important;transform-box:fill-box!important;transform-origin:50% 100%!important}
 .foes .ent.gnd{transition:translate .35s ease}
 .paimg.px .pabg,.paimg.px .parefl{image-rendering:pixelated}
@@ -1399,8 +1399,8 @@ const POOLS2={easy:[['cinder'],['hound'],['moth','moth'],['hopper']],hard:[['cin
 /* chapters: each is a full map with its own machines and boss */
 const CH=[null,
  {n:'The Sunken Streets',pools:POOLS,boss:'engine',top:'Surface',bot:'The depths',lead:'The old city streets, where the tide first broke in.'},
- {n:'The Foundry Deeps',pools:POOLS2,boss:'bellows',bgk:'forge',top:'The Tide Engine\u2019s wreck',bot:'The furnace floor',lead:'Below the city the old foundry still burns. Its furnaces never went out, even underwater, and the machines here run hot.'},
- {n:'The Abyssal Heart',pools:POOLS3,boss:'clock',bgk:'abyss',top:'The foundry floor',bot:'The Clockheart',lead:'Under the foundry the trench drops into the dark. Down here the machines make their own light, and at the very bottom the great Clockheart still beats, winding the whole drowned city.',endT:'The Clockheart stops',endL:'Its last tick rolls through the trench and the whole drowned city falls still. The tide is yours.'}];
+ {n:'The Foundry Deeps',pools:POOLS2,boss:'bellows',bgk:'forge',top:'The Tide Engine\u2019s wreck',bot:'The furnace floor',lead:'Below the city the old foundry still burns. Its furnaces never went out, even underwater, and the monsters here run hot.'},
+ {n:'The Abyssal Heart',pools:POOLS3,boss:'clock',bgk:'abyss',top:'The foundry floor',bot:'The Clockheart',lead:'Under the foundry the trench drops into the dark. Down here the creatures make their own light, and at the very bottom the great Clockheart still beats, winding the whole drowned city.',endT:'The Clockheart stops',endL:'Its last tick rolls through the trench and the whole drowned city falls still. The tide is yours.'}];
 const chap=()=>{const n=(S&&S.ch)||1,c=CH[n]||CH[1],st=c.sets&&S&&S.sets?c.sets[S.sets[n]||0]:null;return st?{...c,...st}:c};
 const NT={fight:'Fight',elite:'Elite',event:'Unknown',shop:'Shop',rest:'Air pocket',chest:'Cache',boss:'Boss'};
 const NG={
@@ -2550,7 +2550,7 @@ async function cardMove(id,t){if(!canFx()||!MOVES[id])return;try{await MOVES[id]
 /* ---------- Heroes: Wren the diver and Marla the lamplighter ---------- */
 const HEROES={
  wren:{n:'Wren',hp:72,relics:['boiler','pvalve'],deck:['rivet','rivet','rivet','rivet','brace','brace','brace','steam','blow','ppunch'],tag:'The diver',blurb:'Builds Pressure in a brass diving suit, then vents it for big hits. At 10 the suit Overloads and the next card plays twice.'},
- marla:{n:'Marla',hp:66,relics:['tinder','lantern'],deck:['jab','jab','jab','jab','shutter','shutter','shutter','shutter','flashb','kindle'],tag:'The lamplighter',blurb:'A lamplighter of the drowned streets. The lamp Dazzles machines so their hits miss, and sets them Glowing so they burn every turn.'}
+ marla:{n:'Marla',hp:66,relics:['tinder','lantern'],deck:['jab','jab','jab','jab','shutter','shutter','shutter','shutter','flashb','kindle'],tag:'The lamplighter',blurb:'A lamplighter of the drowned streets. The lamp Dazzles monsters so their hits miss, and sets them Glowing so they burn every turn.'}
 };
 function hero(){return(S&&S.hero)||'wren'}
 function HN(){return HEROES[hero()].n}
@@ -2800,7 +2800,7 @@ function pickFight(tier){const c=CH[(S&&S.ch)||1]||CH[1],own=chap().pools,sets=c
  const g=pick(pool);S.fseen=[...(S.fseen||[]),key(g)].slice(-40);S.lastFoes=[...new Set(g)];return g}
 /* an Unknown room is usually an event, but it can hide a fight (likelier each time it doesn't), a shop or a chest */
 function unkSurprise(n){if(S.daily&&false)return false;const f=S.unkF==null?.1:S.unkF,x=R01();
- if(x<f){S.unkF=.1;S.unkHit='fight';toast('It was a trap: machines wait in the dark.');startFight(pickFight(n.r<3?'easy':'hard'),'fight',n.r);return true}
+ if(x<f){S.unkF=.1;S.unkHit='fight';toast('It was a trap: monsters wait in the dark.');startFight(pickFight(n.r<3?'easy':'hard'),'fight',n.r);return true}
  S.unkF=Math.min(.5,f+.1);
  if(x<f+.03){S.unkHit='shop';toast('Lights in the dark: Ottilie has set up shop here.');genShop();return true}
  if(x<f+.05){S.unkHit='chest';toast('Hidden in the dark: a sea chest.');S.chest={open:0,relic:null};S.screen='chest';return true}
@@ -2877,7 +2877,7 @@ function skinSvg(h,svg,s){s=s===undefined?skinOf(h):s;if(!s||!s.id)return svg;if
 
 const cardOpen=k=>!LOCK[k]||lvlOf(hero())>=LOCK[k];
 const rwN=()=>(S&&!S.daily&&lvlOf(hero())>=19?4:3)+(tw('net')?1:0)-(tw('cross')?1:0);
-const TIDES=['No extra danger','Elites are 15% tougher','Bosses are 15% tougher','Every machine hits 1 harder','Air pockets heal 25% less','You start with 1 Seawater in your deck'];
+const TIDES=['No extra danger','Elites are 15% tougher','Bosses are 15% tougher','Every monster hits 1 harder','Air pockets heal 25% less','You start with 1 Seawater in your deck'];
 const tideNow=()=>S&&S.tide||0;
 function markSeen(){if(!S)return;const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};sn.e=sn.e||{};let ch=0;const put=(o,k)=>{if(k&&!o[k]){o[k]=1;ch=1}};
  for(const c of S.deck){put(sn.c,baseId(c.id));if(c.g)put(sn.g,c.g.k)}for(const r of S.relics)put(sn.r,r);for(const t of (S.potions||[]))if(t)put(sn.t,t);
@@ -2933,8 +2933,8 @@ breath:{n:'Deep Breath',t:'S',c:0,r:0,h:'any',d:'Shuffle your discard pile into 
 harpoon:{n:'Old Harpoon',t:'A',c:1,tg:1,r:1,sink:1,h:'any',d:'Deal 12 damage. Sink.',s:'12 dmg',f:t=>hit(t,12)}
 });
 const BUILDS={
- wren:[['Overload','Build Pressure to 10 so your next card plays twice. Builders \u25b2 fill the gauge and Riders hit harder the fuller it is.'],['Blow-Off','Let Pressure pile up, then spend it all at once. Venters \u25bc turn every point of Pressure into damage or Block.'],['Rust','Coat machines in Rust so they lose HP every turn. Oxidize, Scrap Bite and Seize Up make the Rust count.']],
- marla:[['Dazzle','Blind the machines so their hits miss. Long Shadow, Night Watch and Blindside reward you while they can\u2019t see.'],['Glow','Set embers that burn every turn. Fan the Flame and Wildfire double it, and Eternal Flame keeps it from fading.'],['Moths','Call lantern moths that bite a random machine at the end of every turn. Swarm and Wingstorm grow with every Moth.']]
+ wren:[['Overload','Build Pressure to 10 so your next card plays twice. Builders \u25b2 fill the gauge and Riders hit harder the fuller it is.'],['Blow-Off','Let Pressure pile up, then spend it all at once. Venters \u25bc turn every point of Pressure into damage or Block.'],['Rust','Coat monsters in Rust so they lose HP every turn. Oxidize, Scrap Bite and Seize Up make the Rust count.']],
+ marla:[['Dazzle','Blind the monsters so their hits miss. Long Shadow, Night Watch and Blindside reward you while they can\u2019t see.'],['Glow','Set embers that burn every turn. Fan the Flame and Wildfire double it, and Eternal Flame keeps it from fading.'],['Moths','Call lantern moths that bite a random monster at the end of every turn. Swarm and Wingstorm grow with every Moth.']]
 };
 /* elite and boss mechanics */
 E.epress={...E.press,n:'Drop Press',hp:[44,48]};E.ediver={...E.diver,n:'Hollow Diver',hp:[44,48]};
@@ -2942,7 +2942,7 @@ Object.assign(SPR,{epress:SPR.press,ediver:SPR.diver});Object.assign(IDLE,{epres
 POOLS2.elite=[['crucible'],['epress','epress']];POOLS3.elite=[['warden'],['ediver','ediver']];
 const TR={
  thorns:{n:'Barnacle Spikes',d:'Every time you hit it with an attack, its spikes deal 2 damage back to you.'},
- tandem:{n:'Twin Drive',d:'When one drone stops, the other goes into overdrive: it gains 4 Strength and 10 Block.'},
+ tandem:{n:'Twin Bond',d:'When one falls, the other flies into a rage: it gains 4 Strength and 10 Block.'},
  enrage:{n:'White Heat',d:'It gets hotter every turn: it gains 1 Strength at the end of each of its turns.'},
  hard:{n:'Forged Plate',d:'Each hit from an attack deals 3 less damage to it. Rust and Glow ignore the plate.'},
  ward:{n:'Warden\u2019s Ward',d:'Its Block doesn\u2019t wear off at the start of its turn. It starts the fight with 12 Block.'},
@@ -3212,13 +3212,13 @@ bosun:{n:'The Iron Bosun',hp:[122,128],start:0,tr:'ward',moves:[{blk:16,str:2},{
 admiral:{n:'The Drowned Admiral',hp:[250,250],start:0,boss:1,tr:'cannon',moves:[{atk:10,hits:2},{blk:20,str:2},{atk:12,exp:2}],special:{atk:6,hits:5}}
 });
 Object.assign(TR,{
- mend:{n:'Field Repairs',d:'At the end of each of its turns, it repairs every other machine in the fight for 6 HP.'},
+ mend:{n:'Mending Tide',d:'At the end of each of its turns, it heals every other monster in the fight for 6 HP.'},
  boom:{n:'Live Mine',d:'When it is destroyed, it explodes and deals 8 damage to you.'},
  charge:{n:'Full Steam',d:'Every other turn it builds up steam and gains 3 Strength.'},
  toll:{n:'The Bell Tolls',d:'Every 3rd turn the bell tolls: you become Weak and Exposed for 1 turn and it gains 8 Block.'},
- grab:{n:'Claw Grab',d:'At the end of each of its turns, the crane snatches a random card from your discard pile. You get it back after the fight.'},
+ grab:{n:'Claw Grab',d:'At the end of each of its turns, it snatches a random card from your discard pile. You get it back after the fight.'},
  heat:{n:'Slag Heat',d:'Every hit from your attacks adds 1 Heat to it. At 6 Heat it erupts for 14 damage to you, then cools down to 0.'},
- build:{n:'Assembly Line',d:'Every 3rd turn it builds a Cog Drone to fight beside it, up to 2 at a time.'},
+ build:{n:'Spawning Call',d:'Every 3rd turn it calls a Scald Shrimp to fight beside it, up to 2 at a time.'},
  song:{n:'Siren Song',d:'Every 2nd turn its song lulls you: you start your next turn with 1 less energy.'},
  cannon:{n:'Broadside',d:'It loads a cannon each turn. When it has 3 shots loaded, it fires a broadside for 30 damage, then reloads from 0.'}
 });
@@ -3449,7 +3449,7 @@ async function endTurn(){
   if(m.rewind){const b=e.hp;e.hp=Math.min(e.max,e.hp+12);for(const x of['glow','rust','weak','exp','daz'])delete e.st[x];addFx(e.uid,'Rewind! +'+(e.hp-b)+' HP','heal');Snd.sfx('rewind');addFx(e.uid,'','roar')}
   if(m.flood)quake();
   if(m.fire)e.cn=0;
-  if(m.build){const n=k.enemies.filter(x=>x.hp>0&&x.key==='cogd').length;if(n<2&&k.enemies.length<4){const d=E.cogd,hp=d.hp[0]+rnd(d.hp[1]-d.hp[0]+1);k.enemies.push({uid:'e'+k.enemies.length,key:'cogd',hp,max:hp,block:0,st:{},mi:rnd(d.moves.length),intent:{...d.moves[0]}});addFx(e.uid,'Builds a Cog Drone','st')}}
+  if(m.build){const n=k.enemies.filter(x=>x.hp>0&&x.key==='cogd').length;if(n<2&&k.enemies.length<4){const d=E.cogd,hp=d.hp[0]+rnd(d.hp[1]-d.hp[0]+1);k.enemies.push({uid:'e'+k.enemies.length,key:'cogd',hp,max:hp,block:0,st:{},mi:rnd(d.moves.length),intent:{...d.moves[0]}});addFx(e.uid,'Calls a Scald Shrimp','st')}}
   delete e.st.daz;tick(e);
   if(trOf(e)==='enrage'||(trOf(e)==='clock'&&e.phase))apply(e,'str',1);
   enemyAfter(e);
@@ -3581,7 +3581,7 @@ function intentText(e){
  if(m.weak)o.push(`make you Weak for ${m.weak} turn`);
  if(m.exp)o.push(`make you Exposed for ${m.exp} turn${m.exp>1?'s':''}`);
  if(m.junk)o.push(`add ${m.junk} Seawater to your discard pile`);
- if(m.build)o.push('build a Cog Drone');
+ if(m.build)o.push('call a Scald Shrimp');
  if(m.rewind)o.push('rewind its clock, healing 12 HP and shaking off Glow, Rust, Weak and Exposed');
  const mz=m.atk?Math.min(e.st.daz||0,m.hits||1):0;
  return (m.nm?m.nm+': ':'')+o.join(', ').replace(/, ([^,]*)$/,' and $1')+(mz?(mz>=(m.hits||1)?'. It is Dazzled, so the attack will miss':`. It is Dazzled, so the first ${mz>1?mz+' hits':'hit'} will miss`):'');
@@ -3601,7 +3601,7 @@ const vTitle=()=>vHome();
 function vTitleOld(){
  return `<section class="title">${bg('title')}<div class="poster"><div class="hero">${SPR.wren.replace('class="spr"','')}</div><div>
  <h1>Tidewound</h1><p class="sub">A deckbuilding descent into the drowned clockwork city</p>
- <ul><li>Dive down a branching map of fights, shops, air pockets and secrets.</li><li>Each turn you get 3 energy and 5 cards. Watch what each machine plans to do, then strike or brace.</li><li>Play as Wren, who builds Pressure in a diving suit and vents it for big hits, or Marla the lamplighter, who Dazzles machines so they miss and sets them Glowing.</li><li>Win fights to add cards to your deck, and stop the Tide Engine at the bottom.</li></ul>
+ <ul><li>Dive down a branching map of fights, shops, air pockets and secrets.</li><li>Each turn you get 3 energy and 5 cards. Watch what each monster plans to do, then strike or brace.</li><li>Play as Wren, who builds Pressure in a diving suit and vents it for big hits, or Marla the lamplighter, who Dazzles monsters so they miss and sets them Glowing.</li><li>Win fights to add cards to your deck, and stop the Tide Engine at the bottom.</li></ul>
  <div class="row">${hasSave?'<button class="pri big" data-act="cont">Continue run</button><button class="ghost" data-act="new">New run</button>':'<button class="pri big" data-act="new">Start a dive</button>'}</div>
  <p class="tag">Early version: two heroes, three chapters, three bosses. <a href="https://claude.ai/artifact/GbTUJhkivVYfDJ1x2WBGnp" style="color:var(--ver)">See the game plan board</a></p></div></div></section>`;
 }
@@ -3621,7 +3621,7 @@ function vCombat(){
  const W=clamp(vw(),320,1240),IH=innerHeight||800,tall=IH/W>1.45,cw=clamp(Math.round(Math.min(W*.18,IH*.13)),60,108),n=k.hand.length,ov=n>1?Math.min(8,(W-30-n*cw)/(n-1)):0;
  let info;
  if(acting)info=`<span><b>${acting}</b></span>`;
- else if(busy)info=alive().length?'The machines are moving…':'The last one sinks.';
+ else if(busy)info=alive().length?'The monsters are moving…':'The last one sinks.';
  else if(sd){
   const play=!sd.tg||alive().length===1;
   info=`<span><b>${sd.n}</b> ${sd.d}${sc&&sc.g?' Salvaged '+sc.g.n+': '+gText(sc.g)+'.':''}${sd.sink?' Sunk cards leave this fight.':''}${sd.t==='P'?' Powers last the whole fight.':''}${sd.c>k.energy?' You need more energy.':sd.tg?' Drag it onto an enemy.':' Drag it onto '+HN()+'.'}${mechWarn(sd)}</span>${play&&sd.c<=k.energy?'<button class="pri" data-act="play">Play</button>':''}`;
@@ -3693,7 +3693,7 @@ function vChapter(){
  const c=chap(),n=S.ch||1;
  return `<section class="scene chapter"><div class="pic wide">${scene(800,300,`<g transform="translate(0 -100)">${bg(c.bgk||'forge').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`,'scenepic')}</div>
  <p class="kicker">Chapter ${n}</p><h1>${c.n}</h1><p class="lead">${c.lead}</p>
- <p class="lead small">${S.chHeal?`You catch your breath on the way down and heal ${S.chHeal} HP.`:'You catch your breath on the way down.'} New machines wait below, and ${E[c.boss].n} waits at the bottom.</p>
+ <p class="lead small">${S.chHeal?`You catch your breath on the way down and heal ${S.chHeal} HP.`:'You catch your breath on the way down.'} New monsters wait below, and ${E[c.boss].n} waits at the bottom.</p>
  <button class="pri big" data-act="tomap">Dive on</button></section>`;
 }
 function xpBarV(){if(S.daily||S.fun||S.xp0==null)return '';const h=hero(),x1=META.xp[h]||0,x0=S.xp0,L=lvlOf(h),lo=LVLX[L-1]||0,hi=LVLX[L];if(!hi)return `<div class="xpbar max"><span>Level ${L} \u00b7 top level</span><i><em style="--a:100%;--b:100%"></em></i></div>`;
@@ -3706,7 +3706,7 @@ function codexV(){const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};sn.e=sn.e||{};
  const cards=Object.keys(C).filter(k=>C[k].r>=-1&&C[k].t!=='J'&&!C[k].up),rel=Object.keys(R),ton=Object.keys(T),parts=Object.keys(GK),W=cdxWhere(),
   mach=Object.keys(E).filter(k=>!E[k].boss&&W[k]),boss=Object.keys(E).filter(k=>E[k].boss);
  const cnt=(L,o)=>L.filter(k=>o[k]).length;
- const tabs=[['c','Cards',cnt(cards,sn.c),cards.length],['r','Keepsakes',cnt(rel,sn.r),rel.length],['t','Tonics',cnt(ton,sn.t),ton.length],['g','Parts',cnt(parts,sn.g),parts.length],['e','Machines',cnt(mach,sn.e),mach.length],['b','Bosses',cnt(boss,sn.e),boss.length]];
+ const tabs=[['c','Cards',cnt(cards,sn.c),cards.length],['r','Keepsakes',cnt(rel,sn.r),rel.length],['t','Tonics',cnt(ton,sn.t),ton.length],['g','Parts',cnt(parts,sn.g),parts.length],['e','Monsters',cnt(mach,sn.e),mach.length],['b','Bosses',cnt(boss,sn.e),boss.length]];
  if(!tabs.some(t=>t[0]===libTab))libTab='c';
  let body='';const hn=h=>HEROES[h]?HEROES[h].n:'a diver';
  if(libTab==='c'){const grp=[['wren','Wren'],['marla','Marla'],...(HEROES.nix?[['nix','Nix']]:[]),['any','Neutral']];
@@ -3806,7 +3806,7 @@ function vEnd(win){
  <p class="lead">${win?(S.fathomBeat?'The iron leviathan settles into the trench and the whole sea goes quiet.':(chap().endL||CH[CH.length-1].endL||'The drowned city can rest.')):`The depths keep ${HN()} for now, in ${chap().n}.${st.killer?` ${st.killer} landed the last blow.`:''}`}</p>
  ${S.fun?`<p class="mute">Fun dive \u00b7 ${(S.tw||[]).map(TWN).join(', ')}</p>`:''}
  ${S.daily?`<p class="dscore">Daily score <b>${S.dailyScore||0}</b>${META.best[S.daily]!=null?` \u00b7 today\u2019s best ${META.best[S.daily]}`:''}</p>`:''}
- <div class="stats"><div><b>${S.ch||1}</b>Chapter reached</div><div><b>${st.depth}</b>Depth reached</div><div><b>${st.kills}</b>Machines stopped</div><div><b>${st.dmg||0}</b>Damage dealt</div><div><b>${st.big||0}</b>Biggest hit${st.bigc?`<small>${C[st.bigc].n}</small>`:''}</div><div><b>${bc?C[bc[0]].n:'None'}</b>Best card${bc?`<small>${bc[1]} damage</small>`:''}</div><div><b>${st.turns||0}</b>Turns played</div><div><b>${S.deck.length}</b>Cards in deck</div></div>
+ <div class="stats"><div><b>${S.ch||1}</b>Chapter reached</div><div><b>${st.depth}</b>Depth reached</div><div><b>${st.kills}</b>Monsters beaten</div><div><b>${st.dmg||0}</b>Damage dealt</div><div><b>${st.big||0}</b>Biggest hit${st.bigc?`<small>${C[st.bigc].n}</small>`:''}</div><div><b>${bc?C[bc[0]].n:'None'}</b>Best card${bc?`<small>${bc[1]} damage</small>`:''}</div><div><b>${st.turns||0}</b>Turns played</div><div><b>${S.deck.length}</b>Cards in deck</div></div>
  <p class="xpline">${S.fun?'Fun dives earn no XP, so levels and unlocks stay as they were.':`${HN()} earned <b>${S.xpGain||0} XP</b>${S.lvlUp?` and reached <b>level ${S.lvlUp}</b>: ${(PERKS.find(p=>p[0]===S.lvlUp)||[0,''])[1]}`:` \u00b7 level ${L}`}.${win&&!S.daily&&tideOf(hero())>(S.tide||0)?` <b>Tide ${tideOf(hero())}</b> is open.`:''}${win&&META.fathom&&!S.fathomBeat?' <b>Fathom rises on your next dive.</b>':''}`}</p>
  ${xpBarV()}
  <div class="row"><button class="ghost" data-act="home">Home</button><button class="pri big" data-act="new">Dive again</button></div>${unlockV()}</section>`;
@@ -3826,7 +3826,7 @@ function vModal(){
   h=`<h2>Choose a card to scrap</h2><p class="mute">It leaves your deck for the rest of this dive.</p><div class="grid">${S.deck.map((c,i)=>cardV(c,'rm',i,'big')).join('')}</div>${m.lock?'':'<button class="ghost" data-act="close">Cancel</button>'}`;
  }else if(m.k==='pot'){
   const t=T[S.potions[m.i]],can=(S.screen==='combat'&&!busy)||t.any;
-  h=`<h2>${t.n}</h2><p>${kwify(t.d)}</p>${gloss(t.d)}${can?(S.screen==='combat'?'<p class="mute">You can also drag it from the belt onto '+(t.tg?'the machines':HN())+'.</p>':''):'<p class="mute">You can drink this during a fight.</p>'}<div class="row">${can?'<button class="pri" data-act="potuse">Drink</button>':''}<button class="ghost" data-act="potdrop">Pour out</button><button class="ghost" data-act="close">Keep it</button></div>`;
+  h=`<h2>${t.n}</h2><p>${kwify(t.d)}</p>${gloss(t.d)}${can?(S.screen==='combat'?'<p class="mute">You can also drag it from the belt onto '+(t.tg?'the monsters':HN())+'.</p>':''):'<p class="mute">You can drink this during a fight.</p>'}<div class="row">${can?'<button class="pri" data-act="potuse">Drink</button>':''}<button class="ghost" data-act="potdrop">Pour out</button><button class="ghost" data-act="close">Keep it</button></div>`;
  }
  return `<div class="modal" data-act="close"><div class="sheet" data-act="none" role="dialog" aria-modal="true">${h}</div></div>`;
 }
@@ -3921,24 +3921,24 @@ function fightKind(k){const c=(S.ch||1);if(k.enemies&&k.enemies[0]&&k.enemies[0]
 const VIEWS={bless:vBless,chapter:vChapter,map:vMap,combat:vCombat,reward:vReward,rest:vRest,shop:vShop,event:vEvent,chest:vChest,win:()=>vEnd(1),over:()=>vEnd(0)};
 
 let lastScr=null,introT=0,lastSting=null;
-const FLH={};let flT=0;
+const FLH=(()=>{try{return JSON.parse(localStorage.getItem('tw_flh')||'{}')}catch(e){return {}}})();let flT=0,awT=0;
 function fitFloor(){if(!SET.lay2||!S||!S.combat||S.screen!=='combat'||showTitle||pickHero)return;const f=document.querySelector('.field'),fl=f&&f.querySelector('.floor');if(!fl)return;
- const k=S.combat,key=innerWidth+'x'+innerHeight+':'+k.enemies.length+':'+k.kind+':'+hero()+':'+k.enemies.map(e=>e.key).join(',');
- if(FLH[key]){const hh=FLH[key]+'px';f.style.setProperty('--flh',hh);if(fl.style.height!==hh){if(!fl.dataset.fit){fl.style.transition='none';fl.style.height=hh;void fl.offsetHeight;fl.style.transition=''}else fl.style.height=hh}fl.dataset.fit=1;return}
- clearTimeout(flT);flT=setTimeout(()=>{const f=document.querySelector('.field'),fl=f&&f.querySelector('.floor');if(!fl||!S||!S.combat)return;const fr=f.getBoundingClientRect();let top=-1;
-  f.querySelectorAll('.ent .spr').forEach(sp=>{const r=sp.getBoundingClientRect();if(r.height>8&&r.width>8)top=Math.max(top,r.bottom-r.height*.05)});
-  if(top<0)return;const h=Math.round(fr.bottom-top-14);if(h>40&&h<fr.height){FLH[key]=h;fl.style.height=h+'px';f.style.setProperty('--flh',h+'px');try{syncArena()}catch(e){}}},1300)}
+ const k=S.combat,key=innerWidth+'x'+innerHeight+':'+hero()+':'+(document.body.classList.contains('deskz')?1:0);
+ if(FLH[key]){document.body.classList.remove('arwait');const hh=FLH[key]+'px';f.style.setProperty('--flh',hh);if(fl.style.height!==hh){if(!fl.dataset.fit){fl.style.transition='none';fl.style.height=hh;void fl.offsetHeight;fl.style.transition=''}else fl.style.height=hh}fl.dataset.fit=1;return}
+ document.body.classList.add('arwait');clearTimeout(awT);awT=setTimeout(()=>document.body.classList.remove('arwait'),2600);clearTimeout(flT);flT=setTimeout(()=>{const f=document.querySelector('.field'),fl=f&&f.querySelector('.floor');if(!fl||!S||!S.combat)return;const fr=f.getBoundingClientRect();let top=-1;
+  f.querySelectorAll('.field>.player .spr').forEach(sp=>{const r=sp.getBoundingClientRect();if(r.height>8&&r.width>8)top=Math.max(top,r.bottom-r.height*.05)});
+  if(top<0)return;const h=Math.round(fr.bottom-top-14);if(h>40&&h<fr.height){FLH[key]=h;try{localStorage.setItem('tw_flh',JSON.stringify(FLH))}catch(e){}fl.style.height=h+'px';f.style.setProperty('--flh',h+'px');try{syncArena()}catch(e){}setTimeout(()=>{try{fitDiver()}catch(e){}requestAnimationFrame(()=>document.body.classList.remove('arwait'))},60)}},1300)}
 addEventListener('resize',()=>{if(S&&S.combat)fitFloor()});
 /* keep every enemy on screen: if the row of machines is wider than the space beside the diver, shrink the row to fit */
 /* the diver stands on the seabed: drop the hero (sprite, name and health) so the feet meet the arena's floor line; enemies keep floating */
 /* the floor is measured a few times while a fight settles, then locked, so card plays, hits and moves never shift the background */
 let fdKey='',fdN=0,fdT=0;
 function fitDiver(){const pl=document.querySelector('.s-combat .field>.player'),pi=document.querySelector('#arenaL .paimg'),B=document.body;if(!pl||!pi)return;
- const key=[innerWidth,innerHeight,S&&S.combat&&S.combat.fightAt,B.className.includes('lay2'),B.className.includes('deskz')].join();if(key!==fdKey){fdKey=key;fdN=0;fdT=0}if(fdN>=3||fdT>=14)return;
+ const key=[innerWidth,innerHeight,S&&S.combat&&S.combat.fightAt,B.className.includes('lay2'),B.className.includes('deskz')].join();if(key!==fdKey){fdKey=key;fdN=0;fdT=0;try{const c=localStorage.getItem('tw_psh_'+innerWidth+'x'+innerHeight+'_'+hero());if(c!=null)B.style.setProperty('--pshift',c+'px')}catch(e){}}if(fdN>=3||fdT>=14)return;
  if(/pose-|lunge|\bhit\b|dying|dead/.test(pl.className)||pl.closest('.fstart')&&ago(S.combat&&S.combat.fightAt||0)<1.2)return;
  const sp=pl.querySelector('.spr');if(!sp||getComputedStyle(pl).animationName!=='none'&&pl.closest('.fstart')&&ago(S.combat&&S.combat.fightAt||0)<1)return;const cur=parseFloat(B.style.getPropertyValue('--pshift'))||0,pr=pi.getBoundingClientRect();if(pr.height<50)return;
  const fy=parseFloat(getComputedStyle(pi).getPropertyValue('--fy'))||.85,floor=pr.top+Math.min(.95,fy+.07)*pr.height,sr=sp.getBoundingClientRect(),feet=sr.bottom-sr.height*.045;
- const ap=parseFloat((getComputedStyle(pi).translate||'').split(' ')[1])||0;let d=Math.round(floor-ap-feet);d=Math.max(-80,Math.min(160,d));fdT++;if(Math.abs(d-cur)>1){B.style.setProperty('--pshift',d+'px');fdN=0}else fdN++}
+ const ap=parseFloat((getComputedStyle(pi).translate||'').split(' ')[1])||0;let d=Math.round(floor-ap-feet);d=Math.max(-80,Math.min(160,d));fdT++;if(Math.abs(d-cur)>6){B.style.setProperty('--pshift',d+'px');fdN=0}else{fdN++;if(fdN===3)try{localStorage.setItem('tw_psh_'+innerWidth+'x'+innerHeight+'_'+hero(),String(cur))}catch(e){}}}
 /* big computer screens: --dz grows with the screen past 1280x800, only for a mouse on a wide screen */
 function deskZoom(){const B=document.body;if(!B)return;const ua=navigator.userAgent||'',mob=/Android|iPhone|iPad|iPod|Mobi|Silk|KFAPWI/i.test(ua)||(navigator.maxTouchPoints||0)>0&&/Macintosh/.test(ua),mm=q=>!!(window.matchMedia&&matchMedia(q).matches),mq=!mob&&mm('(hover:hover) and (pointer:fine) and (min-width:1000px) and (min-aspect-ratio:5/4)')&&!mm('(any-pointer:coarse)')&&(screen.width||0)>=1000;const z=mq?Math.max(1,Math.min(2.2,Math.min(innerWidth/1280,innerHeight/800))):1;
  if(z>1.04){B.classList.add('deskz');document.documentElement.style.setProperty('--dz',z.toFixed(3))}else{B.classList.remove('deskz');document.documentElement.style.removeProperty('--dz')}}
@@ -4017,6 +4017,7 @@ function render(){
  hideTip();const app=$('#app');document.body.classList.toggle('lowfx',!SET.art);document.documentElement.classList.toggle('calm',!!SET.calm);document.body.classList.toggle('lay2',!!SET.lay2);
  const scr=pickHero?'pick':showTitle||!S?'title':S.screen;
  app.className='s-'+scr;
+ if(scr!==window.__twScr){window.__twScr=scr;try{window.scrollTo(0,0)}catch(e){}}
  const fxS=fxSnap(),hR=handRects();
  const html=(scr==='pick'?vPick():scr==='title'?vTitle():topbar()+'<main>'+VIEWS[scr]()+'</main>'+(S.modal?vModal():'')+(scr==='combat'?vConfirmEnd():''))+vPanel();
  if(scr===lastScr&&app.firstChild&&window.MORPH!==false){try{morphTo(app,html)}catch(e){app.innerHTML=html}}else app.innerHTML=html;
@@ -4117,7 +4118,7 @@ function act(a,ds){
  case'rrelic':gainRelic(S.reward.relic);S.reward.got.relic=1;render();break;
  case'rboss':gainRelic(S.reward.relics[+ds.i]);S.reward.got.relic=1;render();break;
  case'rbskip':S.reward.got.relic=1;render();break;
- case'menu':if(S&&(S.screen==='win'||S.screen==='over')){act('home',ds);break}if(busy){toast('Wait a moment for the machines to finish moving.');break}Snd.sfx('menuOpen');panel='menu';render();break;
+ case'menu':if(S&&(S.screen==='win'||S.screen==='over')){act('home',ds);break}if(busy){toast('Wait a moment for the monsters to finish moving.');break}Snd.sfx('menuOpen');panel='menu';render();break;
  case'savequit':panel=null;save();showTitle=true;pickHero=false;render();toast('Run saved. Tap Continue run to pick it back up.');break;
  case'cs-skip':try{localStorage.setItem(CSW,'1')}catch(e){}csOpenW=false;csMsg='';render();break;case'cs-open':csOpenW=true;csMsg='';render();break;case'cs-in':csSignIn(false);break;case'cs-new':csSignIn(true);break;case'cs-out':csSignOut();break;case'cs-sync':csSync(true);break;
  case'abandon':if(busy)break;panel=null;S.abandoned=1;S.combat=null;endRun(0);try{localStorage.removeItem(KEY)}catch(e){}S=null;saved=null;hasSave=false;showTitle=false;pickHero=true;render();toast('Run abandoned. Pick a hero for a new dive.');break;
@@ -4175,7 +4176,7 @@ const GL={
 };
 const KW=[['Block','Block'],['Weak','Weak'],['Exposed','Exposed'],['Strength','Strength'],['Rust','Rust'],['Sink','Sink'],['energy','energy'],['Draw','[Dd]raw'],['Pressure','Pressure'],['Vent','Vent'],['Overload','Overload']];
 Object.assign(GL,{
- Dazzle:'A Dazzled machine misses its next hit. Each Dazzle stops one hit, and any left over fades at the end of its turn.',
+ Dazzle:'A Dazzled monster misses its next hit. Each Dazzle stops one hit, and any left over fades at the end of its turn.',
  Glow:'Burns at the start of its turn: it loses that much HP, then its Glow is cut in half (rounded down).'
 });
 KW.push(['Dazzle','Dazzled|Dazzle'],['Glow','Glow']);
@@ -4188,7 +4189,7 @@ STI.mlamp='<path d="M-4-7h8l2 4v8l-2 3h-8l-2-3v-8z" fill="#3a2a40" stroke="#e0ac
 STI.trait='<path d="M0-9l3 6 6 1-4.5 4 1 6.5L0 5.5-5.5 8.5l1-6.5L-9-2l6-1z" fill="#ff6a4d" stroke="#3a0e08" stroke-width="1"/>';
 STI.boss='<path d="M-8 5V-3l-2-5 5 3 5-6 5 6 5-3-2 5v8z" fill="#e0ac45" stroke="#3a2a08" stroke-width="1"/>';
 /* ---------- Nix the smuggler: Venom, Hooks and Slip ---------- */
-HEROES.nix={n:'Nix',hp:64,relics:['vialbelt','dblbot'],deck:['hslash','hslash','hslash','hslash','duck','duck','duck','duck','eeltox','slip'],tag:'The smuggler',blurb:'A smuggler who runs eel venom through the drowned canals. Coats machines in Venom that eats at them every turn, throws hooks that cost nothing, and gets paid when cargo is dumped.'};
+HEROES.nix={n:'Nix',hp:64,relics:['vialbelt','dblbot'],deck:['hslash','hslash','hslash','hslash','duck','duck','duck','duck','eeltox','slip'],tag:'The smuggler',blurb:'A smuggler who runs eel venom through the drowned canals. Coats monsters in Venom that eats at them every turn, throws hooks that cost nothing, and gets paid when cargo is dumped.'};
 BUILDS.nix=[['Venom','Stack Venom, which drops by 1 each time it bites. Toxic Bloom doubles it and Venom Still keeps adding more every turn.'],['Hooks','Fill your hand with free Hooks. Barbed Hooks makes each one hit harder and Reel In grows with every Hook you throw.'],['Slip','Ditch cards on purpose. Cards with Slip fire their bonus when another card throws them away.']];
 SN.venom='Venom';SD.venom='loses that much HP at the start of its turn, then its Venom drops by 1';
 GL.Venom='At the start of its turn, the enemy loses HP equal to its Venom. Then its Venom drops by 1.';
@@ -4330,7 +4331,7 @@ function tipHTML(code){
  if(kind==='c'){const d=C[a];if(!d)return'';const ex=d.t==='P'?['Power']:d.t==='J'?['Junk']:[];if(d.k)ex.push(PKN[d.k]);const live=d.now&&S&&S.combat&&S.screen==='combat'?`<p class="tk">Right now: ${d.now()}${S.combat.ovl?', and it plays twice':''}</p>`:'';return `<h4>${d.n}</h4><p class="tk">${TN[d.t]} \u00b7 costs ${d.c} energy${d.k?' \u00b7 '+PKN[d.k]:''}</p><p>${kwify(d.d)}</p>${live}${gloss(d.d,ex)}`}
  if(kind==='r'){const r=R[a];if(!r)return'';return `<h4>${r.n}</h4><p class="tk">${relTier(a)} keepsake \u00b7 always working</p><p>${kwify(r.d)}${a==='valveh'&&S&&S.valveUsed?' Used up this run.':''}</p>${r.bad?`<p class="bad">Downside: ${kwify(r.bad)}</p>`:''}${gloss(r.d+' '+(r.bad||''))}`}
  if(kind==='g'){const P_=GK[a];if(!P_)return'';const g={k:a,l:+b||1},tr=gTr(g);return `<h4>${P_.p.replace(/^./,c=>c.toUpperCase())}</h4><p class="tk">${GTIER[P_.tier]} salvage part${tr==='draw'?' \u00b7 when drawn':tr==='end'?' \u00b7 end of turn':tr==='kill'?' \u00b7 on a finishing blow':''}</p><p>Bolt it onto a card. ${kwify(gCap(g))}.</p>${gloss(gText(g))}`}
- if(kind==='p'){const t=T[a];if(!t)return'';return `<h4>${t.n}</h4><p class="tk">Tonic \u00b7 used up when you drink it</p><p>${kwify(t.d)}</p>${gloss(t.d)}<p class="tk">${S&&S.screen==='combat'?`Drag it onto ${t.tg?'the machines':HN()}, or tap it to drink.`:t.any?'You can drink this now or in a fight.':'You can drink this during a fight.'}</p>`}
+ if(kind==='p'){const t=T[a];if(!t)return'';return `<h4>${t.n}</h4><p class="tk">Tonic \u00b7 used up when you drink it</p><p>${kwify(t.d)}</p>${gloss(t.d)}<p class="tk">${S&&S.screen==='combat'?`Drag it onto ${t.tg?'the monsters':HN()}, or tap it to drink.`:t.any?'You can drink this now or in a fight.':'You can drink this during a fight.'}</p>`}
  if(kind==='s'){const n=+b;
   if(a==='block')return `<h4>Block ${n}</h4><p>${GL.Block}</p>`;
   if(a==='plating')return `<h4>Barnacle Plating ${n}</h4><p>Gain ${n} <u class="kw">Block</u> at the end of each of your turns.</p>${gloss('Block')}`;
@@ -4341,7 +4342,7 @@ function tipHTML(code){
   if(a==='oil')return `<h4>Lamp Oil</h4><p>Whenever you apply <u class="kw">Glow</u>, apply ${n} more.</p>${gloss('Glow')}`;
   if(a==='beacon')return `<h4>Beacon</h4><p>At the start of each turn, apply ${n} <u class="kw">Glow</u> to ALL enemies.</p>${gloss('Glow')}`;
   if(a==='eternal')return `<h4>Eternal Flame</h4><p>Enemies\u2019 <u class="kw">Glow</u> is no longer halved after it burns.</p>${gloss('Glow')}`;
-  if(a==='incoming'){const k=S.combat,net=Math.max(0,n-k.p.block);return `<h4>Incoming: ${net} damage</h4><p>The machines plan to hit for ${n} in total next turn${k.p.block?`, and your ${k.p.block} Block takes ${n-net} of it`:''}. This already counts Strength, Weak, Exposed and hits that Dazzle will make miss.</p>`}
+  if(a==='incoming'){const k=S.combat,net=Math.max(0,n-k.p.block);return `<h4>Incoming: ${net} damage</h4><p>The monsters plan to hit for ${n} in total next turn${k.p.block?`, and your ${k.p.block} Block takes ${n-net} of it`:''}. This already counts Strength, Weak, Exposed and hits that Dazzle will make miss.</p>`}
   if(a==='barb')return `<h4>Barbed Hooks</h4><p>Your <u class="kw">Hooks</u> deal ${n} more damage.</p>${gloss('Hook')}`;
   if(a==='brew')return `<h4>Venom Still</h4><p>At the start of each turn, apply ${n} <u class="kw">Venom</u> to ALL enemies.</p>${gloss('Venom')}`;
   if(a==='fence')return `<h4>Fence the Goods</h4><p>Whenever a card makes you discard, deal ${n} damage to a random enemy for each card discarded.</p>`;
@@ -4470,7 +4471,7 @@ document.addEventListener('pointerup',e=>{
  noClickUntil=Date.now()+400;
  const kind=drag.kind,i=drag.i,tg=drag.tg,t=dropTarget(e.clientX,e.clientY);endDrag();
  const k=S.combat;if(!k||busy)return;
- if(kind==='pot'){if(!S.potions[i])return;if(!t){render();toast(tg?'Drop that tonic on the machines.':'Drop that tonic on '+HN()+' or anywhere above your hand.');return}useTonic(i);return}
+ if(kind==='pot'){if(!S.potions[i])return;if(!t){render();toast(tg?'Drop that tonic on the monsters.':'Drop that tonic on '+HN()+' or anywhere above your hand.');return}useTonic(i);return}
  if(!k.hand[i])return;const d=C[k.hand[i].id];
  if(!t){render();toast(d.tg?'Drop attacks on an enemy.':'Drop it on '+HN()+' or anywhere above your hand.');return}
  if(d.c>k.energy){render();toast('Not enough energy for that card.');return}
@@ -4964,10 +4965,10 @@ slagpool:{c:2,n:'The Slag Pool',d:'Something glints at the bottom of a pool of c
  {l:'Fish for it with a chain',s:'Half the time gain 75 gold. Otherwise lose 5 HP.',f(){if(coin50()){S.gold+=75;evDone('The chain snags a bar of gold worth 75.')}else{lose(5);evDone('The chain whips back and hits you. You lose 5 HP.')}}}]},
 toolbox:{c:2,n:'The Foreman\u2019s Toolbox',d:'The foreman\u2019s locker hangs open. Inside are a tool roll and a ledger full of IOUs.',ch:[
  {l:'Take the tool roll',s:'Get 2 random tonics.',f(){evDone(`You find ${tonic()} and ${tonic()} wrapped in the cloth.`)}},
- {l:'Cash the ledger',s:'Gain 50 gold.',f(){S.gold+=50;evDone('A clerk machine pays out 50 gold for the old IOUs.')}},
+ {l:'Cash the ledger',s:'Gain 50 gold.',f(){S.gold+=50;evDone('A drowned clerk pays out 50 gold for the old IOUs.')}},
  {l:'Pry open the false bottom',s:'Lose 6 HP. Salvage 1 of 3 parts.',need:()=>S.deck.some(canGraft),f(){lose(6);evSalvTake('Parts from the toolbox')}}]},
 furnace:{c:2,n:'The Sealed Furnace',d:'A furnace door is chained shut. Something big moves behind it, guarding a glow.',ch:[
- {l:'Break the chains',s:'Fight an elite machine for its treasure.',f(){fightE()}},
+ {l:'Break the chains',s:'Fight an elite monster for its treasure.',f(){fightE()}},
  {l:'Leave it sealed',s:'Nothing happens.',f(){toMap()}}]},
 oil:{c:2,n:'The Oil Rain',d:'Black oil drips from the pipes overhead like rain.',ch:[
  {l:'Collect the oil',s:'Get a random tonic. Add 1 Seawater to your deck.',f(){curse('sea');evDone(`You bottle ${tonic()}. Some dirty water gets in your kit too.`)}},
@@ -4995,7 +4996,7 @@ mirror:{c:3,n:'The Black Mirror',d:'A tall mirror of black glass shows a stronge
  {l:'Step through',s:'Upgrade 3 random cards. Lose 8 max HP.',f(){maxHp(-8);evDone(`Your reflection takes some of you and gives you its skill. You upgrade ${upR(3)}.`)}},
  {l:'Break it',s:'Gain 60 gold. Add 1 Tangled Line curse.',f(){S.gold+=60;curse('tangle');evDone('The glass is worth 60 gold, but shards catch in your line.')}}]},
 door:{c:3,n:'The Pressure Door',d:'A round vault door with a wheel lock. Through the glass you see a treasure and its guard.',ch:[
- {l:'Turn the wheel',s:'Fight an elite machine for its treasure.',f(){fightE()}},
+ {l:'Turn the wheel',s:'Fight an elite monster for its treasure.',f(){fightE()}},
  {l:'Rest by the door',s:'Heal 12 HP.',f(){heal(12);evDone('The door hums quietly and keeps you warm. You heal 12 HP.')}}]},
 ribs:{c:3,n:'The Leviathan\u2019s Ribs',d:'The ribs of a creature bigger than a ship rise from the mud like pillars.',ch:[
  {l:'Search between the bones',s:'Choose 1 of 3 rare cards.',f(){pickCards('Found among the bones',3,'rare')}},
@@ -5162,7 +5163,7 @@ function mechInfo(e){
   case'cannon':{const l=m.fire?0:4-Math.min(3,e.cn||0);return {t:'Fires its broadside '+(l?tn(l):'this turn'),hot:l<=1,p:[m.fire?3:Math.min(3,e.cn||0),3]}}
   case'clock':{const l=m.rewind?0:(3-((e.clk||0)%4)+4)%4+1;return {t:'Rewinds '+(l?tn(l):'this turn'),hot:l<=1}}
   case'toll':{const l=m.nm==='Toll'?0:3-((e.tl||0)%3)+1;return {t:'Bell tolls '+(l?tn(l):'this turn'),hot:l<=1}}
-  case'build':{const l=m.build?0:3-((e.bc||0)%3)+1;return {t:'Builds a drone '+(l?tn(l):'this turn'),hot:l<=1}}
+  case'build':{const l=m.build?0:3-((e.bc||0)%3)+1;return {t:'Calls a shrimp '+(l?tn(l):'this turn'),hot:l<=1}}
   case'heat':{const h=e.heat||0;return {t:6-h===1?'Next hit: it erupts for 14':'Erupts in '+(6-h)+' hits',hot:6-h<=1,p:[h,6]}}
   case'charge':{const n=(e.ct||0)%2;return {t:n?'+3 Strength after this turn':'+3 Strength in 2 turns',hot:!!n}}
   case'song':{const n=(e.sg||0)%2;return {t:n?'Lulls you after this turn':'Lulls you in 2 turns',hot:!!n}}
@@ -6753,7 +6754,7 @@ for(const k in E){if(E[k].boss||PXK.has(k)||!SPR[k])continue;const v=pxEnemy(k);
 try{mbArt()}catch(e){}
 /*RXBEGIN*/
 /* retro roster (Dec 21): every enemy is a new creature drawn in the 16-bit style of the divers. Each new creature takes over an older enemy's moves (names change, moves stay), and creatures that walk stand on the floor like the divers */
-const RX={"admiral":[128,128,[1,0,126,127],"747de8"],"alphahound":[64,64,[0,1,64,64],"6ce1fc"],"angler":[64,64,[0,0,64,64],"ca9656"],"anvil":[64,64,[1,0,64,64],"084133"],"bellows":[128,128,[1,0,128,127],"694f44"],"bellringer":[128,128,[0,1,127,127],"259c6a"],"bosun":[64,64,[0,0,64,64],"2c9ac4"],"buoy":[64,64,[0,0,64,64],"6fc6d7"],"cantor":[64,64,[0,0,64,64],"30816e"],"cart":[64,64,[0,0,64,64],"fe9bea"],"ccrab":[64,64,[0,11,64,52],"0e77f4"],"choirengine":[128,128,[0,1,128,127],"52d4b8"],"cinder":[64,64,[0,0,64,63],"3f0aa8"],"clock":[128,128,[0,0,128,126],"9e735c"],"cogd":[64,64,[0,0,64,64],"b7cb5e"],"crab":[64,64,[0,0,64,61],"357631"],"crucible":[64,64,[0,0,64,64],"a5ebce"],"cslime":[64,64,[0,0,64,64],"51bd31"],"deckhand":[64,64,[0,0,64,64],"f84f81"],"diver":[64,64,[0,0,64,64],"cda40c"],"diver2":[64,64,[0,0,64,64],"8bb85f"],"drainmaw":[64,64,[0,0,64,64],"f77ed2"],"drownedheart":[128,128,[0,0,127,128],"33df86"],"eel":[64,64,[2,0,64,64],"f85839"],"engine":[128,128,[0,0,127,127],"8cf9bf"],"fathom":[128,128,[0,0,127,127],"719654"],"gargoyle":[64,64,[0,0,64,64],"b9cadd"],"gearwright":[128,128,[0,0,128,127],"ff98f3"],"golem":[64,64,[0,0,64,64],"f76bd9"],"gsmith":[64,64,[0,0,64,63],"8522c4"],"gull":[64,64,[0,13,64,49],"e4691f"],"hopper":[64,64,[0,0,64,64],"838dc5"],"hound":[64,64,[0,10,64,52],"14af7e"],"imp":[64,64,[0,0,64,64],"e650e9"],"jelly":[64,64,[0,0,63,64],"cf31e3"],"krane":[128,128,[0,0,127,127],"f760cb"],"lamplighter":[128,128,[0,0,128,127],"7fb95c"],"lamprey":[64,64,[0,0,64,63],"8a4e60"],"ldiver":[64,64,[0,0,64,63],"162a2c"],"lure":[64,64,[0,1,64,60],"161f8b"],"moth":[64,64,[0,0,64,64],"e77211"],"oeel":[64,64,[0,5,64,64],"1d7742"],"press":[64,64,[0,0,64,64],"570f41"],"rat":[64,64,[0,0,64,64],"0ee29a"],"rigspider":[64,64,[1,0,64,64],"04cfa1"],"saw":[64,64,[0,0,64,64],"b8420d"],"sentinel":[64,64,[0,0,64,64],"68fe81"],"shellk":[64,64,[0,0,64,64],"563d38"],"siren":[128,128,[1,0,126,127],"204063"],"slag":[128,128,[0,0,127,127],"1f8b74"],"smelter":[64,64,[0,0,64,64],"7365e4"],"spinner":[64,64,[0,0,64,64],"fa9e37"],"spring":[64,64,[0,0,64,64],"b3438f"],"squid":[64,64,[0,1,64,64],"590b53"],"stevedore":[64,64,[1,0,64,64],"4e389f"],"tongs":[64,64,[1,0,55,64],"d51668"],"tug":[64,64,[0,0,64,64],"c167f9"],"urchin":[64,64,[0,0,64,64],"eeb9eb"],"verger":[64,64,[0,0,64,64],"b76638"],"warden":[64,64,[0,0,64,64],"46e63b"],"wisp":[64,64,[0,12,64,50],"3c355c"]};
+const RX={"admiral":[128,128,[1,0,126,127],"747de8"],"alphahound":[64,64,[0,1,64,64],"6ce1fc"],"angler":[64,64,[0,0,64,64],"ca9656"],"anvil":[64,64,[1,0,64,64],"084133"],"bellows":[128,128,[1,0,128,127],"694f44"],"bellringer":[128,128,[0,1,127,127],"259c6a"],"bosun":[64,64,[0,0,64,64],"2c9ac4"],"buoy":[64,64,[0,0,64,64],"6fc6d7"],"cantor":[64,64,[0,0,64,64],"30816e"],"cart":[64,64,[0,0,64,64],"fe9bea"],"ccrab":[64,64,[0,11,64,52],"0e77f4"],"choirengine":[128,128,[0,1,128,127],"52d4b8"],"cinder":[64,64,[0,0,64,63],"3f0aa8"],"clock":[128,128,[0,0,128,126],"9e735c"],"cogd":[64,64,[0,0,64,64],"b7cb5e"],"crab":[64,64,[0,0,64,61],"357631"],"crucible":[64,64,[0,0,64,64],"a5ebce"],"cslime":[64,64,[0,0,64,64],"51bd31"],"deckhand":[64,64,[0,0,64,64],"f84f81"],"diver":[64,64,[0,0,64,64],"cda40c"],"diver2":[64,64,[0,0,64,64],"8bb85f"],"drainmaw":[64,64,[0,0,64,64],"f77ed2"],"drownedheart":[128,128,[0,0,127,128],"33df86"],"eel":[64,64,[2,0,64,64],"f85839"],"engine":[128,128,[0,0,127,127],"8cf9bf"],"fathom":[128,128,[0,0,127,127],"719654"],"gargoyle":[64,64,[0,0,64,64],"b9cadd"],"gearwright":[128,128,[0,0,128,127],"ff98f3"],"golem":[64,64,[0,0,64,64],"f76bd9"],"gsmith":[64,64,[0,0,64,63],"8522c4"],"gull":[64,64,[0,13,64,49],"e4691f"],"hopper":[64,64,[0,0,64,64],"838dc5"],"hound":[64,64,[0,10,64,52],"14af7e"],"imp":[64,64,[0,0,64,64],"e650e9"],"jelly":[64,64,[0,0,63,64],"cf31e3"],"krane":[128,128,[0,0,127,127],"f760cb"],"lamplighter":[128,128,[0,1,127,125],"8cd287"],"lamprey":[64,64,[0,0,64,63],"8a4e60"],"ldiver":[64,64,[0,0,64,63],"162a2c"],"lure":[64,64,[0,1,64,60],"161f8b"],"moth":[64,64,[0,0,64,64],"e77211"],"oeel":[64,64,[0,5,64,64],"1d7742"],"press":[64,64,[0,0,64,64],"570f41"],"rat":[64,64,[0,0,64,64],"0ee29a"],"rigspider":[64,64,[1,0,64,64],"04cfa1"],"saw":[64,64,[0,0,64,64],"b8420d"],"sentinel":[64,64,[0,0,64,64],"68fe81"],"shellk":[64,64,[0,0,64,64],"563d38"],"siren":[128,128,[1,0,126,127],"204063"],"slag":[128,128,[0,0,127,127],"1f8b74"],"smelter":[64,64,[0,0,64,64],"7365e4"],"spinner":[64,64,[0,0,64,64],"fa9e37"],"spring":[64,64,[0,0,64,64],"b3438f"],"squid":[64,64,[0,1,64,64],"590b53"],"stevedore":[64,64,[1,0,64,64],"4e389f"],"tongs":[64,64,[1,0,55,64],"d51668"],"tug":[64,64,[0,0,64,64],"c167f9"],"urchin":[64,64,[0,0,64,64],"eeb9eb"],"verger":[64,64,[0,0,64,64],"b76638"],"warden":[64,64,[0,0,64,64],"46e63b"],"wisp":[64,64,[0,12,64,50],"3c355c"]};
 const RXN={"crab":"Barnacle Crab","eel":"Cutlass Eel","rat":"Bilge Slime","urchin":"Valve Puffer","golem":"Anchor Ghoul","gull":"Coral Maw","lamprey":"Lantern Jelly","gargoyle":"Skeleton Sailor","stevedore":"Old Diver","buoy":"Powder Monkey","diver2":"Drowned Deckhand","cslime":"Coral Slime","sentinel":"Harpoon Diver","drainmaw":"Kraken Spawn","verger":"Ghost Bosun","tug":"Mimic Chest","engine":"Captain Dreadwake","bellringer":"The Bell Kraken","krane":"Mother Slime","cinder":"Magma Slime","hound":"Magma Shark","moth":"Ember Eel","hopper":"Slag Toad","press":"Furnace Diver","imp":"Oil Slime","cart":"Furnace Crab","tongs":"Charred Skeleton","cogd":"Scald Shrimp","saw":"Molten Ray","spring":"Bubble Slime","gsmith":"Ghost Smith","crucible":"Crucible Slime","alphahound":"Lava Eel Matriarch","smelter":"Skeleton Foreman","anvil":"Anvil Turtle","bellows":"The Bellows Dragon","slag":"Slag Mother","gearwright":"The Forge Kraken","lure":"Abyss Angler","squid":"Vampire Squid","jelly":"Siphon Jelly","spinner":"Void Slime","diver":"Drowned Diver","oeel":"Abyss Eel","wisp":"Bone Fish","shellk":"Deep Isopod","deckhand":"Skeleton Harpooner","ccrab":"Ghost Shark","rigspider":"Gulper Eel","ldiver":"Lost Diver","warden":"Abyssal Hydra","angler":"Anvilhead","cantor":"Siren Sister","bosun":"Phantom Admiral","clock":"The Clockheart","siren":"The Drowned Siren","admiral":"Admiral of the Deep","lamplighter":"Ghost Lamplighter","choirengine":"The Drowned Choir","drownedheart":"The Sunken Heart","fathom":"Fathom, the Iron Serpent"};
 const RXG=new Set(["crab", "rat", "golem", "gargoyle", "stevedore", "cslime", "sentinel", "tug", "krane", "cinder", "hopper", "press", "imp", "cart", "tongs", "spring", "crucible", "smelter", "anvil", "slag", "bellows", "spinner", "shellk", "deckhand"]);
 const RXDROP=["pump", "lampwatch", "choir", "weathercock", "minelayer", "hauler", "epress", "stoker", "cauldron", "pyre", "matriarch", "pendulum", "ediver", "matron", "echoshell", "wraith", "figurehead", "quartermaster"];
@@ -6771,6 +6772,8 @@ function rxSvg(k){const d=RX[k];if(!d)return null;const W=d[0],H=d[1],bb=d[2],bo
 }catch(e){try{console.warn('retro roster',e)}catch(_){}}})();
 /* walkers stand on the floor at the diver's feet; swimmers and ghosts keep floating */
 const gsh={};
+const ARTOP={"r1-anvil-hall": ["#2d3f42", "#3a5255"], "r1-canal-bridge": ["#34696d", "#43878d"], "r1-clock-square": ["#356468", "#458186"], "r1-coral-cathedral": ["#2c444b", "#395861"], "r1-crucible-line": ["#2a464a", "#365b60"], "r1-fathom": ["#0e2028", "#122a34"], "r1-flooded-market": ["#33696d", "#42878d"], "r1-kelp-forest": ["#193f46", "#21515a"], "r1-leviathan-ribs": ["#2a464d", "#375a63"], "r1-pipe-gallery": ["#2e4e51", "#3b6469"], "r1-smelter-floor": ["#2b5154", "#38686c"], "r1-tram-depot": ["#354f51", "#456669"], "r1-vent-trench": ["#15323b", "#1c414c"]};
+try{const _pa=paintArena;paintArena=function(c,a){const h=_pa(c,a);if(!h)return h;const P=PXARENA[c+'-'+a],t=P&&ARTOP[P[0]];return t?h.replace('<div class="parena"','<div class="parena" style="background:linear-gradient('+t[0]+','+t[1]+' 70%)"'):h}}catch(e){}
 function fitGround(){const ps=document.querySelector('.s-combat .field>.player .spr');if(!ps)return;try{const fo=document.querySelector('.s-combat .foes.n3');if(fo&&!fo.dataset.gl){fo.dataset.gl=1;const es=[...fo.children].filter(x=>x.classList.contains('ent')),gs=es.filter(x=>x.classList.contains('gnd')),fl=es.filter(x=>!x.classList.contains('gnd'));if(gs.length>=2)fo.classList.add('g3row');else if(gs.length===1&&es.indexOf(gs[0])===1){[[gs[0],'2','1'],[fl[0],'1','1 / 3'],[fl[1],'2','2']].forEach(([x,r,c])=>{if(x){x.style.gridRow=r;x.style.gridColumn=c}})}}}catch(e){}const pr=ps.getBoundingClientRect();if(pr.height<10)return;const feet=pr.bottom-pr.height*.045;
  for(const el of document.querySelectorAll('.s-combat .foes .ent.gnd')){const id=el.id,sp=el.querySelector('.spr');if(!sp)continue;el.style.translate='0 '+(gsh[id]||0)+'px';
   if(/lunge|\bhit\b|dying|dead|pose-/.test(el.className))continue;const fo=el.closest('.foes'),sc=fo&&parseFloat(fo.style.scale)||1,r=sp.getBoundingClientRect();if(r.height<10)continue;
@@ -6921,7 +6924,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 86</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 87</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
