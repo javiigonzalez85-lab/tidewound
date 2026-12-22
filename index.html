@@ -1256,6 +1256,11 @@ body.deskz .s-combat .hand,body.deskz .s-combat .ctrl,body.deskz .s-combat .belt
 body.deskz .panel,body.deskz .modal>div,body.deskz .scene{zoom:var(--dz,1)}
 body.deskz .mapwrap,body.deskz .title .hm,body.deskz .cswel .cw-box{zoom:var(--dz,1)}
 body.deskz .bless .bkpic{height:calc(34vh / var(--dz,1))!important;aspect-ratio:auto}
+.in-lore{margin:18px auto 0;max-width:min(86vw,460px);display:grid;gap:8px}.in-lore span{display:block;font-size:14px;line-height:1.45;color:#cfe3dc;opacity:0;animation:inLore 1.2s ease-out forwards}.in-lore span:nth-child(1){animation-delay:.8s}.in-lore span:nth-child(2){animation-delay:2.2s}.in-lore span:nth-child(3){animation-delay:3.6s}@keyframes inLore{to{opacity:.95}}html.calm .in-lore span{animation:none;opacity:.95}
+.hp-det .hp-lore{margin:0 0 6px;font-style:italic;font-size:13px;line-height:1.4;color:#cfe3dc;opacity:.9}
+.entr .et q{display:block;margin:6px auto 0;max-width:86%;font-style:italic;font-size:clamp(12px,3vw,15px);color:#e8f3ef;opacity:.92;quotes:none}
+.logb{display:grid;gap:12px;max-width:640px;margin:0 auto;text-align:left}.logp{background:#0a1c20cc;border:1px solid #2e4a48;border-radius:10px;padding:12px 14px}.logp b{display:block;font-family:Cinzel,serif;color:var(--brass);margin-bottom:6px}.logp p{margin:0;font-size:14px;line-height:1.5;color:#e0e8e2}.logp.unk p{color:var(--mute);font-style:italic}
+/*BANDFIX*/.paimg.px{--hi:max(calc((100% - var(--flh0) - 14px + max(0px, calc(-1 * var(--pshift,0px))))/var(--fy)),calc(100vw/1.7778))!important}.paimg.px .pabg{-webkit-mask-image:linear-gradient(#000 0,#000 88%,transparent 100%)!important;mask-image:linear-gradient(#000 0,#000 88%,transparent 100%)!important}
 </style>
 </head>
 <body>
@@ -1398,9 +1403,9 @@ const POOLS3={easy:[['lure'],['squid'],['jelly','jelly'],['spinner']],hard:[['lu
 const POOLS2={easy:[['cinder'],['hound'],['moth','moth'],['hopper']],hard:[['cinder','moth'],['hound','moth'],['hopper','moth'],['moth','moth','moth'],['hound','cinder'],['press']],elite:[['crucible'],['press','press']]};
 /* chapters: each is a full map with its own machines and boss */
 const CH=[null,
- {n:'The Sunken Streets',pools:POOLS,boss:'engine',top:'Surface',bot:'The depths',lead:'The old city streets, where the tide first broke in.'},
- {n:'The Foundry Deeps',pools:POOLS2,boss:'bellows',bgk:'forge',top:'The Tide Engine\u2019s wreck',bot:'The furnace floor',lead:'Below the city the old foundry still burns. Its furnaces never went out, even underwater, and the monsters here run hot.'},
- {n:'The Abyssal Heart',pools:POOLS3,boss:'clock',bgk:'abyss',top:'The foundry floor',bot:'The Clockheart',lead:'Under the foundry the trench drops into the dark. Down here the creatures make their own light, and at the very bottom the great Clockheart still beats, winding the whole drowned city.',endT:'The Clockheart stops',endL:'Its last tick rolls through the trench and the whole drowned city falls still. The tide is yours.'}];
+ {n:'The Sunken Streets',pools:POOLS,boss:'engine',top:'Surface',bot:'The depths',lead:'The old streets, where the sea broke in the night the Tide Engine snapped. The drowned still walk here, wound back up by its broken pull.'},
+ {n:'The Foundry Deeps',pools:POOLS2,boss:'bellows',bgk:'forge',top:'The sunken streets',bot:'The furnace floor',lead:'Below the streets lies the foundry that built the Tide Engine. Its furnaces never went out, even underwater, and now its forges make monsters instead of gears.'},
+ {n:'The Abyssal Heart',pools:POOLS3,boss:'clock',bgk:'abyss',top:'The foundry floor',bot:'The Clockheart',lead:'Under the foundry the trench drops into the dark. At the very bottom beats the Clockheart, the core of the Tide Engine, out of time and pulling the sea higher. Wind it back.',endT:'The Clockheart stops',endL:'Its last tick rolls through the trench and the broken spring settles. For one more tide, the sea pulls back from the last dry streets. The tide is yours.'}];
 const chap=()=>{const n=(S&&S.ch)||1,c=CH[n]||CH[1],st=c.sets&&S&&S.sets?c.sets[S.sets[n]||0]:null;return st?{...c,...st}:c};
 const NT={fight:'Fight',elite:'Elite',event:'Unknown',shop:'Shop',rest:'Air pocket',chest:'Cache',boss:'Boss'};
 const NG={
@@ -2599,8 +2604,8 @@ const TONIC_FX={
 async function cardMove(id,t){if(!canFx()||!MOVES[id])return;try{await MOVES[id](t)}catch(e){}}
 /* ---------- Heroes: Wren the diver and Marla the lamplighter ---------- */
 const HEROES={
- wren:{n:'Wren',hp:72,relics:['boiler','pvalve'],deck:['rivet','rivet','rivet','rivet','brace','brace','brace','steam','blow','ppunch'],tag:'The diver',blurb:'Builds Pressure in a brass diving suit, then vents it for big hits. At 10 the suit Overloads and the next card plays twice.'},
- marla:{n:'Marla',hp:66,relics:['tinder','lantern'],deck:['jab','jab','jab','jab','shutter','shutter','shutter','shutter','flashb','kindle'],tag:'The lamplighter',blurb:'A lamplighter of the drowned streets. The lamp Dazzles monsters so their hits miss, and sets them Glowing so they burn every turn.'}
+ wren:{n:'Wren',hp:72,relics:['boiler','pvalve'],deck:['rivet','rivet','rivet','rivet','brace','brace','brace','steam','blow','ppunch'],tag:'The diver',lore:'Wren kept the Tide Engine\u2019s pressure valves before the flood, and the brass suit still holds that night\u2019s pressure. Wren dives to finish the job.',blurb:'Builds Pressure in a brass diving suit, then vents it for big hits. At 10 the suit Overloads and the next card plays twice.'},
+ marla:{n:'Marla',hp:66,relics:['tinder','lantern'],deck:['jab','jab','jab','jab','shutter','shutter','shutter','shutter','flashb','kindle'],tag:'The lamplighter',lore:'Marla was lighting the lamps of Clock Square when the spring snapped. The streets went dark, but the lamp never did, and Marla still carries it down.',blurb:'A lamplighter of the drowned streets. The lamp Dazzles monsters so their hits miss, and sets them Glowing so they burn every turn.'}
 };
 function hero(){return(S&&S.hero)||'wren'}
 function HN(){return HEROES[hero()].n}
@@ -2990,27 +2995,28 @@ const BUILDS={
 E.epress={...E.press,n:'Drop Press',hp:[44,48]};E.ediver={...E.diver,n:'Hollow Diver',hp:[44,48]};
 Object.assign(SPR,{epress:SPR.press,ediver:SPR.diver});Object.assign(IDLE,{epress:IDLE.press,ediver:IDLE.diver});
 POOLS2.elite=[['crucible'],['epress','epress']];POOLS3.elite=[['warden'],['ediver','ediver']];
+/*NAMES*/const PAIRN={gargoyle:['Bonnie','Bones'],stevedore:['Rusty','Rivet'],cart:['Pinch','Scald'],spring:['Blip','Bloop'],shellk:['Creep','Crawl'],ccrab:['Grin','Gloom']};
 const TR={
  thorns:{n:'Barnacle Spikes',d:'Every time you hit it with an attack, its spikes deal 2 damage back to you.'},
  tandem:{n:'Twin Bond',d:'When one falls, the other flies into a rage: it gains 4 Strength and 10 Block.'},
- enrage:{n:'White Heat',d:'It gets hotter every turn: it gains 1 Strength at the end of each of its turns.'},
- hard:{n:'Forged Plate',d:'Each hit from an attack deals 3 less damage to it. Rust and Glow ignore the plate.'},
- ward:{n:'Warden\u2019s Ward',d:'Its Block doesn\u2019t wear off at the start of its turn. It starts the fight with 12 Block.'},
+ enrage:{n:'Boiling Over',d:'It gets hotter every turn: it gains 1 Strength at the end of each of its turns.'},
+ hard:{n:'Anvil Shell',d:'Each hit from an attack deals 3 less damage to it. Rust and Glow ignore the shell.'},
+ ward:{n:'Deep Guard',d:'Its Block doesn\u2019t wear off at the start of its turn. It starts the fight with 12 Block.'},
  revive:{n:'Hollow Suit',d:'The first time it falls, the empty suit rises again with half its HP and shakes off every effect.'},
- tide:{n:'Rising Tide',d:'The tide rises by 1 each turn. When it reaches 3, the Engine floods the room: a big hit and 2 Seawater.'},
- bellows:{n:'Bellows Breath',d:'She counts the cards you play each turn. Every 3rd card makes her blast you for 4 damage.'},
+ tide:{n:'Rising Tide',d:'The tide rises by 1 each turn. When it reaches 3, the Captain calls the tide in: a big hit and 2 Seawater.'},
+ bellows:{n:'Dragon Breath',d:'It counts the cards you play each turn. Every 3rd card makes it breathe fire on you for 4 damage.'},
  clock:{n:'Rewind',d:'Every 4th turn it rewinds its clock: it heals 12 HP and shakes off Glow, Rust, Weak and Exposed. Below half HP its heart races and it gains 1 Strength every turn.'}
 };
 Object.assign(E.sentinel,{tr:'thorns'});Object.assign(E.pump,{tr:'tandem'});Object.assign(E.crucible,{tr:'enrage'});Object.assign(E.epress,{tr:'hard'});
 Object.assign(E.warden,{tr:'ward'});Object.assign(E.ediver,{tr:'revive'});Object.assign(E.engine,{tr:'tide'});Object.assign(E.bellows,{tr:'bellows'});Object.assign(E.clock,{tr:'clock'});
-E.engine.phase='The Tide Engine opens every valve!';E.bellows.phase='The Bellows Queen roars white-hot!';E.clock.phase='The Clockheart\u2019s heart races!';
+E.engine.phase='Captain Dreadwake calls the whole tide in!';E.bellows.phase='The Bellows Dragon roars white-hot!';E.clock.phase='The Clockheart\u2019s heart races!';
 const trOf=e=>e&&(e.etr||(E[e.key]&&E[e.key].tr));
 function trCount(e){const t=trOf(e);if(t==='swarm')return 'in '+(3-((e.sw||0)%3));if(t==='frenzy')return e.fz?'+'+e.fz:'';if(t==='plate')return e.pl?'+'+4*e.pl:'';if(t==='tide')return (e.tide||0)+'/3';if(t==='bellows'){const k=S.combat;return ((k&&k.cpt||0)%3)+'/3'}if(t==='clock')return 'in '+(4-((e.clk||0)%4));if(t==='revive')return e.rev?'':'1';if(t==='heat')return (e.heat||0)+'/6';if(t==='cannon')return Math.min(3,e.cn||0)+'/3';if(t==='toll')return 'in '+(3-((e.tl||0)%3));if(t==='build')return 'in '+(3-((e.bc||0)%3));if(t==='charge')return (e.ct||0)%2?'next turn':'';if(t==='song')return (e.sg||0)%2?'next turn':'';if(t==='fathom')return 'phase '+((e.fp||0)+1)+'/3';return ''}
 function downed(t){
  if(t.hp>0)return false;const tr=trOf(t);
  if(tr==='revive'&&!t.rev){t.rev=1;t.hp=Math.ceil(t.max/2);t.st={};t.block=0;addFx(t.uid,'Rises again!','ovl');return false}
  if(tr==='boom'&&!t.boomed){t.boomed=1;addFx(t.uid,'Boom!','ovl');hurtP(8)}
- if(tr==='tandem')S.combat.enemies.forEach(o=>{if(o!==t&&o.hp>0&&trOf(o)==='tandem'&&!o.od){o.od=1;apply(o,'str',4);o.block+=10;addFx(o.uid,'Overdrive!','ovl')}});
+ if(tr==='tandem')S.combat.enemies.forEach(o=>{if(o!==t&&o.hp>0&&trOf(o)==='tandem'&&!o.od){o.od=1;apply(o,'str',4);o.block+=10;addFx(o.uid,'Enraged!','ovl')}});
  markDeath(t);try{relicKill(t)}catch(e){}
  return true;
 }
@@ -3100,8 +3106,9 @@ function bellowsTick(){const k=S.combat;if(!k)return;const q=k.enemies.find(e=>e
 function fightIntro(){
  const k=S.combat;if(k.kind!=='elite'&&k.kind!=='boss')return;
  const e=k.enemies.find(x=>trOf(x))||k.enemies[0],t=TR[trOf(e)],bz=k.kind==='boss'||!!k.mb;
- k.intro={at:performance.now(),n:E[e.key].n,s:k.mb?'Mystery boss':k.champ?'Champion':bz?(e.key==='fathom'?'From the deepest dark':'Master of '+((CH[S.ch||1]||{}).n||'the deep').replace(/^The /,'the ')):'Elite'};
- banner(k.mb?'Mystery boss: '+E[e.key].n:k.champ?'Champion: '+E[e.key].n:bz?E[e.key].n:'Elite: '+E[e.key].n,t?t.n+': '+t.d.split('.')[0]+'.':'');k.banner.dl=2.6;
+ const pn=k.enemies.length===2&&k.enemies[0].nm&&k.enemies[1].nm?k.enemies[0].nm+' and '+k.enemies[1].nm:null;
+ k.intro={at:performance.now(),n:pn||E[e.key].n,q:bz?BQ[e.key]||'':'',s:k.mb?'Mystery boss':k.champ?'Champion':bz?(e.key==='fathom'?'From the deepest dark':'Master of '+((CH[S.ch||1]||{}).n||'the deep').replace(/^The /,'the ')):'Elite'};
+ banner(k.mb?'Mystery boss: '+E[e.key].n:k.champ?'Champion: '+E[e.key].n:bz?E[e.key].n:'Elite: '+(pn||E[e.key].n),t?t.n+': '+t.d.split('.')[0]+'.':'');k.banner.dl=2.6;
  setTimeout(()=>{if((S&&S.combat===k))Snd.growl(e.key,bz)},420);
 }
 /* arena floor: a seabed the fighters stand on, drawn per chapter and arena */
@@ -3137,7 +3144,8 @@ function seabed(ch,a){const key=ch+'-'+a+(SET.art?'':'l');if(FLOORC[key])return 
  o+=props.join('');
  return FLOORC[key]=`<svg class="sbed" viewBox="0 0 800 220" preserveAspectRatio="xMidYMin slice">${o}</svg>`}
 
-function introV(k){if(!k.intro)return '';const el=ago(k.intro.at);if(el>2.6)return '';return `<div class="entr ${k.kind}" style="--id:-${el.toFixed(2)}s"><i class="lb t"></i><i class="lb b"></i><div class="et"><span>${k.intro.s}</span><b>${k.intro.n}</b><em></em></div></div>`}
+/*LORE*/const BQ={engine:'Its ship went down with the city. It wants yours.',bellringer:'It still rings the hour Gearhaven drowned.',krane:'Everything the flood dissolved, it kept.',bellows:'It breathes for the forges that built the Engine.',slag:'Born in the furnaces that never went out.',gearwright:'It still forges gears for a machine that broke.',clock:'The heart of the Tide Engine, beating out of time.',siren:'Its song keeps the broken spring turning.',admiral:'It sailed out to stop the flood and never came back up.',lamplighter:'Still lighting lamps on streets no one walks.',choirengine:'The city\u2019s choir, still singing under the sea.',drownedheart:'The first thing the flood swallowed. It never stopped beating.',fathom:'The Engine\u2019s mainspring, snapped loose and alive.'};
+function introV(k){if(!k.intro)return '';const el=ago(k.intro.at);if(el>2.6)return '';return `<div class="entr ${k.kind}" style="--id:-${el.toFixed(2)}s"><i class="lb t"></i><i class="lb b"></i><div class="et"><span>${k.intro.s}</span><b>${k.intro.n}</b><em></em>${k.intro.q?`<q>${k.intro.q}</q>`:''}</div></div>`}
 const stCls=st=>['weak','exp','daz','glow','rust','str','venom'].filter(x=>st[x]).map(x=>'st-'+x).join(' ');
 function aura(st,pw){
  let h='';
@@ -3172,7 +3180,7 @@ function hitFlavor(u,sp){
 let panel=null,pickSel='wren',pickTide=0,introDone=false,confirmEnd=false,libTab='c';
 const HERO_ORDER=()=>Object.keys(HEROES);
 function vHome(){
- const intro=!introDone?`<div class="intro" id="intro" data-act="skipintro"><div class="in-sea"></div><div class="in-logo"><svg viewBox="-60 -60 120 120" class="in-gear"><path d="${gearD(0,0,52,14,10)}" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/><circle r="22" fill="#062228" stroke="#5e3d0e" stroke-width="3"/><path d="M-12 4q12-18 24 0" stroke="#6fd0b6" stroke-width="4" fill="none"/></svg><h1>Tidewound</h1><p>A descent into the drowned clockwork city</p></div><span class="in-tap">Tap to start</span></div>`:'';
+ const intro=!introDone?`<div class="intro" id="intro" data-act="skipintro"><div class="in-sea"></div><div class="in-logo"><svg viewBox="-60 -60 120 120" class="in-gear"><path d="${gearD(0,0,52,14,10)}" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/><circle r="22" fill="#062228" stroke="#5e3d0e" stroke-width="3"/><path d="M-12 4q12-18 24 0" stroke="#6fd0b6" stroke-width="4" fill="none"/></svg><h1>Tidewound</h1><p>A descent into the drowned clockwork city</p><div class="in-lore"><span>Gearhaven held back the sea with the Tide Engine, a clockwork heart wound tighter every year.</span><span>One night it was wound too far. The spring snapped, and the sea came home.</span><span>Now the Engine beats out of time in the deep, and every tide the water climbs. Dive down and wind it back.</span></div></div><span class="in-tap">Tap to start</span></div>`:'';
  const toF=3-(META.wins%3);
  return `<section class="title home">${pxScreen('home')}<div class="hm">
   <h1 class="logo">Tidewound</h1><p class="sub">A deckbuilding descent into the drowned clockwork city</p>
@@ -3187,7 +3195,7 @@ function skinRow(h){const L=SKINS[h]||[];if(!L.length)return '';const cur=(skinO
 function vPick(){
  const tab=h=>{if(!heroOpen(h)){const H=HEROES[h];return `<button class="hpick lk" data-act="hlock" data-id="${h}" aria-label="${H.n}, locked: unlocks when any diver reaches level ${HUNL[h]}"><span class="hp-art">${idl(h,'pk'+h)}</span><b>${H.n}</b><i>\u{1F512} Unlocks at level ${HUNL[h]}</i><span class="xpb"><em style="width:${Math.min(100,topLvl()/HUNL[h]*100)}%"></em></span></button>`}const H=HEROES[h],L=lvlOf(h),x=META.xp[h]||0,nx=LVLX[L]||null,px=LVLX[L-1]||0;return `<button class="hpick ${pickSel===h?'on':''}" data-act="hero" data-id="${h}" aria-label="Choose ${H.n}" aria-pressed="${pickSel===h}"><span class="hp-art">${idl(h,'pk'+h)}</span><b>${H.n}</b><i>Level ${L}</i><span class="xpb"><em style="width:${nx?Math.min(100,(x-px)/(nx-px)*100):100}%"></em></span></button>`};
  const H=HEROES[pickSel];
- const det=`<div class="hp-det" aria-live="polite"><p class="hp-tag">${H.tag}</p><p class="hp-bl">${kwify(H.blurb)}</p>${BUILDS[pickSel]?`<ul class="hp-bu">${BUILDS[pickSel].map(([n,d])=>`<li><b>${n}</b>${d.split('.')[0]}.</li>`).join('')}</ul>`:''}<p class="hp-st"><b>${H.hp+hpBonus(pickSel)} HP</b> \u00b7 starts with ${H.relics.map(r=>R[r].n).join(' and ')}</p>${skinRow(pickSel)}</div>`;
+ const det=`<div class="hp-det" aria-live="polite"><p class="hp-tag">${H.tag}</p>${H.lore?`<p class="hp-lore">${H.lore}</p>`:''}<p class="hp-bl">${kwify(H.blurb)}</p>${BUILDS[pickSel]?`<ul class="hp-bu">${BUILDS[pickSel].map(([n,d])=>`<li><b>${n}</b>${d.split('.')[0]}.</li>`).join('')}</ul>`:''}<p class="hp-st"><b>${H.hp+hpBonus(pickSel)} HP</b> \u00b7 starts with ${H.relics.map(r=>R[r].n).join(' and ')}</p>${skinRow(pickSel)}</div>`;
  const tides=tideOf(pickSel)?`<div class="tides"><span>Tide</span>${Array.from({length:tideOf(pickSel)+1},(_,i)=>`<button class="${pickTide===i?'on':''}" data-act="tide" data-i="${i}" aria-pressed="${pickTide===i}">${i}</button>`).join('')}<p>${pickTide?TIDES.slice(1,pickTide+1).join('. ')+'.':TIDES[0]+'.'}</p></div>`:'';
  const twv=funPick?`<div class="twists"><h2>Twists</h2><p class="mute">Pick up to 3, or let the sea choose. Fun dives are just for fun: they earn no XP and don\u2019t count toward levels, unlocks, Tides or Fathom.</p><div class="twg">${TWISTS.map(([id,n,u,c])=>`<button class="twc ${funTw.includes(id)?'on':''}" data-act="twt" data-id="${id}" aria-pressed="${funTw.includes(id)}"><b>${n}</b><span>${u}</span><i>${c}</i></button>`).join('')}</div><button class="ghost" data-act="twr">Random twist</button></div>`:'';
  return `<section class="title pick ${funPick?'fun':''}">${pxScreen('pick',1)}<div class="pk-in"><h1>${funPick?'Fun dive':'Choose your diver'}</h1><div class="hpicks n${HERO_ORDER().length}">${HERO_ORDER().map(tab).join('')}</div>${det}${tides}${twv}${META.fathom&&!funPick?'<p class="fathom-note">Fathom, the iron leviathan, waits at the bottom of this dive.</p>':''}<div class="pk-bar"><button class="ghost" data-act="pickback">Back</button><button class="pri big" data-act="go">${funPick?(funTw.length?'Dive with '+funTw.length+' twist'+(funTw.length>1?'s':''):'Dive with a random twist'):'Dive as '+H.n}</button></div></div></section>`;
@@ -3264,8 +3272,8 @@ admiral:{n:'The Drowned Admiral',hp:[250,250],start:0,boss:1,tr:'cannon',moves:[
 });
 Object.assign(TR,{
  mend:{n:'Mending Tide',d:'At the end of each of its turns, it heals every other monster in the fight for 6 HP.'},
- boom:{n:'Live Mine',d:'When it is destroyed, it explodes and deals 8 damage to you.'},
- charge:{n:'Full Steam',d:'Every other turn it builds up steam and gains 3 Strength.'},
+ boom:{n:'Powder Keg',d:'When it falls, its powder explodes and deals 8 damage to you.'},
+ charge:{n:'Snapping Lid',d:'Every other turn it snaps its lid and gains 3 Strength.'},
  toll:{n:'The Bell Tolls',d:'Every 3rd turn the bell tolls: you become Weak and Exposed for 1 turn and it gains 8 Block.'},
  grab:{n:'Claw Grab',d:'At the end of each of its turns, it snatches a random card from your discard pile. You get it back after the fight.'},
  heat:{n:'Slag Heat',d:'Every hit from your attacks adds 1 Heat to it. At 6 Heat it erupts for 14 damage to you, then cools down to 0.'},
@@ -3282,7 +3290,7 @@ const POOLS3C={easy:[['deckhand'],['ccrab'],['rigspider','rigspider']],hard:[['d
 CH[1].sets=[{boss:'engine',pools:POOLS},{boss:'bellringer',pools:POOLS1B,bot:'The bell tower',tint:'#6fb7ff'},{boss:'krane',pools:POOLS1C,bot:'The harbor',tint:'#e0ac45'}];
 CH[2].sets=[{boss:'bellows',pools:POOLS2},{boss:'slag',pools:POOLS2B,bot:'The slag pits',tint:'#ff6a1a'},{boss:'gearwright',pools:POOLS2C,bot:'The workshop',tint:'#c9d2d4'}];
 CH[3].sets=[{boss:'clock',pools:POOLS3},{boss:'siren',pools:POOLS3B,bot:'The organ loft',tint:'#7ff0ff',endT:'The Siren Organ falls silent',endL:'Its last chord fades into the trench and the drowned city wakes from the song. The tide is yours.'},{boss:'admiral',pools:POOLS3C,bot:'The sunken flagship',tint:'#ff9b80',endT:'The Drowned Admiral strikes its colours',endL:'The flagship settles into the mud and its guns go quiet for good. The tide is yours.'}];
-E.bellringer.phase='The great bell cracks and rings without stopping!';E.krane.phase='Krane\u2019s claw tears loose and swings wild!';E.slag.phase='The Slag Titan splits open, white-hot inside!';E.gearwright.phase='The Gearwright throws every gear it has!';E.siren.phase='Every pipe of the Siren Organ screams at once!';E.admiral.phase='The Admiral orders all hands to battle!';
+E.bellringer.phase='The Bell Kraken cracks its bell and rings without stopping!';E.krane.phase='Mother Slime splits and lashes out wild!';E.slag.phase='Slag Mother splits open, white-hot inside!';E.gearwright.phase='The Forge Kraken hurls every gear it has!';E.siren.phase='The Drowned Siren screams with every voice at once!';E.admiral.phase='The Admiral orders all hands to battle!';
 const eyeP=(x,y,r,c='#ffd75e')=>`<circle cx="${x}" cy="${y}" r="${r+2}" fill="#0a0d0e" stroke="url(#gBrass)" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.35}" fill="#fff" opacity=".8"/><circle cx="${x}" cy="${y}" r="${r*2.4}" fill="url(#gGlow)" opacity=".35"/>`;
 const legS=(pts,col='url(#gSteel)',w=4)=>pts.map(p=>`<path d="${p}" stroke="#141a1c" stroke-width="${w+3}" fill="none" stroke-linecap="round"/><path d="${p}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`).join('');
 Object.assign(IDLE,{gull:1.2,lamprey:2.6,gargoyle:3.6,verger:3.2,bellringer:2.4,stevedore:2.8,buoy:3,diver2:2.2,tug:2.6,krane:3,imp:1.4,cart:2.2,tongs:1.8,smelter:3.2,slag:3,cogd:1.3,saw:1.6,spring:2,anvil:3.8,gearwright:2.6,oeel:2.6,wisp:2.2,shellk:3.4,cantor:3,siren:3,deckhand:3,ccrab:2.4,rigspider:1.6,bosun:3.4,admiral:3.2});
@@ -3395,7 +3403,7 @@ function startFight(keys,kind,row=0){setTimeout(()=>{try{markSeen()}catch(e){}},
  if(has('leech'))S.combat.p.st.weak=(S.combat.p.st.weak||0)+2;
  if(has('overcore'))S.combat.pr=8;
  if(has('mothjar'))S.combat.p.pw.moth=(S.combat.p.pw.moth||0)+1;
- if(kind==='elite'){const lead=S.combat.enemies.some(e=>trOf(e));S.combat.enemies.forEach(e=>{if(!trOf(e)&&!lead)e.etr=S.combat.enemies.length>1?'tandem':'charge'})}
+ if(kind==='elite'){const en=S.combat.enemies;if(en.length===2&&en[0].key===en[1].key&&PAIRN[en[0].key])en.forEach((e,i)=>e.nm=PAIRN[e.key][i]);const lead=S.combat.enemies.some(e=>trOf(e));S.combat.enemies.forEach(e=>{if(!trOf(e)&&!lead)e.etr=S.combat.enemies.length>1?'tandem':'charge'})}
  if(S.combat.champ)S.combat.enemies.forEach(e=>{e.hp=e.max=Math.round(e.max*1.45);e.st.str=(e.st.str||0)+2});
  S.combat.enemies.forEach(e=>{const d=E[e.key],c=Math.min(3,S.ch||1);if(d.boss&&e.key!=='fathom'){e.hp=e.max=Math.round(e.max*1.2);e.st.str=(e.st.str||0)+c}else if(kind==='elite'){e.hp=e.max=Math.round(e.max*1.1);if(c>1)e.st.str=(e.st.str||0)+c-1}});
  S.combat.enemies.forEach(e=>{if(trOf(e)==='ward')e.block=12});
@@ -3686,7 +3694,7 @@ function vCombat(){
  return `<div class="field ${k.eturn?'eturn':''} ${fdl<1.1?'fstart':''} ${k.intro&&ago(k.intro.at)<2?'bintro':''} ${tall?'tallf':''}" style="--cw:${cw}px;--td:-${Math.min(tdl,9).toFixed(2)}s;--fd:-${Math.min(fdl,9).toFixed(2)}s">${PA?`<div class="paslot" data-k="${arenaOf(k)[0]}-${arenaOf(k)[1]}"></div>`:bg(fightKind(k))}${k.kind==='elite'||k.kind==='boss'?`<div class="arena ${k.kind}" ${k.kind==='boss'&&chap().tint&&!k.enemies.some(e=>e.key==='fathom')?`style="box-shadow:inset 0 0 120px ${chap().tint}44;background-color:${chap().tint}14"`:''}></div>`:''}${tall&&!PA?vista(k):''}<div class="floor ch${arenaOf(k)[0]} a${arenaOf(k)[1]}${PA?' pfl':''}" aria-hidden="true">${PA?'':seabed(arenaOf(k)[0],arenaOf(k)[1])}</div><div class="vign" aria-hidden="true"></div>${PA?'':`<div class="atint t${arenaOf(k)[0]}${arenaOf(k)[1]}" aria-hidden="true"></div>`}${fdl<2.6&&k.kind!=='boss'&&!k.intro?`<div class="aname" style="--fd:-${Math.min(fdl,9).toFixed(2)}s">${ARENAS[arenaOf(k)[0]][arenaOf(k)[1]]}</div>`:''}${introV(k)}${bannerV(k)}
  <div class="belt"><span>Tonics</span>${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}. Drag it to drink it, or tap to read it.">${flask(T[t].col,t)}</button>`:'<span class="pot empty"></span>').join('')}</div>
  <button class="ent player ${stCls(p.st)} ${tst?'tstart':''}" id="ent-p" data-act="me" aria-label="You">${idl(hero(),'p')}${aura(p.st,p.pw)}<span class="nm">${HN()}</span>${hpv(S.hp,S.maxHp,p.block)}${busy?'':incomingV(k)}${stv(p.st,p.pw,hero()==='wren'?k:null)}</button>
- <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>{const dv=e.hp<=0?deathV(e):null;return `<button class="ent ${E[e.key].boss?'boss':''} ${typeof RXG!=='undefined'&&RXG.has(e.key)?'gnd':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?(dv?dv.cls:'dead'):''} ${aim&&e.hp>0?'aim':''}" ${dv?`style="${dv.st}"`:''} id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${E[e.key].n}">${e.hp>0?intentV(e):''}${e.hp>0?mechV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}${dv?dv.fx:''}</button>`}).join('')}</div></div>
+ <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>{const dv=e.hp<=0?deathV(e):null;return `<button class="ent ${E[e.key].boss?'boss':''} ${typeof RXG!=='undefined'&&RXG.has(e.key)?'gnd':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?(dv?dv.cls:'dead'):''} ${aim&&e.hp>0?'aim':''}" ${dv?`style="${dv.st}"`:''} id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${e.nm||E[e.key].n}">${e.hp>0?intentV(e):''}${e.hp>0?mechV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${e.nm||E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}${dv?dv.fx:''}</button>`}).join('')}</div></div>
  <div class="info ${info?'':'quiet'}">${info}</div>
  <div class="hand ${cw<100?'sm':''}" style="--cw:${cw}px;--ov:${ov.toFixed(1)}px;--ov2:${(n>1?Math.min(-cw*.2,(W-120-n*cw)/(n-1)):0).toFixed(1)}px">${k.hand.map((c,i)=>{const t=i-(n-1)/2,st=Math.min(5,26/Math.max(n,1));return cardV(c,'hand',i).replace('<button class="card',`<button style="--fr:${(t*st).toFixed(2)}deg;--fy:${(t*t*cw*.014).toFixed(1)}px" class="card`)}).join('')||'<span class="mute">No cards in hand</span>'}</div>
  <div class="ctrl" style="--cw:${cw}px"><div class="orb ${k.energy?'':'zero'} ${tst?'refill':''}" style="--td:-${Math.min(tdl,9).toFixed(2)}s" aria-label="Energy">${k.energy}/${k.emax||3}</div><button class="pile" data-act="pile" data-p="draw" aria-label="Draw pile, ${k.draw.length} cards"><span class="pico"><svg viewBox="0 0 30 36" aria-hidden="true"><rect x="7" y="2" width="20" height="28" rx="3" fill="#0e3a40" stroke="#6fd0b6" stroke-width="1.5"/><rect x="4" y="5" width="20" height="28" rx="3" fill="#124850" stroke="#6fd0b6" stroke-width="1.5"/><rect x="1" y="8" width="20" height="27" rx="3" fill="#1a5a62" stroke="#bff3e6" stroke-width="1.6"/><path d="M6 21l5-6 5 6-5 6z" fill="#e0ac45"/></svg></span><span class="ptx">Draw</span> <b>${k.draw.length}</b></button><button class="pile" data-act="pile" data-p="disc" aria-label="Discard pile, ${k.disc.length} cards"><span class="pico"><svg viewBox="0 0 30 36" aria-hidden="true"><rect x="5" y="6" width="20" height="27" rx="3" fill="#3a1a16" stroke="#ff8a6a" stroke-width="1.5" transform="rotate(-12 15 20)"/><rect x="5" y="6" width="20" height="27" rx="3" fill="#4a2018" stroke="#ffb49a" stroke-width="1.6" transform="rotate(8 15 20)"/><path d="M11 16l8 8M19 16l-8 8" stroke="#ffcf9a" stroke-width="2" stroke-linecap="round"/></svg></span><span class="ptx">Discard</span> <b>${k.disc.length}</b></button><button class="pri ${k.eturn?'foe':''}" data-act="end" ${busy?'disabled':''}>${k.eturn?'Enemy turn':'End turn'}</button></div>`;
@@ -3753,11 +3761,17 @@ function xpBarV(){if(S.daily||S.fun||S.xp0==null)return '';const h=hero(),x1=MET
 let cdxMap=null;
 function cdxWhere(){if(cdxMap)return cdxMap;const m={};for(const ch of [1,2,3]){const c=CH[ch];if(!c)continue;for(const st of (c.sets||[{pools:c.pools,boss:c.boss}])){if(st.boss&&!m[st.boss])m[st.boss]={ch,b:1};for(const tier in (st.pools||{}))for(const grp of st.pools[tier])for(const k of grp)if(!m[k])m[k]={ch,el:tier==='elite'}}}return cdxMap=m}
 const cdxCap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const LOG=[
+ {t:'The Tide Engine',h:'',ok:()=>1,d:'Gearhaven was built where the sea wanted to be. So its engineers sank the Tide Engine into the trench below: a clockwork heart the size of a cathedral that wound the tides back like a spring. Every year the city wanted more dry streets, so every year they wound it tighter.'},
+ {t:'The night it snapped',h:'Beat a boss of the sunken streets to read this page.',ok:(sn,W)=>Object.keys(sn.e).some(k=>E[k]&&E[k].boss&&W[k]&&W[k].ch>=1&&k!=='fathom'),d:'One night the spring was wound a turn too far. It snapped with a sound heard along the whole coast, the tide came back all at once, and Gearhaven went under before its bells stopped ringing. The drowned did not stay still. The broken Engine pulls at everything below the water, and it wound them back up as something else.'},
+ {t:'The foundry',h:'Reach a boss of the foundry to read this page.',ok:(sn,W)=>Object.keys(sn.e).some(k=>E[k]&&E[k].boss&&W[k]&&W[k].ch>=2),d:'The foundry that built the Engine lies below the streets, and its furnaces never went out. The broken pull reaches here too, so the forges now make monsters instead of gears. The parts you salvage are pieces of the Engine itself, which is why they fit a diving suit so well.'},
+ {t:'The Clockheart',h:'Reach a boss of the trench to read this page.',ok:(sn,W)=>Object.keys(sn.e).some(k=>E[k]&&E[k].boss&&W[k]&&W[k].ch>=3),d:'At the bottom of the trench the Clockheart, the core of the Tide Engine, still beats, but out of time. Each beat pulls the sea a little higher up the last dry streets, and every higher Tide you dive at means the water has climbed. Stop the heart and the spring settles, for a while.'},
+ {t:'Fathom',h:'Something lives in the deepest dark.',ok:sn=>!!sn.e.fathom,d:'When the spring snapped, the mainspring whipped loose into the deepest trench. It coiled, cooled and woke. Divers call it Fathom, the Iron Serpent. It has no master now, only hunger.'}];
 function codexV(){const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};sn.e=sn.e||{};
  const cards=Object.keys(C).filter(k=>C[k].r>=-1&&C[k].t!=='J'&&!C[k].up),rel=Object.keys(R),ton=Object.keys(T),parts=Object.keys(GK),W=cdxWhere(),
   mach=Object.keys(E).filter(k=>!E[k].boss&&W[k]),boss=Object.keys(E).filter(k=>E[k].boss);
  const cnt=(L,o)=>L.filter(k=>o[k]).length;
- const tabs=[['c','Cards',cnt(cards,sn.c),cards.length],['r','Keepsakes',cnt(rel,sn.r),rel.length],['t','Tonics',cnt(ton,sn.t),ton.length],['g','Parts',cnt(parts,sn.g),parts.length],['e','Monsters',cnt(mach,sn.e),mach.length],['b','Bosses',cnt(boss,sn.e),boss.length]];
+ const tabs=[['c','Cards',cnt(cards,sn.c),cards.length],['r','Keepsakes',cnt(rel,sn.r),rel.length],['t','Tonics',cnt(ton,sn.t),ton.length],['g','Parts',cnt(parts,sn.g),parts.length],['e','Monsters',cnt(mach,sn.e),mach.length],['b','Bosses',cnt(boss,sn.e),boss.length],['l','Logbook',LOG.filter(p=>p.ok(sn,W)).length,LOG.length]];
  if(!tabs.some(t=>t[0]===libTab))libTab='c';
  let body='';const hn=h=>HEROES[h]?HEROES[h].n:'a diver';
  if(libTab==='c'){const grp=[['wren','Wren'],['marla','Marla'],...(HEROES.nix?[['nix','Nix']]:[]),['any','Neutral']];
@@ -3766,6 +3780,7 @@ function codexV(){const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};sn.e=sn.e||{};
  else if(libTab==='t')body=`<div class="libr">${ton.map(k=>sn.t[k]?`<div class="loot"><span class="cdxi">${flask(T[k].col,k)}</span><span>${T[k].n}<small>${kwify(T[k].d)}</small></span></div>`:`<div class="loot unk cdxu"><span class="cdxi cdxs">${flask(T[k].col,k)}</span><span>???<small>Find it in a run</small></span></div>`).join('')}</div>`;
  else if(libTab==='g'){const own={};for(const b in GFAM)if(E[b]&&E[b].boss)own[GFAM[b]]=b;
   body=['c','u','r','b'].map(tr=>`<h3>${GTIER[tr]} parts</h3><div class="libr">${parts.filter(k=>GK[k].tier===tr).map(k=>{const g={k,l:1};return sn.g[k]?`<div class="loot"><span class="cdxi">${gIcon(g)}</span><span>${cdxCap(GK[k].p)}<small><i style="color:${GCOL[tr]}">${GTIER[tr]}</i> ${kwify(gCap(g))}.</small></span></div>`:`<div class="loot unk cdxu"><span class="cdxi cdxs">${gIcon(g)}</span><span>???<small>${tr==='b'&&own[k]?'Dropped by '+E[own[k]].n:tr==='c'?'Salvaged from elites':'Salvaged from elites and some events'}</small></span></div>`}).join('')}</div>`).join('')}
+ else if(libTab==='l')body=`<div class="logb">${LOG.map((p,i)=>p.ok(sn,W)?`<div class="logp"><b>${i+1}. ${p.t}</b><p>${p.d}</p></div>`:`<div class="logp unk"><b>${i+1}. ???</b><p>${p.h}</p></div>`).join('')}</div>`;
  else{const L=libTab==='e'?mach:boss;
   body=`<div class="cdxm">${L.map(k=>{const w=W[k],seen=sn.e[k],hint=libTab==='b'?(k==='fathom'?'Waits at the very bottom':w?'Boss of chapter '+w.ch:'Mystery boss behind a sealed door'):(w?'Chapter '+w.ch+(w.el?' elite':''):'');const tr=E[k].tr&&TR[E[k].tr];
    return `<div class="cdxe${seen?'':' unk'}"><span class="cdxsp">${SPR[k]||''}</span><b>${seen?E[k].n.replace(/^The /,''):'???'}</b><small>${hint}${seen&&tr?' \u00b7 '+tr.n:''}</small></div>`}).join('')}</div>`}
@@ -4240,7 +4255,7 @@ STI.mlamp='<path d="M-4-7h8l2 4v8l-2 3h-8l-2-3v-8z" fill="#3a2a40" stroke="#e0ac
 STI.trait='<path d="M0-9l3 6 6 1-4.5 4 1 6.5L0 5.5-5.5 8.5l1-6.5L-9-2l6-1z" fill="#ff6a4d" stroke="#3a0e08" stroke-width="1"/>';
 STI.boss='<path d="M-8 5V-3l-2-5 5 3 5-6 5 6 5-3-2 5v8z" fill="#e0ac45" stroke="#3a2a08" stroke-width="1"/>';
 /* ---------- Nix the smuggler: Venom, Hooks and Slip ---------- */
-HEROES.nix={n:'Nix',hp:64,relics:['vialbelt','dblbot'],deck:['hslash','hslash','hslash','hslash','duck','duck','duck','duck','eeltox','slip'],tag:'The smuggler',blurb:'A smuggler who runs eel venom through the drowned canals. Coats monsters in Venom that eats at them every turn, throws hooks that cost nothing, and gets paid when cargo is dumped.'};
+HEROES.nix={n:'Nix',hp:64,relics:['vialbelt','dblbot'],deck:['hslash','hslash','hslash','hslash','duck','duck','duck','duck','eeltox','slip'],tag:'The smuggler',lore:'Nix ran cargo through the canals after the flood. Anything that still turns sells well up top, and the Engine\u2019s own parts sell best of all.',blurb:'A smuggler who runs eel venom through the drowned canals. Coats monsters in Venom that eats at them every turn, throws hooks that cost nothing, and gets paid when cargo is dumped.'};
 BUILDS.nix=[['Venom','Stack Venom, which drops by 1 each time it bites. Toxic Bloom doubles it and Venom Still keeps adding more every turn.'],['Hooks','Fill your hand with free Hooks. Barbed Hooks makes each one hit harder and Reel In grows with every Hook you throw.'],['Slip','Ditch cards on purpose. Cards with Slip fire their bonus when another card throws them away.']];
 SN.venom='Venom';SD.venom='loses that much HP at the start of its turn, then its Venom drops by 1';
 GL.Venom='At the start of its turn, the enemy loses HP equal to its Venom. Then its Venom drops by 1.';
@@ -5220,11 +5235,11 @@ function mechInfo(e){
   case'song':{const n=(e.sg||0)%2;return {t:n?'Lulls you after this turn':'Lulls you in 2 turns',hot:!!n}}
   case'revive':return e.rev?null:{t:'Rises once more'};
   case'thorns':return {t:'Hits you back for 2'};
-  case'tandem':return {t:e.od?'Overdrive!':'Twin overdrive'};
+  case'tandem':return {t:e.od?'Enraged!':'Avenges its twin'};
   case'enrage':return {t:'+1 Strength every turn'};
   case'hard':return {t:'Hits deal 3 less'};
   case'ward':return {t:'Keeps its Block'};
-  case'mend':return {t:'Repairs others 6 HP'};
+  case'mend':return {t:'Heals others 6 HP'};
   case'boom':return {t:'Explodes for 8'};
   case'grab':return {t:'Steals a discard'};
   case'fathom':return {t:'Phase '+((e.fp||0)+1)+' of 3',p:[(e.fp||0)+1,3]};
@@ -5388,14 +5403,14 @@ figurehead:{n:'Cursed Figurehead',hp:[120,126],start:0,tr:'clog',moves:[{atk:17}
 quartermaster:{n:'Drowned Quartermaster',hp:[124,130],start:0,tr:'plate',moves:[{blk:12},{atk:19},{atk:9,hits:2,weak:1}]}
 });
 Object.assign(TR,{
- regen:{n:'Self-Repair',d:'At the end of each of its turns, it repairs itself for 6 HP.'},
+ regen:{n:'Regrowth',d:'At the end of each of its turns, it regrows 6 HP.'},
  clog:{n:'Silt Spray',d:'Each time it attacks, it sprays silt that adds 1 Seawater to your discard pile.'},
  frenzy:{n:'Frenzy',d:'Each time it attacks, it gets faster: its next attacks hit 1 more time, up to 3 more.'},
  reflect:{n:'Mirror Shell',d:'Each time your attack hits it, it gains 2 Block.'},
  swarm:{n:'Brood',d:'Every 3rd turn it calls a helper to fight beside it, up to 2 at a time.'},
  breaker:{n:'Armor Breaker',d:'Before it attacks, it tears off half of your Block.'},
  leech:{n:'Lifedrinker',d:'It heals for half of the damage its attacks deal to your HP.'},
- plate:{n:'Layered Plating',d:'Each time it raises its guard, it gains 4 more Block than the last time.'}
+ plate:{n:'Layered Shell',d:'Each time it raises its guard, it gains 4 more Block than the last time.'}
 });
 POOLS.elite.push(['lampwatch'],['drainmaw']);POOLS1B.elite.push(['choir'],['weathercock']);POOLS1C.elite.push(['minelayer'],['hauler']);
 POOLS2.elite.push(['alphahound'],['stoker']);POOLS2B.elite.push(['cauldron'],['pyre']);POOLS2C.elite.push(['matriarch'],['pendulum']);
@@ -6975,7 +6990,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 88</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 89</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
