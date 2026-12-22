@@ -1485,6 +1485,9 @@ html.calm .achpop{transition:opacity .3s;top:10px;opacity:0}html.calm .achpop.on
 .tbrd{margin:4px auto 10px;border-collapse:collapse}.tbrd td{padding:3px 10px;border-bottom:1px solid #2e5a58}.tbrd tr.me td{color:#ffd35a}
 .lead.tdep b{color:#ffd35a}
 .belt .pot{position:relative}.belt .pot::after{content:'';position:absolute;right:1px;top:1px;width:8px;height:8px;border-radius:50%;background:#b98cff;border:1px solid #000;box-shadow:0 0 4px #b98cff}
+/*V107*/.card.ambo{box-shadow:0 0 0 2px #ffd75e,0 0 14px 2px rgba(255,207,74,.55)!important}
+body:not(.lowfx) .card.ambo{animation:ambG 1.6s ease-in-out infinite}
+@keyframes ambG{50%{box-shadow:0 0 0 2px #ffe9a0,0 0 20px 5px rgba(255,207,74,.75)}}
 </style>
 </head>
 <body>
@@ -1534,7 +1537,7 @@ engine:`<svg class="spr" viewBox="0 0 260 214"><path class="spin" d="${gearD(130
 
 /* ---------- content ---------- */
 const SN={str:'Strength',weak:'Weak',exp:'Exposed',rust:'Rust',daz:'Dazzle',glow:'Glow'};
-const SD={str:'adds damage to each hit',weak:'deals 25% less attack damage',exp:'takes 50% more attack damage',rust:'loses that much HP at the start of its turn, then Rust drops by 1',daz:'misses that many hits on its next turn',glow:'loses that much HP at the start of its turn, then its Glow halves'};
+const SD={str:'adds damage to each hit',weak:'deals 25% less attack damage',exp:'takes 50% more attack damage',rust:'loses that much HP at the start of its turn, then Rust drops by 1. Gains 30% less Block',daz:'misses that many hits on its next turn',glow:'loses that much HP plus 1 at the start of its turn, then its Glow drops by a third'};
 const C={
 rivet:{n:'Rivet Shot',t:'A',c:1,tg:1,r:-1,d:'Deal 6 damage.',s:'6 dmg',f:t=>hit(t,6+(has('rivetg')?3:0))},
 brace:{n:'Brace',t:'S',c:1,r:-1,d:'Gain 5 Block.',s:'5 Block',f:()=>gainB(5)},
@@ -2878,7 +2881,7 @@ oil:{n:'Lamp Oil',t:'P',c:1,r:1,h:'marla',d:'Whenever you apply Glow, apply 1 mo
 mflare:{n:'Magnesium Flare',t:'A',c:1,r:1,sink:1,h:'marla',d:'Deal 6 damage to ALL enemies. Apply 1 Dazzle to ALL. Sink.',s:'6 all, 1{D} all',f:()=>alive().forEach(e=>{hit(e,6);if(e.hp>0)apply(e,'daz',1)})},
 longsh:{n:'Long Shadow',t:'S',c:1,r:1,h:'marla',d:'Gain 4 Block, plus 4 for each Dazzled enemy.',s:'4 Block +4 per {D}',now:()=>4+4*dazN()+' Block',f:()=>gainB(4+4*dazN())},
 beacon:{n:'Beacon',t:'P',c:2,r:2,h:'marla',d:'At the start of each turn, apply 2 Glow to ALL enemies.',s:'2{G} to all each turn',f:()=>{P().pw.beacon=(P().pw.beacon||0)+2;addFx('p','Beacon','st')}},
-eternal:{n:'Eternal Flame',t:'P',c:2,r:2,h:'marla',d:'Enemies\u2019 Glow is no longer halved after it burns.',s:'{G} never fades',f:()=>{P().pw.eternal=1;addFx('p','Eternal Flame','st')}},
+eternal:{n:'Eternal Flame',t:'P',c:2,r:2,h:'marla',d:'Enemies\u2019 Glow no longer fades after it burns.',s:'{G} never fades',f:()=>{P().pw.eternal=1;addFx('p','Eternal Flame','st')}},
 blackout:{n:'Blackout',t:'S',c:2,r:2,sink:1,h:'marla',d:'Apply 3 Dazzle to ALL enemies. Sink.',s:'3{D} to all',f:()=>alive().forEach(e=>apply(e,'daz',3))},
 wildfire:{n:'Wildfire',t:'S',c:1,r:2,sink:1,h:'marla',d:'Double the Glow on ALL enemies. Sink.',s:'Double {G} on all',f:()=>alive().forEach(e=>{const g=e.st.glow||0;if(g){e.st.glow=g*2;addFx(e.uid,'+'+g+' Glow','st')}})},
 lighthouse:{n:'Lighthouse',t:'A',c:3,r:2,h:'marla',d:'Deal 14 damage to ALL enemies. Apply 2 Dazzle to ALL.',s:'14 all, 2{D} all',f:()=>alive().forEach(e=>{hit(e,14);if(e.hp>0)apply(e,'daz',2)})}
@@ -3148,7 +3151,7 @@ const LOCK={seize:2,oxid:2,windup:4,shammer:4,geyser:6,breach:6,boilover:9,gover
 /* keepsakes that join a diver's runs as that diver levels up */
 const RLOCK={valveh:3,lodestone:3,whistle:7,fhorn:7,clock:11,gauntlet:11,sextant:14,bloodcoral:14,orrery:18,prism:18};
 const relOpen=k=>!RLOCK[k]||lvlOf(hero())>=RLOCK[k];
-const PERKS=[[2,'Unlocks 2 new cards'],[3,'Unlocks 2 new keepsakes'],[4,'Unlocks 2 more cards'],[5,'+4 Max HP'],[6,'Unlocks 2 more cards'],[7,'Unlocks 2 more keepsakes'],[8,'Start every run with a random tonic'],[9,'Unlocks 2 more cards'],[10,'+4 more Max HP'],[11,'Unlocks 2 more keepsakes'],[12,'Unlocks 2 more cards'],[13,'Start every run with 50 more gold'],[14,'Unlocks 2 more keepsakes'],[15,'+4 more Max HP'],[16,'Unlocks the last 2 cards'],[17,'Start every run with a random common keepsake'],[18,'Unlocks the last 2 keepsakes'],[19,'Card rewards show 4 cards instead of 3'],[20,'Start every run with one card already upgraded']];
+const PERKS=[[2,'Unlocks 2 new cards'],[3,'Unlocks 2 new keepsakes'],[4,'Unlocks 3 more cards'],[5,'+4 Max HP'],[6,'Unlocks 2 more cards'],[7,'Unlocks 3 more keepsakes'],[8,'Start every run with a random tonic'],[9,'Unlocks 3 more cards'],[10,'+4 more Max HP'],[11,'Unlocks 2 more keepsakes'],[12,'Unlocks 3 more cards'],[13,'Start every run with 50 more gold'],[14,'Unlocks 2 more keepsakes'],[15,'+4 more Max HP'],[16,'Unlocks the last 2 cards'],[17,'Start every run with a random common keepsake'],[18,'Unlocks the last 2 keepsakes'],[19,'Card rewards show 4 cards instead of 3'],[20,'Start every run with one card already upgraded']];
 /* ---------- skins: palette swaps of each diver, earned through play ---------- */
 const SKM={silver:{l:['#f4f8f9','#b7c3c6','#4f5d60'],r:['#ffffff','#cfd8da','#7f8e91','#3c484b'],d:'#2e383a'},
  verd:{l:['#c8f0d8','#5fae8a','#1f4a3a'],r:['#e2fff0','#7cc6a2','#357a5c','#1a3a2c'],d:'#16342a'},
@@ -3746,17 +3749,17 @@ async function endTurn(){
  for(const e of k.enemies){
   if(e.hp<=0)continue;
   if(trOf(e)!=='ward')e.block=0;
-  if(e.st.venom){const v=e.st.venom*(has('satchel')?2:1);e.hp=Math.max(0,e.hp-v);addFx(e.uid,'-'+v+' Venom','venomtick');e.st.venom--;if(!e.st.venom)delete e.st.venom;if(e.hp<=0&&downed(e))S.stats.kills++;render();await sleep(320);if(e.hp<=0)continue}
-  if(e.st.glow){const g=e.st.glow;e.hp=Math.max(0,e.hp-g);addFx(e.uid,'-'+g+' Glow','burn');if(e.hp<=0&&downed(e))S.stats.kills++;if(!P().pw.eternal&&!has('sunstone')){e.st.glow=Math.floor(g/2);if(!e.st.glow)delete e.st.glow}render();await sleep(320);if(e.hp<=0)continue}
-  if(e.st.rust){e.hp=Math.max(0,e.hp-e.st.rust);addFx(e.uid,'-'+e.st.rust+' Rust','rot');if(e.hp<=0&&downed(e))S.stats.kills++;e.st.rust--;if(!e.st.rust)delete e.st.rust;render();await sleep(320);if(e.hp<=0)continue}
+  if(e.st.venom){const v=e.st.venom*(has('satchel')?2:1)*(e.st.vx2?2:1);delete e.st.vx2;e.hp=Math.max(0,e.hp-v);addFx(e.uid,'-'+v+' Venom','venomtick');e.st.venom--;if(!e.st.venom)delete e.st.venom;if(e.hp<=0&&downed(e))S.stats.kills++;render();await sleep(320);if(e.hp<=0)continue}
+  if(e.st.glow){const g=e.st.glow,gb=g+1;e.hp=Math.max(0,e.hp-gb);addFx(e.uid,'-'+gb+' Glow','burn');if(e.hp<=0&&downed(e))S.stats.kills++;if(!P().pw.eternal&&!has('sunstone')){e.st.glow=Math.floor(g*2/3);if(!e.st.glow)delete e.st.glow}render();await sleep(320);if(e.hp<=0)continue}
+  if(e.st.rust){const rb=e.st.rust+(has('rflask')?1:0);e.hp=Math.max(0,e.hp-rb);addFx(e.uid,'-'+rb+' Rust','rot');if(e.hp<=0&&downed(e))S.stats.kills++;e.st.rust--;if(!e.st.rust)delete e.st.rust;render();await sleep(320);if(e.hp<=0)continue}
   if(canFx()&&!has('eyepatch')&&heavyI(e)){k.actE=e.uid;render();await sleep(560);k.actE=null}
   const m=e.intent;S.stats.killer=E[e.key].n;
   if(m.atk)addFx(e.uid,'','lunge');
-  if(m.blk){const xb=trOf(e)==='plate'?4*(e.pl||0):0;if(trOf(e)==='plate')e.pl=(e.pl||0)+1;e.block+=m.blk+xb;addFx(e.uid,'+'+(m.blk+xb)+' Block','blk')}
+  if(m.blk){const xb=trOf(e)==='plate'?4*(e.pl||0):0;if(trOf(e)==='plate')e.pl=(e.pl||0)+1;let bg=m.blk+xb;if(e.st.rust)bg=Math.round(bg*.7);e.block+=bg;addFx(e.uid,'+'+bg+' Block','blk')}
   if(m.str)apply(e,'str',m.str);
   const etr=trOf(e),hp0e=S.hp;
   if(m.atk&&etr==='breaker'&&P().block>0){const lost=Math.ceil(P().block/2);P().block-=lost;addFx('p','-'+lost+' Block','st')}
-  if(m.atk){for(let h=0;h<(m.hits||1);h++){if(e.st.daz){e.st.daz--;if(!e.st.daz)delete e.st.daz;addFx('p','Miss!','miss');if(has('prism'))apply(e,'glow',2);if(has('mshard'))dealTo(e,4)}else hurtP(calcE(e,m.atk));if(m.hits>1&&h<m.hits-1){render();await sleep(200)}if(S.hp<=0||e.hp<=0)break}}
+  if(m.atk){for(let h=0;h<(m.hits||1);h++){if(e.st.daz){e.st.daz--;if(!e.st.daz)delete e.st.daz;addFx('p','Miss!','miss');if(has('prism'))apply(e,'glow',2);if(P().pw.gworm)apply(e,'glow',P().pw.gworm);if(has('mshard'))dealTo(e,4)}else hurtP(calcE(e,m.atk));if(m.hits>1&&h<m.hits-1){render();await sleep(200)}if(S.hp<=0||e.hp<=0)break}}
   if(m.atk&&e.hp>0){if(etr==='leech'&&S.hp<hp0e){const hl=Math.ceil((hp0e-S.hp)/2),b=e.hp;e.hp=Math.min(e.max,e.hp+hl);if(e.hp>b)addFx(e.uid,'+'+(e.hp-b)+' HP','heal')}if(etr==='clog'){k.disc.push(newCard('sea'));addFx('p','+1 Seawater','st')}if(etr==='frenzy')e.fz=Math.min(3,(e.fz||0)+1)}
   if(e.hp<=0){render();await sleep(300);continue}
   if(m.weak)apply(P(),'weak',m.weak);
@@ -3845,7 +3848,7 @@ function liveDmg(c,d,html,long){
 }
 /* pixel card pictures, one per card; upgraded cards share the base picture */
 const CPX=new Set('afterb afterimg anchor barbs batch beacon bell blackout blacksail bleed blindside bloom blow boilover brace breach breath brew brine bundle burnlens burst castl cinders cocoon contra corrode decoy ditch dropb duck eclipse eeltox eternal fan fatal fence flashb floodg frenzy fullsteam gauge geyser glare governor harpoon heart hook hotriv hslash hstorm hull jab kindle knuckle kraken laced lash lighthouse longsh lswing mcall mflare mirror mist mlamp mlure mqueen nightw oil overclock oxid patch pickp plague plating ppunch pstorm quick rbloom redline reel ring rivet safety salvage scrapb sea searing seize shammer shank shutter slam slip snuff solar spray srun sshield steam sting stoke swarm taint tide tidepull trim twin undertow valve vanish vcut whirl wildfire windup wingst'.split(' '));
-const cpxK=id=>{let k=String(id||'').replace(/\+$/,'');if(!CPX.has(k)&&C[k]&&C[k].base)k=String(C[k].base).replace(/\+$/,'');return CPX.has(k)?k:''};
+const cpxK=id=>{let k=String(id||'').replace(/\+$/,'');if(C[k]&&C[k].art)k=C[k].art;if(!CPX.has(k)&&C[k]&&C[k].base)k=String(C[k].base).replace(/\+$/,'');return CPX.has(k)?k:''};
 const cpxImg=(id,cl='cpx')=>{const k=cpxK(id);return k?`<img class="${cl}" src="art/card-${k}.webp" alt="" draggable="false" decoding="async">`:''};
 function cardV(c,act,i,cls=''){
  const d=C[c.id],k=(S&&S.combat)||{};
@@ -4548,7 +4551,7 @@ const GL={
  Weak:'Deals 25% less attack damage. Goes down by 1 at the end of each of its turns.',
  Exposed:'Takes 50% more attack damage. Goes down by 1 at the end of each of its turns.',
  Strength:'Adds that much damage to every hit. Lasts the whole fight.',
- Rust:'Loses that much HP at the start of its turn, then Rust goes down by 1.',
+ Rust:'Loses that much HP at the start of its turn, then Rust goes down by 1. A rusted monster also gains 30% less Block.',
  Sink:'After you play it, the card is gone for the rest of this fight. It comes back next fight.',
  Power:'Played once, it keeps working for the whole fight.',
  Junk:'Does nothing. It only takes up room in your hand until you play it to get rid of it.',
@@ -4564,7 +4567,7 @@ const GL={
 const KW=[['Block','Block'],['Weak','Weak'],['Exposed','Exposed'],['Strength','Strength'],['Rust','Rust'],['Sink','Sink'],['energy','energy'],['Draw','[Dd]raw'],['Pressure','Pressure'],['Vent','Vent'],['Overload','Overload']];
 Object.assign(GL,{
  Dazzle:'A Dazzled monster misses its next hit. Each Dazzle stops one hit, and any left over fades at the end of its turn.',
- Glow:'Burns at the start of its turn: it loses that much HP, then its Glow is cut in half (rounded down).'
+ Glow:'Burns at the start of its turn: it loses that much HP plus 1, then its Glow drops by a third (rounded down).'
 });
 KW.push(['Dazzle','Dazzled|Dazzle'],['Glow','Glow']);
 GL.Moth='Each Moth bites a random enemy for 2 damage at the end of your turn. Moths stay for the whole fight.';
@@ -4575,14 +4578,14 @@ STI.oxid='<circle r="8" fill="#5a2a12" stroke="#e7a35a" stroke-width="1.2"/><pat
 STI.mlamp='<path d="M-4-7h8l2 4v8l-2 3h-8l-2-3v-8z" fill="#3a2a40" stroke="#e0ac45" stroke-width="1.2"/><circle r="3" fill="#ffd75e"/>';
 STI.trait='<path d="M0-9l3 6 6 1-4.5 4 1 6.5L0 5.5-5.5 8.5l1-6.5L-9-2l6-1z" fill="#ff6a4d" stroke="#3a0e08" stroke-width="1"/>';
 STI.boss='<path d="M-8 5V-3l-2-5 5 3 5-6 5 6 5-3-2 5v8z" fill="#e0ac45" stroke="#3a2a08" stroke-width="1"/>';
-/* ---------- Nix the smuggler: Venom, Hooks and Slip ---------- */
+/* ---------- Nix the smuggler: Venom, Hooks and Ambush ---------- */
 HEROES.nix={n:'Nix',hp:64,relics:['vialbelt','dblbot'],deck:['hslash','hslash','hslash','hslash','duck','duck','duck','duck','eeltox','slip'],tag:'The smuggler',lore:'Nix ran cargo through the canals after the flood. Anything that still turns sells well up top, and the Engine\u2019s own parts sell best of all.',blurb:'A smuggler who runs eel venom through the drowned canals. Coats monsters in Venom that eats at them every turn, throws hooks that cost nothing, and gets paid when cargo is dumped.'};
-BUILDS.nix=[['Venom','Stack Venom, which drops by 1 each time it bites. Toxic Bloom doubles it and Venom Still keeps adding more every turn.'],['Hooks','Fill your hand with free Hooks. Barbed Hooks makes each one hit harder and Reel In grows with every Hook you throw.'],['Slip','Ditch cards on purpose. Cards with Slip fire their bonus when another card throws them away.']];
+BUILDS.nix=[['Venom','Stack Venom, which drops by 1 each time it bites. Toxic Bloom doubles it and Venom Still keeps adding more every turn.'],['Hooks','Fill your hand with free Hooks. Barbed Hooks makes each one hit harder and Reel In grows with every Hook you throw.'],['Ambush','Strike first. Cards with Ambush get a bonus when they are the first card you play in a turn. Ambusher\u2019s Cloak doubles the first one each fight.']];
 SN.venom='Venom';SD.venom='loses that much HP at the start of its turn, then its Venom drops by 1';
 GL.Venom='At the start of its turn, the enemy loses HP equal to its Venom. Then its Venom drops by 1.';
 GL.Hook='A free attack card. It deals 3 damage, then sinks.';
-GL.Slip='A bonus that fires only when another card makes you discard this one.';
-KW.push(['Venom','Venomed|Venom'],['Hook','Hooks|Hook'],['Slip','Slip']);
+GL.Ambush='A bonus that happens only when this is the first card you play this turn. Ambush cards glow gold in your hand while it is ready.';
+KW.push(['Venom','Venomed|Venom'],['Hook','Hooks|Hook'],['Ambush','Ambush']);
 STI.venom='<path d="M0-8C-5-1-7 2-7 4a7 7 0 0 0 14 0C7 2 5-1 0-8z" fill="#7be05a" stroke="#1c3a10" stroke-width="1"/><path d="M-3 3q3 3 6 0" stroke="#1c3a10" stroke-width="1.4" fill="none"/><circle cx="-2" cy="0" r="1" fill="#1c3a10"/><circle cx="2" cy="0" r="1" fill="#1c3a10"/>';
 STI.barb='<path d="M-6 7V-4a4 4 0 0 1 8 0v2" stroke="#cfd8da" stroke-width="2" fill="none"/><path d="M2-2l3 3-4 0z" fill="#cfd8da"/><path d="M-6 7l-3-3" stroke="#cfd8da" stroke-width="2"/>';
 STI.brew='<path d="M-4-8h8v4l4 9a3 3 0 0 1-3 4h-10a3 3 0 0 1-3-4l4-9z" fill="#2a4a20" stroke="#7be05a" stroke-width="1.2"/><circle cx="-1" cy="3" r="2" fill="#7be05a"/>';
@@ -4728,7 +4731,7 @@ function tipHTML(code){
   if(a==='pressure'){const k=S&&S.combat;return `<h4>Pressure ${n}/10</h4><p>${GL.Pressure}</p>${k&&k.ovl?'<p><b>Overloaded:</b> your next card plays twice.</p>':''}<dl class="gl"><dt>Overload</dt><dd>${GL.Overload}</dd><dt>Builders \u25b2</dt><dd>${GL.Builder}</dd><dt>Venters \u25bc</dt><dd>${GL.Venter}</dd><dt>Riders</dt><dd>${GL.Rider}</dd></dl>`}
   if(a==='oil')return `<h4>Lamp Oil</h4><p>Whenever you apply <u class="kw">Glow</u>, apply ${n} more.</p>${gloss('Glow')}`;
   if(a==='beacon')return `<h4>Beacon</h4><p>At the start of each turn, apply ${n} <u class="kw">Glow</u> to ALL enemies.</p>${gloss('Glow')}`;
-  if(a==='eternal')return `<h4>Eternal Flame</h4><p>Enemies\u2019 <u class="kw">Glow</u> is no longer halved after it burns.</p>${gloss('Glow')}`;
+  if(a==='eternal')return `<h4>Eternal Flame</h4><p>Enemies\u2019 <u class="kw">Glow</u> no longer fades after it burns.</p>${gloss('Glow')}`;
   if(a==='incoming'){const k=S.combat,net=Math.max(0,n-k.p.block);return `<h4>Incoming: ${net} damage</h4><p>The monsters plan to hit for ${n} in total next turn${k.p.block?`, and your ${k.p.block} Block takes ${n-net} of it`:''}. This already counts Strength, Weak, Exposed and hits that Dazzle will make miss.</p>`}
   if(a==='barb')return `<h4>Barbed Hooks</h4><p>Your <u class="kw">Hooks</u> deal ${n} more damage.</p>${gloss('Hook')}`;
   if(a==='brew')return `<h4>Venom Still</h4><p>At the start of each turn, apply ${n} <u class="kw">Venom</u> to ALL enemies.</p>${gloss('Venom')}`;
@@ -7336,7 +7339,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 106</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 107</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -7719,6 +7722,78 @@ VIEWS.shop=()=>vShop();
 /* trench: never show the chapter map */
 {const o=render;render=function(){try{if(S&&S.trench&&!S.ended&&(S.screen==='map'||S.screen==='chapter'))S.screen='trench'}catch(e){}const r=o.apply(this,arguments);try{if(S&&S.stats&&(S.stats.big||0)>=40)achGet('splash')}catch(e){}return r}}
 {const o=vEnd;vEnd=function(win){let h=o.apply(this,arguments);try{if(S&&S.trench){const d=S.trench.d;h=h.replace('<p class="lead">',`<p class="lead tdep"><b>Depth ${d}, ${tMeters(d)} metres down.</b> ${S.trench.rec?'A new trench record!':'Your record: depth '+(META.tBest||d)+'.'}</p><p class="lead">`)}}catch(e){}return h}}
+
+/* ===== v107 divers: Ambush for Nix (replaces Slip), more Venom, Rust and Glow ===== */
+const amb=()=>!!(S&&S.combat&&!S.combat.npt);
+const AMBF=f=>t=>{if(amb()){addFx('p','Ambush!','st');f(t);if(has('ecloak')&&!S.combat.cloak){S.combat.cloak=1;f(t)}}};
+/* Nix: the old Slip cards now use Ambush (a bonus when it's the first card you play this turn) */
+Object.assign(C.contra,{d:'Gain 5 Block. Ambush: gain 1 energy and draw 1 card.',s:'5 Block. Ambush: +1 energy, draw',amb:1,f:t=>{gainB(5);AMBF(()=>{S.combat.energy++;draw(1)})(t)}});delete C.contra.slip;
+Object.assign(C.shank,{d:'Deal 8 damage. Ambush: apply 3 Venom.',s:'8 dmg. Ambush: 3{V}',amb:1,f:t=>{hit(t,8);if(t&&t.hp>0)AMBF(x=>apply(x,'venom',3))(t)}});delete C.shank.slip;
+Object.assign(C.decoy,{d:'Gain 8 Block. Ambush: gain 5 more Block.',s:'8 Block. Ambush: +5',amb:1,f:t=>{gainB(8);AMBF(()=>gainB(5))(t)}});delete C.decoy.slip;
+Object.assign(C.pickp,{d:'Deal 5 damage. On a kill, gain 15 gold. Ambush: gain 8 gold.',s:'5 dmg. Ambush: 8 gold',amb:1,f:(o=>t=>{o(t);AMBF(()=>{S.gold+=8;addFx('p','+8 gold','st')})(t)})(C.pickp.f)});delete C.pickp.slip;
+Object.assign(C,{
+ openst:{n:'Opening Strike',t:'A',c:1,tg:1,r:0,h:'nix',art:'shank',amb:1,d:'Deal 6 damage. Ambush: deal 4 more.',s:'6 dmg. Ambush: +4',f:t=>{hit(t,6);if(t&&t.hp>0)AMBF(x=>hit(x,4))(t)}},
+ welcome:{n:'Poisoned Welcome',t:'S',c:1,tg:1,r:0,h:'nix',art:'eeltox',amb:1,d:'Apply 2 Venom. Ambush: apply 2 Venom to ALL enemies.',s:'2{V}. Ambush: 2{V} ALL',f:t=>{apply(t,'venom',2);AMBF(()=>alive().forEach(e=>apply(e,'venom',2)))(t)}},
+ htrap:{n:'Hook Trap',t:'S',c:1,r:1,h:'nix',art:'bundle',amb:1,d:'Add 2 Hooks to your hand. Ambush: add 2 more.',s:'+2 Hooks. Ambush: +2',f:t=>{addHooks(2);AMBF(()=>addHooks(2))(t)}},
+ cthroat:{n:'Cutthroat',t:'A',c:2,tg:1,r:2,h:'nix',art:'vcut',amb:1,d:'Deal 10 damage. Ambush: the enemy loses HP equal to its Venom.',s:'10 dmg. Ambush: lose {V}',f:t=>{hit(t,10);if(t&&t.hp>0)AMBF(x=>{const v=x.st.venom||0;if(v)dealTo(x,v)})(t)}},
+ /* new Venom cards */
+ fcut:{n:'Festering Cut',t:'A',c:1,tg:1,r:0,h:'nix',art:'laced',d:'Deal 5 damage. Apply 2 Venom, plus 1 for each Hook you played this turn.',s:'5 dmg, 2+{V}',f:t=>{hit(t,5);if(t&&t.hp>0)apply(t,'venom',2+(S.combat.hooks||0))}},
+ vsac:{n:'Venom Sac',t:'S',c:1,tg:1,r:0,h:'nix',art:'sting',d:'Apply 3 Venom. Draw 1 card.',s:'3{V}, draw 1',f:t=>{apply(t,'venom',3);draw(1)}},
+ sprot:{n:'Spreading Rot',t:'S',c:1,tg:1,r:1,h:'nix',art:'mist',d:'Every other enemy gets as much Venom as this one has.',s:'Copy {V} to ALL',f:t=>{const v=t.st.venom||0;if(v)alive().forEach(e=>{if(e!==t)apply(e,'venom',v)})}},
+ bnet:{n:'Barbed Net',t:'A',c:1,r:1,h:'nix',art:'castl',d:'Deal 3 damage to ALL enemies. Apply 2 Venom to ALL enemies.',s:'3 dmg + 2{V} ALL',f:()=>alive().forEach(e=>{hit(e,3);if(e.hp>0)apply(e,'venom',2)})},
+ ntox:{n:'Neurotoxin',t:'S',c:2,tg:1,r:2,h:'nix',art:'kraken',d:'Apply 8 Venom. It bites twice next turn.',s:'8{V}, bites x2',f:t=>{apply(t,'venom',8);t.st.vx2=1}},
+ /* new Rust cards for Wren */
+ vcorr:{n:'Corrosive Vent',t:'S',c:1,tg:1,r:1,h:'wren',art:'brine',d:'Apply Rust equal to your Pressure, at least 3.',s:'{R} = Pressure',f:t=>apply(t,'rust',Math.max(3,S.combat.pr||0))},
+ rshrap:{n:'Rust Shrapnel',t:'A',c:1,r:0,h:'wren',art:'scrapb',d:'Deal 3 damage to ALL enemies. Apply 2 Rust to ALL enemies.',s:'3 dmg + 2{R} ALL',f:()=>alive().forEach(e=>{hit(e,3);if(e.hp>0)apply(e,'rust',2)})},
+ brittle:{n:'Brittle Strike',t:'A',c:1,tg:1,r:0,h:'wren',art:'seize',d:'Deal 7 damage. If the enemy has Rust, deal 5 more.',s:'7 dmg, 12 if {R}',f:t=>hit(t,t.st.rust?12:7)},
+ acid:{n:'Acid Flood',t:'S',c:2,r:2,sink:1,h:'wren',art:'rbloom',d:'Double the Rust on ALL enemies. Sink.',s:'Double {R} ALL',f:()=>alive().forEach(e=>{const r=e.st.rust||0;if(r){e.st.rust=r*2;addFx(e.uid,'+'+r+' Rust','st')}})},
+ pcorr:{n:'Pressure Corrosion',t:'P',c:1,r:1,h:'wren',art:'oxid',d:'Whenever you Overload, apply 3 Rust to ALL enemies.',s:'Overload: 3{R} ALL',f:()=>{P().pw.pcorr=(P().pw.pcorr||0)+3;addFx('p','Pressure Corrosion','st')}},
+ /* new Glow cards for Marla */
+ espark:{n:'Ember Spark',t:'A',c:1,tg:1,r:0,h:'marla',art:'cinders',d:'Deal 4 damage. Apply 2 Glow, or 4 if the enemy is Dazzled.',s:'4 dmg, 2{G} (4 if {D})',f:t=>{hit(t,4);if(t&&t.hp>0)apply(t,'glow',t.st.daz?4:2)}},
+ lflash:{n:'Lantern Flash',t:'S',c:1,tg:1,r:0,h:'marla',art:'kindle',d:'Apply 1 Dazzle and 3 Glow.',s:'1{D}, 3{G}',f:t=>{apply(t,'daz',1);apply(t,'glow',3)}},
+ kpile:{n:'Kindling Pile',t:'S',c:1,r:1,h:'marla',art:'trim',d:'Apply 2 Glow to ALL enemies. Draw 1 card.',s:'2{G} ALL, draw 1',f:()=>{alive().forEach(e=>apply(e,'glow',2));draw(1)}},
+ bonfire:{n:'Bonfire',t:'S',c:2,r:2,sink:1,h:'marla',art:'searing',d:'The Glow on ALL enemies burns right now. Sink.',s:'{G} burns now ALL',f:()=>alive().forEach(e=>{const g=e.st.glow||0;if(g)dealTo(e,g)})},
+ gworm:{n:'Glow Worms',t:'P',c:1,r:1,h:'marla',art:'beacon',d:'Whenever an enemy\u2019s hit misses you, apply 3 Glow to it.',s:'Miss: 3{G}',f:()=>{P().pw.gworm=(P().pw.gworm||0)+3;addFx('p','Glow Worms','st')}},
+ flareup:{n:'Flare Up',t:'A',c:1,tg:1,r:1,h:'marla',art:'afterb',d:'Deal damage equal to the enemy\u2019s Glow, then apply 2 Glow.',s:'{G} dmg, +2{G}',f:t=>{hit(t,t.st.glow||0);if(t&&t.hp>0)apply(t,'glow',2)}}
+});
+['openst','welcome','htrap','cthroat','fcut','vsac','sprot','bnet','ntox','vcorr','rshrap','brittle','acid','pcorr','espark','lflash','kpile','bonfire','gworm','flareup'].forEach(id=>{try{mkUp(id)}catch(e){}});
+Object.assign(R,{
+ ecloak:{n:'Ambusher\u2019s Cloak',col:'#5a6a5a',h:'nix',d:'The first card you play each fight triggers its Ambush twice.'},
+ eeltooth:{n:'Eel Tooth Necklace',col:'#9be38f',h:'nix',d:'Whenever you play a Hook on an enemy with Venom, apply 1 more Venom.'},
+ leechj:{n:'Leech Jar',col:'#b85a5a',h:'nix',d:'Whenever an enemy with Venom dies, heal 3 HP.'},
+ ranchor:{n:'Rusted Anchor',col:'#b8693a',h:'wren',d:'At the start of each fight, apply 3 Rust to ALL enemies.'},
+ rflask:{n:'Rust Flask',col:'#c4532f',h:'wren',d:'Rust bites deal 1 more damage.'},
+ smagnet:{n:'Scrap Magnet',col:'#8a96a0',h:'wren',d:'Whenever an enemy with Rust dies, gain 6 Block.'},
+ emberj:{n:'Ember Jar',col:'#ffb347',h:'marla',d:'At the start of each turn, apply 1 Glow to ALL enemies.'},
+ moonl:{n:'Moonlit Wick',col:'#c9a2ff',h:'marla',d:'Whenever you apply Dazzle, apply 2 Glow too.'}
+});
+{const o=startFight;startFight=function(){const r=o.apply(this,arguments);try{if(has('ranchor'))S.combat.enemies.forEach(e=>apply(e,'rust',3))}catch(e){}return r}}
+{const o=startTurn;startTurn=function(){const r=o.apply(this,arguments);try{if(has('emberj'))alive().forEach(e=>apply(e,'glow',1))}catch(e){}return r}}
+{const o=apply;apply=function(t,k,n){const r=o.apply(this,arguments);try{if(k==='daz'&&t.uid!=='p'&&has('moonl')&&!t.__ml){t.__ml=1;o(t,'glow',2);t.__ml=0}}catch(e){}return r}}
+{const o=endOverload;endOverload=function(){const r=o.apply(this,arguments);try{const v=P().pw.pcorr;if(v)alive().forEach(e=>apply(e,'rust',v))}catch(e){}return r}}
+{const o=playCard;playCard=function(i,t){try{const k=S&&S.combat,c=k&&k.hand[i];if(c&&baseId(c.id)==='hook'&&t&&t.st&&t.st.venom&&has('eeltooth')&&C[c.id].c<=k.energy&&!busy)apply(t,'venom',1)}catch(e){}return o.apply(this,arguments)}}
+
+/* ===== v107 divers, part 2: upgrades, unlocks, art, icons, Ambush glow, Leech Jar and Scrap Magnet ===== */
+['contra','shank','decoy','pickp'].forEach(id=>{delete C[id+'+'];try{mkUp(id)}catch(e){}});
+{const fx={'decoy+':['Gain 11 Block. Ambush: gain 8 more Block.','11 Block. Ambush: +8'],'openst+':['Deal 9 damage. Ambush: deal 7 more.','9 dmg. Ambush: +7'],
+ 'espark+':['Deal 7 damage. Apply 3 Glow, or 5 if the enemy is Dazzled.','7 dmg, 3{G} (5 if {D})'],'lflash+':['Apply 2 Dazzle and 4 Glow.','2{D}, 4{G}'],
+ 'flareup+':['Deal damage equal to the enemy\u2019s Glow plus 3, then apply 3 Glow.','{G}+3 dmg, +3{G}']};
+ for(const k in fx)if(C[k]){C[k].d=fx[k][0];C[k].s=fx[k][1]}}
+Object.assign(LOCK,{htrap:4,ntox:9,cthroat:12,vcorr:4,pcorr:9,acid:12,kpile:4,gworm:9,bonfire:12});
+Object.assign(RLOCK,{eeltooth:7,ranchor:7,moonl:7});
+['openst','welcome','htrap','cthroat','fcut','vsac','sprot','bnet','ntox','vcorr','rshrap','brittle','acid','pcorr','espark','lflash','kpile','bonfire','gworm','flareup'].forEach(id=>{const a=C[id]&&C[id].art;if(!a)return;[id,id+'+'].forEach(x=>{if(!C[x])return;if(!CA[x]&&CA[a])CA[x]=CA[a];if(!MOVES[x]&&MOVES[a])MOVES[x]=MOVES[a]})});
+Object.assign(RI,{
+ ecloak:'<g shape-rendering="crispEdges"><path d="M0-15L-9-6-12 14H12L9-6Z" fill="#3f5a46" stroke="#13241a" stroke-width="2"/><path d="M-5-4Q0-11 5-4L4 4H-4Z" fill="#0d1a12"/><circle cx="-2" cy="0" r="1.2" fill="#ffd75e"/><circle cx="2" cy="0" r="1.2" fill="#ffd75e"/><path d="M-7 8H7" stroke="#6f8f72" stroke-width="2"/></g>',
+ eeltooth:'<path d="M-13-12Q0 4 13-12" stroke="#7a5a3a" stroke-width="2" fill="none"/><path d="M-4-2L0 15 4-2Z" fill="#f4efe0" stroke="#3a2a10" stroke-width="1.5"/><circle cx="-8" cy="-6" r="2" fill="#9be38f"/><circle cx="8" cy="-6" r="2" fill="#9be38f"/><path d="M-1 3h2" stroke="#7be05a" stroke-width="1.4"/>',
+ leechj:'<rect x="-10" y="-9" width="20" height="23" rx="4" fill="#7fb7c299" stroke="#20363a" stroke-width="2"/><rect x="-11" y="-14" width="22" height="6" rx="2" fill="#8a6a3a" stroke="#3a2a10" stroke-width="1.5"/><path d="M-5 8Q-2 -2 3 2T6 6" stroke="#b83a3a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="5" cy="5" r="1" fill="#ffd0d0"/>',
+ ranchor:'<path d="M0-13V12M-7-6H7M-12 4Q-10 13 0 13T12 4" stroke="#b8693a" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="0" cy="-14" r="3.5" fill="none" stroke="#b8693a" stroke-width="2.6"/><circle cx="-4" cy="6" r="1.6" fill="#e7a35a"/><circle cx="5" cy="-2" r="1.3" fill="#7a3a18"/>',
+ rflask:'<path d="M-4-14H4V-6L11 10Q12 14 8 14H-8Q-12 14-11 10L-4-6Z" fill="#c4532f" stroke="#3a1606" stroke-width="2"/><path d="M-8 6H8" stroke="#e7a35a" stroke-width="2"/><rect x="-5" y="-17" width="10" height="4" fill="#8a6a3a"/><circle cx="2" cy="9" r="1.5" fill="#ffd0a0"/>',
+ smagnet:'<path d="M-10 10V-2A10 10 0 0 1 10-2V10" stroke="#8a96a0" stroke-width="7" fill="none"/><path d="M-13 7H-7M7 7H13" stroke="#c23a26" stroke-width="5"/><rect x="-3" y="-15" width="4" height="4" fill="#d8d0b8"/><rect x="5" y="-13" width="3" height="3" fill="#b7c3c6"/><rect x="-9" y="-12" width="3" height="3" fill="#e0ac45"/>',
+ emberj:'<rect x="-10" y="-8" width="20" height="22" rx="4" fill="#3a2410" stroke="#1a0e04" stroke-width="2"/><rect x="-11" y="-13" width="22" height="6" rx="2" fill="#8a6a3a"/><circle cx="0" cy="4" r="7" fill="#ffb347" opacity=".55"/><path d="M0-1Q4 4 0 10Q-4 4 0-1Z" fill="#ffd75e"/>',
+ moonl:'<rect x="-5" y="-2" width="10" height="16" fill="#e8e0f4" stroke="#3a2a50" stroke-width="1.6"/><path d="M0-2V-6" stroke="#2a1a40" stroke-width="1.5"/><path d="M0-14Q4-9 0-6Q-4-9 0-14Z" fill="#ffd75e"/><path d="M9-15A6 6 0 1 0 15-7A5 5 0 1 1 9-15Z" fill="#c9a2ff"/>'
+});
+{const o=cardV;cardV=function(c,act,i,cls=''){try{const d=C[c.id];if(act==='hand'&&d&&d.amb&&S&&S.combat&&!S.combat.npt)cls+=' ambo'}catch(e){}return o.call(this,c,act,i,cls)}}
+{const o=downed;downed=function(t){const r=o.apply(this,arguments);try{if(r&&t&&t.uid!=='p'&&!t.__dk&&S.combat){t.__dk=1;if(has('leechj')&&t.st&&t.st.venom)heal(3);if(has('smagnet')&&t.st&&t.st.rust){const u=S.combat.upOn;S.combat.upOn=0;gainB(6);S.combat.upOn=u}}}catch(e){}return r}}
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
 </script>
