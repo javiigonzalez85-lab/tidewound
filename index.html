@@ -1506,6 +1506,39 @@ body:not(.lowfx) .card.ambo{animation:ambG 1.6s ease-in-out infinite}
  .s-combat .foes .ent.boss .spr{height:clamp(84px,14.5vh,175px)!important;max-width:42vw!important}
  .s-combat .foes .ent.boss{max-width:46vw}
 }
+/*V110*/
+.lglist{display:flex;flex-direction:column;gap:6px}.lgrow{display:flex;gap:10px;align-items:center;text-align:left;background:#0a2a30;border:1px solid #234a4a;border-radius:10px;padding:6px 10px;color:inherit;font:inherit;cursor:pointer}
+.lghelm{width:44px;height:52px;flex:0 0 44px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.lghelm svg{width:44px;height:52px}
+.lgtx{display:flex;flex-direction:column;min-width:0}.lgtx small{color:#8fb3ad}.lgw{color:#7be07b}.lgl{color:#ff8a6a}
+.lgs{background:#0a2a30;border:1px solid #234a4a;border-radius:10px;padding:8px 10px;margin:8px 0}.lgs h3{margin:0 0 6px;font-size:1em}.lgs h3 small{color:#8fb3ad;font-weight:400}
+.lgdeck{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}.lgc{display:flex;gap:6px;align-items:center;background:#061c21;border-radius:6px;padding:3px;border-left:3px solid #556}
+.lgc.hN{border-left-color:#8a4ac0}.lgc.hW{border-left-color:#3a78d0}.lgc.hM{border-left-color:#d0a030}
+.lga{width:40px;height:27px;flex:0 0 40px;border-radius:4px;overflow:hidden;background:#0b2f36;display:flex}.lga img,.lga svg{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.lgn{font-size:.82em;line-height:1.15;display:flex;flex-direction:column}.lgn small{color:#e0ac45}
+.lgh{margin:0;padding-left:18px}.lgr{display:flex;flex-wrap:wrap;gap:2px;align-items:center;margin:3px 0}.lgr b{font-size:.8em;margin-right:6px;color:#8fb3ad}.lgr svg{width:22px;height:22px}
+.lgk{display:flex;gap:10px;align-items:center}.lgks{width:60px;height:60px;flex:0 0 60px;display:flex}.lgks svg{width:100%;height:100%}
+.s-crate .crate{max-width:560px;margin:0 auto;padding:12px}
+.crhead{display:flex;gap:12px;align-items:center;margin-bottom:10px}.crfig svg{width:64px;height:77px}.crhead h2{margin:0}.crsay{margin:4px 0 0;font-style:italic;color:#c9b6e8}
+.crts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.crt{display:flex;flex-direction:column;align-items:center;gap:3px;background:#140f1a;border:2px solid #3d2f4d;border-radius:12px;padding:10px 6px;color:inherit;font:inherit;cursor:pointer;text-align:center}
+.crt.on{border-color:#ffd35a;box-shadow:0 0 12px #ffd35a66}.crt:disabled{opacity:.45}
+.crt .crbox{width:72px;height:60px;overflow:visible}.c1{--cb:#8a6a3a;--cl:#a5814a}.c2{--cb:#5d6a72;--cl:#77858d}.c3{--cb:#1d1a24;--cl:#2c2836}
+.c3 .crbox{filter:drop-shadow(0 0 6px #9b6bd8aa)}
+.crn{font-weight:700;font-size:.88em}.crp{color:#e0ac45}.crh{color:#a99cbd;font-size:.78em;font-style:italic}
+body:not(.lowfx) .cr-jing .crbox{animation:crJ 1.8s infinite}body:not(.lowfx) .cr-rust .crbox{animation:crR 2.6s ease-in-out infinite}body:not(.lowfx) .cr-slosh .crbox{animation:crS 3s ease-in-out infinite}
+body:not(.lowfx) .cr-clink .crbox{animation:crC 2.2s infinite}body:not(.lowfx) .cr-rattle .crbox{animation:crJ 2.4s infinite}body:not(.lowfx) .cr-hum .crbox{animation:crH 2s ease-in-out infinite}
+@keyframes crJ{0%,70%,100%{translate:0}74%{translate:-2px 0}78%{translate:2px 0}82%{translate:-2px 0}86%{translate:2px 0}}
+@keyframes crR{0%,100%{rotate:0deg}50%{rotate:2deg}}@keyframes crS{0%,100%{rotate:0deg}30%{rotate:-3deg}60%{rotate:2deg}}
+@keyframes crC{0%,80%,100%{translate:0 0}85%{translate:0 -3px}90%{translate:0 0}95%{translate:0 -1px}}@keyframes crH{0%,100%{scale:1}50%{scale:1.03}}
+.crt.opening .crlid{animation:crOpen .9s ease-out forwards;transform-box:fill-box;transform-origin:0 100%}@keyframes crOpen{40%{translate:0 -4px;rotate:-8deg}100%{translate:-6px -18px;rotate:-35deg;opacity:.0}}
+.crt.opening .crbox{animation:crJ .5s 1}
+.crbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}.crnote{text-align:center;font-size:.85em}
+.rhs{display:flex;gap:6px;flex-wrap:wrap}.rhs .on{box-shadow:inset 0 0 0 2px #ffd35a}.rbtn{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.rcode{font:800 34px "Courier New",monospace;letter-spacing:4px;color:#e0ac45;background:#0a2a30;border:2px dashed #e0ac45;border-radius:10px;padding:8px;text-align:center;margin:6px 0 10px}
+.rpl{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.rp{flex:1;min-width:120px;display:flex;flex-direction:column;background:#0a2a30;border:1px solid #234a4a;border-radius:10px;padding:8px}.rp small{color:#9fc7c0}.rp.wait{opacity:.75}
+#racePill{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 58px);z-index:40;max-width:92vw;background:#061c21ee;border:1px solid #e0ac45;border-radius:999px;padding:3px 12px;font-size:12px;color:#e8f3ef;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#racePill b{color:#e0ac45;margin-right:4px;font-size:11px}
+.rend{background:#0a2a30;border:1px solid #e0ac45;border-radius:10px;padding:8px 12px;margin:8px auto;max-width:520px}.rend p{margin:3px 0}
 </style>
 </head>
 <body>
@@ -3458,8 +3491,8 @@ function vHome(){
  return `<section class="title home">${pxScreen('home')}<div class="hm">
   <h1 class="logo">Tidewound</h1><p class="sub">A deckbuilding descent into the drowned clockwork city</p>
   <div class="hm-btns">${hasSave&&S&&!S.ended?'<button class="pri big" data-act="cont">Continue run</button>':''}<button class="${hasSave&&S&&!S.ended?'ghost hmb':'pri big'}" data-act="new">New dive</button>
-  <button class="ghost" data-act="daily">Daily challenge${META.best[todayKey()]!=null?` <small>best ${META.best[todayKey()]}</small>`:''}</button><button class="ghost" data-act="fun">Fun dive <small>pick twists</small></button><button class="ghost ${trOpen()?'':'lkd'}" data-act="trench">Endless Trench <small>${trOpen()?(META.tBest?'best '+tMeters(META.tBest)+' m':'new mode'):'beat Fathom to open'}</small></button>
-  <div class="hm-row"><button class="ghost" data-act="panel" data-p="library">Codex</button><button class="ghost" data-act="panel" data-p="progress">Progress</button><button class="ghost" data-act="panel" data-p="trophies">Trophies</button><button class="ghost" data-act="panel" data-p="settings">Settings</button></div>${csOn()&&!CSY.uid?'<button class="ghost cw-open" data-act="cs-open">Sign in or create account</button>':''}</div>
+  <button class="ghost" data-act="daily">Daily challenge${META.best[todayKey()]!=null?` <small>best ${META.best[todayKey()]}</small>`:''}</button><button class="ghost" data-act="fun">Fun dive <small>pick twists</small></button><button class="ghost" data-act="panel" data-p="race">Race a friend <small>same dive, live</small></button><button class="ghost ${trOpen()?'':'lkd'}" data-act="trench">Endless Trench <small>${trOpen()?(META.tBest?'best '+tMeters(META.tBest)+' m':'new mode'):'beat Fathom to open'}</small></button>
+  <div class="hm-row"><button class="ghost" data-act="panel" data-p="library">Codex</button><button class="ghost" data-act="panel" data-p="divelog">Dive log</button><button class="ghost" data-act="panel" data-p="progress">Progress</button><button class="ghost" data-act="panel" data-p="trophies">Trophies</button><button class="ghost" data-act="panel" data-p="settings">Settings</button></div>${csOn()&&!CSY.uid?'<button class="ghost cw-open" data-act="cs-open">Sign in or create account</button>':''}</div>
   <p class="hm-foot">${META.wins} win${META.wins===1?'':'s'} \u00b7 ${tideFoot()} \u00b7 ${fPend()?'<b>Fathom waits at the bottom of your next dive</b>':toF+' more win'+(toF>1?'s':'')+' until Fathom rises'}</p>
  </div>${intro}${csWelcome()}</section>`;
 }
@@ -3497,6 +3530,8 @@ function vPanel0(){
   <div class="setrow"><b>End-turn warning</b><span>Ask before ending a turn with energy and playable cards left</span><div class="seg"><button class="${SET.warn?'on':''}" data-act="set" data-k="warn" data-v="1">On</button><button class="${SET.warn?'':'on'}" data-act="set" data-k="warn" data-v="0">Off</button></div></div>${csRow()}`;
  }else if(panel==='daily'){h=dailyPanelV();
  }else if(panel==='library'){h=codexV();
+ }else if(panel==='divelog'){h=logV();
+ }else if(panel==='race'){h=raceV();
  }else if(panel==='trophies'){h=trophyV();
  }else if(panel==='progress'){
   h=`<h2>Progress</h2><div class="prog">${HERO_ORDER().map(hh=>{const L=lvlOf(hh);return `<div class="pg"><b>${HEROES[hh].n} \u00b7 level ${L} \u00b7 ${(SKINS[hh]||[]).filter(x=>skinOpen(hh,x)).length} of ${(SKINS[hh]||[]).length} looks</b><span>${META.xp[hh]||0} XP${LVLX[L]?' \u00b7 '+(LVLX[L]-(META.xp[hh]||0))+' to the next level':' \u00b7 top level'}</span><ul>${PERKS.map(([l,t])=>`<li class="${L>=l?'got':''}">Level ${l}: ${t}</li>`).join('')}</ul></div>`}).join('')}</div>
@@ -3952,7 +3987,7 @@ function vMap(){
  const nodes=Object.entries(N).map(([k,n])=>{const[x,y]=xy(n),a=av.includes(k),v=done.has(k),cur=S.pos===k,r=n.t==='boss'?30:(MC>5?16:18);
   return `<g class="node ${a?'av':''}${v?' vis':''}${cur?' cur':''}" ${a?`data-act="node" data-k="${k}" role="button" tabindex="0" aria-label="${NT[n.t]}"`:'data-act="locked"'} transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" opacity="${!a&&!v&&S.pos&&n.r<=N[S.pos].r?.35:1}"><circle r="${r+14}" fill="transparent"/><circle class="ring" r="${r+4}" fill="none" stroke="${a?'#ff6a4d':cur?'#e0ac45':'none'}" stroke-width="3"/><circle r="${r}" fill="${v?'#3a2c10':'#082a31'}" stroke="${v?'#e0ac45':'#21606b'}" stroke-width="2"/>${n.t==='boss'?bossIcon(chap().boss):NG[n.t]}</g>`}).join('');
  return `<div class="mapwrap"><div class="maphead"><h2>${(S.ch||1)>1?chap().n:'The Drowned Gearworks'}</h2><span class="mute">${S.pos?'Choose where to dive next':'Choose your first stop'}</span></div>
- <div class="key">${['fight','elite','event','shop','rest','chest'].map(t=>`<span><svg viewBox="-15 -15 30 30">${NG[t]}</svg>${NT[t]}</span>`).join('')}</div>
+ <div class="key">${['fight','elite','event','shop','rest','chest'].concat(S.map&&Object.values(S.map.nodes).some(n=>n.t==='crate')?['crate']:[]).map(t=>`<span><svg viewBox="-15 -15 30 30">${NG[t]}</svg>${NT[t]}</span>`).join('')}</div>
  <svg class="map" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin meet">${mapBack(W,H)}<text x="12" y="24" fill="#a5c7be" font-size="13">${chap().top}</text><text x="12" y="${H-14}" fill="#a5c7be" font-size="13">${chap().bot}</text>${lines}${nodes}${wreckV(xy,N)}${helmV(xy,N)}<text x="${W/2}" y="${50+MR*rh+80}" text-anchor="middle" fill="#e0ac45" font-size="15" font-weight="800" font-family="Cinzel,serif">${E[chap().boss].n}</text></svg></div>`;
 }
 function vCombat(){
@@ -5101,7 +5136,7 @@ function markDeath(t){if(!t||t.uid==='p'||t.dieAt)return;t.dieAt=performance.now
 function vRunMenu(){
  if(panel==='menu')return `<div class="panelbg" data-act="panelx"></div><div class="panel small runmenu" role="dialog" aria-label="Run menu"><h2>Run paused</h2>
  <p class="mute">${HN()} \u00b7 ${(S.ch||1)>1?'chapter '+S.ch+', ':''}depth ${S.stats.depth}${S.tide?' \u00b7 Tide '+S.tide:''}${S.daily?' \u00b7 daily challenge':''}${S.fun?' \u00b7 fun dive':''}</p>${S.fun&&S.tw?`<ul class="twl">${S.tw.map(id=>{const t=TWISTS.find(x=>x[0]===id);return t?`<li><b>${t[1]}:</b> ${t[2]} ${t[3]}</li>`:''}).join('')}</ul>`:''}
- <div class="mbtns"><button class="pri" data-act="panelx">Resume</button><button class="ghost" data-act="panel" data-p="settings">Settings</button><button class="ghost" data-act="panel" data-p="library">Codex</button><button class="ghost" data-act="savequit">Save and quit</button><button class="ghost danger" data-act="panel" data-p="abandon">Abandon run</button></div>
+ <div class="mbtns"><button class="pri" data-act="panelx">Resume</button><button class="ghost" data-act="panel" data-p="settings">Settings</button><button class="ghost" data-act="panel" data-p="library">Codex</button><button class="ghost" data-act="panel" data-p="divelog">Dive log</button><button class="ghost" data-act="savequit">Save and quit</button><button class="ghost danger" data-act="panel" data-p="abandon">Abandon run</button></div>
  <p class="mute small">Save and quit takes you to the home screen. Tap Continue run there to pick up right where you left off.</p></div>`;
  if(panel==='abandon')return `<div class="panelbg" data-act="panelx"></div><div class="panel small runmenu" role="dialog" aria-label="Abandon run"><h2>Abandon this run?</h2>
  <p>Your dive ends here and counts as a loss. You still keep the XP for how deep you got (${runXP(0)} XP).</p>
@@ -7358,7 +7393,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 109</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 110</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -7835,6 +7870,137 @@ async function pskRun(){if(pskBusy)return;pskBusy=1;try{while(PSKQ.length){const
 function pskWant(h,sk,svg){if(!sk||!sk.id)return;const srcs=[...new Set([...String(svg||'').matchAll(/href="(art\/px-[^"]+)"/g)].map(m=>m[1]))];let add=0;for(const u of srcs){const key=h+'|'+sk.id+'|'+u.length+'|'+u.slice(-24);if(PCACHE[key]||PSKW.has(key))continue;PSKW.add(key);PSKQ.push([h,sk,u,key]);add=1}if(add)setTimeout(pskRun,0)}
 buildPaintSkins=async function(){PSK_ready=1};
 {const o=paintSkinSvg;paintSkinSvg=function(h,svg,s){try{pskWant(h,s,svg)}catch(e){}return o.apply(this,arguments)}}
+
+/* ===== v110: dive log, the shady merchant, race a friend ===== */
+const esc18=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- dive log: the last 30 dives, kept with the rest of your progress ---------- */
+let logSel=null;
+{const o=enterNode;enterNode=function(k){try{const n=S&&S.map&&S.map.nodes[k];if(n){S.route=S.route||[];S.route.push([S.ch||1,n.t])}}catch(e){}return o.apply(this,arguments)}}
+{const o=hurtP;hurtP=function(d){const h0=S?S.hp:0;const r=o.apply(this,arguments);try{if(S&&S.hp<h0&&S.combat)S.stats.lhit=h0-S.hp}catch(e){}return r}}
+function logMode(L){return L.mode==='daily'?'Daily dive':L.mode==='fun'?'Fun dive':L.mode==='trench'?'Endless Trench':L.mode==='race'?'Race':'Tide '+(L.tide||0)}
+function logRes(L){if(L.mode==='trench')return {w:1,t:'Depth '+(L.td||0)+(L.rec?' · new record':'')};if(L.win)return {w:1,t:'Reached the surface'};return {w:0,t:'Sank at chapter '+(L.ch||1)+', depth '+(L.d||0)}}
+function logDay(t){const d=new Date(t),n=new Date();const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===n.toDateString())return 'Today';if(d.toDateString()===y.toDateString())return 'Yesterday';return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+{const o=endRun;endRun=function(win){const fresh=S&&!S.ended;const r=o.apply(this,arguments);try{if(fresh){const st=S.stats||{},cd=st.cd||{},best=Object.entries(cd).sort((a,b)=>b[1]-a[1])[0];
+ const kk=st.killer?Object.keys(E).find(k=>E[k].n===st.killer):null;
+ const L={t:Date.now(),h:hero(),win:!!win,mode:S.daily?'daily':S.fun?'fun':S.trench?'trench':S.race?'race':'n',tide:S.tide||0,ch:S.ch||1,d:st.depth||0,kills:st.kills||0,
+  td:S.trench?S.trench.d||0:0,rec:S.trench&&S.trench.d>(S.trench.best||0)?1:0,
+  deck:S.deck.map(c=>[c.id,c.g?c.g.n:0]),rel:S.relics.slice(),big:st.big||0,bigc:st.bigc||null,best:best?[best[0],best[1]]:null,
+  route:(S.route||[]).slice(-60),kill:!win&&st.killer?{n:st.killer,k:kk,hit:st.lhit||0}:null,race:S.race?S.race.code:null};
+ META.log=META.log||[];META.log.unshift(L);META.log=META.log.slice(0,30);saveMeta()}}catch(e){}return r}}
+function logV(){const LG=META.log||[];
+ if(logSel!=null&&LG[logSel]){const L=LG[logSel],H=HEROES[L.h]||HEROES.wren,R0=logRes(L);
+  const grp={};L.deck.forEach(([id,g])=>{if(!C[id])return;const k=id+'|'+(g||'');grp[k]=grp[k]||{id,g,n:0};grp[k].n++});
+  const deck=Object.values(grp).sort((a,b)=>(C[b.id].r||0)-(C[a.id].r||0)).map(x=>`<span class="lgc ${{wren:'hW',marla:'hM',nix:'hN'}[C[x.id].h||(C[x.id].base&&C[C[x.id].base]&&C[C[x.id].base].h)]||'hX'}"><span class="lga">${cpxK(x.id)?cpxImg(x.id,'lgi'):CA[x.id]?`<svg viewBox="0 0 60 40">${CA[x.id]}</svg>`:''}</span><span class="lgn">${esc18(C[x.id].n)}${x.n>1?` <b>×${x.n}</b>`:''}${x.g?`<small>+ ${esc18(x.g)}</small>`:''}</span></span>`).join('');
+  const salv=L.deck.filter(x=>x[1]&&C[x[0]]).map(x=>`${esc18(x[1])} on ${esc18(C[x[0]].n)}`);
+  const chs={};(L.route||[]).forEach(([c,t])=>{(chs[c]=chs[c]||[]).push(t)});
+  const route=Object.keys(chs).map(c=>`<div class="lgr"><b>Ch ${c}</b>${chs[c].map(t=>`<svg viewBox="-15 -15 30 30" aria-label="${esc18(NT[t]||t)}">${t==='boss'?'<circle r="11" fill="#5a1010" stroke="#ff6a4d" stroke-width="2"/><path d="M-5-3h3v3h-3zM2-3h3v3H2zM-5 4h10" stroke="#ffd0c0" stroke-width="1.6" fill="#ffd0c0"/>':(NG[t]||'')}</svg>`).join('')}</div>`).join('');
+  const kill=L.kill?`<div class="lgs"><h3>What sank you</h3><div class="lgk">${L.kill.k&&SPR[L.kill.k]?`<span class="lgks">${SPR[L.kill.k]}</span>`:''}<span><b>${esc18(L.kill.n)}</b>${L.kill.hit?` landed the last hit, for ${L.kill.hit}.`:' landed the last hit.'}</span></div></div>`:'';
+  return `<h2>${esc18(H.n)} · ${logMode(L)}</h2><p class="mute">${logDay(L.t)} · <span class="${R0.w?'lgw':'lgl'}">${R0.t}</span> · ${L.kills} monsters beaten${L.race?' · race '+esc18(L.race):''}</p>
+  <div class="lgs"><h3>Final deck <small>${L.deck.length} cards</small></h3><div class="lgdeck">${deck}</div></div>
+  <div class="lgs"><h3>Highlights</h3><ul class="lgh"><li>Biggest hit: <b>${L.big}</b>${L.bigc&&C[L.bigc]?' with '+esc18(C[L.bigc].n):''}</li>${L.best&&C[L.best[0]]?`<li>Best card: ${esc18(C[L.best[0]].n)}, ${L.best[1]} damage</li>`:''}<li>Keepsakes: ${L.rel.filter(r=>R[r]).map(r=>esc18(R[r].n)).join(', ')||'none'}</li>${salv.length?`<li>Salvage: ${salv.join('; ')}</li>`:''}</ul></div>
+  ${route?`<div class="lgs"><h3>The route</h3>${route}</div>`:''}${kill}
+  <button class="ghost" data-act="logback">Back to the log</button>`}
+ if(!LG.length)return `<h2>Dive log</h2><p>Your dives show up here once one ends: the diver, how deep you got, your final deck, your biggest hit and what sank you. The log keeps your last 30 dives.</p>`;
+ return `<h2>Dive log</h2><p class="mute">Your last ${LG.length===1?'dive':LG.length+' dives'}. Tap one to open it.</p><div class="lglist">${LG.map((L,i)=>{const H=HEROES[L.h]||HEROES.wren,R0=logRes(L);return `<button class="lgrow" data-act="logopen" data-i="${i}"><span class="lghelm">${typeof recapHelmFor==='function'?recapHelmFor(L.h):''}</span><span class="lgtx"><b>${esc18(H.n)} · ${logMode(L)}</b><span class="${R0.w?'lgw':'lgl'}">${R0.t}</span><small>${logDay(L.t)}${L.kill?' · '+esc18(L.kill.n):L.win?' · '+L.ch+' chapters':''} · ${L.kills} monsters</small></span></button>`}).join('')}</div>`}
+function recapHelmFor(h){try{const sv=skinSvg(h,SPR[h]);return sv}catch(e){return ''}}
+
+/* ---------- the shady merchant: a rare stop that sells sealed crates ---------- */
+NT.crate='Shady merchant';
+NG.crate='<g shape-rendering="crispEdges"><path d="M-9 13V2l3-9 6-5 6 5 3 9v11z" fill="#2a1f3a" stroke="#0a0610" stroke-width="1.6"/><path d="M-5 3l2-6 3-3 3 3 2 6v3h-10z" fill="#08050c"/><rect x="-3.5" y="0" width="2" height="2" fill="#ffd75e"/><rect x="1.5" y="0" width="2" height="2" fill="#ffd75e"/><rect x="5" y="7" width="7" height="6" fill="#8a6a3a" stroke="#2a1a08" stroke-width="1"/><path d="M5 9.5h7" stroke="#2a1a08" stroke-width="1"/></g>';
+{const o=genMap;genMap=function(){const m=o.apply(this,arguments);try{if(S&&!S.trench&&R01()<.55){const c=Object.values(m.nodes).filter(n=>(n.t==='shop'||n.t==='event')&&n.r>=3&&n.r<MROWS-1&&n.r!==6);if(c.length)pick(c).t='crate'}}catch(e){}return m}}
+const CRT=[{n:'Driftwood crate',p:40,c:'c1'},{n:'Iron crate',p:90,c:'c2'},{n:'Sealed black crate',p:160,c:'c3'}];
+const CRH={gold:['It jingles.','jing'],card:['Paper rustles inside.','rust'],junk:['It sloshes.','slosh'],pot:['Glass clinks.','clink'],rel:['Something small rattles.','rattle'],salv:['It hums.','hum'],curse:['It hums, and something drips.','hum']};
+function crRoll(i){const x=R01();if(i===0)return x<.45?'card':x<.7?'gold':'junk';if(i===1)return x<.35?'card':x<.6?'pot':x<.85?'rel':'junk';return x<.7?'salv':'curse'}
+{const o=enterNode;enterNode=function(k){const n=S&&S.map&&S.map.nodes[k];if(!n||n.t!=='crate')return o.apply(this,arguments);
+ try{S.route=S.route||[];S.route.push([S.ch||1,'crate'])}catch(e){}
+ S.back=null;S.pos=k;S.path.push(k);S.stats.depth=n.r+1;S.crate={box:[crRoll(0),crRoll(1),crRoll(2)],sel:null,open:null};S.screen='crate';render()}}
+function crGrant(i){const kind=S.crate.box[i],T0=CRT[i].n;let w=null;
+ if(kind==='gold'){w={title:'Inside the '+T0.toLowerCase(),gold:25+rnd(36),got:{}}}
+ else if(kind==='card'){w={title:'Inside the '+T0.toLowerCase(),gold:0,cards:rollCards(3,i?'rare':undefined),got:{}}}
+ else if(kind==='pot'){w={title:'Inside the '+T0.toLowerCase(),gold:0,potion:pick(Object.keys(T)),got:{}}}
+ else if(kind==='rel'){let id=null;try{id=rollRelic('elite')}catch(e){}w=id?{title:'Inside the '+T0.toLowerCase(),gold:0,relic:id,got:{}}:{title:'Inside the '+T0.toLowerCase(),gold:90,got:{}}}
+ else if(kind==='salv'){let g=null;try{const own=Object.keys(GFAM).filter(b=>E[b]&&E[b].boss&&GK[gKind(b)]&&GK[gKind(b)].tier==='b');if(R01()<.5&&own.length){const b=pick(own);g=mkGraft(b,0,gKind(b))}else{const pool=Object.keys(GK).filter(x=>GK[x].tier==='r'||GK[x].tier==='u');const kd=pick(pool);g={k:kd,l:GK[kd].tier==='r'?1:2,n:'Smuggled '+GK[kd].p,key:'ev'}}}catch(e){}
+  w=g&&S.deck.some(canGraft)?{title:'A salvage part in the black crate',gold:0,graft:[g],got:{}}:{title:'Inside the black crate',gold:150,got:{}}}
+ else if(kind==='junk'){S.deck.push(newCard('sea'));w={title:'Just seawater. A Seawater card joins your deck.',gold:i?20:8,got:{}}}
+ else{S.deck.push(newCard('sea'),newCard('sea'));w={title:'Cursed! Two Seawater cards join your deck.',gold:0,got:{}}}
+ S.crate=null;S.reward=w;S.screen='reward';render()}
+const CRBOX=c=>`<svg class="crbox" viewBox="0 0 48 40" shape-rendering="crispEdges"><rect x="3" y="12" width="42" height="26" fill="var(--cb)" stroke="#000" stroke-width="2.4"/><rect class="crlid" x="1" y="6" width="46" height="9" fill="var(--cl)" stroke="#000" stroke-width="2.4"/><path d="M3 21h42M3 30h42" stroke="#0007" stroke-width="2"/><path d="M10 12v26M38 12v26" stroke="#0006" stroke-width="2"/><rect x="21" y="9" width="6" height="8" fill="#c8a24a" stroke="#000" stroke-width="1.4"/>${c==='c3'?'<path d="M14 25h4M30 25h4" stroke="#9b6bd8" stroke-width="2"/>':''}</svg>`;
+function vCrate(){const R0=S.crate;if(!R0)return '';
+ const tiles=CRT.map((t,i)=>{const h=CRH[R0.box[i]],sel=R0.sel===i,op=R0.open===i;return `<button class="crt ${t.c} ${sel?'on':''} ${op?'opening':''} cr-${h[1]}" data-act="crsel" data-i="${i}" ${R0.open!=null&&!op?'disabled':''}>${CRBOX(t.c)}<span class="crn">${t.n}</span><b class="crp">${t.p} gold</b><small class="crh">${h[0]}</small></button>`}).join('');
+ const s=R0.sel!=null?CRT[R0.sel]:null;
+ return `<section class="scene crate"><div class="crhead"><span class="crfig">${CRFIG}</span><div><h2>A hooded figure</h2><p class="crsay">\u201cNo peeking. You pay, you open, no refunds.\u201d</p></div></div>
+ <div class="crts">${tiles}</div>
+ <div class="crbar">${s&&R0.open==null?`<button class="pri" data-act="crbuy" ${S.gold<s.p?'disabled':''}>Buy the ${s.n.toLowerCase()} for ${s.p} gold</button>${!S.crSwap?`<button class="ghost" data-act="crswap">Swap it for another</button>`:''}`:R0.open==null?'<p class="mute">Pick one crate. You can only buy one here.</p>':''}${R0.open==null?`<button class="ghost" data-act="tomap">Leave</button>`:''}</div>
+ ${!S.crSwap&&R0.open==null?'<p class="mute crnote">Once per dive, the merchant will swap the crate you picked for another sealed one before you open it.</p>':''}</section>`}
+const CRFIG='<svg viewBox="0 0 40 48" shape-rendering="crispEdges"><path d="M6 48V22L10 10l10-8 10 8 4 12v26z" fill="#2a1f3a" stroke="#000" stroke-width="2"/><path d="M12 24l3-10 5-5 5 5 3 10v6H12z" fill="#07040b"/><rect x="15" y="18" width="3" height="3" fill="#ffd75e"/><rect x="22" y="18" width="3" height="3" fill="#ffd75e"/><path d="M10 34h20" stroke="#3d2d52" stroke-width="2"/><rect x="28" y="30" width="10" height="16" fill="#3a2a12" stroke="#000" stroke-width="1.6"/><rect x="31" y="34" width="4" height="5" fill="#ffcf5a"/></svg>';
+VIEWS.crate=()=>vCrate();
+/* junk scrapped at Ottilie's gives a little gold back */
+{const o=act;act=function(a,ds){
+ if(a==='rm'&&S&&S.modal&&S.modal.from==='shop'){const c=S.deck[+ds.i];if(c&&c.id==='sea'){const r=o.apply(this,arguments);try{S.gold+=15;toast('Ottilie pays 15 gold for the seawater bottle.')}catch(e){}return r}}
+ if(a==='logopen'){logSel=+ds.i;render();return}
+ if(a==='logback'){logSel=null;render();return}
+ if(a==='panel'&&ds&&ds.p==='divelog')logSel=null;
+ if(a==='crsel'&&S&&S.crate&&S.crate.open==null){S.crate.sel=+ds.i;try{Snd.sfx('ui')}catch(e){}render();return}
+ if(a==='crswap'&&S&&S.crate&&S.crate.sel!=null&&!S.crSwap){S.crSwap=1;const i=S.crate.sel;let k=crRoll(i),g=0;while(k===S.crate.box[i]&&g++<6)k=crRoll(i);S.crate.box[i]=k;toast('The merchant takes the crate back and slides another one over.');render();return}
+ if(a==='crbuy'&&S&&S.crate&&S.crate.sel!=null&&S.crate.open==null){const i=S.crate.sel,p=CRT[i].p;if(S.gold<p){toast('Not enough gold.');return}S.gold-=p;S.crate.open=i;try{Snd.sfx('coin')}catch(e){}render();setTimeout(()=>{try{Snd.sfx('chest')}catch(e){}},500);setTimeout(()=>{if(S&&S.crate&&S.crate.open===i)crGrant(i)},canFx()?1300:200);return}
+ if(a==='rhost'){raceHost();return}
+ if(a==='rjoin'){const v=(document.getElementById('rcode')||{}).value||'';raceJoin(v);return}
+ if(a==='rleave'){raceLeave();render();return}
+ if(a==='rhero'){RACE.hero=ds.h;raceHi();render();return}
+ if(a==='rname'){const v=((document.getElementById('rname')||{}).value||'').trim().slice(0,16);if(v){META.rname=v;saveMeta();RACE.name=v;raceHi();toast('Name saved.')}return}
+ if(a==='rgo'){raceGo(true);return}
+ return o.apply(this,arguments)}}
+
+/* ---------- race a friend: same dive from a room code, each other's depth and health live ---------- */
+const RACE={code:null,ws:null,ok:0,peers:{},hero:null,name:null,id:Math.random().toString(36).slice(2,10),ref:0,hb:0,msg:'',go:0};
+const RCH='ACDEFHJKMNPQRTUVWXY3479';
+function rUrl(){return window.__rtURL||(CS.url.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(CS.key)+'&vsn=1.0.0')}
+function rTopic(){return 'realtime:tw-race-'+RACE.code}
+function rSend(o){try{if(RACE.ws&&RACE.ws.readyState===1)RACE.ws.send(JSON.stringify({...o,ref:String(++RACE.ref)}))}catch(e){}}
+function rCast(ev,p){rSend({topic:rTopic(),event:'broadcast',payload:{type:'broadcast',event:ev,payload:p}})}
+function raceConnect(code){raceClose();RACE.code=code;RACE.peers={};RACE.ok=0;RACE.msg='Connecting\u2026';
+ let ws;try{ws=new WebSocket(rUrl())}catch(e){RACE.msg='Could not reach the race server.';return}RACE.ws=ws;
+ ws.onopen=()=>{rSend({topic:rTopic(),event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false}}});clearInterval(RACE.hb);RACE.hb=setInterval(()=>rSend({topic:'phoenix',event:'heartbeat',payload:{}}),25000)};
+ ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
+  if(m.event==='phx_reply'&&m.topic===rTopic()){if(m.payload&&m.payload.status==='ok'){if(!RACE.ok){RACE.ok=1;RACE.msg='';raceHi();rRedraw()}}else{RACE.msg='The race server said no. Try again in a moment.';rRedraw()}}
+  if(m.event==='broadcast'&&m.payload){const e=m.payload.event,p=m.payload.payload||{};if(!p.id||p.id===RACE.id)return;
+   const old=RACE.peers[p.id]||{};RACE.peers[p.id]={...old,...p,at:Date.now()};
+   if(e==='go'&&!(S&&S.race&&S.race.code===RACE.code)&&panel==='race'){raceGo(false)}
+   if(e==='hi'&&!old.at)rRedraw();rPill()}};
+ ws.onclose=()=>{RACE.ok=0;clearInterval(RACE.hb);if(RACE.ws===ws){RACE.ws=null;if(RACE.code)setTimeout(()=>{if(RACE.code&&!RACE.ws&&(panel==='race'||S&&S.race))raceConnect(RACE.code)},4000)}rRedraw()};
+ ws.onerror=()=>{RACE.msg='Lost the race connection. Trying again\u2026'}}
+function raceClose(){const w=RACE.ws;RACE.ws=null;clearInterval(RACE.hb);try{w&&w.close()}catch(e){}}
+function raceHi(){if(!RACE.code)return;rCast('hi',{id:RACE.id,name:RACE.name||META.rname||'Diver',h:RACE.hero||raceHeroDef(),...rState()})}
+function rState(){if(!S||!S.race||S.race.code!==RACE.code)return {ch:0,d:0};return {ch:S.ch||1,d:S.stats.depth||0,hp:Math.max(0,S.hp),mx:S.maxHp,h:S.hero,end:S.screen==='win'?'win':S.screen==='over'?'sank':null}}
+function raceHeroDef(){const o=HERO_ORDER().filter(h=>heroOpen(h));return o.includes(hero&&typeof hero==='function'&&S?hero():'')?hero():o[0]||'wren'}
+function raceHost(){let c='';for(let i=0;i<4;i++)c+=RCH[Math.floor(Math.random()*RCH.length)];RACE.host=1;RACE.hero=RACE.hero||raceHeroDef();raceConnect(c);render()}
+function raceJoin(v){const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(c.length!==4){toast('Type the 4-letter code from your friend.');return}RACE.host=0;RACE.hero=RACE.hero||raceHeroDef();raceConnect(c);render()}
+function raceLeave(){if(S&&S.race&&RACE.code)rCast('st',{id:RACE.id,name:RACE.name||META.rname||'Diver',...rState(),end:S.screen==='win'?'win':'left'});RACE.code=null;raceClose();RACE.peers={};RACE.msg=''}
+function raceGo(first){if(!RACE.code)return;if(first)rCast('go',{id:RACE.id,name:RACE.name||META.rname||'Diver',h:RACE.hero});const code=RACE.code,h=RACE.hero||raceHeroDef();
+ panel=null;newRun(h,{seed:seedFrom('race-'+code)});S.race={code,id:RACE.id};try{save()}catch(e){}render();toast('The race is on! Same map, same monsters. Dive deep.');setTimeout(raceHi,400)}
+const rPeers=()=>Object.values(RACE.peers).filter(p=>Date.now()-p.at<30000);
+function rDesc(p){const H=HEROES[p.h];const nm=esc18(p.name||'Diver')+(H?' ('+H.n+')':'');if(p.end==='win')return nm+' reached the surface!';if(p.end==='sank')return nm+' sank at chapter '+(p.ch||1)+', depth '+(p.d||0);if(p.end==='left')return nm+' left the race';if(!p.ch)return nm+' is getting ready';const stale=Date.now()-p.at>15000;return nm+': ch '+p.ch+', depth '+p.d+(p.mx?' · '+p.hp+'/'+p.mx+' HP':'')+(stale?' · no signal':'')}
+function raceV(){
+ if(!(typeof csOn==='function'&&csOn()))return `<h2>Race a friend</h2><p>Racing works in the installed game, on the GitHub site, because it needs the game\u2019s online connection.</p>`;
+ const H0=HERO_ORDER().filter(h=>heroOpen(h)),me=RACE.hero||raceHeroDef();
+ const heroes=`<div class="rhs">${H0.map(h=>`<button class="ghost ${h===me?'on':''}" data-act="rhero" data-h="${h}">${HEROES[h].n}</button>`).join('')}</div>`;
+ const name=`<div class="dline">Your name: <input id="rname" maxlength="16" value="${esc18(RACE.name||META.rname||'')}" placeholder="Diver"><button class="ghost" data-act="rname">Save</button></div>`;
+ if(!RACE.code)return `<h2>Race a friend</h2><p>You and a friend dive the exact same map, with the same monsters and rewards, at the same time. You see each other\u2019s depth and health live while you play.</p>${name}<p><b>Your diver</b></p>${heroes}<div class="rbtn"><button class="pri" data-act="rhost">Host a race</button></div><div class="dline">Join with a code: <input id="rcode" maxlength="4" placeholder="ABCD" autocapitalize="characters"><button class="ghost" data-act="rjoin">Join</button></div>`;
+ const ps=rPeers();
+ return `<h2>Race a friend</h2>${RACE.host?`<p>Send this code to your friend:</p><div class="rcode">${RACE.code.split('').join(' ')}</div>`:`<p>Joined race <b>${RACE.code}</b>.</p>`}
+ ${RACE.msg?`<p class="derr">${esc18(RACE.msg)}</p>`:''}${name}<p><b>Your diver</b></p>${heroes}
+ <div class="rpl"><div class="rp"><b>You</b><small>${HEROES[me].n} \u00b7 ${RACE.ok?'connected':'connecting\u2026'}</small></div>${ps.length?ps.map(p=>`<div class="rp"><b>${esc18(p.name||'Diver')}</b><small>${HEROES[p.h]?HEROES[p.h].n:''} \u00b7 here</small></div>`).join(''):'<div class="rp wait"><b>Waiting for your friend\u2026</b><small>They type the code under Race a friend</small></div>'}</div>
+ <div class="rbtn"><button class="pri" data-act="rgo" ${RACE.ok&&ps.length?'':'disabled'}>Start the race</button><button class="ghost" data-act="rleave">Leave</button></div>
+ <p class="mute">Either of you can start. Both games begin together on the same seed. Tide 0, and it counts as a normal dive.</p>`}
+function rRedraw(){try{if(panel==='race')render()}catch(e){}}
+function rPill(){let el=document.getElementById('racePill');const on=S&&S.race&&!showTitle&&!panel&&S.screen!=='win'&&S.screen!=='over';if(!on){if(el)el.remove();return}
+ if(!el){el=document.createElement('div');el.id='racePill';document.body.appendChild(el)}const ps=rPeers();
+ const t=ps.length?ps.map(rDesc).join(' \u00b7 '):(RACE.ok?'Race '+S.race.code+': waiting for your friend':'Race '+S.race.code+': connecting\u2026');if(el.dataset.t!==t){el.dataset.t=t;el.innerHTML='<b>RACE</b> '+t}}
+setInterval(()=>{try{if(S&&S.race){if(RACE.code!==S.race.code){RACE.code=S.race.code;RACE.id=S.race.id||RACE.id}if(!RACE.ws&&RACE.code)raceConnect(RACE.code);if(RACE.ok)rCast('st',{id:RACE.id,name:RACE.name||META.rname||'Diver',...rState()})}else if(RACE.ok&&panel==='race')raceHi();rPill()}catch(e){}},2500);
+{const o=vEnd;vEnd=function(win){let h=o.apply(this,arguments);try{if(S&&S.race){const ps=Object.values(RACE.peers);const me=`You ${win?'reached the surface':'sank at chapter '+(S.ch||1)+', depth '+(S.stats.depth||0)}.`;
+ const add=`<div class="rend"><b>Race ${esc18(S.race.code)}</b><p>${me}</p>${ps.length?ps.map(p=>`<p>${rDesc(p)}</p>`).join(''):'<p>Your friend\u2019s progress didn\u2019t come through.</p>'}</div>`;h=h.replace('<div class="rscroll',add+'<div class="rscroll')}}catch(e){}return h}}
+{const o=act;act=function(a,ds){if(a==='home'&&S&&S.race&&(S.screen==='win'||S.screen==='over')){try{rCast('st',{id:RACE.id,name:RACE.name||META.rname||'Diver',...rState()})}catch(e){}setTimeout(()=>{RACE.code=null;raceClose()},800)}return o.apply(this,arguments)}}
+{const o=render;render=function(){const r=o.apply(this,arguments);try{rPill()}catch(e){}return r}}
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
 </script>
