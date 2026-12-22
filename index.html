@@ -1273,6 +1273,9 @@ body.deskz .bless .bkpic{height:calc(34vh / var(--dz,1))!important;aspect-ratio:
 .s-shop .shopgrid.scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:700px;margin:10px auto 0;justify-items:center}.s-shop .shopgrid.scards .ware{width:100%;max-width:210px}.s-shop .shopgrid.scards .ware .card{width:100%!important;min-height:0;aspect-ratio:.72}.s-shop .shopgrid.scards .ware .card .art{height:auto;flex:1 1 40%;min-height:50px}@media(min-width:900px){.s-shop .shopgrid.scards{grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px}}.s-shop .shopgrid.sitems{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-width:900px;margin:14px auto 0}.s-shop .shopgrid.sitems .ware .loot{width:100%}.s-shop .ware .price{font-size:15px;font-weight:900}.s-shop .pic{position:relative}.ottb{position:absolute;left:50%;top:6%;transform:translateX(-50%);background:#f4ecd8;color:#2a1600;font:800 clamp(11px,2.4vw,15px) 'Courier New',monospace;padding:6px 10px;border:3px solid #000;box-shadow:3px 3px 0 #000;white-space:nowrap;opacity:0;transition:opacity .2s;z-index:5;pointer-events:none}.ottb::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:#000}.ottb.on{opacity:1}.pxotti.o-happy{animation:pxOtti 3.2s ease-in-out infinite,oHappy .7s ease-out}@keyframes oHappy{20%{rotate:-8deg;scale:1.08}40%{rotate:7deg;scale:1.1}60%{rotate:-5deg;scale:1.05}80%{rotate:3deg}}.pxotti.o-wave{animation:pxOtti 3.2s ease-in-out infinite,oHappy 1s ease-out}.pxotti.o-no{animation:pxOtti 3.2s ease-in-out infinite,oNo .6s ease-in-out}@keyframes oNo{20%{translate:-8px 0;rotate:-4deg}40%{translate:8px 0;rotate:4deg}60%{translate:-6px 0;rotate:-3deg}80%{translate:4px 0}}.pxotti.o-sulk{animation:none;scale:1 .9;rotate:-6deg;translate:0 6%;filter:brightness(.65) saturate(.6);transition:all .5s}.restpic{position:relative;overflow:hidden}.restpic .rdv{position:absolute;left:39%;bottom:13%;width:18%;aspect-ratio:1;z-index:2}.restpic .rdv svg{width:100%;height:100%}.restpic .rglow{position:absolute;left:56%;top:46%;width:30%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#ffb34766,#0000 65%);animation:rFlick 2.6s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen;z-index:1}@keyframes rFlick{0%,100%{opacity:.75}40%{opacity:1}55%{opacity:.85}70%{opacity:.95}}.restpic .rdrip{position:absolute;top:30%;width:3px;height:6px;background:#9ef3ff;z-index:3;pointer-events:none}.rzz{position:fixed;z-index:60;font:900 16px 'Courier New',monospace;color:#bfe0ff;text-shadow:2px 2px 0 #000;pointer-events:none}.rplus{position:fixed;z-index:60;font:900 20px 'Courier New',monospace;color:#9dffb0;-webkit-text-stroke:1px #062a10;pointer-events:none}.rcard{position:fixed;left:50%;top:45%;z-index:70;width:min(42vw,200px);pointer-events:none}.rcard .card{width:100%!important;box-shadow:0 0 0 3px #ffd35a,0 0 24px 6px #ffb347aa!important}html.calm .restpic .rglow{animation:none}@media (max-aspect-ratio:3/5) and (orientation:portrait){html body .paimg.px{top:0!important;height:calc(100% - var(--flh0) + 46px)!important;--hi:auto!important;aspect-ratio:1.546!important;transition:none!important}}
 
 /*JUICE9*/
+.end.rhold .rhelm,.end.rhold .rscroll{visibility:hidden}
+.pxend.rl .rhelm{width:min(26%,130px);margin-left:max(-13%,-65px)}
+
 body.arenaon .s-combat .field .foes .ent.boss.p2:not(.dead):not(.dying):not(.jhit) .spr,html body .s-combat .field .foes .ent.boss.p2:not(.dead):not(.dying):not(.jhit) .spr{filter:hue-rotate(160deg) saturate(1.5) brightness(.85) contrast(1.15) drop-shadow(0 0 8px #ff3a1a)!important}
 .wpic{aspect-ratio:16/9;width:min(100%,600px)}
 .pxend.rl{aspect-ratio:2/1;min-height:170px}
@@ -1329,11 +1332,11 @@ html.calm .wpic .wbb{display:none}
 /* run recap */
 .pxend{position:relative}
 .pxend .rhelm{position:absolute;left:50%;width:min(22%,110px);aspect-ratio:1;margin-left:max(-11%,-55px);image-rendering:pixelated;z-index:3;filter:drop-shadow(0 3px 0 #000a)}
-.pxend .rhelm.dn{top:62%;transform:rotate(-14deg)}
+.pxend .rhelm.dn{top:40%;transform:rotate(-14deg)}
 .pxend .rhelm.up{top:6%;opacity:.75}
 .ran .rhelm.dn{animation:rhDn 2s ease-out both;animation-delay:var(--ed)}
 .ran .rhelm.up{animation:rhUp 2s ease-in both;animation-delay:var(--ed)}
-@keyframes rhDn{0%{top:-25%;transform:rotate(0)}40%{transform:rotate(12deg)}70%{transform:rotate(-8deg)}100%{top:62%;transform:rotate(-14deg)}}
+@keyframes rhDn{0%{top:-25%;transform:rotate(0)}40%{transform:rotate(12deg)}70%{transform:rotate(-8deg)}100%{top:40%;transform:rotate(-14deg)}}
 @keyframes rhUp{0%{top:70%;opacity:1}100%{top:6%;opacity:.75}}
 .rscroll{position:relative;margin:10px auto 6px;max-width:560px;background:linear-gradient(#e9d7a6,#d4bb80);color:#3a2408;border:3px solid #3a2408;box-shadow:inset 0 0 0 2px #f6e9c4,4px 4px 0 #000;padding:10px 10px 6px;border-radius:4px}
 .rscroll::before,.rscroll::after{content:'';position:absolute;left:-8px;right:-8px;height:10px;background:linear-gradient(#8a5a20,#5a3808);border:2px solid #2a1606;border-radius:6px}
@@ -3075,7 +3078,7 @@ function markSeen(){if(!S)return;const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};
 function runXP(win){const d=((S.ch||1)-1)*16+Math.min(16,Math.round((S.stats.depth||0)*16/((S.map&&S.map.rows||15)+1)));if(S.fathomBeat)return 200+d*6+100+(S.stats.bosses||0)*30;return d*6+(win?100:0)+(S.stats.bosses||0)*30}
 function endRun(win){
  if(!S||S.ended)return;S.ended=1;const h=hero(),before=lvlOf(h),xp=S.fun?0:runXP(win),xp0=META.xp[h]||0,skB=(SKINS[h]||[]).filter(x=>skinOpen(h,x)).map(x=>x.id),tdB=tideOf(h),fB=fPend(),hoB=Object.keys(HEROES).filter(heroOpen);
- META.xp[h]=(META.xp[h]||0)+xp;META.runs++;markSeen();try{if(!win&&!S.daily&&!S.fun)mkWreck()}catch(e){}S.endAt=performance.now();
+ META.xp[h]=(META.xp[h]||0)+xp;META.runs++;markSeen();try{if(!win&&!S.daily&&!S.fun)mkWreck()}catch(e){}S.endAt=null;
  if(win&&!S.daily&&!S.fun){META.wins++;META.maxTide=Math.max(META.maxTide,Math.min(TIDES.length-1,(S.tide||0)+1));tideOf(h);META.tideH[h]=Math.max(tideOf(h),Math.min(TIDES.length-1,(S.tide||0)+1));}
  if(win&&!S.daily&&!S.fun)META.winH[h]=(META.winH[h]||0)+1;
  if(S.fathomBeat){META.beatFathom=(META.beatFathom||0)+1;META.fatH[h]=(META.fatH[h]||0)+1}
@@ -3243,7 +3246,7 @@ function fightIntro(){
  const e=k.enemies.find(x=>trOf(x))||k.enemies[0],t=TR[trOf(e)],bz=k.kind==='boss'||!!k.mb;
  const pn=k.enemies.length===2&&k.enemies[0].nm&&k.enemies[1].nm?k.enemies[0].nm+' and '+k.enemies[1].nm:null;
  k.intro={at:performance.now(),n:pn||E[e.key].n,q:bz?BQ[e.key]||'':'',s:k.mb?'Mystery boss':k.champ?'Champion':bz?(e.key==='fathom'?'From the deepest dark':'Master of '+((CH[S.ch||1]||{}).n||'the deep').replace(/^The /,'the ')):'Elite'};
- banner(k.mb?'Mystery boss: '+E[e.key].n:k.champ?'Champion: '+E[e.key].n:bz?E[e.key].n:'Elite: '+(pn||E[e.key].n),t?t.n+': '+t.d.split('.')[0]+'.':'');k.banner.dl=2.6;
+ if(!bz){banner(k.mb?'Mystery boss: '+E[e.key].n:k.champ?'Champion: '+E[e.key].n:bz?E[e.key].n:'Elite: '+(pn||E[e.key].n),t?t.n+': '+t.d.split('.')[0]+'.':'');k.banner.dl=2.6}
  if(bz){k.intro.big=1;try{Snd.juice('rumble')}catch(_){}setTimeout(()=>{if(S&&S.combat===k&&canFx())bossBubbles()},300);setTimeout(()=>{if(S&&S.combat===k){try{Snd.juice('slam')}catch(_){}if(canFx())quake()}},1250)}
  setTimeout(()=>{if((S&&S.combat===k))Snd.growl(e.key,bz)},bz?1350:420);
 }
@@ -4008,9 +4011,10 @@ function unlockV(){const U=S.unl||[],i=S.unlI||0;if(i>=U.length)return '';const 
  else if(u.k==='fathom'){pic=`<div class="ul-sk">${SPR.fathom||''}</div>`;t='Fathom rises';d='The iron leviathan waits at the bottom of your next dive.'}
  return `<div class="unlk" role="dialog" aria-label="Unlocked"><div class="ul-in" style="--n:${i}"><div class="ul-rays"></div><p class="ul-k">Unlocked${U.length>1?` \u00b7 ${i+1} of ${U.length}`:''}</p><div class="ul-pic">${pic}</div><h2>${t}</h2><p>${d}</p><div class="row">${extra}<button class="pri" data-act="unext">${last?'Done':'Next'}</button></div>${U.length-i>2?'<button class="ul-skip" data-act="uskip">Skip the rest</button>':''}</div></div>`}
 function vEnd(win){
+ const uBlk=(S.unl||[]).length>(S.unlI||0);if(!uBlk&&!S.endAt)S.endAt=performance.now();
  const st=S.stats,bc=st.cd&&Object.entries(st.cd).sort((a,b)=>b[1]-a[1])[0],L=lvlOf(hero());
  const art=win?(S.fathomBeat&&SPR.fathom?SPR.fathom:SPR[chap().boss]):skinSvg(hero(),SPR[hero()]);
- return `<section class="scene end ${canFx()?'ran':''}" style="--ed:-${Math.min(30,ago(S.endAt||0)).toFixed(2)}s"><div class="pic pxend${win?'':' rl'}" style="background-image:url(${PXI(win?'victory':'defeat')})">${(win?art.replace('class="spin"','').replace('class="bob"',''):'')}${recapHelm(win)}</div><h1>${win?(S.fathomLost?'Fathom drags you back up':S.fathomBeat?'Fathom sinks for good':(chap().endT||CH[CH.length-1].endT||'The last boss goes cold')):'Your air ran out'}</h1>
+ return `<section class="scene end ${canFx()?'ran':''} ${uBlk?'rhold':''}" style="--ed:-${uBlk?'0.00':Math.min(30,ago(S.endAt||0)).toFixed(2)}s"><div class="pic pxend rl" style="background-image:url(${PXI(win?'victory':'defeat')})">${recapHelm(win)}</div><h1>${win?(S.fathomLost?'Fathom drags you back up':S.fathomBeat?'Fathom sinks for good':(chap().endT||CH[CH.length-1].endT||'The last boss goes cold')):'Your air ran out'}</h1>
  <p class="lead">${win?(S.fathomLost?'You stopped the Clockheart, but the iron serpent was too much this time. The dive still counts as a win.':S.fathomBeat?'The iron leviathan settles into the trench and the whole sea goes quiet.':(chap().endL||CH[CH.length-1].endL||'The drowned city can rest.')):`The depths keep ${HN()} for now, in ${chap().n}.${st.killer?` ${st.killer} landed the last blow.`:''}`}</p>
  ${S.fun?`<p class="mute">Fun dive \u00b7 ${(S.tw||[]).map(TWN).join(', ')}</p>`:''}
  ${S.daily?`<p class="dscore">Daily score <b>${S.dailyScore||0}</b>${META.best[S.daily]!=null?` \u00b7 today\u2019s best ${META.best[S.daily]}`:''}${META.dsent&&META.dsent[S.daily]!=null&&META.dsent[S.daily]!==S.dailyScore?` \u00b7 posted ${META.dsent[S.daily]}`:''}</p>${S.tw&&S.tw[0]?`<p class="mute">Twist: ${TWN(S.tw[0])}</p>`:''}${dailyBoardV(S.daily)}`:''}
@@ -7200,7 +7204,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 101</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 102</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -7371,19 +7375,20 @@ ldiver:'Lost his way in the trench. Now he wants company.'
 };
 
 /*JUICE9 js*/
-function meetNew(keys){const sn=(META.seen&&META.seen.e)||{};return (keys||[]).filter((x,i,a)=>E[x]&&!sn[x]&&a.indexOf(x)===i)}
+function meetNew(keys){const L=META.lore||{};return (keys||[]).filter((x,i,a)=>E[x]&&!L[x]&&a.indexOf(x)===i)}
 function meetSched(k,keys,kind){const dl=kind==='boss'||(k&&k.mb)?2700:kind==='elite'?1700:450;setTimeout(()=>{if(S&&S.combat===k&&S.screen==='combat')try{meetShow(keys.slice(0,3))}catch(e){}},dl/(SET.speed||1))}
 function meetShow(keys){if(!keys.length||document.getElementById('meet'))return;const fx=canFx(),tm=[];let i=0,dn=false;
  const o=document.createElement('div');o.id='meet';if(!fx)o.className='calm';o.setAttribute('role','dialog');document.body.appendChild(o);document.body.classList.add('meetfrz');
  const end=()=>{if(dn)return;dn=true;tm.forEach(clearTimeout);o.remove();document.body.classList.remove('meetfrz')};
  o.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();end()});
- const one=()=>{if(dn)return;if(i>=keys.length){end();return}const k=keys[i++],W=(typeof cdxWhere==='function'?cdxWhere()[k]:null)||{},tag=E[k].boss?'New boss':W.el?'New elite':'New monster';
+ const one=()=>{if(dn)return;if(i>=keys.length||!S||S.screen!=='combat'){end();return}const k=keys[i++];try{META.lore=META.lore||{};META.lore[k]=1;saveMeta()}catch(_){}const W=(typeof cdxWhere==='function'?cdxWhere()[k]:null)||{},tag=E[k].boss?'New boss':W.el?'New elite':'New monster';
   o.innerHTML=`<div class="mtdk"></div><div class="mtc"><div class="mtp">${SPR[k]||''}</div><div class="mtt"><span class="mtg">${tag}</span><b>${E[k].n.replace(/^The /,'')}</b><p>${LORE[k]||''}</p><small>Added to your Codex</small></div></div><div class="mtst">Added</div>`;
   const c=o.querySelector('.mtc'),dk=o.querySelector('.mtdk');if(i===1&&dk)dk.animate([{opacity:0},{opacity:1}],{duration:200,fill:'both'});if(fx)c.animate([{transform:'translate(120vw,-50%)'},{transform:'translate(-50%,-50%)'}],{duration:300,easing:'cubic-bezier(.2,1.3,.5,1)',fill:'both'});else c.animate([{opacity:0},{opacity:1}],{duration:250,fill:'both'});try{Snd.juice(i===1?'drop':'flip')}catch(_){}
   if(fx){tm.push(setTimeout(()=>{try{const b=document.querySelector('.menub')||document.querySelector('.top'),r=b.getBoundingClientRect(),q=c.getBoundingClientRect(),dx=(r.left+r.width/2)-(q.left+q.width/2),dy=(r.top+r.height/2)-(q.top+q.height/2);c.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.08)`,opacity:.5}],{duration:340,easing:'ease-in',fill:'forwards'})}catch(_){}},1750));
    tm.push(setTimeout(()=>{const st=o.querySelector('.mtst');if(st)st.animate([{opacity:0,transform:'rotate(-12deg) scale(3)'},{opacity:1,transform:'rotate(-12deg) scale(1)',offset:.3},{opacity:1,transform:'rotate(-12deg) scale(1)',offset:.8},{opacity:0,transform:'rotate(-12deg) scale(1)'}],{duration:1000,fill:'both'});try{Snd.juice('slam')}catch(_){}},2080));
    tm.push(setTimeout(one,2600))}
   else tm.push(setTimeout(one,2800))};
+ tm.push(setInterval(()=>{if(!S||S.screen!=='combat')end()},250));
  one()}
 const P2N={engine:['Riptide','Dread Anchor'],bellows:['Firestorm','Stoke the Coals'],clock:['Midnight Strikes','Wind Up'],bellringer:['Death Knell','Iron Shell'],krane:['Slime Tide','Thicken'],slag:['Molten Rain','Harden'],gearwright:['Hammer Fall','Forge Armor'],siren:['Drowning Song','Veil of Foam'],admiral:['Broadside Volley','Iron Will'],lamplighter:['Wick Lash','Relight'],choirengine:['Crescendo','Hold the Note'],drownedheart:['Heartbeat','Calcify']};
 function p2Moves(e){const d=E[e.key],a=Math.max(4,...d.moves.map(m=>m.atk||0)),n=P2N[e.key]||['Frenzy','Second Wind'],c=Math.min(3,S.ch||1);return [{atk:Math.max(4,Math.round(a*.5)),hits:3,nm:n[0]},{blk:10+4*c,str:2,nm:n[1]}]}
@@ -7465,6 +7470,10 @@ const TTW={
 };
 function ttTarget(){const a=alive();if(!a.length)return null;return a.slice().sort((x,y)=>y.hp-x.hp)[0]}
 
+
+let recapK=null;function recapRun(){if(!S||(S.screen!=='win'&&S.screen!=='over')||!S.endAt||showTitle){if(!S||(S.screen!=='win'&&S.screen!=='over'))recapK=null;return}if(recapK===S.endAt)return;recapK=S.endAt;if(!canFx())return;
+ document.querySelectorAll('.end .rhelm,.end .rscroll,.end .rscroll .stats>div,.end .dboard .dfh').forEach(el=>{try{el.getAnimations().forEach(a=>{a.cancel();a.play()})}catch(e){}})}
+{const r1=render;render=function(){const out=r1.apply(this,arguments);try{recapRun()}catch(e){}return out}}
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
 </script>
