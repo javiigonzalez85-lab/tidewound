@@ -2242,15 +2242,65 @@ const alive=()=>S.combat?S.combat.enemies.filter(e=>e.hp>0):[];
 const newCard=id=>({id,u:++S.uid});
 /* ---------- sound: every sound is made live with the Web Audio API, nothing is recorded ---------- */
 const Snd=(()=>{
- let ctx=null,master=null,on=true,scene=null,amb=null,brown=null,white=null;
+ let ctx=null,master=null,on=true,scene=null,amb=null,brown=null,white=null;/*RETRO*/
+ /* retro sound: chip waves (pulse, triangle, stepped noise for effects) played through a soft muffled output with a gentle level control, so it still sounds like the deep */
+ let RET=true,crush=null,lofi=null,P25=null,crn=null;try{RET=localStorage.getItem('tidewound-retro')!=='off'}catch(e){}
+ function pulse(){if(!P25){const n=32,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++){im[k]=0;re[k]=2/(k*Math.PI)*Math.sin(k*Math.PI*.25)}P25=ctx.createPeriodicWave(re,im)}return P25}
+ function setW(o,tp){if(RET){if(tp==='sawtooth'){o.setPeriodicWave(pulse());return}if(tp==='sine'){o.type='triangle';return}}o.type=tp}
+ function route(){if(!ctx)return;try{master.disconnect()}catch(e){}if(RET){if(!crush){crush=ctx.createDynamicsCompressor();crush.threshold.value=-14;crush.knee.value=10;crush.ratio.value=2.5;crush.attack.value=.005;crush.release.value=.25;lofi=ctx.createBiquadFilter();lofi.type='lowpass';lofi.frequency.value=5200;lofi.Q.value=.4;const mk=ctx.createGain();mk.gain.value=1.5;const lim=ctx.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.12;crush.connect(lofi);lofi.connect(mk);mk.connect(lim);lim.connect(ctx.destination)}master.connect(crush)}else master.connect(ctx.destination)}
+ function setRetro(v){RET=!!v;try{localStorage.setItem('tidewound-retro',RET?'on':'off')}catch(e){}route();vols();if(amb&&scene){stopAmb();setTimeout(()=>{if(!amb&&AMBOK.includes(scene))startAmb(scene)},850)}if(mus){const n=mus.name;stopMus();setTimeout(()=>startMus(n),200)}}
  try{on=localStorage.getItem('tidewound-sound')!=='off'}catch(e){}
  const AC=window.AudioContext||window.webkitAudioContext;
- function init(){if(ctx||!AC)return;try{ctx=new AC();master=ctx.createGain();master.gain.value=on?.9:0;master.connect(ctx.destination)}catch(e){ctx=null}}
+ function init(){if(ctx||!AC)return;try{ctx=new AC();master=ctx.createGain();master.gain.value=on?.9:0;route()}catch(e){ctx=null}}
  function unlock(){init();if(!ctx)return;busses();if(ctx.state==='suspended')ctx.resume().catch(()=>{});if(scene&&!amb&&on&&AMBOK.includes(scene))startAmb(scene);if(scene&&!mus&&on){const m=force||musFor(scene);if(m)startMus(m)}}
- function bufs(){if(brown)return;const n=ctx.sampleRate*2;brown=ctx.createBuffer(1,n,ctx.sampleRate);white=ctx.createBuffer(1,n,ctx.sampleRate);const b=brown.getChannelData(0),w=white.getChannelData(0);let l=0;for(let i=0;i<n;i++){const r=Math.random()*2-1;w[i]=r;l=(l+.02*r)/1.02;b[i]=l*3.5}}
- function env(g,t,a,p,d){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
- function tone(type,f0,f1,t,a,p,d,dest){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+a+d);env(g,t,a,p,d);o.connect(g);g.connect(dest||fxB||master);o.start(t);o.stop(t+a+d+.05)}
- function hush(t,d,p,type,f,q,f2,wh,dest){bufs();const s=ctx.createBufferSource();s.buffer=wh?white:brown;const fl=ctx.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);fl.Q.value=q||1;const g=ctx.createGain();env(g,t,.008,p,d);s.connect(fl);fl.connect(g);g.connect(dest||fxB||master);s.start(t,Math.random()*1.5);s.stop(t+d+.05)}
+ function bufs(){if(brown)return;const n=ctx.sampleRate*2;brown=ctx.createBuffer(1,n,ctx.sampleRate);white=ctx.createBuffer(1,n,ctx.sampleRate);const b=brown.getChannelData(0),w=white.getChannelData(0);let l=0;for(let i=0;i<n;i++){const r=Math.random()*2-1;w[i]=r;l=(l+.02*r)/1.02;b[i]=l*3.5}
+ crn=ctx.createBuffer(1,n,ctx.sampleRate);const cr=crn.getChannelData(0);let hv=0;for(let i=0;i<n;i++){if(i%5===0)hv=Math.random()*1.2-.6;cr[i]=hv}}
+ let VM=1;function env(g,t,a,p,d){p=Math.max(.0002,p*VM);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
+ function tone(type,f0,f1,t,a,p,d,dest){const o=ctx.createOscillator(),g=ctx.createGain();setW(o,type);o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+a+d);env(g,t,a,p,d);o.connect(g);g.connect(dest||fxB||master);o.start(t);o.stop(t+a+d+.05)}
+ function hush(t,d,p,type,f,q,f2,wh,dest){bufs();const s=ctx.createBufferSource();s.buffer=wh?(RET&&(!dest||dest===fxB)?crn:white):brown;const fl=ctx.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);fl.Q.value=q||1;const g=ctx.createGain();env(g,t,.008,p,d);s.connect(fl);fl.connect(g);g.connect(dest||fxB||master);s.start(t,Math.random()*1.5);s.stop(t+d+.05)}
+ const bub=(t,n,f,dest)=>{for(let k=0;k<n;k++){const ff=(f||420)*(1+Math.random()*.9),tt=t+k*(.05+Math.random()*.05);tone('triangle',ff,ff*2.4,tt,.002,.05,.06,dest)}};
+ const arp=(t,ms,dt,tp,p,d,dest)=>ms.forEach((m,k)=>tone(tp,NT(m),0,t+k*dt,.002,p,d,dest));
+ const sw=(tp,f0,f1,t,d,p,dest)=>tone(tp,f0,f1,t,.002,p,d,dest);
+ const nz=(t,d,p,f0,f1,dest)=>hush(t,d,p,'lowpass',f0,.8,f1,1,dest);
+ /* old 8/16-bit RPG style: pulse waves of set widths, stepped arpeggios on one voice, chip noise */
+ const PW={};function pwave(dt){if(!PW[dt]){const n=32,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++)re[k]=2/(k*Math.PI)*Math.sin(k*Math.PI*dt);PW[dt]=ctx.createPeriodicWave(re,im)}return PW[dt]}
+ function ch(dt,f0,f1,t,d,p,dest){const o=ctx.createOscillator(),g=ctx.createGain();o.setPeriodicWave(pwave(dt));o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+d);env(g,t,.002,p,d);o.connect(g);g.connect(dest||fxB||master);o.start(t);o.stop(t+d+.05)}
+ function stp(dt,ms,t,st,p,dest){const o=ctx.createOscillator(),g=ctx.createGain(),d=ms.length*st;p=Math.max(.0002,p*VM);o.setPeriodicWave(pwave(dt));ms.forEach((m,k)=>o.frequency.setValueAtTime(NT(m),t+k*st));g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(p,t+.004);g.gain.setValueAtTime(p,t+Math.max(.005,d-.03));g.gain.linearRampToValueAtTime(0,t+d+.03);o.connect(g);g.connect(dest||fxB||master);o.start(t);o.stop(t+d+.06)}
+ const nzl=(t,d,p,f0,f1)=>hush(t,d,p,'lowpass',f0,.5,f1,1),nzr=(t,d,p,f)=>hush(t,d,p,'highpass',f||300,.5,0,1);
+ const RS={/*RETRO2*/
+  hit:t=>{nzl(t,.07,.7,6500,900);ch(.5,560,90,t,.09,.32);ch(.25,150,60,t+.02,.08,.3)},
+  hurt:t=>{nzl(t,.15,.65,3200,300);ch(.125,320,70,t,.2,.3);stp(.5,[50,47],t+.02,.07,.18)},
+  block:t=>{stp(.125,[88,93],t,.045,.3);stp(.5,[76,81],t,.045,.12);nzr(t,.03,.35,4000)},
+  clank:t=>{stp(.25,[81,76,81],t,.035,.26);nzr(t,.05,.4,3000);tone('triangle',150,70,t,.002,.25,.08)},
+  whoosh:t=>{hush(t,.13,.55,'bandpass',700,1.1,4200,1);ch(.5,380,1300,t,.08,.1)},
+  thud:t=>{tone('triangle',130,35,t,.002,.55,.16);nzl(t,.08,.55,1400,200);ch(.5,90,45,t,.1,.18)},
+  twang:t=>{ch(.25,NT(76),NT(64),t,.18,.28);ch(.125,NT(88),NT(76),t,.12,.12)},
+  hiss:t=>{nzr(t,.35,.38,2600)},
+  splash:t=>{nzl(t,.2,.6,5000,600);stp(.5,[84,79,86,81,88],t+.05,.03,.12)},
+  swirl:t=>{stp(.25,[60,64,67,72,67,64,60,64,67,72],t,.035,.22)},
+  fire:t=>{for(let k=0;k<5;k++)nzl(t+k*.05,.06,.5,4500-k*600,600);ch(.5,190,60,t,.26,.18)},
+  zap:t=>{stp(.125,[96,84,94,82,92,80,90,78],t,.025,.22);nzr(t,.15,.28,3000)},
+  chain:t=>{[0,.07,.14].forEach((d,k)=>{stp(.125,[93-k*2,86-k*2],t+d,.025,.22);nzr(t+d,.03,.3,4500)})},
+  press:t=>{ch(.5,210,50,t,.22,.34);nzl(t+.05,.16,.55,2200,200)},
+  vent:t=>{hush(t,.45,.5,'bandpass',500,1.1,3500,1);stp(.5,[55,58,62,67],t,.05,.1)},
+  tonic:t=>{[0,.08,.16].forEach(d=>ch(.5,300,560,t+d,.06,.2));stp(.25,[67,71,74,79,83],t+.26,.04,.2)},
+  heal:t=>{stp(.25,[72,76,79,84,79,84,88,91],t,.045,.22);stp(.125,[84,88,91,96,91,96,100,103],t+.09,.045,.07)},
+  st:t=>{stp(.25,[67,66,67,66,64,63,64,63],t,.04,.22);ch(.5,NT(55),NT(50),t,.3,.12)},
+  gear:t=>{stp(.125,[84,79,84,79],t,.045,.2);[0,.09].forEach(d=>tone('triangle',NT(55),0,t+d,.002,.2,.05))},
+  death:t=>{stp(.5,[72,68,65,61,58,55,51,48],t,.04,.24);nzl(t+.15,.35,.5,4500,200)},
+  bigdeath:t=>{stp(.5,[84,82,79,77,74,72,70,67,65,62,60,58,55,53,50,48],t,.05,.22);for(let k=0;k<6;k++)nzl(t+k*.13,.16,.6,3200,200);tone('triangle',110,30,t,.01,.5,1.2)},
+  turnyou:t=>{stp(.5,[72,79],t,.065,.22);stp(.25,[84],t+.13,.16,.2);tone('triangle',NT(48),0,t,.002,.3,.25)},
+  turnfoe:t=>{stp(.5,[62,57],t,.075,.22);stp(.25,[50],t+.15,.2,.2);tone('triangle',NT(38),0,t,.003,.35,.4)},
+  open:t=>{nzl(t,.08,.4,2000,400);stp(.5,[67,71,74,79,83,86],t+.06,.05,.2);stp(.125,[79,83,86,91,95,98],t+.085,.05,.06)},
+  alarm:t=>{stp(.5,[81,74,81,74],t,.11,.2);stp(.25,[69,62,69,62],t,.11,.12)},
+  chime:t=>{arp(t+.2,[72,76,79,84,88,91],.08,'triangle',.08,.5);arp(t+.2,[72,76,79,84],.08,'square',.025,.2);bub(t,3,500)},
+  sparkle:t=>{stp(.125,[91,96,100,103,108],t,.04,.16)},
+  shuffle:t=>{for(let k=0;k<6;k++)nzr(t+k*.035,.025,.35,2500+k*300)},
+  rewind:t=>{stp(.5,[84,81,77,74,72,69,65,62,60],t,.03,.2)},
+  rumb:t=>{tone('triangle',60,45,t,.004,.14,.1);hush(t,.08,.1,'lowpass',300,1,0)},
+  tick:t=>{tone('square',NT(96),0,t,.001,.03,.02)},
+  alarm2:t=>{}
+ };
  const SFX={
   chime:t=>{[74,78,81,86,90,93].forEach((m,i)=>{tone('sine',NT(m),0,t+.35+i*.09,.003,.07,1.4);tone('triangle',NT(m+12),0,t+.35+i*.09,.002,.025,.9)});hush(t,.5,.05,'bandpass',2600,3,0,1);tone('sine',NT(62),NT(50),t,.01,.06,.5)},
   sparkle:t=>{[98,102,105].forEach((m,i)=>tone('sine',NT(m),0,t+i*.06,.002,.05,.7));tone('triangle',NT(86),0,t,.002,.03,1.2)},
@@ -2299,7 +2349,7 @@ const Snd=(()=>{
   const type=VOICE[key]||VT[Math.floor(R()*VT.length)];
   const t=ctx.currentTime+.03,dur=(boss?2:1.4)*(type==='whale'||type==='moan'?1.4:1),out=ctx.createGain();out.gain.value=boss?.42:.32;
   const dl=ctx.createDelay(1),fb=ctx.createGain(),dlp=ctx.createBiquadFilter();dl.delayTime.value=.18+R()*.14;fb.gain.value=.28;dlp.type='lowpass';dlp.frequency.value=900;out.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(fxB||master);out.connect(fxB||master);
-  const osc=(tp,f0,f1,t0,d,g,dest,f2)=>{const o=ctx.createOscillator(),gg=ctx.createGain();o.type=tp;o.frequency.setValueAtTime(f0,t0);if(f2){o.frequency.exponentialRampToValueAtTime(f2,t0+d*.35);o.frequency.exponentialRampToValueAtTime(f1,t0+d)}else o.frequency.exponentialRampToValueAtTime(f1,t0+d);gg.gain.setValueAtTime(.0001,t0);gg.gain.exponentialRampToValueAtTime(g,t0+Math.min(.25,d*.2));gg.gain.setValueAtTime(g,t0+d*.6);gg.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(gg);gg.connect(dest);o.start(t0);o.stop(t0+d+.05);return o};
+  const osc=(tp,f0,f1,t0,d,g,dest,f2)=>{const o=ctx.createOscillator(),gg=ctx.createGain();setW(o,tp);o.frequency.setValueAtTime(f0,t0);if(f2){o.frequency.exponentialRampToValueAtTime(f2,t0+d*.35);o.frequency.exponentialRampToValueAtTime(f1,t0+d)}else o.frequency.exponentialRampToValueAtTime(f1,t0+d);gg.gain.setValueAtTime(.0001,t0);gg.gain.exponentialRampToValueAtTime(g,t0+Math.min(.25,d*.2));gg.gain.setValueAtTime(g,t0+d*.6);gg.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(gg);gg.connect(dest);o.start(t0);o.stop(t0+d+.05);return o};
   const lpf=(f,q)=>{const l=ctx.createBiquadFilter();l.type='lowpass';l.frequency.value=f;l.Q.value=q||1;l.connect(out);return l};
   const vib=(o,rate,depth,t0,d)=>{const l=ctx.createOscillator(),g=ctx.createGain();l.frequency.value=rate;g.gain.value=depth;l.connect(g);g.connect(o.frequency);l.start(t0);l.stop(t0+d+.05)};
   const base=(boss?.7:1)*(1+R()*.6);
@@ -2329,7 +2379,7 @@ const Snd=(()=>{
  /* Javi's own sound effects (sfx/*.mp3) play in place of the built-in ones; the built-in sound is the fallback until a file loads */
  const SMP={ui:['click',.5],card:['card-play',.6],draw:['card-draw',.32],coin:['gold',.55],menuOpen:['menu-open',.42],menuClose:['menu-close',.42],nodePick:['node-pick',.5],nodeDone:['node-done',.42],reward:['reward',.5],relic:['relic',.55],upgrade:['upgrade',.55],hover:['hover',.22]},BUF={};let smpLoading=false;
  function loadSmp(){if(smpLoading||!ctx)return;smpLoading=true;for(const n in SMP)fetch('sfx/'+SMP[n][0]+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((ok,no)=>ctx.decodeAudioData(a,ok,no))).then(b=>{BUF[n]=b}).catch(()=>{})}
- function sfx(n){if(!ctx||!on||ctx.state!=='running')return;loadSmp();if(BUF[n]){try{const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=BUF[n];g.gain.value=SMP[n][1];src.connect(g);g.connect(master);src.start(ctx.currentTime+.005)}catch(e){}return}if(!SFX[n])return;try{SFX[n](ctx.currentTime+.01)}catch(e){}}
+ function sfx(n){if(!ctx||!on||ctx.state!=='running')return;loadSmp();if(BUF[n]){try{const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=BUF[n];g.gain.value=SMP[n][1];src.connect(g);g.connect(master);src.start(ctx.currentTime+.005)}catch(e){}return}const F=(RET&&RS[n])||SFX[n];if(!F)return;VM=RET&&RS[n]&&n!=='chime'?.55:1;try{F(ctx.currentTime+.01)}catch(e){}VM=1;}
  // background sound for fights: a low hum, slow water, clock ticks, drips and the odd creak of metal
  /* ---------- music: original generated tracks, one per place ---------- */
  let musB=null,fxB=null,mus=null;
@@ -2339,7 +2389,7 @@ function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain(
  try{const n=Math.floor(ctx.sampleRate*4.2),ir=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let l=0;for(let i=0;i<n;i++){l=l*.86+(Math.random()*2-1)*.14;d[i]=l*Math.pow(1-i/n,2.6)*2.2}}
   const cv=ctx.createConvolver();cv.buffer=ir;const wet=ctx.createGain();wet.gain.value=.55;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=90;revIn=ctx.createGain();revIn.connect(hp);hp.connect(cv);cv.connect(wet);wet.connect(musB)}catch(e){revIn=null}
  vols()}
- function vols(){if(!musB)return;const s=(typeof SET==='object'&&SET)||{};musB.gain.setTargetAtTime(s.mus??.7,ctx.currentTime,.05);fxB.gain.setTargetAtTime(s.fx??.9,ctx.currentTime,.05)}
+ function vols(){if(!musB)return;const s=(typeof SET==='object'&&SET)||{};musB.gain.setTargetAtTime((s.mus??.7)*(RET?1.9:1),ctx.currentTime,.05);fxB.gain.setTargetAtTime(s.fx??.9,ctx.currentTime,.05)}
  const NT=m=>440*Math.pow(2,(m-69)/12);
  const TR={
   home:{bpm:66,root:47,sc:[0,2,3,5,7,8,10],prog:[0,5,2,6,0,5,3,4],arp:[0,2,4,2,4,7,4,2],al:.018,pad:.05,bass:1,drum:0,wave:'triangle',ml:.07,
@@ -2399,9 +2449,9 @@ function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain(
  function stopMus(){if(!mus)return;const m=mus;mus=null;clearInterval(m.tm);try{const t=ctx.currentTime;m.b.gain.cancelScheduledValues(t);m.b.gain.setValueAtTime(Math.max(.0001,m.b.gain.value),t);m.b.gain.exponentialRampToValueAtTime(.0001,t+1.2)}catch(e){}setTimeout(()=>{try{m.b.disconnect()}catch(e){}},1500)}
  function sting(win){if(!ctx||!on)return;busses();const t=ctx.currentTime+.05,seq=win?[60,64,67,72,76]:[57,53,50,45];seq.forEach((m,i)=>{tone('triangle',NT(m),0,t+i*.16,.01,.09,win?.5:.8,musB);tone('sine',NT(m-12),0,t+i*.16,.01,.06,.8,musB)})}
  function startAmb(kind){
-  if(!ctx||!on||amb)return;bufs();const t=ctx.currentTime,bus=ctx.createGain();bus.gain.setValueAtTime(.0001,t);bus.gain.exponentialRampToValueAtTime(.55,t+2);busses();bus.connect(musB||master);
-  const low={fight:55,deep:46,elite:49,boss:41,forge:50,forgeE:47,queen:38,maw:30,abyss:40,abyssE:43,heart:36}[kind]||55,src=[];
-  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=280;lp.connect(bus);
+  if(!ctx||!on||amb)return;bufs();const t=ctx.currentTime,bus=ctx.createGain();bus.gain.setValueAtTime(.0001,t);bus.gain.exponentialRampToValueAtTime(RET?.8:.55,t+2);busses();bus.connect(musB||master);
+  const low=(RET?2:1)*{fight:55,deep:46,elite:49,boss:41,forge:50,forgeE:47,queen:38,maw:30,abyss:40,abyssE:43,heart:36}[kind]||55,src=[];
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=RET?560:280;lp.connect(bus);
   [[low,'sine',.09],[low*1.5+.6,'triangle',.035],[low*2.01,'sine',.025]].forEach(([f,ty,v])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=ty;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(lp);o.start();src.push(o)});
   const lf=ctx.createOscillator(),lg=ctx.createGain();lf.frequency.value=.07;lg.gain.value=110;lf.connect(lg);lg.connect(lp.frequency);lf.start();src.push(lf);
   const w=ctx.createBufferSource();w.buffer=brown;w.loop=true;const wf=ctx.createBiquadFilter();wf.type='lowpass';wf.frequency.value=kind==='deep'||kind.startsWith('abyss')?320:480;const wg=ctx.createGain();wg.gain.value=.11;w.connect(wf);wf.connect(wg);wg.connect(bus);w.start();src.push(w);
@@ -2422,7 +2472,7 @@ function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain(
  function toggle(){on=!on;if(!on){stopMus();stopAmb()}else{const sc=scene,fo=force;scene=null;force=null;setTimeout(()=>setScene(sc,fo),50)}try{localStorage.setItem('tidewound-sound',on?'on':'off')}catch(e){}init();if(ctx){master.gain.setTargetAtTime(on?.9:0,ctx.currentTime,.05);if(on){unlock();if(scene&&!amb)startAmb(scene)}else stopAmb()}}
  ['pointerdown','click','keydown','touchend'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend().catch(()=>{});else if(on)ctx.resume().catch(()=>{})});
- return{sfx,growl,scene:setScene,toggle,isOn:()=>on,vols,sting,ok:()=>!!(ctx&&on&&ctx.state==='running')};
+ return{sfx,growl,scene:setScene,toggle,isOn:()=>on,vols,sting,ok:()=>!!(ctx&&on&&ctx.state==='running'),setRetro,isRetro:()=>RET,_init:()=>{init();unlock()}};
 })();
 
 /* ---------- motion helpers ---------- */
@@ -3157,6 +3207,7 @@ function vPanel0(){
   h=`<h2>Settings</h2>
   <div class="setrow"><b>Game speed</b><span>How fast cards fly, hits land and cards shuffle</span><div class="seg">${sp.map(([v,n])=>`<button class="${SET.speed===v?'on':''}" data-act="set" data-k="speed" data-v="${v}">${n}</button>`).join('')}</div></div>
   <div class="setrow"><b>Sound</b><span>Fight music and effects</span><div class="seg"><button class="${Snd.isOn()?'on':''}" data-act="set" data-k="snd" data-v="1">On</button><button class="${Snd.isOn()?'':'on'}" data-act="set" data-k="snd" data-v="0">Off</button></div></div>
+  <div class="setrow"><b>Sound style</b><span>Retro plays old RPG chip sounds and music. Original plays the earlier softer sounds</span><div class="seg"><button class="${Snd.isRetro()?'on':''}" data-act="set" data-k="sty" data-v="1">Retro</button><button class="${Snd.isRetro()?'':'on'}" data-act="set" data-k="sty" data-v="0">Original</button></div></div>
   <div class="setrow"><b>Music volume</b><span>Generated soundtrack for each place</span><input type="range" min="0" max="1" step="0.05" value="${SET.mus??.7}" data-vol="mus" aria-label="Music volume"></div>
   <div class="setrow"><b>Effects volume</b><span>Hits, cards, coins and creaks</span><input type="range" min="0" max="1" step="0.05" value="${SET.fx??.9}" data-vol="fx" aria-label="Effects volume"></div>
   <div class="setrow"><b>Fight layout</b><span>Arena fans your hand along the bottom, with the piles in the corners and a lit floor under the fighters</span><div class="seg"><button class="${SET.lay2?'on':''}" data-act="set" data-k="lay2" data-v="1">Arena</button><button class="${SET.lay2?'':'on'}" data-act="set" data-k="lay2" data-v="0">Classic</button></div></div>
@@ -4084,7 +4135,7 @@ function act(a,ds){
  case'panel':Snd.sfx('menuOpen');panel=ds.p;render();break;
  case'panelx':Snd.sfx('menuClose');panel=null;render();break;
  case'libtab':Snd.sfx('ui');libTab=ds.v;render();break;
- case'set':Snd.sfx('ui');{const v=ds.v;if(ds.k==='snd'){if((v==='1')!==Snd.isOn())Snd.toggle()}else if(ds.k==='speed')SET.speed=+v;else SET[ds.k]=+v;saveSet();for(const k in BGC)delete BGC[k];render();break}
+ case'set':Snd.sfx('ui');{const v=ds.v;if(ds.k==='snd'){if((v==='1')!==Snd.isOn())Snd.toggle()}else if(ds.k==='sty')Snd.setRetro(v==='1');else if(ds.k==='speed')SET.speed=+v;else SET[ds.k]=+v;saveSet();for(const k in BGC)delete BGC[k];render();break}
  case'endno':confirmEnd=false;render();break;
  case'endyes':confirmEnd=false;render();endTurn();break;
  case'home':if(S&&(S.screen==='win'||S.screen==='over')){S=null;hasSave=false}showTitle=true;pickHero=false;render();break;
@@ -6924,7 +6975,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span><div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button></div></div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 87</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 88</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
