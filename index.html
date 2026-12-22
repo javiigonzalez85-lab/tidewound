@@ -1282,6 +1282,8 @@ body.arenaon .s-combat .field .foes .ent.boss.p2:not(.dead):not(.dying):not(.jhi
 
 #meet{position:fixed;inset:0;z-index:95;cursor:pointer}
 #meet .mtdk{position:absolute;inset:0;background:#000a}
+#meet .mthint{position:absolute;left:0;right:0;top:calc(44% + min(30vw,130px));text-align:center;font:800 13px "Courier New",monospace;color:#ffe7a0;text-shadow:2px 2px 0 #000;animation:mtHint 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes mtHint{50%{opacity:.45}}
 @keyframes mtFade{from{opacity:0}}
 body.meetfrz .field *{animation-play-state:paused!important}
 body.meetfrz .field{filter:saturate(.25) brightness(.7)}
@@ -1294,7 +1296,7 @@ body.meetfrz .field{filter:saturate(.25) brightness(.7)}
 #meet .mtt b{display:block;margin:6px 0 4px;font:900 clamp(17px,4.6vw,22px) "Courier New",monospace;color:#ffe7a0;text-shadow:2px 2px 0 #4a1700}
 #meet .mtt p{margin:0;font:700 13px/1.35 "Courier New",monospace;color:#bfe0ff}
 #meet .mtt small{display:block;margin-top:6px;font:700 11px "Courier New",monospace;color:#7fb0a8}
-#meet .mtst{position:absolute;right:14px;top:58px;font:900 16px "Courier New",monospace;color:#ff6a4a;border:3px solid #ff6a4a;padding:3px 9px;background:#000b;letter-spacing:2px;text-transform:uppercase;opacity:0;transform:rotate(-12deg) scale(3);pointer-events:none}
+#meet .mtst{position:absolute;right:-10px;top:-14px;z-index:3;font:900 16px "Courier New",monospace;color:#ff6a4a;border:3px solid #ff6a4a;padding:3px 9px;background:#000b;letter-spacing:2px;text-transform:uppercase;opacity:0;transform:rotate(-12deg) scale(3);pointer-events:none}
 #meet .mtst.on{animation:mtSt 1s both}
 @keyframes mtSt{0%{opacity:0;transform:rotate(-12deg) scale(3)}30%,80%{opacity:1;transform:rotate(-12deg) scale(1)}100%{opacity:0;transform:rotate(-12deg) scale(1)}}
 .cdxe .cdxl{display:block;font-style:italic;font-size:11px;line-height:1.3;color:#9fc8c0;margin-top:3px}
@@ -2609,6 +2611,14 @@ function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain(
  function startMus(name){
   if(name&&name.startsWith('x:')&&!TR[name]){const[,key,b,c]=name.split(':');TR[name]=themeFor(key,b==='1',+c)}
   if(name&&name.startsWith('x2:')&&!TR[name]){const[,key,b,c]=name.split(':');const T1=themeFor(key,true,+c);TR[name]={...T1,bpm:Math.min(150,Math.round(T1.bpm*1.45)),root:T1.root-2,drum:3,bass:3,horn:1,al:.03,pad:.055,ml:(T1.ml||.05)*.8}}
+  if(name&&name.startsWith('x2:')){if(!ctx||!on)return;busses();if(mus&&mus.name===name)return;stopMus();
+   /* boss phase two: the exact loop from the preview, a driving saw bass with a square line on top */
+   const bb=ctx.createGain(),t0=ctx.currentTime+.08;bb.gain.setValueAtTime(.0001,t0);bb.gain.exponentialRampToValueAtTime(1.1,t0+.6);bb.connect(musB);
+   const pt=(f,d,type,v,t)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(bb);o.start(t);o.stop(t+d+.02)};
+   const BS=[55,55,65.4,49],ML=[220,262,233,196],st=.17;let nt=t0,n=0;
+   const tm=setInterval(()=>{if(!ctx||ctx.state!=='running')return;const end=ctx.currentTime+.4;if(nt<ctx.currentTime-.5)nt=ctx.currentTime+.05;
+    while(nt<end){pt(BS[(n>>2)%4],.18,'sawtooth',.035,nt);if(n%2)pt(ML[(n>>2)%4]*(n%4===3?2:1),.08,'square',.02,nt);n++;nt+=st}},90);
+   mus={b:bb,tm,name};return}
   if(!ctx||!on||!TR[name])return;busses();stopMus();const T0=TR[name],calm=name==='shop'||name==='rest',T=calm?T0:{drone:1,creak:1,bell:1,dark:1,whale:1,...T0,al:(T0.al||0)*.7},b=ctx.createGain(),t0=ctx.currentTime+.1;b.gain.setValueAtTime(.0001,t0);b.gain.exponentialRampToValueAtTime(1,t0+2.5);b.connect(musB);if(revIn)b.connect(revIn);
   const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=T.dark?(T.drum>1?1300:950):name==='fight'||name==='boss'||name==='elite'?2200:1400;lp.connect(b);
   const step=60/T.bpm/2;let nt=t0,i=0;
@@ -3108,7 +3118,7 @@ const SKDEFS=Object.entries(SKM).map(([k,m])=>`<linearGradient id="gSkM_${k}" x1
 /* how each diver's cloth is drawn: its gradient and the flat colours that go with it */
 const SKCLOTH={wren:{g:'gTeal',hx:['#1f4f51','#1b4a4c','#0e2a2c']},marla:{g:'gCoat',hx:['#8a5a9a','#170a1e','#120818']},nix:{g:'gNixCoat',hx:['#2a3a3c','#3a4a4c','#0a1012']}};
 const SKINS={
- wren:[{id:'',n:'Classic diver'},{id:'iron',n:'Ironclad',m:'silver',c:'navy',lv:5,olv:3},{id:'verd',n:'Verdigris',m:'verd',c:'olive',lv:10,olv:6},{id:'black',n:'Black Tide',m:'iron',c:'crimson',lv:15,olv:9},{id:'gild',n:'Gilded',m:'gold',c:'bone',win:1},{id:'abyss',n:'Abyssal',m:'abyss',c:'black',fat:1}],
+ wren:[{id:'',n:'Classic diver'},{id:'iron',n:'Steelwater',m:'silver',c:'navy',lv:5,olv:3},{id:'verd',n:'Verdigris',m:'verd',c:'olive',lv:10,olv:6},{id:'black',n:'Black Tide',m:'iron',c:'crimson',lv:15,olv:9},{id:'gild',n:'Gilded',m:'gold',c:'bone',win:1},{id:'abyss',n:'Abyssal',m:'abyss',c:'black',fat:1}],
  marla:[{id:'',n:'Classic lamplighter'},{id:'ember',n:'Ember',m:'copper',c:'crimson',lv:5,olv:3},{id:'glass',n:'Sea Glass',m:'silver',c:'teal',lv:10,olv:6},{id:'night',n:'Night Lamp',m:'iron',c:'navy',lv:15,olv:9},{id:'gild',n:'Gilded',m:'gold',c:'bone',win:1},{id:'abyss',n:'Abyssal',m:'abyss',c:'black',fat:1}],
  nix:[{id:'',n:'Classic smuggler'},{id:'rust',n:'Rust Runner',m:'copper',c:'rust',lv:5,olv:3},{id:'kelp',n:'Deep Kelp',m:'verd',c:'olive',lv:10,olv:6},{id:'ghost',n:'Ghost Hook',m:'silver',c:'bone',lv:15,olv:9},{id:'gild',n:'Gilded',m:'gold',c:'violet',win:1},{id:'abyss',n:'Abyssal',m:'abyss',c:'black',fat:1}]};
 META.skin=META.skin||{};META.winH=META.winH||null;META.fatH=META.fatH||{};
@@ -5017,7 +5027,7 @@ function markDeath(t){if(!t||t.uid==='p'||t.dieAt)return;t.dieAt=performance.now
 function vRunMenu(){
  if(panel==='menu')return `<div class="panelbg" data-act="panelx"></div><div class="panel small runmenu" role="dialog" aria-label="Run menu"><h2>Run paused</h2>
  <p class="mute">${HN()} \u00b7 ${(S.ch||1)>1?'chapter '+S.ch+', ':''}depth ${S.stats.depth}${S.tide?' \u00b7 Tide '+S.tide:''}${S.daily?' \u00b7 daily challenge':''}${S.fun?' \u00b7 fun dive':''}</p>${S.fun&&S.tw?`<ul class="twl">${S.tw.map(id=>{const t=TWISTS.find(x=>x[0]===id);return t?`<li><b>${t[1]}:</b> ${t[2]} ${t[3]}</li>`:''}).join('')}</ul>`:''}
- <div class="mbtns"><button class="pri" data-act="panelx">Resume</button><button class="ghost" data-act="panel" data-p="settings">Settings</button><button class="ghost" data-act="savequit">Save and quit</button><button class="ghost danger" data-act="panel" data-p="abandon">Abandon run</button></div>
+ <div class="mbtns"><button class="pri" data-act="panelx">Resume</button><button class="ghost" data-act="panel" data-p="settings">Settings</button><button class="ghost" data-act="panel" data-p="library">Codex</button><button class="ghost" data-act="savequit">Save and quit</button><button class="ghost danger" data-act="panel" data-p="abandon">Abandon run</button></div>
  <p class="mute small">Save and quit takes you to the home screen. Tap Continue run there to pick up right where you left off.</p></div>`;
  if(panel==='abandon')return `<div class="panelbg" data-act="panelx"></div><div class="panel small runmenu" role="dialog" aria-label="Abandon run"><h2>Abandon this run?</h2>
  <p>Your dive ends here and counts as a loss. You still keep the XP for how deep you got (${runXP(0)} XP).</p>
@@ -7011,7 +7021,7 @@ async function buildPaintSkins(){try{for(const h in HEROIMG){const svg=heroArt(h
   PSK_ready=1;if(typeof render==='function'&&(!S||!S.combat||pickHero))try{render()}catch(e){}}catch(e){}}
 /* painted extras for each look, in the 130x160 hero box */
 const PSK_X={
- kelp:(h)=>pskWeed(h)+pskBarn(h),verd:(h)=>pskBarn(h)+pskWeed(h,1),
+ kelp:(h)=>pskBarn(h),verd:(h)=>pskBarn(h)+pskWeed(h,1),
  gild:(h)=>[[30,40],[96,30],[70,100],[44,128],[100,90]].map(([x,y],i)=>`<path class="pskTw" style="animation-delay:-${(i*.37).toFixed(2)}s" d="M${x} ${y-4}L${x+1} ${y-1}L${x+4} ${y}L${x+1} ${y+1}L${x} ${y+4}L${x-1} ${y+1}L${x-4} ${y}L${x-1} ${y-1}Z" fill="#fff6c0"/>`).join(''),
  abyss:(h)=>{const P=PSK_P[h];return P.runes.map(([x,y],i)=>`<g class="pskRn" style="animation-delay:-${(i*.5).toFixed(1)}s"><circle cx="${x}" cy="${y}" r="4" fill="url(#gRbGlowV)"/><path d="M${x-1.6} ${y-2}l3.2 2-3.2 2M${x+1.6} ${y-2}v4" stroke="#f0d8ff" stroke-width=".8" fill="none"/></g>`).join('')},
  ember:(h)=>[0,1,2,3,4].map(i=>`<circle class="pskEm" cx="${PSK_P[h].lamp[0]+(i-2)*3}" cy="${PSK_P[h].lamp[1]}" r="${(1+i%2*.6).toFixed(1)}" fill="#ffb040" style="animation-delay:-${(i*.55).toFixed(2)}s"/>`).join(''),
@@ -7251,7 +7261,7 @@ async function csSignIn(create){const em=((document.getElementById('cs-em')||{})
   csMsg=CSY.err?'Signed in, but saving didn\u2019t work yet: '+CSY.err:'';render();
  }catch(e){csMsg=/confirm/i.test(e.message)?'Please confirm your email first. The link is in your inbox.':/invalid/i.test(e.message)?'That email and password don\u2019t match. Try again, or create an account.':e.message;render()}}
 let csDelAsk=false;
-async function csDelete(){if(csBusy)return;csBusy=true;csMsg='Deleting your account\u2026';render();try{const r=await fetch(CS.url+'/rest/v1/rpc/delete_own_account',{method:'POST',headers:{apikey:CS.key,Authorization:'Bearer '+await csTok(),'Content-Type':'application/json'},body:'{}'});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||('error '+r.status))}if(csTimer){clearTimeout(csTimer);csTimer=null}CSY={t:{}};csSave();csDelAsk=false;csMsg='Your account and cloud save are deleted. Your progress stays on this device.'}catch(e){csMsg='Couldn\u2019t delete the account: '+e.message+'. Try again, or email javiigonzalez85@gmail.com.'}csBusy=false;render()}
+async function csDelete(){if(csBusy)return;csBusy=true;csMsg='Deleting your account\u2026';render();try{const r=await fetch(CS.url+'/rest/v1/rpc/delete_own_account',{method:'POST',headers:{apikey:CS.key,Authorization:'Bearer '+await csTok(),'Content-Type':'application/json'},body:'{}'});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||('error '+r.status))}if(csTimer){clearTimeout(csTimer);csTimer=null}CSY={t:{}};csSave();csDelAsk=false;csMsg='Your account and cloud save are deleted. Your progress stays on this device.'}catch(e){csMsg='Couldn\u2019t delete the account: '+e.message+'. Try again, or email TideWoundgame@gmail.com.'}csBusy=false;render()}
 function csSignOut(){CSY.at=CSY.rt=null;CSY.uid=null;CSY.exp=0;csSave();csMsg='Signed out. Your progress stays on this device.';render()}
 const csAgo=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
 const csHtml=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -7272,7 +7282,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 104</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 105</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -7444,18 +7454,33 @@ ldiver:'Lost his way in the trench. Now he wants company.'
 
 /*JUICE9 js*/
 function meetNew(keys){const L=META.lore||{};return (keys||[]).filter((x,i,a)=>E[x]&&!L[x]&&a.indexOf(x)===i)}
-function meetSched(k,keys,kind){const dl=kind==='boss'||(k&&k.mb)?2700:kind==='elite'?1700:450;setTimeout(()=>{if(S&&S.combat===k&&S.screen==='combat')try{meetShow(keys.slice(0,3))}catch(e){}},dl/(SET.speed||1))}
-function meetShow(keys){if(!keys.length||document.getElementById('meet'))return;const fx=canFx(),tm=[];let i=0,dn=false;
+function meetSched(k,keys,kind){const t0=performance.now();const tick=()=>{if(!S||S.combat!==k||S.screen!=='combat')return;const w=(performance.now()-t0)/1000;
+ const bn=k.banner&&k.banner.t!=='Your turn'&&k.banner.t!=='Enemy turn'?ago(k.banner.at)-(k.banner.dl||0):9,ib=k.intro?ago(k.intro.at):9;
+ const ready=ago(k.fightAt)>=1.5&&bn>2.4&&ib>(k.intro&&k.intro.big?3.4:0)&&!document.querySelector('.modal,.ovl,#tut');
+ if(ready||w>8){if(document.querySelector('.modal'))return setTimeout(tick,400);try{meetShow(keys.slice(0,3))}catch(e){}}else setTimeout(tick,200)};setTimeout(tick,600)}
+function meetShow(keys){if(!keys.length||document.getElementById('meet'))return;const fx=canFx(),tm=[];let i=0,dn=false,busy=false,cur=null;
  const o=document.createElement('div');o.id='meet';if(!fx)o.className='calm';o.setAttribute('role','dialog');document.body.appendChild(o);document.body.classList.add('meetfrz');
- const end=()=>{if(dn)return;dn=true;tm.forEach(clearTimeout);o.remove();document.body.classList.remove('meetfrz')};
- o.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();end()});
+ const end=()=>{if(dn)return;dn=true;tm.forEach(x=>{clearTimeout(x);clearInterval(x)});const dk=o.querySelector('.mtdk');const fin=()=>{o.remove();document.body.classList.remove('meetfrz')};if(dk&&dk.animate){const a=dk.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'});a.onfinish=fin;setTimeout(fin,400)}else fin()};
+ const tgt=()=>document.querySelector('.menub')||document.querySelector('[data-act="menu"]')||document.querySelector('.top');
+ const leave=()=>{if(busy||dn||!cur)return;busy=true;tm.forEach(clearTimeout);const c=cur,st=o.querySelector('.mtst'),h=o.querySelector('.mthint');if(h)h.remove();
+  try{Snd.juice('slam')}catch(_){}
+  if(st){st.style.opacity='';st.animate([{opacity:0,transform:'rotate(-12deg) scale(3)'},{opacity:1,transform:'rotate(-12deg) scale(1)'}],{duration:220,easing:'ease-out',fill:'forwards'})}
+  setTimeout(()=>{let dx=0,dy=-200;try{const r=tgt().getBoundingClientRect(),q=c.getBoundingClientRect();dx=(r.left+r.width/2)-(q.left+q.width/2);dy=(r.top+r.height/2)-(q.top+q.height/2)}catch(_){}
+   const an=fx?c.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:'translate(-50%,-50%) scale(1.06) rotate(-2deg)',opacity:1,offset:.25},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.06) rotate(8deg)`,opacity:.4}],{duration:520,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'})
+     :c.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:'translate(-50%,-56%) scale(.9)',opacity:0}],{duration:320,easing:'ease-in',fill:'forwards'});
+   if(st)st.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'});
+   an.onfinish=()=>{try{const b=tgt();if(b&&b.animate)b.animate([{transform:'scale(1)'},{transform:'scale(1.35)',filter:'brightness(1.8)'},{transform:'scale(1)'}],{duration:320})}catch(_){}busy=false;cur=null;if(i<keys.length)one();else end()}},fx?360:240)};
+ o.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();if(cur&&!busy)leave()});
  const one=()=>{if(dn)return;if(i>=keys.length||!S||S.screen!=='combat'){end();return}const k=keys[i++];try{META.lore=META.lore||{};META.lore[k]=1;saveMeta()}catch(_){}const W=(typeof cdxWhere==='function'?cdxWhere()[k]:null)||{},tag=E[k].boss?'New boss':W.el?'New elite':'New monster';
-  o.innerHTML=`<div class="mtdk"></div><div class="mtc"><div class="mtp">${SPR[k]||''}</div><div class="mtt"><span class="mtg">${tag}</span><b>${E[k].n.replace(/^The /,'')}</b><p>${LORE[k]||''}</p><small>Added to your Codex</small></div></div><div class="mtst">Added</div>`;
-  const c=o.querySelector('.mtc'),dk=o.querySelector('.mtdk');if(i===1&&dk)dk.animate([{opacity:0},{opacity:1}],{duration:200,fill:'both'});if(fx)c.animate([{transform:'translate(120vw,-50%)'},{transform:'translate(-50%,-50%)'}],{duration:300,easing:'cubic-bezier(.2,1.3,.5,1)',fill:'both'});else c.animate([{opacity:0},{opacity:1}],{duration:250,fill:'both'});try{Snd.juice(i===1?'drop':'flip')}catch(_){}
-  if(fx){tm.push(setTimeout(()=>{try{const b=document.querySelector('.menub')||document.querySelector('.top'),r=b.getBoundingClientRect(),q=c.getBoundingClientRect(),dx=(r.left+r.width/2)-(q.left+q.width/2),dy=(r.top+r.height/2)-(q.top+q.height/2);c.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.08)`,opacity:.5}],{duration:340,easing:'ease-in',fill:'forwards'})}catch(_){}},1750));
-   tm.push(setTimeout(()=>{const st=o.querySelector('.mtst');if(st)st.animate([{opacity:0,transform:'rotate(-12deg) scale(3)'},{opacity:1,transform:'rotate(-12deg) scale(1)',offset:.3},{opacity:1,transform:'rotate(-12deg) scale(1)',offset:.8},{opacity:0,transform:'rotate(-12deg) scale(1)'}],{duration:1000,fill:'both'});try{Snd.juice('slam')}catch(_){}},2080));
-   tm.push(setTimeout(one,2600))}
-  else tm.push(setTimeout(one,2800))};
+  if(!o.querySelector('.mtdk')){o.innerHTML='<div class="mtdk"></div>';const dk=o.querySelector('.mtdk');dk.animate&&dk.animate([{opacity:0},{opacity:1}],{duration:240,fill:'both'})}
+  o.querySelectorAll('.mtc,.mtst,.mthint').forEach(x=>x.remove());
+  o.insertAdjacentHTML('beforeend',`<div class="mtc"><div class="mtp">${SPR[k]||''}</div><div class="mtt"><span class="mtg">${tag}</span><b>${E[k].n.replace(/^The /,'')}</b><p>${LORE[k]||''}</p><small>Added to your Codex in the menu</small></div><div class="mtst">Added</div></div><div class="mthint">Tap to continue${keys.length>1?` (${i} of ${keys.length})`:''}</div>`);
+  const c=o.querySelector('.mtc');cur=c;
+  if(fx){c.animate([{transform:'translate(130vw,-50%) rotate(8deg)'},{transform:'translate(-50%,-50%) rotate(-2deg)',offset:.75},{transform:'translate(-50%,-50%)'}],{duration:520,easing:'cubic-bezier(.2,1.1,.4,1)',fill:'both'});const p=c.querySelector('.mtp svg,.mtp img');if(p)p.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.7},{transform:'scale(1)'}],{duration:600,delay:260,fill:'backwards'})}
+  else c.animate([{opacity:0,transform:'translate(-50%,-46%)'},{opacity:1,transform:'translate(-50%,-50%)'}],{duration:280,fill:'both'});
+  try{Snd.juice(i===1?'drop':'flip')}catch(_){}
+  const h=o.querySelector('.mthint');if(h&&h.animate)h.animate([{opacity:0},{opacity:1}],{duration:300,delay:700,fill:'backwards'});
+  tm.push(setTimeout(leave,5200))};
  tm.push(setInterval(()=>{if(!S||S.screen!=='combat')end()},250));
  one()}
 const P2N={engine:['Riptide','Dread Anchor'],bellows:['Firestorm','Stoke the Coals'],clock:['Midnight Strikes','Wind Up'],bellringer:['Death Knell','Iron Shell'],krane:['Slime Tide','Thicken'],slag:['Molten Rain','Harden'],gearwright:['Hammer Fall','Forge Armor'],siren:['Drowning Song','Veil of Foam'],admiral:['Broadside Volley','Iron Will'],lamplighter:['Wick Lash','Relight'],choirengine:['Crescendo','Hold the Note'],drownedheart:['Heartbeat','Calcify']};
