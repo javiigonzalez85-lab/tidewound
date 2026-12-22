@@ -2830,7 +2830,7 @@ function newRun(h='wren',opts={}){
  S.fun=opts.fun&&!opts.daily?1:0;S.tw=S.fun&&opts.tw&&opts.tw.length?opts.tw.slice(0,3):null;S.sets={1:rnd(3),2:rnd(3),3:rnd(3)};S.map=genMap();
  H.deck.forEach(id=>S.deck.push(newCard(id)));
  const L=S.daily?1:lvlOf(S.hero);S.maxHp+=S.daily?0:hpBonus(S.hero);S.hp=S.maxHp;if(L>=8)S.potions[0]=pick(Object.keys(T));if(L>=13)S.gold+=50;if(L>=17){const p=Object.keys(R).filter(k=>relicOK(k)&&(R[k].t||'c')==='c');if(p.length){const r=pick(p);S.relics.push(r);R[r].on&&R[r].on()}}if(L>=20){const ix=S.deck.map((c,i)=>i).filter(i=>canUp(S.deck[i]));if(ix.length)upCard(pick(ix))}if(S.tide>=5)S.deck.push(newCard('sea'));
- S.fathom=!S.daily&&!S.fun&&!!META.fathom;if(S.fathom){META.fathom=0;saveMeta()}/* the Fathom chance is used by this dive, win or lose */S.stats.dmg=0;S.stats.big=0;S.stats.cd={};S.stats.turns=0;S.stats.bosses=0;
+ S.fathom=!S.daily&&!S.fun&&fPend();if(S.fathom){META.fUsed=(META.fUsed||0)+1;saveMeta()}/* the Fathom chance is used by this dive, win or lose */S.stats.dmg=0;S.stats.big=0;S.stats.cd={};S.stats.turns=0;S.stats.bosses=0;
  if(S.fun)twStart();
  if(tw('hoard')){S.bless={ch:1,o:[],done:1};S.screen='map'}else blessStart(1);
  showTitle=false;hasSave=true;markSeen();render();
@@ -2845,7 +2845,7 @@ function twShift(){const ix=shuffle(S.deck.map((c,i)=>i)).slice(0,3),out=[];
  for(const i of ix){const c=S.deck[i],r=Math.max(0,C[c.id].r||0),pool=Object.keys(C).filter(k=>C[k].r===r&&C[k].h===hero()&&cardOpen(k)&&!C[k].up&&k!==c.id.replace('+',''));if(!pool.length)continue;const id=pick(pool);out.push(C[c.id].n+' \u2192 '+C[id].n);S.deck[i]=newCard(id)}
  if(out.length)toast('Shifting Tides: '+out.join(', '))}
 function nextChapter(){const miss=S.maxHp-S.hp,h=Math.ceil(miss*.75);S.hp+=h;S.ch=(S.ch||1)+1;S.map=genMap();S.pos=null;S.path=[];S.stats.depth=0;S.chHeal=h;Object.assign(S,{screen:'chapter',reward:null,event:null,shop:null,chest:null,modal:null});render()}
-function toMap(){if(S.screen==='chapter'&&(S.ch||1)>1&&(S.ch||1)<=3&&(!S.bless||S.bless.ch!==S.ch)){blessStart(S.ch);render();return}if(S.reward&&S.reward.next==='fathom'){META.fathom=0;try{saveMeta()}catch(e){}S.reward=null;S.stats.depth=(S.map&&S.map.rows||MROWS)+2;startFight(['fathom'],'boss');render();return}if(S.reward&&S.reward.next){nextChapter();return}S.back=S.screen==='shop'&&S.shop?{s:'shop',v:S.shop}:S.screen==='reward'&&S.reward&&!S.reward.next&&rewardLeft(S.reward)?{s:'reward',v:S.reward}:null;Object.assign(S,{screen:'map',reward:null,event:null,shop:null,chest:null,modal:null});render()}
+function toMap(){if(S.screen==='chapter'&&(S.ch||1)>1&&(S.ch||1)<=3&&(!S.bless||S.bless.ch!==S.ch)){blessStart(S.ch);render();return}if(S.reward&&S.reward.next==='fathom'){S.reward=null;S.stats.depth=(S.map&&S.map.rows||MROWS)+2;startFight(['fathom'],'boss');render();return}if(S.reward&&S.reward.next){nextChapter();return}S.back=S.screen==='shop'&&S.shop?{s:'shop',v:S.shop}:S.screen==='reward'&&S.reward&&!S.reward.next&&rewardLeft(S.reward)?{s:'reward',v:S.reward}:null;Object.assign(S,{screen:'map',reward:null,event:null,shop:null,chest:null,modal:null});render()}
 
 /* every fight draws a fresh group: this chapter's own machines first, then the other machines of the same chapter, never a group already met this dive, and never one that shares a machine with the last fight */
 function pickFight(tier){const c=CH[(S&&S.ch)||1]||CH[1],own=chap().pools,sets=c.sets?c.sets.map(x=>x.pools):[own];
@@ -2886,7 +2886,8 @@ const LVLX=[0,200,475,825,1250,1750,2325,2975,3700,4500,5375,6325,7350,8450,9625
 const lvlOf=h=>{const x=META.xp[h]||0;let l=1;for(let i=1;i<LVLX.length;i++)if(x>=LVLX[i])l=i+1;return l};
 /* saves from before the 20 levels: keep each diver's level (and how far into it) on the new scale, and remember the old level so looks stay open */
 function migrateMeta(){if((META.xpv||0)>=2)return;META.lvOld=META.lvOld||{};for(const h in (META.xp||{})){const x=META.xp[h]||0;let l=1;for(let i=1;i<LVLX_OLD.length;i++)if(x>=LVLX_OLD[i])l=i+1;const lo=LVLX_OLD[l-1],hi=LVLX_OLD[l],f=hi?Math.max(0,Math.min(1,(x-lo)/(hi-lo))):0;META.lvOld[h]=Math.max(META.lvOld[h]||0,l);META.xp[h]=Math.round(LVLX[l-1]+f*(LVLX[l]-LVLX[l-1]))}META.xpv=2;saveMeta()}
-migrateMeta();
+/*FATHOMFIX*/const fPend=()=>Math.floor((META.wins||0)/3)>(META.fUsed||0);
+function migFathom(){if(META.fUsed==null){META.fUsed=Math.floor((META.wins||0)/3);META.fathom=0;saveMeta()}}migrateMeta();migFathom();
 /* divers unlock by level: Wren from the start, Marla when any diver reaches level 5, Nix at level 10. Saves that already have dives keep every diver open. */
 const HUNL={marla:5,nix:10};
 /* Fun dive: a separate mode where the player picks run twists. Normal and daily dives never get twists. */
@@ -2942,9 +2943,9 @@ function markSeen(){if(!S)return;const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};
  if(S.combat)for(const e of S.combat.enemies||[])if(E[e.key])put(sn.e,e.key);if(ch)saveMeta()}
 function runXP(win){const d=((S.ch||1)-1)*16+Math.min(16,Math.round((S.stats.depth||0)*16/((S.map&&S.map.rows||15)+1)));if(S.fathomBeat)return 200+d*6+100+(S.stats.bosses||0)*30;return d*6+(win?100:0)+(S.stats.bosses||0)*30}
 function endRun(win){
- if(!S||S.ended)return;S.ended=1;const h=hero(),before=lvlOf(h),xp=S.fun?0:runXP(win),xp0=META.xp[h]||0,skB=(SKINS[h]||[]).filter(x=>skinOpen(h,x)).map(x=>x.id),tdB=tideOf(h),fB=META.fathom,hoB=Object.keys(HEROES).filter(heroOpen);
+ if(!S||S.ended)return;S.ended=1;const h=hero(),before=lvlOf(h),xp=S.fun?0:runXP(win),xp0=META.xp[h]||0,skB=(SKINS[h]||[]).filter(x=>skinOpen(h,x)).map(x=>x.id),tdB=tideOf(h),fB=fPend(),hoB=Object.keys(HEROES).filter(heroOpen);
  META.xp[h]=(META.xp[h]||0)+xp;META.runs++;markSeen();
- if(win&&!S.daily&&!S.fun){META.wins++;META.maxTide=Math.max(META.maxTide,Math.min(TIDES.length-1,(S.tide||0)+1));tideOf(h);META.tideH[h]=Math.max(tideOf(h),Math.min(TIDES.length-1,(S.tide||0)+1));if(META.wins%3===0)META.fathom=1}
+ if(win&&!S.daily&&!S.fun){META.wins++;META.maxTide=Math.max(META.maxTide,Math.min(TIDES.length-1,(S.tide||0)+1));tideOf(h);META.tideH[h]=Math.max(tideOf(h),Math.min(TIDES.length-1,(S.tide||0)+1));}
  if(win&&!S.daily&&!S.fun)META.winH[h]=(META.winH[h]||0)+1;
  if(S.fathomBeat){META.beatFathom=(META.beatFathom||0)+1;META.fatH[h]=(META.fatH[h]||0)+1}
  if(S.daily){const sc=dailyScore(win);const d=S.daily;if(!META.best[d]||sc>META.best[d])META.best[d]=sc;S.dailyScore=sc}
@@ -2954,7 +2955,7 @@ function endRun(win){
  for(let l=before+1;l<=L1;l++){U.push({k:'lvl',l});Object.keys(LOCK).filter(c=>LOCK[c]===l&&C[c]&&(C[c].h===h||!C[c].h)).forEach(c=>U.push({k:'card',id:c}));Object.keys(RLOCK).filter(r=>RLOCK[r]===l&&R[r]&&(!R[r].h||R[r].h===h)).forEach(r=>U.push({k:'relic',id:r}))}
  (SKINS[h]||[]).forEach(x=>{if(x.id&&!skB.includes(x.id)&&skinOpen(h,x))U.push({k:'skin',id:x.id})});
  if(!S.daily&&!S.fun&&tideOf(h)>tdB)U.push({k:'tide',l:tideOf(h)});
- if(!fB&&META.fathom)U.push({k:'fathom'});
+ if(!fB&&fPend())U.push({k:'fathom'});
  Object.keys(HEROES).forEach(x=>{if(!hoB.includes(x)&&heroOpen(x)){META.hOpen=META.hOpen||{};META.hOpen[x]=1;U.unshift({k:'hero',id:x})}});if(U.some(u=>u.k==='hero'))saveMeta();
  if(S.fun)U.length=0;
  S.unl=U;S.unlI=0;if(U.length)setTimeout(()=>Snd.sfx('sparkle'),700);
@@ -3190,7 +3191,7 @@ function vHome(){
   <div class="hm-btns">${hasSave&&S&&!S.ended?'<button class="pri big" data-act="cont">Continue run</button>':''}<button class="${hasSave&&S&&!S.ended?'ghost hmb':'pri big'}" data-act="new">New dive</button>
   <button class="ghost" data-act="daily">Daily challenge${META.best[todayKey()]!=null?` <small>best ${META.best[todayKey()]}</small>`:''}</button><button class="ghost" data-act="fun">Fun dive <small>pick twists</small></button>
   <div class="hm-row"><button class="ghost" data-act="panel" data-p="library">Codex</button><button class="ghost" data-act="panel" data-p="progress">Progress</button><button class="ghost" data-act="panel" data-p="settings">Settings</button></div>${csOn()&&!CSY.uid?'<button class="ghost cw-open" data-act="cs-open">Sign in or create account</button>':''}</div>
-  <p class="hm-foot">${META.wins} win${META.wins===1?'':'s'} \u00b7 ${tideFoot()} \u00b7 ${META.fathom?'<b>Fathom waits at the bottom of your next dive</b>':toF+' more win'+(toF>1?'s':'')+' until Fathom rises'}</p>
+  <p class="hm-foot">${META.wins} win${META.wins===1?'':'s'} \u00b7 ${tideFoot()} \u00b7 ${fPend()?'<b>Fathom waits at the bottom of your next dive</b>':toF+' more win'+(toF>1?'s':'')+' until Fathom rises'}</p>
  </div>${intro}${csWelcome()}</section>`;
 }
 function skinRow(h){const L=SKINS[h]||[];if(!L.length)return '';const cur=(skinOf(h)||{id:''}).id,n=L.filter(x=>skinOpen(h,x)).length;
@@ -3201,7 +3202,7 @@ function vPick(){
  const det=`<div class="hp-det" aria-live="polite"><p class="hp-tag">${H.tag}</p>${H.lore?`<p class="hp-lore">${H.lore}</p>`:''}<p class="hp-bl">${kwify(H.blurb)}</p>${BUILDS[pickSel]?`<ul class="hp-bu">${BUILDS[pickSel].map(([n,d])=>`<li><b>${n}</b>${d.split('.')[0]}.</li>`).join('')}</ul>`:''}<p class="hp-st"><b>${H.hp+hpBonus(pickSel)} HP</b> \u00b7 starts with ${H.relics.map(r=>R[r].n).join(' and ')}</p>${skinRow(pickSel)}</div>`;
  const tides=tideOf(pickSel)?`<div class="tides"><span>Tide</span>${Array.from({length:tideOf(pickSel)+1},(_,i)=>`<button class="${pickTide===i?'on':''}" data-act="tide" data-i="${i}" aria-pressed="${pickTide===i}">${i}</button>`).join('')}<p>${pickTide?TIDES.slice(1,pickTide+1).join('. ')+'.':TIDES[0]+'.'}</p></div>`:'';
  const twv=funPick?`<div class="twists"><h2>Twists</h2><p class="mute">Pick up to 3, or let the sea choose. Fun dives are just for fun: they earn no XP and don\u2019t count toward levels, unlocks, Tides or Fathom.</p><div class="twg">${TWISTS.map(([id,n,u,c])=>`<button class="twc ${funTw.includes(id)?'on':''}" data-act="twt" data-id="${id}" aria-pressed="${funTw.includes(id)}"><b>${n}</b><span>${u}</span><i>${c}</i></button>`).join('')}</div><button class="ghost" data-act="twr">Random twist</button></div>`:'';
- return `<section class="title pick ${funPick?'fun':''}">${pxScreen('pick',1)}<div class="pk-in"><h1>${funPick?'Fun dive':'Choose your diver'}</h1><div class="hpicks n${HERO_ORDER().length}">${HERO_ORDER().map(tab).join('')}</div>${det}${tides}${twv}${META.fathom&&!funPick?'<p class="fathom-note">Fathom, the iron leviathan, waits at the bottom of this dive.</p>':''}<div class="pk-bar"><button class="ghost" data-act="pickback">Back</button><button class="pri big" data-act="go">${funPick?(funTw.length?'Dive with '+funTw.length+' twist'+(funTw.length>1?'s':''):'Dive with a random twist'):'Dive as '+H.n}</button></div></div></section>`;
+ return `<section class="title pick ${funPick?'fun':''}">${pxScreen('pick',1)}<div class="pk-in"><h1>${funPick?'Fun dive':'Choose your diver'}</h1><div class="hpicks n${HERO_ORDER().length}">${HERO_ORDER().map(tab).join('')}</div>${det}${tides}${twv}${fPend()&&!funPick?'<p class="fathom-note">Fathom, the iron leviathan, waits at the bottom of this dive.</p>':''}<div class="pk-bar"><button class="ghost" data-act="pickback">Back</button><button class="pri big" data-act="go">${funPick?(funTw.length?'Dive with '+funTw.length+' twist'+(funTw.length>1?'s':''):'Dive with a random twist'):'Dive as '+H.n}</button></div></div></section>`;
 }
 const hpBonus=h=>(lvlOf(h)>=5?4:0)+(lvlOf(h)>=10?4:0)+(lvlOf(h)>=15?4:0);
 function startDive(h,opts={}){
@@ -3475,7 +3476,7 @@ function trySel(ti){
  playCard(k.sel,t);
 }
 async function afterAction(){
- if(S.combat&&S.hp<=0&&!busy){S.combat=null;endRun(0);S.screen='over';render();return}
+ if(S.combat&&S.hp<=0&&!busy){const fz=S.combat.enemies.some(e=>e.key==='fathom');S.combat=null;if(fz){S.fathomLost=1;endRun(1);S.screen='win'}else{endRun(0);S.screen='over'}render();return}
  if(S.combat&&!alive().length&&!busy){busy=true;await victoryBeat();busy=false;winFight()}
 }
 async function endTurn(){
@@ -3521,7 +3522,7 @@ async function endTurn(){
   if(S.hp<=0)break;
  }
  busy=false;
- if(S.hp<=0){S.combat=null;endRun(0);S.screen='over';render();return}
+ if(S.hp<=0){const fz=S.combat&&S.combat.enemies.some(e=>e.key==='fathom');S.combat=null;if(fz){S.fathomLost=1;endRun(1);S.screen='win'}else{endRun(0);S.screen='over'}render();return}
  if(!alive().length){busy=true;await victoryBeat();busy=false;winFight();return}
  startTurn();render();
 }
@@ -3535,7 +3536,7 @@ function winFight(){
   if((S.ch||1)<CH.length-1){const b=E[k.enemies[0].key].n;let gold=70+rnd(21);if(has('purse'))gold=Math.round(gold*1.5);if(has('greedcoin'))gold*=2;if(tw('gold'))gold*=2;
    S.reward={title:b+' falls silent',gold,cards:upRoll(rollCards(rwN(),'elite'),1),potion:pick(Object.keys(T)),relic:null,relics:bossTrio(),graft:salvageFor(k),got:{},next:1};S.screen='reward';render();return}
   if(S.fathom&&!S.fathomBeat&&k.enemies[0].key!=='fathom'){let gold=60;S.reward={title:E[k.enemies[0].key].n+' falls silent',gold,cards:upRoll(rollCards(rwN(),'rare'),1),potion:pick(Object.keys(T)),relic:null,got:{},next:'fathom'};S.screen='reward';render();return}
-  if(k.enemies[0].key==='fathom'){S.fathomBeat=1;META.fathom=0}
+  if(k.enemies[0].key==='fathom'){S.fathomBeat=1}
   endRun(1);S.screen='win';render();return}
  if(k.mb){let gold=100;if(has('purse'))gold=Math.round(gold*1.5);if(has('greedcoin'))gold*=2;if(tw('gold'))gold*=2;S.stats.bosses=(S.stats.bosses||0);
   S.reward={title:E[k.enemies[0].key].n+' falls silent',gold,cards:upRoll(rollCards(rwN(),'rare'),1),potion:pick(Object.keys(T)),relic:null,relics:bossTrio(),graft:salvageFor(k),got:{}};S.screen='reward';render();return}
@@ -3871,12 +3872,12 @@ function unlockV(){const U=S.unl||[],i=S.unlI||0;if(i>=U.length)return '';const 
 function vEnd(win){
  const st=S.stats,bc=st.cd&&Object.entries(st.cd).sort((a,b)=>b[1]-a[1])[0],L=lvlOf(hero());
  const art=win?(S.fathomBeat&&SPR.fathom?SPR.fathom:SPR[chap().boss]):skinSvg(hero(),SPR[hero()]);
- return `<section class="scene end"><div class="pic pxend" style="background-image:url(${PXI(win?'victory':'defeat')})">${art.replace('class="spin"','').replace('class="bob"','')}</div><h1>${win?(S.fathomBeat?'Fathom sinks for good':(chap().endT||CH[CH.length-1].endT||'The last boss goes cold')):'Your air ran out'}</h1>
- <p class="lead">${win?(S.fathomBeat?'The iron leviathan settles into the trench and the whole sea goes quiet.':(chap().endL||CH[CH.length-1].endL||'The drowned city can rest.')):`The depths keep ${HN()} for now, in ${chap().n}.${st.killer?` ${st.killer} landed the last blow.`:''}`}</p>
+ return `<section class="scene end"><div class="pic pxend" style="background-image:url(${PXI(win?'victory':'defeat')})">${art.replace('class="spin"','').replace('class="bob"','')}</div><h1>${win?(S.fathomLost?'Fathom drags you back up':S.fathomBeat?'Fathom sinks for good':(chap().endT||CH[CH.length-1].endT||'The last boss goes cold')):'Your air ran out'}</h1>
+ <p class="lead">${win?(S.fathomLost?'You stopped the Clockheart, but the iron serpent was too much this time. The dive still counts as a win.':S.fathomBeat?'The iron leviathan settles into the trench and the whole sea goes quiet.':(chap().endL||CH[CH.length-1].endL||'The drowned city can rest.')):`The depths keep ${HN()} for now, in ${chap().n}.${st.killer?` ${st.killer} landed the last blow.`:''}`}</p>
  ${S.fun?`<p class="mute">Fun dive \u00b7 ${(S.tw||[]).map(TWN).join(', ')}</p>`:''}
  ${S.daily?`<p class="dscore">Daily score <b>${S.dailyScore||0}</b>${META.best[S.daily]!=null?` \u00b7 today\u2019s best ${META.best[S.daily]}`:''}</p>`:''}
  <div class="stats"><div><b>${S.ch||1}</b>Chapter reached</div><div><b>${st.depth}</b>Depth reached</div><div><b>${st.kills}</b>Monsters beaten</div><div><b>${st.dmg||0}</b>Damage dealt</div><div><b>${st.big||0}</b>Biggest hit${st.bigc?`<small>${C[st.bigc].n}</small>`:''}</div><div><b>${bc?C[bc[0]].n:'None'}</b>Best card${bc?`<small>${bc[1]} damage</small>`:''}</div><div><b>${st.turns||0}</b>Turns played</div><div><b>${S.deck.length}</b>Cards in deck</div></div>
- <p class="xpline">${S.fun?'Fun dives earn no XP, so levels and unlocks stay as they were.':`${HN()} earned <b>${S.xpGain||0} XP</b>${S.lvlUp?` and reached <b>level ${S.lvlUp}</b>: ${(PERKS.find(p=>p[0]===S.lvlUp)||[0,''])[1]}`:` \u00b7 level ${L}`}.${win&&!S.daily&&tideOf(hero())>(S.tide||0)?` <b>Tide ${tideOf(hero())}</b> is open.`:''}${win&&META.fathom&&!S.fathomBeat?' <b>Fathom rises on your next dive.</b>':''}`}</p>
+ <p class="xpline">${S.fun?'Fun dives earn no XP, so levels and unlocks stay as they were.':`${HN()} earned <b>${S.xpGain||0} XP</b>${S.lvlUp?` and reached <b>level ${S.lvlUp}</b>: ${(PERKS.find(p=>p[0]===S.lvlUp)||[0,''])[1]}`:` \u00b7 level ${L}`}.${win&&!S.daily&&tideOf(hero())>(S.tide||0)?` <b>Tide ${tideOf(hero())}</b> is open.`:''}${win&&fPend()&&!S.fathomBeat?' <b>Fathom rises on your next dive.</b>':''}`}</p>
  ${xpBarV()}
  <div class="row"><button class="ghost" data-act="home">Home</button><button class="pri big" data-act="new">Dive again</button></div>${unlockV()}</section>`;
 }
@@ -4144,9 +4145,9 @@ function save(){
 function act(a,ds){
  const k=S&&S.combat;
  switch(a){
- case'new':pickHero=true;funPick=false;panel=null;if(!HEROES[pickSel]||!heroOpen(pickSel))pickSel='wren';pickTide=Math.min(pickTide,tideOf(pickSel));render();break;
+ case'new':pickHero=true;funPick=false;panel=null;if(!HEROES[pickSel]||!heroOpen(pickSel))pickSel='wren';pickTide=tideOf(pickSel);render();break;
  case'hlock':{const hh=HEROES[ds.id];if(hh)toast(hh.n+' unlocks when any diver reaches level '+HUNL[ds.id]+'. Your best is level '+topLvl()+'.');break}
- case'hero':if(!heroOpen(ds.id))break;Snd.sfx('ui');pickSel=ds.id;pickTide=Math.min(pickTide,tideOf(pickSel));render();break;
+ case'hero':if(!heroOpen(ds.id))break;Snd.sfx('ui');pickSel=ds.id;pickTide=tideOf(pickSel);render();break;
  case'tide':Snd.sfx('ui');pickTide=+ds.i;render();break;
  case'go':if(!heroOpen(pickSel))pickSel='wren';pickHero=false;if(funPick){const t=funTw.length?funTw.slice():[pick(TWISTS)[0]];funPick=false;startDive(pickSel,{tide:pickTide,fun:1,tw:t});setTimeout(()=>{try{0}catch(_){}},900/SET.speed)}else startDive(pickSel,{tide:pickTide});break;
  case'fun':pickHero=true;funPick=true;panel=null;if(!HEROES[pickSel]||!heroOpen(pickSel))pickSel='wren';pickTide=Math.min(pickTide,tideOf(pickSel));render();break;
@@ -6949,7 +6950,7 @@ async function csRest(method,q,body){const r=await fetch(CS.url+'/rest/v1/tidewo
 function csDeep(a,b){if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);if(typeof a==='boolean'||typeof b==='boolean')return !!a||!!b;
  if(Array.isArray(a)||Array.isArray(b)){const o=[...(Array.isArray(b)?b:[])],sn=new Set(o.map(x=>JSON.stringify(x)));for(const x of (Array.isArray(a)?a:[]))if(!sn.has(JSON.stringify(x)))o.push(x);return o}
  if(a&&b&&typeof a==='object'&&typeof b==='object'){const o={...b};for(const k in a)o[k]=k in b?csDeep(a[k],b[k]):a[k];return o}return a!==undefined&&a!==null?a:b}
-function csLoadIn(ch){try{if(ch.includes(METAK)){const m=JSON.parse(localStorage.getItem(METAK)||'{}');for(const k in m)META[k]=m[k];migrateMeta();if(!m.hOpen){delete META.hOpen};migHero()}
+function csLoadIn(ch){try{if(ch.includes(METAK)){const m=JSON.parse(localStorage.getItem(METAK)||'{}');for(const k in m)META[k]=m[k];migrateMeta();migFathom();if(!m.hOpen){delete META.hOpen};migHero()}
  if(ch.includes(SETK)){const st=JSON.parse(localStorage.getItem(SETK)||'{}');Object.assign(SET,st)}
  if(ch.includes(KEY)&&(showTitle||!S)){const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.screen&&s.map){const k=s.combat;if(k){delete k.fightAt;delete k.turnAt;delete k.banner;delete k.intro;(k.enemies||[]).forEach(e=>{delete e.dieAt})}S=s;hasSave=true}else if(!s){S=null;hasSave=false}}}catch(e){}}
 async function csSync(manual){if(!csOn()||!CSY.uid||csBusy||!navigator.onLine)return;csBusy=true;
@@ -7000,7 +7001,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 93</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 94</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
