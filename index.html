@@ -1638,6 +1638,8 @@ html.calm .lar .lapl i,html.calm .lar .labub i{animation:none!important}
 html.calm .lar .labub{display:none}
 body.lowfx .lar .labub i:nth-child(n+8){display:none}
 .card .cost.gcdn{background:radial-gradient(#b8ffcf,#2f9a52)!important;color:#062010!important}.card .cost.gcup{background:radial-gradient(#ffb8b8,#a33)!important;color:#2a0606!important}.ptile.t-x{border-color:#b04cff;background:linear-gradient(135deg,#2a0f33,#170a1f);box-shadow:0 0 12px #b04cff44}.card.grafted.gcur{box-shadow:0 0 0 2px #b04cffaa,0 0 12px #b04cff88}.card.fuse{outline:2px dashed #7fd6ff;outline-offset:3px}
+html body .s-combat .field>.player.ent:not(.dead):not(.dying):not(.jhit) .spr:has(.pxf[href*="rnix-idle"]),html body.lowfx.arenaon .s-combat .field>.player.ent:not(.dead):not(.dying):not(.jhit) .spr:has(.pxf[href*="rnix-idle"]){filter:drop-shadow(0 6px 5px #000a)!important}
+.dvsay{position:fixed;z-index:40;transform:translateY(-100%);background:#f4ecd8;color:#1b1206;font:800 14px/1.25 system-ui,sans-serif;padding:7px 11px;border-radius:12px;border:2px solid #1b1206;box-shadow:3px 3px 0 #0008;pointer-events:none;animation:dvIn .18s ease-out}.dvsay::after{content:'';position:absolute;left:18px;bottom:-9px;border:8px solid transparent;border-top-color:#1b1206;border-bottom:0}.dvsay::before{content:'';position:absolute;left:20px;bottom:-5px;border:6px solid transparent;border-top-color:#f4ecd8;border-bottom:0;z-index:1}.dvsay.out{opacity:0;transition:opacity .3s}@keyframes dvIn{from{opacity:0;transform:translateY(-90%) scale(.85)}}html.calm .dvsay{animation:none}
 </style>
 </head>
 <body>
@@ -2766,7 +2768,7 @@ const Snd=(()=>{
  /* ---------- music: original generated tracks, one per place ---------- */
  let musB=null,fxB=null,mus=null;
  let revIn=null;
-function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain();musB.connect(master);fxB.connect(master);
+function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain();{const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=70;hp.Q.value=.6;musB.connect(hp);hp.connect(master)}fxB.connect(master);
  /* a long dark echo, like sound in a flooded hall, under all the music */
  try{const n=Math.floor(ctx.sampleRate*4.2),ir=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let l=0;for(let i=0;i<n;i++){l=l*.86+(Math.random()*2-1)*.14;d[i]=l*Math.pow(1-i/n,2.6)*2.2}}
   const cv=ctx.createConvolver();cv.buffer=ir;const wet=ctx.createGain();wet.gain.value=.55;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=90;revIn=ctx.createGain();revIn.connect(hp);hp.connect(cv);cv.connect(wet);wet.connect(musB)}catch(e){revIn=null}
@@ -2782,6 +2784,7 @@ function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain(
   map3:{bpm:54,root:44,sc:[0,2,3,5,7,8,11],prog:[0,5,3,4],arp:[0,4,7,4],al:.028,pad:.055,bass:1,drum:0,wave:'sine'},
   shop:{bpm:96,root:60,sc:[0,2,4,5,7,9,11],prog:[0,3,4,0],arp:[0,2,4,7,4,2],al:.032,pad:.03,bass:1,drum:0,wave:'triangle'},
   rest:{bpm:56,root:55,sc:[0,2,4,7,9],prog:[0,3,4,2],arp:[0,2,4],al:.022,pad:.05,bass:0,drum:0,wave:'sine'},
+  keeper:{bpm:50,root:50,sc:[0,2,3,5,7,9,10],prog:[0,4,5,3],arp:[0,4,7,4,9,7,4,2],al:.02,pad:.055,bass:0,drum:0,wave:'sine',bell:1,whale:1,ml:.05,mel:['4 _ _ 6 7 _ _ _','8 _ 7 _ 6 _ 4 _','5 _ _ _ 4 _ 2 _','4 _ _ _ _ _ _ _']},
   fight:{bpm:100,root:42,sc:[0,2,3,5,7,8,10],prog:[0,0,5,6],arp:[0,4,7,4,0,4,7,9],al:.026,pad:.035,bass:2,drum:1,wave:'square'},
   elite:{bpm:108,root:41,sc:[0,1,3,5,6,8,10],prog:[0,1,0,6],arp:[0,3,6,3],al:.026,pad:.04,bass:2,drum:2,wave:'sawtooth'},
   boss:{bpm:116,root:38,sc:[0,1,3,5,7,8,10],prog:[0,5,1,0],arp:[0,7,3,7,0,7,5,7],al:.028,pad:.045,bass:2,drum:3,wave:'sawtooth'},
@@ -2817,7 +2820,7 @@ function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain(
    const tm=setInterval(()=>{if(!ctx||ctx.state!=='running')return;const end=ctx.currentTime+.4;if(nt<ctx.currentTime-.5)nt=ctx.currentTime+.05;
     while(nt<end){pt(BS[(n>>2)%4],.18,'sawtooth',.035,nt);if(n%2)pt(ML[(n>>2)%4]*(n%4===3?2:1),.08,'square',.02,nt);n++;nt+=st}},90);
    mus={b:bb,tm,name};return}
-  if(!ctx||!on||!TR[name])return;busses();stopMus();const T0=TR[name],calm=name==='shop'||name==='rest',T=calm?T0:{drone:1,creak:1,bell:1,dark:1,whale:1,...T0,al:(T0.al||0)*.7},b=ctx.createGain(),t0=ctx.currentTime+.1;b.gain.setValueAtTime(.0001,t0);b.gain.exponentialRampToValueAtTime(1,t0+2.5);b.connect(musB);if(revIn)b.connect(revIn);
+  if(!ctx||!on||!TR[name])return;busses();stopMus();const T0=TR[name],calm=name==='shop'||name==='rest'||name==='keeper',T=calm?T0:{drone:1,creak:1,bell:1,dark:1,whale:1,...T0,al:(T0.al||0)*.7},b=ctx.createGain(),t0=ctx.currentTime+.1;b.gain.setValueAtTime(.0001,t0);b.gain.exponentialRampToValueAtTime(1,t0+2.5);b.connect(musB);if(revIn)b.connect(revIn);
   const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=T.dark?(T.drum>1?1300:950):name==='fight'||name==='boss'||name==='elite'?2200:1400;lp.connect(b);
   const step=60/T.bpm/2;let nt=t0,i=0;
   const deg=(d,o=0)=>{const n=T.sc.length;return T.root+12*(Math.floor(d/n)+o)+T.sc[((d%n)+n)%n]};
@@ -2826,7 +2829,7 @@ function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain(
     if(s===0&&T.pad){[0,2,4].forEach((x,j)=>{const f=NT(deg(ch+x,0));[f,f*1.004].forEach(ff=>tone(T.wave==='square'?'triangle':'sawtooth',ff,0,nt,.4,T.pad/(j+2),step*8-.2,lp))})}
     const a=T.arp[i%T.arp.length];if(T.al&&(T.drum<3||s%2===0))tone(T.wave,NT(deg(ch+a,1)),0,nt,.005,T.al,step*.9,lp);
     if(T.bass&&(s===0||s===4||(T.bass>1&&(s===3||s===6))))tone('sine',NT(deg(ch,-1)),0,nt,.01,T.bass>2?.16:.11,step*(T.bass>1?1.4:3),b);
-    if(T.drone&&s===0&&bar%2===0){[0,7].forEach((x,j)=>{const f=NT(T.root-12+x);tone('sawtooth',f,0,nt,1.2,j?.018:.03,step*16-1,lp);tone('sine',f*.5,0,nt,1.2,.05,step*16-1,b)})}
+    if(T.drone&&s===0&&bar%2===0){[0,7].forEach((x,j)=>{const f=NT(T.root-12+x);tone('sawtooth',f,0,nt,1.2,j?.009:.015,step*16-1,lp)})}
     if(T.bell&&s===0&&bar%2===1){const f=NT(deg(ch+4,2));tone('sine',f,0,nt,.003,.05,2.2,b);tone('sine',f*2.76,0,nt,.002,.012,1.2,b);tone('sine',f*5.4,0,nt,.002,.006,.6,b)}
     if(T.horn&&s===4&&bar%4===2){const f=NT(T.root-12);tone('sawtooth',f,f*.97,nt,.9,.045,step*10,lp);tone('sawtooth',f*1.5,f*1.46,nt,1.1,.02,step*9,lp)}
     if(T.whale&&s===2&&bar%8===5&&revIn){const f=NT(T.root+12+[0,3,7][bar%3]);tone('sine',f,f*.62,nt,1.4,.035,3.2,revIn);tone('sine',f*1.5,f*.9,nt+.4,1.2,.012,2.6,revIn)}
@@ -2843,7 +2846,7 @@ function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain(
   if(!ctx||!on||amb)return;bufs();const t=ctx.currentTime,bus=ctx.createGain();bus.gain.setValueAtTime(.0001,t);bus.gain.exponentialRampToValueAtTime(RET?.8:.55,t+2);busses();bus.connect(musB||master);
   const low=(RET?2:1)*{fight:55,deep:46,elite:49,boss:41,forge:50,forgeE:47,queen:38,maw:30,abyss:40,abyssE:43,heart:36}[kind]||55,src=[];
   const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=RET?560:280;lp.connect(bus);
-  [[low,'sine',.09],[low*1.5+.6,'triangle',.035],[low*2.01,'sine',.025]].forEach(([f,ty,v])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=ty;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(lp);o.start();src.push(o)});
+  /*V121: the steady low hum is gone; water, ticks, drips and creaks stay*/
   const lf=ctx.createOscillator(),lg=ctx.createGain();lf.frequency.value=.07;lg.gain.value=110;lf.connect(lg);lg.connect(lp.frequency);lf.start();src.push(lf);
   const w=ctx.createBufferSource();w.buffer=brown;w.loop=true;const wf=ctx.createBiquadFilter();wf.type='lowpass';wf.frequency.value=kind==='deep'||kind.startsWith('abyss')?320:480;const wg=ctx.createGain();wg.gain.value=.11;w.connect(wf);wf.connect(wg);wg.connect(bus);w.start();src.push(w);
   const sw=ctx.createOscillator(),sg=ctx.createGain();sw.frequency.value=.11;sg.gain.value=.05;sw.connect(sg);sg.connect(wg.gain);sw.start();src.push(sw);
@@ -2876,7 +2879,8 @@ function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain(
  else if(n==='swim'){hush(t,.5,.28,'bandpass',500,1,1400,1,d);bub(t+.05,4,520,d)}
 }catch(e){}}
 let mlp=null;function muffle(v){if(!ctx||!musB)return;try{if(!mlp){mlp=ctx.createBiquadFilter();mlp.type='lowpass';mlp.frequency.value=20000;mlp.Q.value=.7;musB.disconnect();musB.connect(mlp);mlp.connect(master)}if(mlp.__v!==!!v){mlp.__v=!!v;mlp.frequency.setTargetAtTime(v?650:20000,ctx.currentTime,.3)}}catch(e){}}
-return{sfx,juice,muffle,growl,scene:setScene,toggle,isOn:()=>on,vols,sting,ok:()=>!!(ctx&&on&&ctx.state==='running'),setRetro,isRetro:()=>RET,_init:()=>{init();unlock()}};
+function blip(kind,i){if(!ctx||!on||ctx.state!=='running')return;busses();const V={wren:[175,'square',.045,0],marla:[290,'triangle',.07,0],nix:[118,'sawtooth',.03,1],k1:[98,'triangle',.07,0],k2:[86,'sawtooth',.03,1],k3:[72,'sine',.1,0]}[kind]||[180,'square',.045,0];const t=ctx.currentTime+.005,h=Math.sin((i+1)*12.9898)*43758.5453,r=h-Math.floor(h),f=V[0]*(1+(r-.4)*.35),ty=RET?(V[1]==='sine'?'triangle':V[1]==='triangle'?'square':V[1]):V[1];try{tone(ty,f,f*(.86+r*.1),t,.006,V[2],.06+r*.03,fxB);tone('sine',f*2,f*1.8,t,.004,V[2]*.35,.05,fxB);if(V[3])hush(t,.07,.035,'bandpass',f*6,3,0,1,fxB)}catch(e){}}
+ return{sfx,blip,juice,muffle,growl,scene:setScene,toggle,isOn:()=>on,vols,sting,ok:()=>!!(ctx&&on&&ctx.state==='running'),setRetro,isRetro:()=>RET,_init:()=>{init();unlock()}};
 })();
 
 /* ---------- motion helpers ---------- */
@@ -3845,7 +3849,7 @@ async function playCard(i,t){
   k.gmul=gMul(c,'d');k.gbm=gMul(c,'b');try{d.f(t)}finally{k.sxOn=0;k.gmul=0;k.gbm=0}
   k.npt=(k.npt||0)+1;if(d.t==='A'){k.apt=(k.apt||0)+1;if(k.apt===3&&has('pearlb'))gainB(4)}if(k.npt===5&&has('orrery')){k.energy++;draw(1);addFx('p','Orrery: +1 energy','st')}if(has('idol')){const a=alive();if(a.length)dealTo(pick(a),2)}
   if(c.g){graftFx(c.g,c,'play');if(alive().length<al0)graftFx(c.g,c,'kill');try{gAfter(c,gfirst)}catch(_){}}
-  const dd=hp0-k.enemies.reduce((a,e)=>a+Math.max(0,e.hp),0);if(dd>0){S.stats.dmg=(S.stats.dmg||0)+dd;S.stats.cd=S.stats.cd||{};S.stats.cd[c.id]=(S.stats.cd[c.id]||0)+dd;if(dd>(S.stats.big||0)){S.stats.big=dd;S.stats.bigc=c.id}if(dd>=20&&canFx()){quake();try{navigator.vibrate&&navigator.vibrate(25)}catch(_){}}}
+  const dd=hp0-k.enemies.reduce((a,e)=>a+Math.max(0,e.hp),0);if(dd>0){S.stats.dmg=(S.stats.dmg||0)+dd;S.stats.cd=S.stats.cd||{};S.stats.cd[c.id]=(S.stats.cd[c.id]||0)+dd;if(dd>(S.stats.big||0)){S.stats.big=dd;S.stats.bigc=c.id}if(dd>=20)setTimeout(()=>{try{dvSay('hit')}catch(_){}},350);if(dd>=20&&canFx()){quake();try{navigator.vibrate&&navigator.vibrate(25)}catch(_){}}}
   if(twice&&(S&&S.combat===k)){
    if(alive().length){
     acting=d.n+' again';render();
@@ -4522,7 +4526,7 @@ function render(){
  fxRest(fxS);loopSync(app);handSlide(hR);
  
  runFx();dealFx();
- Snd.scene(scr==='combat'&&S.combat?fightKind(S.combat):scr==='title'?'home':scr==='pick'?'menu':scr==='shop'?'shop':scr==='rest'?'rest':scr==='win'||scr==='over'?null:['map','event','reward','chest','chapter','wreck','trench'].includes(scr)?((S.ch||1)>2?'map3':(S.ch||1)>1?'map2':'map'):null,scr==='combat'&&S.combat&&S.combat.enemies.some(e=>e.p2&&e.hp>0)?`x2:${S.combat.enemies.find(e=>e.p2&&e.hp>0).key}:1:${Math.min(3,S.ch||1)}`:scr==='combat'&&S.combat&&(S.combat.kind==='boss'||S.combat.kind==='elite')&&S.combat.enemies[0]?`x:${S.combat.enemies[0].key}:${S.combat.kind==='boss'?1:0}:${Math.min(3,S.ch||1)}`:null);
+ Snd.scene(scr==='combat'&&S.combat?fightKind(S.combat):scr==='title'?'home':scr==='pick'?'menu':scr==='shop'?'shop':scr==='rest'?'rest':scr==='bless'?'keeper':scr==='win'||scr==='over'?null:['map','event','reward','chest','chapter','wreck','trench'].includes(scr)?((S.ch||1)>2?'map3':(S.ch||1)>1?'map2':'map'):null,scr==='combat'&&S.combat&&S.combat.enemies.some(e=>e.p2&&e.hp>0)?`x2:${S.combat.enemies.find(e=>e.p2&&e.hp>0).key}:1:${Math.min(3,S.ch||1)}`:scr==='combat'&&S.combat&&(S.combat.kind==='boss'||S.combat.kind==='elite')&&S.combat.enemies[0]?`x:${S.combat.enemies[0].key}:${S.combat.kind==='boss'?1:0}:${Math.min(3,S.ch||1)}`:null);
  if((scr==='win'||scr==='over')&&lastSting!==S){lastSting=S;Snd.sting(scr==='win')}
  if(!busy&&S)save();
 }
@@ -7284,7 +7288,7 @@ const PXARENA={
 const PAC={};
 function paintArena(c,a){const key=c+'-'+a,P=PXARENA[key];if(!P)return null;if(!PAC[key])PAC[key]=`<div class="parena" aria-hidden="true"><div class="pablur" style="background-image:url(${PXI('arena-'+P[0])})"></div><div class="paimg px" style="--fy:${P[1]}"><div class="pabg" style="background-image:url(${PXI('arena-'+P[0])})"></div><div class="parefl" style="background-image:url(${PXI('arena-'+P[0])})"></div><svg viewBox="0 0 1536 1024" preserveAspectRatio="none"><defs><linearGradient id="paRayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8fdff" stop-opacity=".5"/><stop offset="1" stop-color="#e8fdff" stop-opacity="0"/></linearGradient><radialGradient id="paLampG"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".8"/><stop offset=".4" stop-color="#ffb84a" stop-opacity=".3"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient><radialGradient id="paCoolG"><stop offset="0" stop-color="#c8ffff" stop-opacity=".8"/><stop offset=".45" stop-color="#40d8ff" stop-opacity=".3"/><stop offset="1" stop-color="#40d8ff" stop-opacity="0"/></radialGradient><radialGradient id="paCoralV"><stop offset="0" stop-color="#ffc8ff" stop-opacity=".8"/><stop offset=".45" stop-color="#c040ff" stop-opacity=".3"/><stop offset="1" stop-color="#c040ff" stop-opacity="0"/></radialGradient><radialGradient id="paLavaG"><stop offset="0" stop-color="#fff0a0" stop-opacity=".8"/><stop offset=".45" stop-color="#ff6a10" stop-opacity=".4"/><stop offset="1" stop-color="#ff4a00" stop-opacity="0"/></radialGradient></defs>${P[2]()}</svg></div><div class="pashade"></div></div>`;return PAC[key]}
 /* ---------- pixel art (SpriteCook): every animation is a strip of frames stepped by CSS, so a redraw never restarts it and a move can start it from frame one ---------- */
-const PXI=n=>'art/px-'+n+'.webp';
+const PXI=n=>'art/px-'+n+'.webp'+(n==='rnix-idle'?'?v=javi1':'');
 const PXK=new Set();
 const PX_ELITE=new Set(['sentinel','pump','lampwatch','drainmaw','verger','choir','weathercock','tug','minelayer','hauler','crucible','press','epress','alphahound','stoker','smelter','cauldron','pyre','anvil','matriarch','pendulum','warden','diver2','ediver','angler','matron','cantor','echoshell','wraith','bosun','figurehead','quartermaster','golem','shellk']);
 const PX_FILE={wraith:'glowwraith',ediver:'diver',epress:'press'};
@@ -7491,7 +7495,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 120</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 121</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8221,12 +8225,13 @@ keeperIn=function(){if(!S||showTitle||S.screen!=='bless'||!S.bless||S.bless.done
   await wait(650);
   const tx=document.createElement('div');tx.className='ktext';tx.innerHTML=`<small>${ch>1?'Chapter '+ch:'Before the dive'}</small><b>${K.n}</b><span></span>`;ov.appendChild(tx);
   tx.animate([{opacity:0,transform:'translateY(2cqh)'},{opacity:1,transform:'none'}],{duration:400,fill:'forwards'});
-  const spn=tx.querySelector('span');for(const c of line){if(!ov.isConnected)return;if(ov.__fast){spn.textContent=line;break}spn.textContent+=c;await wait(26)}if(ov.__fast)tx.getAnimations().forEach(a=>{try{a.finish()}catch(_){}});
+  const spn=tx.querySelector('span');let vi=0;for(const c of line){if(!ov.isConnected)return;if(ov.__fast){spn.textContent=line;break}spn.textContent+=c;if(/[A-Za-z]/.test(c)&&vi++%3===0)try{Snd.blip('k'+ch,vi)}catch(_){}await wait(26)}if(ov.__fast)tx.getAnimations().forEach(a=>{try{a.finish()}catch(_){}});
   await wait(300);
   const row=document.createElement('div');row.className='kgifts';ov.appendChild(row);
   const gs=b.o.map((oid,i)=>{const g=document.createElement('button');g.className='kgift'+(i===2?' cost':'');g.innerHTML=`<b>${BTIER[i]}</b><span>${kwify(BOPT[oid].t)}</span>`;row.appendChild(g);
    g.animate([{opacity:0,transform:'translateY(14cqh) scale(.8)'},{opacity:1,transform:'translateY(-1.5cqh) scale(1.03)',offset:.7},{opacity:1,transform:'none'}],{duration:ov.__fast?200:650,delay:ov.__fast?0:i*160,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'}).onfinish=()=>{g.style.animation=`kbob ${2+i*.3}s ease-in-out infinite`};setTimeout(()=>{try{Snd.sfx('ui')}catch(e){}},i*160+200);return g});
-  gs.forEach((g,i)=>g.onclick=e=>{e.stopPropagation();if(row.dataset.done)return;row.dataset.done=1;
+  gs.forEach(g=>{g.addEventListener('pointerenter',()=>{if(!row.dataset.done)try{Snd.sfx('hover')}catch(_){}});g.addEventListener('pointerdown',()=>{if(!row.dataset.done)try{Snd.sfx('hover')}catch(_){}})});
+  gs.forEach((g,i)=>g.onclick=e=>{e.stopPropagation();if(row.dataset.done)return;row.dataset.done=1;try{Snd.sfx('relic');Snd.juice('rare')}catch(_){}
    gs.forEach((x,j)=>{x.style.animation='none';if(j===i)x.animate([{transform:'scale(1)'},{transform:'scale(1.12)',boxShadow:'0 0 0 3px #f5c76a,0 0 30px #ffe08a'},{transform:'scale(1.06)',boxShadow:'0 0 0 3px #f5c76a,0 0 18px #ffe08a'}],{duration:400,fill:'forwards'});else x.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(10cqh)'}],{duration:500,fill:'forwards'})});
    setTimeout(()=>{ov.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'}).onfinish=()=>ov.remove();setTimeout(()=>ov.remove(),800);try{act('bless',{i:String(i)})}catch(err){}},650)});
  })();
@@ -8369,6 +8374,29 @@ function salvPick(keys,opt){opt=opt||{};const pool=gPool(),h=typeof hero==='func
 /* hooks: homing fins come first, pilot lights warm up each turn, parts grow after a win, pearls open */
 try{const _stt=startTurn;startTurn=function(){const k=S.combat;if(k&&k.turn===0){const fin=k.draw.filter(c=>gHas(c,'innate'));if(fin.length){k.draw=k.draw.filter(c=>!fin.includes(c)).concat(fin)}}_stt.apply(this,arguments);try{gStartTurn()}catch(e){}}}catch(e){}
 try{const _wf=winFight;winFight=function(){let op=null;try{gGrowAfterWin();op=S.deck.find(c=>c.g&&GP(c.g).pearl&&c.g.l>=5)}catch(e){}const r=_wf.apply(this,arguments);try{if(op&&S.reward&&!rGrafts(S.reward).length){const h=hero(),G=shuffle(Object.keys(GK).filter(x=>{const q=GK[x];return q.tier==='r'&&!q.pearl&&(!q.h||q.h===h)})).slice(0,3).map(x=>mkPart(x,null,0,'Pearl'));if(G&&G.length){S.reward.graft=G;S.reward.pearl=op.u;S.reward.got=S.reward.got||{};render()}}}catch(e){}return r}}catch(e){}
+/*V121 diver talk lines: a short speech bubble with a voice, at a boss, low air, a part drop and a big hit*/
+const DVL={
+ wren:{boss:['Big one. Mind the rivets.','That\u2019s a lot of scrap walking.','Alright. Let\u2019s take it apart.'],low:['Tank\u2019s leaking. Keep going.','Air\u2019s getting thin.','Not done yet.'],part:['Now that\u2019s a good part.','I can bolt that on.','Salvage! Hand me the wrench.'],hit:['Ha! Rattled it.','That\u2019s how you hit.','Clang!']},
+ marla:{boss:['Ooh, look at the size of you!','Lights up. Let\u2019s see you.','Stay close to the lamp.'],low:['Okay, that hurt.','Breathe, Marla. Breathe.','My lamp\u2019s flickering\u2026'],part:['Shiny! I\u2019m keeping it.','Ooh, a part for my kit!','That\u2019ll glow nicely.'],hit:['Did you see that?!','Bright and loud!','Wow, that worked!']},
+ nix:{boss:['Bigger they are\u2026','I\u2019ll find the soft spot.','Hold still. This stings.'],low:['Just a scratch.','Getting sloppy, Nix.','Air\u2019s low. Make it quick.'],part:['Mine now.','Finders keepers.','That\u2019ll be useful.'],hit:['Right where it hurts.','Too easy.','Didn\u2019t see that coming.']}};
+let dvLast=0,dvLastT={},dvLastLine='';
+function dvSay(kind,force){try{if(!S||!S.combat||S.screen!=='combat')return;const h=typeof hero==='function'?hero():'wren',L=DVL[h]&&DVL[h][kind];if(!L)return;const now=performance.now(),k=S.combat;
+ if(!force&&now-dvLast<9000)return;if(kind==='hit'&&now-(dvLastT.hit||0)<30000)return;if(kind!=='hit'&&kind!=='part'){k.said=k.said||{};if(k.said[kind])return;k.said[kind]=1}
+ if(kind==='hit'&&Math.random()<.45)return;
+ const sp=document.querySelector('.s-combat .field>.player .spr');if(!sp)return;const r=sp.getBoundingClientRect();if(r.width<8)return;
+ let line=L[Math.random()*L.length|0];if(line===dvLastLine)line=L[(L.indexOf(line)+1)%L.length];dvLastLine=line;dvLast=now;dvLastT[kind]=now;
+ document.querySelectorAll('.dvsay').forEach(x=>x.remove());const b=document.createElement('div');b.className='dvsay';b.setAttribute('role','status');b.innerHTML='<span></span>';document.body.appendChild(b);
+ const W=Math.min(220,innerWidth*.5);b.style.maxWidth=W+'px';const x=Math.max(6,Math.min(innerWidth-W-6,r.left+r.width*.35)),y=Math.max(60,r.top-8);b.style.left=x+'px';b.style.top=y+'px';
+ const s=b.firstChild;let i=0,vi=0;const calm=document.documentElement.classList.contains('calm');
+ const step=()=>{if(!b.isConnected)return;if(calm){s.textContent=line;for(let j=0;j<Math.ceil(line.length/4);j++)setTimeout(()=>{try{Snd.blip(h,j)}catch(_){}},j*70);return}const c=line[i++];s.textContent+=c;if(/[A-Za-z]/.test(c)&&vi++%2===0)try{Snd.blip(h,vi)}catch(_){}if(i<line.length)setTimeout(step,32)};step();
+ setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),400)},1300+line.length*32+900)}catch(e){}}
+/* boss entrance: once the intro is over */
+try{const _sf=startFight;startFight=function(keys,kind){const r=_sf.apply(this,arguments);try{const k=S.combat;if(k&&(kind==='boss'||k.kind==='boss')){let n=0;const go=()=>{if(!S||S.combat!==k||n++>40)return;if(k.intro&&(k.intro.wait||performance.now()-k.intro.at<2600)||busy){setTimeout(go,500);return}dvSay('boss',1)};setTimeout(go,2800)}}catch(e){}return r}}catch(e){}
+/* a part is coming: elites and bosses drop salvage */
+try{const _vb=victoryBeat;victoryBeat=async function(){try{const k=S.combat;if(k&&(k.kind==='elite'||k.kind==='boss'))dvSay('part',1)}catch(e){}return _vb.apply(this,arguments)}}catch(e){}
+/* low air */
+try{const _hp=hurtP;hurtP=function(d){const r=_hp.apply(this,arguments);try{if(S&&S.combat&&S.hp>0&&S.hp<=S.maxHp*.3)setTimeout(()=>dvSay('low'),600)}catch(e){}return r}}catch(e){}
+
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
 </script>
