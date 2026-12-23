@@ -1557,7 +1557,7 @@ body.deskz .s-combat .field .ent.boss{zoom:calc(var(--dz,1)*1.3)}
 body.deskz .s-combat .field .foes{padding-left:4vw!important;column-gap:2vw!important}
 
 /*V113 reward Continue on the right*/
-.scene .rwgo{display:flex;justify-content:flex-end;width:100%;align-self:stretch;margin-top:10px}
+.scene .rwgo{display:flex;justify-content:center;width:100%;align-self:stretch;margin-top:10px}
 .scene .rwgo .pri{margin:0}
 /*V114 scenes and feel*/
 .sinkfx{position:fixed;inset:0;z-index:400;overflow:hidden;background:#02151a;pointer-events:auto}
@@ -1614,6 +1614,29 @@ svg.map .node.pnext{animation:pnext 1s ease-in-out infinite}
 /*V116 hide the old keeper screen under the full-screen scene*/
 body.kpon .scene.bless{visibility:hidden}
 body.kpon #app{background:#031015}
+/*V119 layered arenas*/
+.lar{background:#04161b}
+.lar>*{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
+.lar .lafar{inset:0;background-size:cover;background-position:50% 50%}
+.lar .lafar::after{content:'';position:absolute;inset:0;background:rgba(20,60,70,.27)}
+.lar .lamid{background-size:100% 100%}
+.lar .lafl{left:0;right:0;background-position:50% 0;background-repeat:no-repeat}
+.lar .lash{left:0;right:0;background:rgba(10,25,30,.35)}
+.lar .lapl,.lar .lasd,.lar .labub{inset:0}
+.lar .lapl i{position:absolute;background-size:100% 100%;transform-origin:50% 100%;animation:laSway 2.2s ease-in-out infinite alternate;image-rendering:pixelated}
+@keyframes laSway{from{transform:skewX(calc(-1*var(--sw)))}to{transform:skewX(var(--sw))}}
+.lar .lasd i{position:absolute;border-radius:50%;background:rgba(5,15,20,.43);filter:blur(1px)}
+.lar .labub{overflow:hidden}
+.lar .labub i{position:absolute;bottom:-10px;width:var(--bs);height:var(--bs);border-radius:50%;border:1px solid rgba(200,240,240,.66);animation:laBub linear infinite}
+@keyframes laBub{from{transform:translateY(0)}to{transform:translateY(-110vh)}}
+#arenaL .lar .lashd{inset:0;background:linear-gradient(#0005,#0000 26%,#0000 66%,#0006 82%,#000a)}
+#arenaP{position:fixed;z-index:2;pointer-events:none;overflow:hidden;display:none}
+#arenaP>div{position:absolute;overflow:hidden}#arenaP i{position:absolute;background-size:100% 100%;image-rendering:pixelated;image-rendering:crisp-edges}
+body:not(.arenaon) #arenaP{display:none!important}
+body.laon #arenaF{display:none!important}
+html.calm .lar .lapl i,html.calm .lar .labub i{animation:none!important}
+html.calm .lar .labub{display:none}
+body.lowfx .lar .labub i:nth-child(n+8){display:none}
 </style>
 </head>
 <body>
@@ -7473,7 +7496,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 118</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 119</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8214,6 +8237,53 @@ keeperIn=function(){if(!S||showTitle||S.screen!=='bless'||!S.bless||S.bless.done
  })();
 };
 {const r1=render;render=function(){const out=r1.apply(this,arguments);try{if(!S||S.screen!=='bless'){document.querySelectorAll('.kpov').forEach(x=>x.remove())}document.body.classList.toggle('kpon',!!document.querySelector('.kpov')||!!(S&&S.screen==='bless'&&S.bless&&S.bless.took&&!S.bless.done&&canFx()))}catch(e){}return out}}
+
+/*V119 layered arenas: far wall, middle layer, floor, swaying plants, front corner pieces and rising bubbles, laid out around the diver's feet*/
+const LAM={"anvil-hall":{"far":[256,256],"mw":[384,165,1],"mt":[254,226,1],"fl":[384,216],"pa":[86,232],"pb":[91,92],"l":[256,191],"r":[119,83]},"canal-bridge":{"far":[612,588],"mw":[381,149,0],"mt":[365,291,0],"fl":[384,216],"pa":[88,237],"pb":[91,94],"l":[230,192],"r":[119,117]},"coral-cathedral":{"far":[256,256],"mw":[767,285,0],"mt":[505,719,0],"fl":[384,216],"pa":[102,235],"pb":[82,65],"l":[256,160],"r":[123,87]},"crucible-line":{"far":[256,256],"mw":[384,150,1],"mt":[288,343,0],"fl":[384,216],"pa":[86,232],"pb":[91,92],"l":[256,192],"r":[120,112]},"fathom":{"far":[256,256],"mw":[384,158,0],"mt":[319,322,0],"fl":[384,216],"pa":[81,246],"pb":[64,42],"l":[256,191],"r":[128,125]},"flooded-market":{"far":[510,508],"mw":[381,149,0],"mt":[468,498,0],"fl":[384,216],"pa":[88,237],"pb":[91,94],"l":[251,187],"r":[122,95]},"kelp-forest":{"far":[256,256],"mw":[384,142,0],"mt":[216,280,0],"fl":[384,216],"pa":[88,237],"pb":[91,94],"l":[256,207],"r":[128,121]},"leviathan-ribs":{"far":[256,253],"mw":[383,138,0],"mt":[225,245,0],"fl":[384,216],"pa":[53,113],"pb":[82,65],"l":[258,215],"r":[124,117]},"pipe-gallery":{"far":[256,256],"mw":[384,130,0],"mt":[249,195,1],"fl":[384,216],"pa":[86,232],"pb":[91,92],"l":[228,159],"r":[123,110]},"smelter-floor":{"far":[256,256],"mw":[766,265,1],"mt":[344,306,1],"fl":[383,216],"pa":[86,232],"pb":[91,92],"l":[214,181],"r":[120,87]},"tram-depot":{"far":[256,256],"mw":[380,131,0],"mt":[216,254,0],"fl":[261,147],"pa":[88,237],"pb":[91,94],"l":[256,192],"r":[235,232]},"clock-square":{"far":[236,252],"mw":[384,179,0],"mt":[362,447,0],"fl":[384,216],"pa":[88,237],"pb":[91,94],"l":[256,213],"r":[119,117]}};
+const LAU=(n,f)=>'art/la/'+n+'/'+f+'.webp';
+const LAN=k=>{const P=typeof PXARENA!=='undefined'&&PXARENA[k];if(!P)return null;const n=String(P[0]).replace(/^r1-/,'');return LAM[n]?n:null};
+function layArena(c,a){const n=LAN(c+'-'+a);if(!n)return null;
+ let b='';for(let i=0;i<14;i++){const r=x=>{let h=Math.sin((i+1)*(x+1)*12.9898)*43758.5453;return h-Math.floor(h)};b+=`<i style="left:${(r(1)*100).toFixed(1)}%;--bs:${(2+r(2)*3).toFixed(1)}px;animation-duration:${(7+r(3)*7).toFixed(1)}s;animation-delay:-${(r(4)*14).toFixed(1)}s"></i>`}
+ return `<div class="parena lar" data-la="${n}" aria-hidden="true"><div class="lafar" style="background-image:url(${LAU(n,'far')})"></div><div class="lamid"></div><div class="lafl" style="background-image:url(${LAU(n,'fl')})"></div><div class="lash"></div><div class="lapl"></div><div class="lasd"></div><div class="labub">${b}</div><div class="pashade lashd"></div></div>`}
+try{const _pa3=paintArena;paintArena=function(c,a){return layArena(c,a)||_pa3(c,a)}}catch(e){}
+let laKey='',laN=0,laFeet=null,laDH=80,laT=0;
+function laFit(){const L=document.getElementById('arenaL'),A=L&&L.style.display!=='none'&&L.querySelector('.lar'),B=document.body;let P=document.getElementById('arenaP');
+ if(!A){if(P)P.style.display='none';B.classList.remove('laon');return}
+ const af=L.firstChild,ar=af.getBoundingClientRect(),W=Math.round(ar.width),H=Math.round(ar.height);if(W<60||H<60)return;
+ const n=A.dataset.la,M=LAM[n],sp=document.querySelector('.s-combat .field>.player .spr');
+ const key=[n,W,H,typeof hero==='function'?hero():'',S&&S.combat&&S.combat.fightAt].join();if(key!==laKey){laKey=key;laN=0;A.dataset.fit=''}
+ if(laN<4&&sp){const pe=sp.closest('.ent'),f=pe&&pe.closest('.field'),busy=/pose-|lunge|\bhit\b|dying|dead/.test(pe.className)||!S.combat||ago(S.combat.fightAt||0)<1.3;
+  if(!busy){const r=sp.getBoundingClientRect();if(r.height>8){const ft=Math.round(r.bottom-r.height*.045-ar.top);if(laFeet==null||Math.abs(ft-laFeet)>3||A.dataset.fit===''){laFeet=ft;laDH=r.height;laN=A.dataset.fit===''?1:0}else laN++}}
+  clearTimeout(laT);laT=setTimeout(laFit,450)}
+ if(laFeet==null)return;B.classList.add('laon');
+ const gy=Math.min(H-4,laFeet),tall=W<H*.72,u=W/(tall?216:384);
+ const dF=Math.max(24,Math.min(H*.25,laDH*(tall?.75:.5))),hz=Math.round(Math.max(H*.28,gy-dF));
+ const sig=[W,H,gy,Math.round(laDH)].join();if(A.dataset.fit===sig)return laShadows(A,ar,gy);A.dataset.fit=sig;
+ /* middle layer: full width, or covering everything above the floor when it reaches the top */
+ const mk=tall?'mt':'mw',[mW,mH,full]=M[mk];let iw=W,ih=Math.round(mH*W/mW),ix=0;
+ if(full||ih>hz+2){const r=Math.max(W/mW,(hz+2)/mH);iw=Math.ceil(mW*r);ih=Math.ceil(mH*r);ix=Math.round((W-iw)/2)}
+ const m=A.querySelector('.lamid');m.style.cssText=`left:${ix}px;top:${hz+2-ih}px;width:${iw}px;height:${ih}px;background-image:url(${LAU(n,mk)})`;
+ /* floor: squashed into the space below the horizon */
+ const [fw,fh]=M.fl,tw=fh*W/(H-hz)*.75,fl=A.querySelector('.lafl');fl.style.top=hz+'px';fl.style.height=(H-hz)+'px';fl.style.backgroundSize=tw<fw?`${Math.round(W*fw/tw)}px 100%`:'100% 100%';
+ const sh=A.querySelector('.lash');sh.style.top=hz+'px';sh.style.height=Math.max(3,Math.round(6*u))+'px';
+ /* plants sway from their roots */
+ const s=hz/(tall?215:130),PL=tall?[['pa',40,4/216,3,0],['pb',18,120/216,2,1.3],['pa',36,180/216,3,2.1]]:[['pa',46,18/384,3,0],['pb',22,150/384,2,1.3],['pa',40,338/384,3,2.1],['pb',20,252/384,2,.6]];
+ A.querySelector('.lapl').innerHTML=PL.map(([k,h,x,amp,ph])=>{const ph2=Math.round(h*s),pw=Math.round(M[k][0]*ph2/M[k][1]);return `<i style="left:${Math.round(x*W)}px;top:${Math.round(hz+3*s-ph2)}px;width:${pw}px;height:${ph2}px;background-image:url(${LAU(n,k)});--sw:${(Math.atan(amp/h)*180/Math.PI).toFixed(2)}deg;animation-delay:-${(ph/6.283*2.2).toFixed(2)}s"></i>`}).join('');
+ /* front corner pieces sit in front of the fighters, in the corners below their health and above the buttons and cards */
+ if(!P){P=document.createElement('div');P.id='arenaP';P.setAttribute('aria-hidden','true');B.appendChild(P)}
+ P.style.cssText=`display:block;left:${Math.round(ar.left)}px;top:${Math.round(ar.top)}px;width:${W}px;height:${H}px`;
+ const R=q=>{const e=document.querySelector(q),r=e&&e.getBoundingClientRect();return r&&r.height>0?r:null},card=R('.s-combat main>.hand .card'),orb=R('.s-combat .ctrl .orb'),end=R('.s-combat [data-act="end"]'),pr=R('.s-combat .field>.player'),fo=[...document.querySelectorAll('.s-combat .foes .ent')].map(e=>e.getBoundingClientRect()).filter(r=>r.height>0),frt=fo.length?fo.reduce((a,b)=>b.right>a.right?b:a):null;
+ const lo=(...rs)=>Math.min(ar.bottom,...rs.filter(Boolean).map(r=>r.top-2))-ar.top,cardT=card?card.top+6:null;
+ const fs=Math.min(H*.3,W*.3,(tall?1:2.2)*dF),fb=gy+1.38*dF,[lw,lh]=M.l,[rw,rh]=M.r;
+ const piece=(k,pw0,ph0,side,top,bot)=>{const ph=Math.round(ph0),pw=Math.round(pw0*ph/ph0);top=Math.max(top,Math.round(fb-ph+ph*.08));bot=Math.min(bot,H);if(bot-top<22)return'';const x=side?Math.round(W-pw+pw*.15):-Math.round(pw*.18),y=Math.round(fb-ph+ph*.08)-top;return `<div style="left:${x}px;top:${top}px;width:${pw}px;height:${bot-top}px"><i style="left:0;top:${y}px;width:${pw}px;height:${ph}px;background-image:url(${LAU(n,k)})"></i></div>`};
+ P.innerHTML=piece('l',lw*fs/lh,fs,0,pr?Math.round(pr.bottom-ar.top+2):gy,Math.round(lo(orb,cardT?{top:cardT+2}:null)))+piece('r',rw*fs*.85/rh,fs*.85,1,frt?Math.round(frt.bottom-ar.top+2):gy,Math.round(lo(end,cardT?{top:cardT+2}:null)));
+ laShadows(A,ar,gy)}
+/* soft shadows on the floor under the diver and the monsters that walk */
+function laShadows(A,ar,gy){const d=A.querySelector('.lasd');if(!d)return;const es=[...document.querySelectorAll('.s-combat .field>.player,.s-combat .foes .ent.gnd')].filter(e=>!/dead|dying/.test(e.className));
+ if(es.some(e=>/pose-|lunge|\bhit\b/.test(e.className)))return;
+ const h=es.map(e=>{const sp=e.querySelector('.spr');if(!sp)return'';const r=sp.getBoundingClientRect();if(r.width<8)return'';const w=r.width*.62;return `<i style="left:${Math.round(r.left-ar.left+(r.width-w)/2)}px;top:${Math.round(r.bottom-r.height*.045-ar.top-w*.06)}px;width:${Math.round(w)}px;height:${Math.round(w*.12)}px"></i>`}).join('');if(d.innerHTML!==h)d.innerHTML=h}
+try{const _sa=syncArena;syncArena=function(){_sa.apply(this,arguments);try{laFit()}catch(e){}}}catch(e){}
+addEventListener('resize',()=>{laFeet=null;laKey=''});
 
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
