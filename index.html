@@ -1765,7 +1765,7 @@ body.deskz .ups-in{zoom:var(--dz,1)}
 .evkg .evexp,.evkg small{font-size:12px}
 .evkg:disabled{opacity:1;cursor:default}
 .evtr.tr-bub{pointer-events:auto}
-@media(max-width:440px){.top{column-gap:3px!important;padding-left:6px!important;padding-right:6px!important}.top .deckb{padding-left:9px!important;padding-right:9px!important}}
+@media(max-width:440px){.top{column-gap:3px!important;padding-left:5px!important;padding-right:5px!important;font-size:12.5px!important}.top .stat{gap:3px!important}.top .deckb{padding-left:8px!important;padding-right:8px!important}.top .stat .dlc{display:none}}
 </style>
 </head>
 <body>
@@ -4198,7 +4198,7 @@ function intentText(e){
 }
 function stText(st){const k=Object.keys(st).filter(x=>st[x]);return k.length?' '+k.map(x=>`${SN[x]} ${st[x]}: ${SD[x]}.`).join(' '):''}
 function topbar(){
- return `<header class="top"><span class="stat hp">${ic('heart')}${S.hp}/${S.maxHp}</span><span class="stat gold">${ic('coin')}${S.gold}</span><span class="stat">${S.trench?`<span class="dl">Trench </span>depth ${S.trench.d} \u00b7 ${tMeters(S.trench.d)} m`:`${(S.ch||1)>1?'Ch '+S.ch+' \u00b7 ':''}${S.stats.depth>(S.map.rows||8)+1||(S.combat&&S.combat.enemies.some(e=>e.key==='fathom'))?'The very bottom':`<span class="dl">Depth </span>${S.stats.depth}/${(S.map.rows||8)+1}`}`}</span>
+ return `<header class="top"><span class="stat hp">${ic('heart')}${S.hp}/${S.maxHp}</span><span class="stat gold">${ic('coin')}${S.gold}</span><span class="stat">${S.trench?`<span class="dl">Trench </span>depth ${S.trench.d} \u00b7 ${tMeters(S.trench.d)} m`:`${(S.ch||1)>1?'<span class="dlc">Ch </span>'+S.ch+' \u00b7 ':''}${S.stats.depth>(S.map.rows||8)+1||(S.combat&&S.combat.enemies.some(e=>e.key==='fathom'))?'The very bottom':`<span class="dl">Depth </span>${S.stats.depth}/${(S.map.rows||8)+1}`}`}</span>
  ${S.screen!=='map'&&S.map&&!S.trench?'<button class="snd mapb" data-act="showmap" aria-label="Look at the map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.6"/></svg></button>':''}<button class="deckb" data-act="deck">Deck ${S.deck.length}</button><button class="snd gearb" data-act="panel" data-p="settings" aria-label="Settings"><svg viewBox="-12 -12 24 24"><path d="${gearD(0,0,10,8,3)}" fill="currentColor"/><circle r="3.5" fill="#0b2a30"/></svg></button><button class="snd menub" data-act="menu" aria-label="Run menu: save and quit, or abandon the run"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="snd ${Snd.isOn()?'':'off'}" data-act="snd" aria-label="Sound is ${Snd.isOn()?'on':'off'}. Tap to turn it ${Snd.isOn()?'off':'on'}."><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${Snd.isOn()?'<path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg></button>
  <span class="pots">${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}">${flask(T[t].col,t)}</button>`:'<span class="pot empty"></span>').join('')}</span>
  <span class="relics">${errJar()}${S.relics.map(id=>`<button class="relic" data-act="relic" data-id="${id}" data-tip="r:${id}" aria-label="${R[id].n}. Tap to see what it does.">${relicIcon(id)}</button>`).join('')}</span>${!showTitle&&S.screen==='map'?nextBar():''}</header>`;
@@ -7628,7 +7628,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 127</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 128</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8003,14 +8003,14 @@ function errPlace(){const e=S&&S.errand;if(!e||e.held||!S.map||!S.map.nodes)retu
  }
  const gd0=S&&S.reward&&S.reward.got&&S.reward.got.graft,sh0=S&&S.shop&&(S.shop.boughtAny||S.shop.rmDone||S.shop.upDone),ek=S&&S.errand&&!S.errand.held?S.errand.key:null,gs=S&&S.reward?S.reward.gsel:null;
  const r=o.apply(this,arguments);
- try{if(a==='gft'&&S&&S.reward&&S.reward.got.graft&&!gd0){S.stats.grafts=(S.stats.grafts||0)+1;achGet('salv');if(S.stats.grafts>=5)achGet('graft5');if(ek){const G=rGrafts(S.reward),g=G[gs||0];if(g&&g.key===ek){S.errand=null;toast('You grafted the part Ottilie wanted, so her errand ends.')}}}
+ try{if(a==='gft'&&S&&S.reward&&S.reward.got.graft&&!gd0){S.stats.grafts=(S.stats.grafts||0)+1;achGet('salv');if(S.stats.grafts>=5)achGet('graft5');if(ek){const G=rGrafts(S.reward),g=G[gs||0];if(g&&g.key===ek&&S.errand){const cd=S.deck[+(ds&&ds.i)];S.errand.held={...g,card:cd&&cd.u};toast('Ottilie can still have the '+g.n+'. Bring the card to her shop and she\u2019ll take the part off it.')}}}
   if(a==='rheal'){S.stats.rested=1}
   if(S&&S.shop&&!sh0&&(S.shop.boughtAny||S.shop.rmDone||S.shop.upDone))achGet('shop')}catch(e){}
  return r}}
-function errDone(){const e=S.errand;S.errand=null;S.errCh=S.ch||1;META.ac.err=(META.ac.err||0)+1;saveMeta();if(META.ac.err>=3)achGet('errand');try{Snd.sfx('coin')}catch(_){}}
+function errDone(){const e=S.errand;try{if(e&&e.held&&e.held.card!=null){const c=S.deck.find(x=>x.u===e.held.card);if(c&&c.g)c.g=null}}catch(_){}S.errand=null;S.errCh=S.ch||1;META.ac.err=(META.ac.err||0)+1;saveMeta();if(META.ac.err>=3)achGet('errand');try{Snd.sfx('coin')}catch(_){}}
 /* shop bubble: errand offer or hand-in */
 {const o=vShop;vShop=function(){let h=o.apply(this,arguments);try{const s=S.shop;let msg=null;
- if(S.errand&&S.errand.held&&!s.disc)msg=`<b>Ooh! Is that my ${S.errand.held.n}?</b>Hand it over and pick your reward:<span class="ebtns"><button class="pri" data-act="errcard">Free rare card</button><button class="ghost" data-act="errdisc">40% off this shop</button></span>`;
+ if(S.errand&&S.errand.held&&!s.disc){const hc=S.errand.held.card!=null?S.deck.find(x=>x.u===S.errand.held.card):null;msg=`<b>Ooh! Is that my ${S.errand.held.n}?</b>${hc?`I\u2019ll take it off your ${C[hc.id].n}. `:''}Hand it over and pick your reward:<span class="ebtns"><button class="pri" data-act="errcard">Free rare card</button><button class="ghost" data-act="errdisc">40% off this shop</button></span>`}
  else if(s.offer&&!S.errand){const n=E[s.offer]?E[s.offer].n.replace(/^The /,''):'';msg=`<b>Psst, diver.</b>There\u2019s a ${n} lurking ahead on your path. Bring me a part from it and I\u2019ll make it worth your while.<span class="ebtns"><button class="pri" data-act="erryes">Take the errand</button><button class="ghost" data-act="errno">No thanks</button></span>`}
  if(msg)h=h.replace(/<div class="sinfo">[\s\S]*?<\/div><span class="sgold">/,`<div class="sinfo eoffer">${msg}</div><span class="sgold">`)}catch(e){}return h}}
 VIEWS.shop=()=>vShop();
@@ -8668,6 +8668,15 @@ function kmapRefresh(){const v=document.querySelector('.kmapv .kmapin');if(!v)re
  if(a==='plannode'){if(planMode&&ds&&ds.k)planTap(ds.k);else if(ds&&ds.k){try{toast('Tap Plan route first to plan from here.')}catch(e){}}setTimeout(()=>{kmapRefresh();try{planDraw()}catch(e){}},0);return}
  const r=a0.apply(this,arguments);if(a==='plantog'||a==='planclr')setTimeout(()=>{kmapRefresh();try{planDraw()}catch(e){}},0);return r}}
 {const r0=render;render=function(){const v=r0.apply(this,arguments);try{if(S&&S.modal&&S.modal.k==='map')planDraw()}catch(e){}return v}}
+/* v128 gentler bosses: 1 less starting Strength, Strength can grow by at most 5 in a fight, half-health flurry one hit fewer, phase-two flurry softer, Clockheart big hit 26, Broadside 24. Fathom unchanged. */
+{const isB=e=>{const d=e&&E[e.key];return !!(d&&d.boss&&e.key!=='fathom')};
+ for(const k in E){const d=E[k];if(!d.boss||k==='fathom')continue;if(d.special&&!d.gentle){d.special={...d.special,hits:Math.max(3,(d.special.hits||1)-1)}}d.gentle=1}
+ E.clock.moves=E.clock.moves.map(m=>m.atk===30?{...m,atk:26}:m);
+ const _cE=calcE;calcE=function(e,base){if(isB(e)){const s0=e.s0??Math.max(0,Math.min(3,S.ch||1)-1),cap=s0+5;if((e.st.str||0)>cap)e.st.str=cap}return _cE(e,base)};
+ const _sF=startFight;startFight=function(...a){const r=_sF.apply(this,a);const k=S.combat;if(k&&k.kind==='boss'||k&&k.mb)k.enemies.forEach(e=>{if(isB(e)&&e.s0==null){e.st.str=Math.max(0,(e.st.str||0)-1);e.s0=e.st.str}});return r};
+ const _nI=nextIntent;nextIntent=function(e){const r=_nI(e);if(e&&e.intent&&e.intent.nm==='Broadside'&&e.intent.atk>24)e.intent.atk=24;return r};
+ const _p2=p2Moves;p2Moves=function(e){const m=_p2(e);if(m[0]&&m[0].atk)m[0].atk=Math.max(4,Math.round(m[0].atk*.8));return m};
+}
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
 </script>
