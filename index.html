@@ -1610,6 +1610,10 @@ svg.map .node.pnext{animation:pnext 1s ease-in-out infinite}
 @keyframes kbob{0%,100%{translate:0 0}50%{translate:0 -1.6cqh}}
 @media (min-aspect-ratio:3/4){.kpov .kgifts{grid-template-columns:repeat(3,1fr);gap:1.5cqw}.kpov .ktext{top:60%}}
 @media (min-aspect-ratio:4/3){.kpov .kwrap{top:0;height:66%}.kpov .ktext{top:62%}}
+
+/*V116 hide the old keeper screen under the full-screen scene*/
+body.kpon .scene.bless{visibility:hidden}
+body.kpon #app{background:#031015}
 </style>
 </head>
 <body>
@@ -7469,7 +7473,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 115</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 116</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8080,17 +8084,18 @@ setInterval(()=>{try{if(S&&S.race){if(RACE.code!==S.race.code){RACE.code=S.race.
 /*V114 scenes and feel*/
 /* --- starting a dive: sink past the sunken streets, then the chapter name --- */
 startDive=function(h,opts={}){const go=()=>{newRun(h,opts);scrollMap()};if(!canFx()){go();return}
- const sp=SET.speed||1,port=innerHeight>innerWidth*1.1,o=document.createElement('div');o.className='sinkfx';
+ const sp=1,port=innerHeight>innerWidth*1.1,o=document.createElement('div');o.className='sinkfx';
  const nm=opts.trench?'The Endless Trench':CH[1].n,kk=opts.trench?'':opts.daily?'Daily dive':'Chapter 1';
  o.innerHTML=`<div class="sk-img" style="background-image:url(${PXI(port?'home-tall':'home-wide')})"></div><div class="sk-dark"></div><div class="sk-t"><small>${kk}</small><b>${nm}</b></div>`;document.body.appendChild(o);
  try{Snd.sfx('whoosh')}catch(e){}
  const img=o.querySelector('.sk-img'),dk=o.querySelector('.sk-dark'),tt=o.querySelector('.sk-t');
- img.animate([{transform:'translateY(0) scale(1.15)'},{transform:'translateY(-14%) scale(1.15)'}],{duration:2300/sp,easing:'cubic-bezier(.35,0,.6,1)',fill:'forwards'});
- dk.animate([{opacity:1},{opacity:0,offset:.2},{opacity:0,offset:.6},{opacity:1}],{duration:2300/sp,fill:'forwards'});
- const t0=performance.now(),bt=setInterval(()=>{if(performance.now()-t0>2300/sp){clearInterval(bt);return}const b=document.createElement('i');const s=4+Math.random()*12;Object.assign(b.style,{left:(Math.random()*100)+'%',top:(75+Math.random()*30)+'%',width:s+'px',height:s+'px'});o.appendChild(b);b.animate([{transform:'translateY(0)',opacity:.9},{transform:`translateY(-${40+Math.random()*50}vh)`,opacity:0}],{duration:900+Math.random()*500,easing:'ease-out',fill:'forwards'}).onfinish=()=>b.remove()},70);
- setTimeout(()=>{tt.animate([{opacity:0,transform:'translate(-50%,-40%)'},{opacity:1,transform:'translate(-50%,-50%)'}],{duration:500,fill:'forwards'});try{Snd.sfx('chime')}catch(e){}},2100/sp);
- setTimeout(go,2500/sp);
- setTimeout(()=>{o.animate([{opacity:1},{opacity:0}],{duration:700/sp,fill:'forwards'}).onfinish=()=>o.remove();setTimeout(()=>o.remove(),1500)},3300/sp);
+ img.animate([{transform:'translateY(0) scale(1.15)'},{transform:'translateY(-18%) scale(1.15)'}],{duration:4200,easing:'cubic-bezier(.3,0,.6,1)',fill:'forwards'});
+ dk.animate([{opacity:1},{opacity:0,offset:.15},{opacity:0,offset:.65},{opacity:.85}],{duration:4200,fill:'forwards'});
+ const t0=performance.now(),bt=setInterval(()=>{if(performance.now()-t0>4000){clearInterval(bt);return}const b=document.createElement('i');const s=4+Math.random()*12;Object.assign(b.style,{left:(Math.random()*100)+'%',top:(75+Math.random()*30)+'%',width:s+'px',height:s+'px'});o.appendChild(b);b.animate([{transform:'translateY(0)',opacity:.9},{transform:`translateY(-${40+Math.random()*50}vh)`,opacity:0}],{duration:900+Math.random()*500,easing:'ease-out',fill:'forwards'}).onfinish=()=>b.remove()},70);
+ setTimeout(()=>{tt.animate([{opacity:0,transform:'translate(-50%,-40%)'},{opacity:1,transform:'translate(-50%,-50%)'}],{duration:700,fill:'forwards'});try{Snd.sfx('chime')}catch(e){}},3600);
+ setTimeout(go,4300);
+ setTimeout(()=>{tt.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'});o.querySelector('.sk-dark').animate([{opacity:.85},{opacity:1}],{duration:600,fill:'forwards'})},5800);
+ setTimeout(()=>{o.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).onfinish=()=>o.remove();setTimeout(()=>o.remove(),1500)},6500);
 };
 /* --- going into a fight: rushing bubbles, dark, arena fades in, monsters swim into place --- */
 {const o0=enterNode;enterNode=function(k){const n=S&&S.map&&S.map.nodes&&S.map.nodes[k];
@@ -8169,11 +8174,10 @@ function planDraw(){if(!S||S.screen!=='map'||showTitle)return;const sv=document.
 /*V115 Keepers arrive: the same full-screen scene as the preview*/
 keeperIn=function(){if(!S||showTitle||S.screen!=='bless'||!S.bless||S.bless.done)return;const b=S.bless,id=(S.ch||1)+':'+(b.o||[]).join(',');if(keepDone===id)return;
  if(!canFx()){keepDone=id;return}
- if(document.querySelector('.sinkfx')){clearTimeout(keeperIn.t);keeperIn.t=setTimeout(keeperIn,150);return}
- keepDone=id;const ch=b.ch||1,K=BKEEP[ch]||BKEEP[1],sp=SET.speed||1;const line=(K.d.match(/\u201c[^\u201d]*\u201d/)||[K.d])[0];
+ keepDone=id;const ch=b.ch||1,K=BKEEP[ch]||BKEEP[1],sp=1;const line=(K.d.match(/\u201c[^\u201d]*\u201d/)||[K.d])[0];
  const ov=document.createElement('div');ov.className='kpov';ov.innerHTML=`<div class="kwrap"><img src="${PXI('keeper-'+ch)}" alt=""></div><div class="kblack"></div>`;document.body.appendChild(ov);
  const wrap=ov.querySelector('.kwrap'),img=wrap.querySelector('img'),bl=ov.querySelector('.kblack');const wait=ms=>new Promise(r=>setTimeout(r,ms/sp));
- (async()=>{try{Snd.juice&&Snd.juice('swim')}catch(e){}try{Snd.sfx('whoosh')}catch(e){}
+ (async()=>{while(document.querySelector('.sinkfx')&&ov.isConnected)await new Promise(r=>setTimeout(r,120));await new Promise(r=>setTimeout(r,250));if(!ov.isConnected)return;try{Snd.sfx('whoosh')}catch(e){}
   bl.animate([{opacity:1},{opacity:.15}],{duration:2200/sp,easing:'ease-in',fill:'forwards'});
   img.animate([{transform:'translateY(18%) scale(1.12)',filter:'brightness(.15)'},{transform:'translateY(0) scale(1)',filter:'brightness(.55)'}],{duration:2200/sp,easing:'cubic-bezier(.2,.6,.3,1)',fill:'forwards'});
   for(let i=0;i<18;i++)setTimeout(()=>{if(!ov.isConnected)return;const q=document.createElement('i');q.className='kbub';const s=.8+Math.random()*2;Object.assign(q.style,{left:(20+Math.random()*60)+'%',top:(60+Math.random()*35)+'%',width:s+'cqmin',height:s+'cqmin'});ov.appendChild(q);q.animate([{transform:'translateY(0)',opacity:.9},{transform:`translateY(-${30+Math.random()*30}cqh)`,opacity:0}],{duration:1400,easing:'ease-out',fill:'forwards'}).onfinish=()=>q.remove()},i*110/sp);
@@ -8196,7 +8200,7 @@ keeperIn=function(){if(!S||showTitle||S.screen!=='bless'||!S.bless||S.bless.done
    setTimeout(()=>{ov.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'}).onfinish=()=>ov.remove();setTimeout(()=>ov.remove(),800);try{act('bless',{i:String(i)})}catch(err){}},650)});
  })();
 };
-{const r1=render;render=function(){const out=r1.apply(this,arguments);try{if(!S||S.screen!=='bless'){document.querySelectorAll('.kpov').forEach(x=>x.remove())}}catch(e){}return out}}
+{const r1=render;render=function(){const out=r1.apply(this,arguments);try{if(!S||S.screen!=='bless'){document.querySelectorAll('.kpov').forEach(x=>x.remove())}document.body.classList.toggle('kpon',!!document.querySelector('.kpov')||!!(S&&S.screen==='bless'&&S.bless&&S.bless.took&&!S.bless.done&&canFx()))}catch(e){}return out}}
 
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
