@@ -1637,6 +1637,7 @@ body.laon #arenaF{display:none!important}
 html.calm .lar .lapl i,html.calm .lar .labub i{animation:none!important}
 html.calm .lar .labub{display:none}
 body.lowfx .lar .labub i:nth-child(n+8){display:none}
+.card .cost.gcdn{background:radial-gradient(#b8ffcf,#2f9a52)!important;color:#062010!important}.card .cost.gcup{background:radial-gradient(#ffb8b8,#a33)!important;color:#2a0606!important}.ptile.t-x{border-color:#b04cff;background:linear-gradient(135deg,#2a0f33,#170a1f);box-shadow:0 0 12px #b04cff44}.card.grafted.gcur{box-shadow:0 0 0 2px #b04cffaa,0 0 12px #b04cff88}.card.fuse{outline:2px dashed #7fd6ff;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -3188,13 +3189,13 @@ function overload(){const k=S.combat;k.ovl=1;addFx('p','Overload!','ovl');if(has
 function ventPr(){const k=S.combat,n=k.pr||0;if(k.dbl)return n;k.pr=0;if(n)addFx('p','Vented '+n,'vent');return n}
 function endOverload(){const k=S.combat;k.dbl=0;k.ovl=0;k.pr=0;addFx('p','Gauge empties','vent');if(!P().pw.gov&&!has('scap'))hurtP(has('overcore')?8:4)}
 function dealTo(t,d){const b=Math.min(t.block,d);t.block-=b;d-=b;t.hp=Math.max(0,t.hp-d);addFx(t.uid,d>0?'-'+d:'Blocked',d>0?'dmg':'blk');if(t.hp>0&&trOf(t)==='fathom')fathomPhase(t);if(t.hp>0&&!t.p2&&t.key!=='fathom'&&E[t.key]&&E[t.key].boss&&t.hp<=t.max/2)bossP2(t);if(t.hp<=0&&downed(t))S.stats.kills++}
-function hit(t,base){if(!t||t.hp<=0)return;if(S.combat&&S.combat.upOn)base+=3;const p=P();let d=base+(p.st.str||0);if(p.st.weak)d=Math.floor(d*.75);if(t.st.exp)d=Math.floor(d*1.5);if(S.combat&&S.combat.sxOn)d*=2;if(tw('glass'))d=Math.floor(d*1.25);const tr=trOf(t);if(tr==='hard'||(tr==='fathom'&&!(t.fp))){d-=3;addFx(t.uid,'','plate')}dealTo(t,Math.max(0,d));if(tr==='heat'&&t.hp>0){t.heat=(t.heat||0)+1;if(t.heat>=6){t.heat=0;addFx(t.uid,'Eruption!','ovl');hurtP(14)}}if(tr==='thorns'&&S.hp>0){addFx('p','Spikes!','st');hurtP(2)}if(tr==='reflect'&&t.hp>0){t.block+=2;addFx(t.uid,'+2 Block','blk')}}
-function gainB(n){if(S.combat&&S.combat.upOn)n+=3;P().block+=n;addFx('p','+'+n+' Block','blk')}
+function hit(t,base){if(!t||t.hp<=0)return;if(S.combat&&S.combat.upOn)base+=3;const p=P();let d=base+(p.st.str||0);if(p.st.weak)d=Math.floor(d*.75);if(t.st.exp)d=Math.floor(d*1.5);if(S.combat&&S.combat.sxOn)d*=2;if(S.combat&&S.combat.gmul)d=Math.floor(d*S.combat.gmul);if(tw('glass'))d=Math.floor(d*1.25);const tr=trOf(t);if(tr==='hard'||(tr==='fathom'&&!(t.fp))){d-=3;addFx(t.uid,'','plate')}dealTo(t,Math.max(0,d));if(tr==='heat'&&t.hp>0){t.heat=(t.heat||0)+1;if(t.heat>=6){t.heat=0;addFx(t.uid,'Eruption!','ovl');hurtP(14)}}if(tr==='thorns'&&S.hp>0){addFx('p','Spikes!','st');hurtP(2)}if(tr==='reflect'&&t.hp>0){t.block+=2;addFx(t.uid,'+2 Block','blk')}}
+function gainB(n){if(S.combat&&S.combat.upOn)n+=3;if(S.combat&&S.combat.gbm)n=Math.floor(n*S.combat.gbm);P().block+=n;addFx('p','+'+n+' Block','blk')}
 function apply(t,k,n){if(t.uid!=='p'&&S.combat&&S.combat.upOn)n+=1;if(t.uid!=='p'){if(k==='glow'&&has('wick'))n+=1;if(k==='rust'&&has('oilcan'))n+=1;if(k==='daz'&&has('sunstone')){n-=1;if(n<=0)return}}if(k==='glow'&&t.uid!=='p'&&P().pw.oil)n+=P().pw.oil;if(k==='rust'&&t.uid!=='p'&&P().pw.oxid)n+=P().pw.oxid;if(k==='venom'&&t.uid!=='p'&&has('fangring'))n+=1;t.st[k]=(t.st[k]||0)+n;addFx(t.uid,'+'+n+' '+SN[k],'st')}
 function heal(n){const b=S.hp;S.hp=Math.min(S.maxHp,S.hp+n);if(S.hp>b)addFx('p','+'+(S.hp-b)+' HP','heal')}
 function draw(n){const k=S.combat;for(let i=0;i<n;i++){if(k.hand.length>=10)break;if(!k.draw.length){if(!k.disc.length)break;k.draw=shuffle(k.disc);k.disc=[];Snd.sfx('shuffle')}k.hand.push(k.draw.pop());const dc=k.hand[k.hand.length-1];if(dc.id==='growth')loseHP(2,'Barnacles');if(dc.id==='tangle'){const o=k.hand.filter(x=>x!==dc);if(o.length){const v=pick(o);k.hand.splice(k.hand.indexOf(v),1);k.disc.push(v);addFx('p','Tangled: '+C[v.id].n,'st')}}if(dc.g)graftFx(dc.g,dc,'draw')}}
 function calcE(e,base){let d=base+(e.st.str||0)+(tideNow()>=3?1:0);if(e.st.weak)d=Math.floor(d*.75);if(P().st.exp)d=Math.floor(d*1.5);if(tw('glass'))d=Math.floor(d*1.25);return Math.max(0,d)}
-function hurtP(d){const p=P(),b=Math.min(p.block,d);p.block-=b;d-=b;S.hp=Math.max(0,S.hp-d);if(d>0&&SET.buzz!==0){try{navigator.vibrate&&navigator.vibrate(d>=12?[30,40,30]:20)}catch(_){}}addFx('p',d>0?'-'+d:'Blocked',d>0?'dmg':'blk');if(has('snail')&&S.combat&&!S.combat.snail&&S.hp>0&&S.hp<S.maxHp/2){S.combat.snail=1;gainB(12)}if(S.hp<=0&&has('valveh')&&!S.valveUsed){S.valveUsed=1;S.hp=Math.ceil(S.maxHp*.3);addFx('p','Heart Valve! +'+S.hp+' HP','heal')}}
+function hurtP(d){const p=P(),b=Math.min(p.block,d);p.block-=b;d-=b;S.hp=Math.max(0,S.hp-d);if(d>0&&SET.buzz!==0){try{navigator.vibrate&&navigator.vibrate(d>=12?[30,40,30]:20)}catch(_){}}addFx('p',d>0?'-'+d:'Blocked',d>0?'dmg':'blk');if(d>0)try{gHurt()}catch(_){}if(has('snail')&&S.combat&&!S.combat.snail&&S.hp>0&&S.hp<S.maxHp/2){S.combat.snail=1;gainB(12)}if(S.hp<=0&&has('valveh')&&!S.valveUsed){S.valveUsed=1;S.hp=Math.ceil(S.maxHp*.3);addFx('p','Heart Valve! +'+S.hp+' HP','heal')}}
 function tick(x){for(const k of['weak','exp'])if(x.st[k]){x.st[k]--;if(!x.st[k])delete x.st[k]}}
 function potRoll(){const c=S.potC==null?.25:Math.min(.6,S.potC),hit=R01()<c;S.potC=hit?Math.max(0,c-.15):Math.min(.6,c+.05);return hit}
 function givePot(id){const i=S.potions.indexOf(null);if(i<0)return false;S.potions[i]=id;return true}
@@ -3828,22 +3829,22 @@ function startTurn(){
 }
 async function playCard(i,t){
  const k=S.combat,c=k.hand[i],d=C[c.id];
- if(!c||d.c>k.energy||busy)return;
+ if(!c||cc(c)>k.energy||busy)return;
  const hel=document.querySelectorAll('.hand .card')[i];
- k.energy-=d.c;k.hand.splice(i,1);k.sel=-1;k.look=null;try{if(d.t!=='J'){const b=baseId(c.id);META.plays=META.plays||{};META.plays[b]=(META.plays[b]||0)+1;if(META.plays[b]===50)setTimeout(()=>toast(C[b].n+' is mastered: it wears the bronze trim now.'),900);mastSave()}}catch(_){}
+ {const pc0=cc(c);k.energy-=pc0;k.tow=0}k.hand.splice(i,1);k.sel=-1;k.look=null;try{if(d.t!=='J'){const b=baseId(c.id);META.plays=META.plays||{};META.plays[b]=(META.plays[b]||0)+1;if(META.plays[b]===50)setTimeout(()=>toast(C[b].n+' is mastered: it wears the bronze trim now.'),900);mastSave()}}catch(_){}
  busy=true;acting=d.n;Snd.sfx('card');
  juiceCard(hel,t)||flyClone(hel,wrenC()&&{x:wrenC().x,y:wrenC().y-wrenC().h*.6},{s:.35,o:0,d:300});
  render();
  try{await cardMove(c.id,t)}catch(e){}
  if((!S||S.combat!==k)){busy=false;acting=null;return}
- const ovl0=!!k.ovl,brw0=!!k.brw,twice=ovl0||brw0;
+ const ovl0=!!k.ovl,brw0=!!k.brw,gtw=gTwice(c),twice=ovl0||brw0||gtw,gfirst=!k.npt;
  try{
   if(twice)k.dbl=1;
   const hp0=k.enemies.reduce((a,e)=>a+Math.max(0,e.hp),0),al0=alive().length;
   if(d.t==='A'&&has('sextant')&&!k.sx1){k.sx1=1;k.sxOn=1}
-  try{d.f(t)}finally{k.sxOn=0}
+  k.gmul=gMul(c,'d');k.gbm=gMul(c,'b');try{d.f(t)}finally{k.sxOn=0;k.gmul=0;k.gbm=0}
   k.npt=(k.npt||0)+1;if(d.t==='A'){k.apt=(k.apt||0)+1;if(k.apt===3&&has('pearlb'))gainB(4)}if(k.npt===5&&has('orrery')){k.energy++;draw(1);addFx('p','Orrery: +1 energy','st')}if(has('idol')){const a=alive();if(a.length)dealTo(pick(a),2)}
-  if(c.g){graftFx(c.g,c,'play');if(alive().length<al0)graftFx(c.g,c,'kill')}
+  if(c.g){graftFx(c.g,c,'play');if(alive().length<al0)graftFx(c.g,c,'kill');try{gAfter(c,gfirst)}catch(_){}}
   const dd=hp0-k.enemies.reduce((a,e)=>a+Math.max(0,e.hp),0);if(dd>0){S.stats.dmg=(S.stats.dmg||0)+dd;S.stats.cd=S.stats.cd||{};S.stats.cd[c.id]=(S.stats.cd[c.id]||0)+dd;if(dd>(S.stats.big||0)){S.stats.big=dd;S.stats.bigc=c.id}if(dd>=20&&canFx()){quake();try{navigator.vibrate&&navigator.vibrate(25)}catch(_){}}}
   if(twice&&(S&&S.combat===k)){
    if(alive().length){
@@ -3851,11 +3852,11 @@ async function playCard(i,t){
     let t2=t;if(d.tg&&(!t2||t2.hp<=0))t2=alive()[0];
     await sleep(canFx()?260:0);
     try{await cardMove(c.id,t2)}catch(e){}
-    if((S&&S.combat===k))d.f(t2);
+    if((S&&S.combat===k)){k.gmul=gMul(c,'d');k.gbm=gMul(c,'b');try{d.f(t2)}finally{k.gmul=0;k.gbm=0}}
    }
    if((S&&S.combat===k)){if(ovl0)endOverload();if(brw0)k.brw=0}
   }
- }finally{k.dbl=0;(d.t==='P'||d.sink?k.sunk:k.disc).push(c);busy=false;acting=null}
+ }finally{k.dbl=0;const gsk=gSinks(c);(d.t==='P'||d.sink||gsk?k.sunk:k.disc).push(c);if(d.sink||gsk||d.t==='P')try{gSunk(c)}catch(_){}busy=false;acting=null}
  if((S&&S.combat===k))bellowsTick();
  render();afterAction();
 }
@@ -3876,7 +3877,7 @@ async function useTonic(i,twist){
 function trySel(ti){
  const k=S.combat;if(busy||k.sel<0)return;
  const d=C[k.hand[k.sel].id];
- if(d.c>k.energy){toast('Not enough energy for that card.');return}
+ if(cc(k.hand[k.sel])>k.energy){toast('Not enough energy for that card.');return}
  let t=null;
  if(d.tg){if(ti!=null)t=k.enemies[ti];else{const a=alive();if(a.length===1)t=a[0];else{toast('Tap an enemy to aim it.');return}}if(!t||t.hp<=0)return}
  playCard(k.sel,t);
@@ -3894,7 +3895,7 @@ async function endTurn(){
  if(has('ropecoil')&&!P().block)gainB(5);
  if(P().pw.moth&&alive().length){render();await sleep(200);for(let i=0;i<P().pw.moth;i++){const a=alive();if(!a.length)break;const e=pick(a);addFx(e.uid,'','mothbite');mothHit(e,2);render();await sleep(canFx()?160:0)}if(!alive().length){await victoryBeat();busy=false;winFight();return}}
  {const lk=k.hand.filter(c=>c.id==='leak').length;if(lk)loseHP(2*lk,'Leaky Seal')}
- k.disc.push(...k.hand.filter(c=>c.id!=='hook'));k.hand=[];tick(P());
+ {const kp=k.hand.filter(c=>gRet(c));k.disc.push(...k.hand.filter(c=>c.id!=='hook'&&!gRet(c)));k.hand=kp}tick(P());
  k.eturn=1;banner('Enemy turn','');Snd.sfx('turnfoe');
  render();await sleep(760);
  for(const e of k.enemies){
@@ -4003,11 +4004,11 @@ const cpxK=id=>{let k=String(id||'').replace(/\+$/,'');if(C[k]&&C[k].art)k=C[k].
 const cpxImg=(id,cl='cpx')=>{const k=cpxK(id);return k?`<img class="${cl}" src="art/card-${k}.webp" alt="" draggable="false" decoding="async">`:''};
 function cardV(c,act,i,cls=''){
  const d=C[c.id],k=(S&&S.combat)||{};
- const dim=act==='hand'&&(d.c>k.energy||(busy&&!acting));
+ const dim=act==='hand'&&(cc(c)>k.energy||(busy&&!acting));
  const sel=act==='hand'&&k.sel===i;
  const tl=d.d.length+(c.g?gCap(c.g).length+3:0);
  const hc=d.t==='J'?'':{wren:'hW',marla:'hM',nix:'hN'}[d.h||(d.base&&C[d.base]&&C[d.base].h)]||'hX';
- return `<button class="card t${d.t} ${hc} r${Math.max(-1,Math.min(2,d.r??0))} ${d.up?'up':''} ${c.g?'grafted':''} ${d.t!=='J'&&META.plays&&META.plays[baseId(c.id)]>=50?'mast':''} ${tl>95?'lt3':tl>70?'lt2':tl>52?'lt1':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-u="${c.u||''}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}">${d.t!=='J'&&META.plays&&META.plays[baseId(c.id)]>=50?'<i class="mrv" aria-hidden="true"></i>':''}<span class="cost">${d.c}</span>${d.up?'<span class="upb" aria-hidden="true">+</span>':''}${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&(k.ovl||k.brw)&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art${cpxK(c.id)?' px':''}"><i class="abk" aria-hidden="true"></i>${cpxK(c.id)?cpxImg(c.id):CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${act==='hand'?liveDmg(c,d,kwify(d.d),1):kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'?liveDmg(c,d,d.now&&d.now()!==''?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s),0):ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
+ return `<button class="card t${d.t} ${hc} r${Math.max(-1,Math.min(2,d.r??0))} ${d.up?'up':''} ${c.g?'grafted'+(GK[c.g.k]&&GK[c.g.k].cur?' gcur':''):''} ${d.t!=='J'&&META.plays&&META.plays[baseId(c.id)]>=50?'mast':''} ${tl>95?'lt3':tl>70?'lt2':tl>52?'lt1':''} ${cls} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-u="${c.u||''}" data-tip="c:${c.id}" aria-label="${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}">${d.t!=='J'&&META.plays&&META.plays[baseId(c.id)]>=50?'<i class="mrv" aria-hidden="true"></i>':''}<span class="cost${cc(c)<d.c?' gcdn':cc(c)>d.c?' gcup':''}">${cc(c)}</span>${d.up?'<span class="upb" aria-hidden="true">+</span>':''}${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&(k.ovl||k.brw)&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art${cpxK(c.id)?' px':''}"><i class="abk" aria-hidden="true"></i>${cpxK(c.id)?cpxImg(c.id):CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${act==='hand'?liveDmg(c,d,kwify(d.d),1):kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'?liveDmg(c,d,d.now&&d.now()!==''?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s),0):ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
 }
 const STI={
  str:'<path d="M0-8l7 8H3v8h-6V0h-4z" fill="#ff8a5c" stroke="#5a1a08" stroke-width="1"/>',
@@ -4096,7 +4097,7 @@ function vCombat(){
  else if(busy)info=alive().length?'The monsters are moving…':'The last one sinks.';
  else if(sd){
   const play=!sd.tg||alive().length===1;
-  info=`<span><b>${sd.n}</b> ${sd.d}${sc&&sc.g?' Salvaged '+sc.g.n+': '+gText(sc.g)+'.':''}${sd.sink?' Sunk cards leave this fight.':''}${sd.t==='P'?' Powers last the whole fight.':''}${sd.c>k.energy?' You need more energy.':sd.tg?' Drag it onto an enemy.':' Drag it onto '+HN()+'.'}${mechWarn(sd)}</span>${play&&sd.c<=k.energy?'<button class="pri" data-act="play">Play</button>':''}`;
+  info=`<span><b>${sd.n}</b> ${sd.d}${sc&&sc.g?' Salvaged '+sc.g.n+': '+gText(sc.g)+'.':''}${sd.sink?' Sunk cards leave this fight.':''}${sd.t==='P'?' Powers last the whole fight.':''}${cc(sc)>k.energy?' You need more energy.':sd.tg?' Drag it onto an enemy.':' Drag it onto '+HN()+'.'}${mechWarn(sd)}</span>${play&&cc(sc)<=k.energy?'<button class="pri" data-act="play">Play</button>':''}`;
  }else if(k.look==='p')info=`<span><b>${HN()}</b> has ${p.block} Block${hero()==='wren'?` and ${k.pr||0} Pressure`:''}.${k.ovl?' Overloaded: the next card plays twice.':''}${stText(p.st)}${p.pw.plating?` Gains ${p.pw.plating} Block at the end of each turn.`:''}</span>`;
  else if(k.look!=null&&k.enemies[k.look]){const e=k.enemies[k.look];info=`<span><b>${E[e.key].n}</b> will ${intentText(e)}.${stText(e.st)}</span>`}
  else if(k.ovl)info=`<span><b>Overload!</b> Your next card plays twice. Then the gauge empties and Wren takes ${P().pw.gov||has('scap')?'no':has('overcore')?'8':'4'} damage.</span>`;
@@ -4121,7 +4122,7 @@ function vReward(){
  if(w.gold&&!w.got.gold)o.push(`<button class="loot" data-act="rgold">${ic('coin')}<span>${w.gold} gold</span></button>`);
  if(w.potion&&!w.got.pot)o.push(`<button class="loot" data-act="rpot">${flask(T[w.potion].col,w.potion)}<span>${T[w.potion].n}<small>${T[w.potion].d}</small></span></button>`);
  if(w.relic&&!w.got.relic)o.push(`<button class="loot" data-act="rrelic">${relicIcon(w.relic)}<span>${R[w.relic].n}<small>${relD(w.relic,1)}</small></span></button>`);
- {const G=rGrafts(w);if(G.length&&!w.got.graft&&S.deck.some(canGraft)){const g0=G[0];o.push(`<button class="loot salv" data-act="rgraft"><span class="sp">${SPR[g0.key]||''}<span class="gb">${gIcon(g0)}</span></span><span>${G.length>1?'Salvage a part':'Salvage the '+g0.n}<small>${G.length>1?'Pick 1 of '+G.length+': '+G.map(g=>g.n).join(', ')+'. Bolt it onto one of your cards.':'Bolt it onto one of your cards. '+gCap(g0)+'.'}</small></span></button>`)}}
+ {const G=rGrafts(w);if(G.length&&!w.got.graft&&(w.pearl||S.deck.some(c=>canGraft(c)||G.some(g=>canFuse(c,g))))){const g0=G[0];o.push(`<button class="loot salv" data-act="rgraft"><span class="sp">${SPR[g0.key]||''}<span class="gb">${gIcon(g0)}</span></span><span>${G.length>1?'Salvage a part':'Salvage the '+g0.n}<small>${G.length>1?'Pick 1 of '+G.length+': '+G.map(g=>g.n).join(', ')+'. Bolt it onto one of your cards.':'Bolt it onto one of your cards. '+gCap(g0)+'.'}</small></span></button>`)}}
  {const hg=errHoldG(w);if(hg)o.push(`<button class="loot ehold" data-act="rhold"><span class="jarI">${SPR[hg.key]||''}</span><span>Hold the ${hg.n} for Ottilie<small>Keep it in a jar for her errand instead of grafting it. She pays at her next shop.</small></span></button>`)}
  const bossk=w.relics&&w.relics.length&&!w.got.relic?`<h2>Choose a boss keepsake</h2><p class="mute">Each one is strong, but comes with a downside.</p><div class="loots bossk">${w.relics.map((id,i)=>`<button class="loot boss" data-act="rboss" data-i="${i}">${relicIcon(id)}<span>${R[id].n}<small>${relD(id,1)}</small></span></button>`).join('')}</div><button class="ghost" data-act="rbskip">Take none</button>`:'';
  const cards=w.cards&&w.cards.length&&!w.got.card?`<h2>Add a card to your deck</h2>${upToggle()}<div class="pick">${w.cards.map((id,i)=>`<div class="rwc${C[id].r===2?' jr2':''}${rwCls(w,i)}">${C[id].up?'<span class="uptag">Upgraded</span>':''}${cardV(pv({id}),'rcard',i,'big')}</div>`).join('')}</div>${tw('net')?'<p class="mute">Wide Net: pick one of these cards to dive on.</p>':'<button class="ghost" data-act="rskip">Skip the card</button>'}`:'';
@@ -4228,7 +4229,7 @@ const bMax=n=>{S.maxHp+=n;S.hp+=n};const bCurse=()=>{S.deck.push(newCard('growth
 const bCards=(title,mode,up)=>{let ids=upRoll(rollCards(3,mode));if(up)ids=ids.map(id=>C[id+'+']&&!C[id].up?id+'+':id);S.reward={title,gold:0,cards:ids,got:{}};S.screen='reward';return null};
 const bParts=(title,boss)=>{if(!S.deck.some(canGraft)){S.gold+=80;return '80 gold, since no card can take a part'}let G;
  if(boss){const own=[];for(const b in GFAM)if(E[b]&&E[b].boss&&GK[GFAM[b]]&&GK[GFAM[b]].tier==='b')own.push(b);G=shuffle(own).slice(0,3).map(b=>mkGraft(b,0,GFAM[b]))}
- else G=shuffle(Object.keys(GK).filter(x=>GK[x].tier==='u'||GK[x].tier==='r')).slice(0,3).map(kind=>({k:kind,l:GK[kind].tier==='r'?1:2,n:'Keeper\u2019s '+GK[kind].p,key:'ev'}));
+ else G=(salvPick(null,{ev:1,tiers:['u','r'],pre:'Keeper\u2019s',cursed:false})||[]).map(g=>({...g,l:GK[g.k].tier==='u'?Math.max(2,g.l):g.l}));
  S.reward={title,gold:0,graft:G,got:{}};S.screen='reward';return null};
 const bRm=(n,after)=>{if(S.deck.length<=n+3){S.gold+=50*n;return (50*n)+' gold, since your deck is already small'}S.bless.rm={left:n,done:0,after:after||0};S.modal={k:'remove',from:'bless'};return null};
 const BOPT={
@@ -4646,7 +4647,7 @@ function act(a,ds){
  case'tgt':{const i=+ds.i;if(!busy&&k.sel>=0&&C[k.hand[k.sel].id].tg)trySel(i);else{k.sel=-1;k.look=i;render()}break}
  case'me':if(k){k.sel=-1;k.look='p';render()}break;
  case'play':trySel();break;
- case'end':{const k=S.combat;if(SET.warn&&k&&!busy&&k.energy>0&&k.hand.some(c=>C[c.id].c<=k.energy&&C[c.id].t!=='J')){confirmEnd=true;render();break}endTurn();break}
+ case'end':{const k=S.combat;if(SET.warn&&k&&!busy&&k.energy>0&&k.hand.some(c=>cc(c)<=k.energy&&C[c.id].t!=='J')){confirmEnd=true;render();break}endTurn();break}
  case'pile':S.modal={k:'pile',p:ds.p};render();break;
  case'deck':Snd.sfx('menuOpen');S.modal={k:'deck'};render();break;
  case'relic':break;
@@ -4677,7 +4678,7 @@ function act(a,ds){
  case'rgraft':S.reward.gsel=rGrafts(S.reward).length>1?null:0;S.modal={k:'graft'};render();break;
  case'gpick':Snd.sfx('ui');S.reward.gsel=+ds.i;render();break;
  case'gback':S.reward.gsel=null;render();break;
- case'gft':{const ci=+ds.i,c=S.deck[ci],G=rGrafts(S.reward);let fxm=false;if(c&&G.length){c.g={...G[S.reward.gsel||0]};S.reward.got.graft=1;fxm=canFx();if(!fxm)Snd.sfx('clank')}S.modal=null;render();if(fxm)try{graftMoment(c)}catch(e){Snd.sfx('clank')}break}
+ case'gft':{const ci=+ds.i,c=S.deck[ci],G=rGrafts(S.reward);let fxm=false;if(c&&G.length){const ng=G[S.reward.gsel||0];c.g=canFuse(c,ng)&&!S.reward.pearl?fusedOf(c.g):{...ng};if(S.reward.pearl){S.reward.pearl=null}S.reward.got.graft=1;fxm=canFx();if(!fxm)Snd.sfx('clank')}S.modal=null;render();if(fxm)try{graftMoment(c)}catch(e){Snd.sfx('clank')}break}
  case'upc':{const from=S.modal&&S.modal.from,msg=S.modal&&S.modal.msg,n=upCard(+ds.i);S.modal=null;upView=false;if(n)0;if(from==='shop'){S.gold-=S.shop.up||75;S.shop.upDone=1;render()}else if(from==='event'&&S.event)evDone((msg?msg+' ':'')+(n?'You upgrade '+n+'.':''));else if(canFx()&&S.screen==='rest'&&n){restTinker(S.deck[+ds.i])}else{toMap();scrollMap()}break}
  case'buyup':{const s=S.shop;if(s.upDone)return;s.up=s.up||75;if(S.gold<s.up){if(!ottReact('no'))toast('Not enough gold.');return}if(!S.deck.some(canUp)){toast('Every card in your deck is already upgraded.');return}upView=true;S.modal={k:'upgrade',from:'shop'};render();break}
  case'showmap':Snd.sfx('menuOpen');S.modal={k:'map'};render();break;
@@ -4763,7 +4764,7 @@ const hookN=()=>S&&S.combat?(S.combat.hooks||0):0;
 function addHooks(n){const k=S.combat;for(let i=0;i<n;i++){if(k.hand.length>=10)break;k.hand.push(newCard('hook'))}addFx('p','+'+n+' Hook'+(n>1?'s':''),'st')}
 function slipDiscard(n){
  const k=S.combat;let got=0;
- for(let i=0;i<n;i++){const ids=k.hand.map((c,j)=>j).filter(j=>!k.hand[j].keep);if(!ids.length)break;const j=pick(ids),c=k.hand.splice(j,1)[0];k.disc.push(c);got++;const d=C[c.id];if(d.slip){addFx('p','Slip: '+d.n,'st');d.slip()}}
+ for(let i=0;i<n;i++){const ids=k.hand.map((c,j)=>j).filter(j=>!k.hand[j].keep);if(!ids.length)break;const j=pick(ids),c=k.hand.splice(j,1)[0];k.disc.push(c);got++;try{gDisc(c)}catch(_){}const d=C[c.id];if(d.slip){addFx('p','Slip: '+d.n,'st');d.slip()}}
  if(got&&has('grease')&&!k.gr){k.gr=1;draw(1)}
  if(got){if(has('oilcloth'))gainB(3*got);if(P().pw.fence)for(let i=0;i<got;i++){const a=alive();if(a.length)dealTo(pick(a),P().pw.fence)}}
  return got;
@@ -4982,7 +4983,7 @@ function cardUnder(x){const R=drag.rects;let j=0;for(let i=0;i<R.length;i++)if(x
 function beginPlay(e){
  const k=S.combat;let tg,no=false;
  if(drag.kind==='pot'){const t=T[S.potions[drag.i]];if(!t){drag=null;return false}tg=!!t.tg}
- else{if(drag.pop!=null){drag.i=drag.pop;drag.el=drag.cards[drag.pop]}clearPop();const d=C[k.hand[drag.i].id];tg=!!d.tg;no=d.c>k.energy}
+ else{if(drag.pop!=null){drag.i=drag.pop;drag.el=drag.cards[drag.pop]}clearPop();const d=C[k.hand[drag.i].id];tg=!!d.tg;no=cc(k.hand[drag.i])>k.energy}
  drag.moved=true;drag.no=no;drag.tg=tg;hideTip();
  drag.el.classList.add('lifted');document.getElementById('app').classList.add(no?'drag-none':tg?'drag-tg':'drag-self');
  const r=drag.el.getBoundingClientRect();drag.sx=r.left+r.width/2||drag.x;drag.sy=drag.kind==='pot'?(r.top+r.height/2||drag.y):(r.top||drag.y)-24;
@@ -5020,7 +5021,7 @@ document.addEventListener('pointerup',e=>{
  if(kind==='pot'){if(!S.potions[i])return;if(!t){render();toast(tg?'Drop that tonic on the monsters.':'Drop that tonic on '+HN()+' or anywhere above your hand.');return}useTonic(i);return}
  if(!k.hand[i])return;const d=C[k.hand[i].id];
  if(!t){render();toast(d.tg?'Drop attacks on an enemy.':'Drop it on '+HN()+' or anywhere above your hand.');return}
- if(d.c>k.energy){render();toast('Not enough energy for that card.');return}
+ if(cc(k.hand[i])>k.energy){render();toast('Not enough energy for that card.');return}
  k.sel=i;if(d.tg)trySel(t.t);else trySel();
 });
 document.addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id){endDrag();render()}});
@@ -5838,7 +5839,7 @@ const gCap=g=>{const t=gText(g),tr=gTr(g);const s=tr==='play'?t:tr==='kill'?'Thi
 const gIcon=g=>g&&GK[g.k]?`<svg viewBox="-10 -10 20 20">${IC[GK[g.k].ic]||IC.gear}</svg>`:'';
 function graftFx(g,c,why){if(!g||!GK[g.k]||!S.combat)return;const P_=GK[g.k];if((P_.tr||'play')!==(why||'play'))return;const k=S.combat;
  if(P_.once){k.gOnce=k.gOnce||{};const id=(c&&c.u)||g.n;if(k.gOnce[id])return;k.gOnce[id]=1}
- addFx('p',g.n.split(' ').slice(-1)[0]+'!','st');try{P_.f(g.l)}catch(e){}}
+ if(!P_.quiet)addFx('p',g.n.split(' ').slice(-1)[0]+'!','st');try{P_.f(g.l)}catch(e){}}
 function salvageFor(k){
  const keys=[...new Set(k.enemies.map(e=>e.key))].filter(x=>E[x]);if(!keys.length)return null;
  const boss=keys.find(x=>E[x].boss);
@@ -5848,17 +5849,11 @@ function salvageFor(k){
   const others=shuffle(Object.keys(GFAM).filter(b=>E[b]&&E[b].boss&&b!==boss&&GK[gKind(b)]&&GK[gKind(b)].tier==='b'));
   for(const b of others){if(picks.length>=3)break;if(picks.some(g=>g.k===gKind(b)))continue;picks.push(mkGraft(b,0,gKind(b)))}
   return picks.length?picks:null}
- const picks=[];const seen=new Set();
- const add=(key,kind)=>{if(!kind||seen.has(kind)||!GK[kind]||GK[kind].tier==='b')return;seen.add(kind);picks.push(mkGraft(key,true,kind))};
- for(const key of shuffle(keys))for(const kd of gFam(key))if(picks.length<3&&R01()<.75)add(key,kd);
- const pool=Object.keys(GK).filter(x=>GK[x].tier!=='b');let guard=0;
- while(picks.length<3&&guard++<40){add(pick(keys),pick(pool))}
- return picks.length?picks:null;
+ return salvPick(keys);
 }
 /* parts found in an event: uncommon and rare only, at elite strength */
 function evSalv(){const ev=S.event;if(!ev)return [];if(ev.salv)return ev.salv;const nm={tram:'Tram',toolbox:'Foreman\u2019s',ribs:'Leviathan'}[ev.k]||'Sunken';
- const pool=shuffle(Object.keys(GK).filter(x=>GK[x].tier==='u'||GK[x].tier==='r')).slice(0,3);
- return ev.salv=pool.map(kind=>{const big=GK[kind].tier==='r';return {k:kind,l:big?1:2,n:nm+' '+GK[kind].p,key:'ev'}})}
+ return ev.salv=(salvPick(null,{ev:1,tiers:['u','r','x'],pre:nm,cursedP:.2})||[]).map(g=>({...g,l:GK[g.k].tier==='u'?Math.max(2,g.l):g.l}))}
 function evSalvTake(title){const G=evSalv();if(!G.length||!S.deck.some(canGraft)){evDone('You find nothing worth bolting on.');return}S.reward={title,gold:0,graft:G.map(g=>({...g})),got:{}};S.screen='reward'}
 const canGraft=c=>{const d=C[c.id];return d&&d.t!=='J'&&d.r>-2&&!c.g};
 const rGrafts=w=>w&&w.graft?(Array.isArray(w.graft)?w.graft:[w.graft]):[];
@@ -5882,7 +5877,7 @@ function gmSpark(o,x,y,n,col){for(let i=0;i<n;i++){const p=document.createElemen
 function graftModal(){const w=S.reward,G=rGrafts(w);if(!G.length)return '';
  const sel=w.gsel;if(sel==null&&G.length>1)return `<h2>Salvage a part</h2><p class="mute">Pick one part from the wreck, then bolt it onto a card.</p><div class="ptiles">${G.map((g,i)=>partTile(g,i,'gpick')).join('')}</div><button class="ghost" data-act="close">Cancel</button>`;
  const g=G[sel||0];
- return `<h2>Bolt on the ${g.n}</h2><p class="mute">${gTr(g)==='play'?'When you play the card, it also '+gText3(g)+'.':gCap(g)+'.'} Each card holds one part, so cards that already have one aren't shown.</p><div class="grid">${S.deck.map((c,i)=>canGraft(c)?cardV({...c,g},'gft',i,'big'):'').join('')}</div><div class="sfoot">${G.length>1?'<button class="ghost" data-act="gback">Other parts</button>':''}<button class="ghost" data-act="close">Cancel</button></div>`}
+ const PR=w.pearl;return `<h2>${PR?'Your pearl seed opened':'Bolt on the '+g.n}</h2><p class="mute">${PR?'Pick the rare part it becomes. It replaces the pearl seed on this card.':(gTr(g)==='play'&&!(GK[g.k]||{}).quiet?'When you play the card, it also '+gText3(g)+'.':gCap(g)+'.')+' Each card holds one part, so cards that already have one aren\u2019t shown, unless it\u2019s the same part: then the two fuse into a stronger one.'}</p><div class="grid">${S.deck.map((c,i)=>PR?(c.u===PR?cardV({...c,g},'gft',i,'big'):''):canGraft(c)?cardV({...c,g},'gft',i,'big'):canFuse(c,g)?cardV({...c,g:fusedOf(c.g)},'gft',i,'big fuse'):'').join('')}</div><div class="sfoot">${G.length>1?'<button class="ghost" data-act="gback">Other parts</button>':''}<button class="ghost" data-act="close">Cancel</button></div>`}
 /* ---------- more elites: every boss brings 4 kinds ---------- */
 Object.assign(E,{
 lampwatch:{n:'Lamplit Watchman',hp:[56,60],start:0,tr:'regen',moves:[{atk:11},{blk:9,atk:5},{atk:5,hits:2,exp:1}]},
@@ -7496,7 +7491,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 119</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 120</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -7928,7 +7923,7 @@ Object.assign(R,{
 {const o=startTurn;startTurn=function(){const r=o.apply(this,arguments);try{if(has('emberj'))alive().forEach(e=>apply(e,'glow',1))}catch(e){}return r}}
 {const o=apply;apply=function(t,k,n){const r=o.apply(this,arguments);try{if(k==='daz'&&t.uid!=='p'&&has('moonl')&&!t.__ml){t.__ml=1;o(t,'glow',2);t.__ml=0}}catch(e){}return r}}
 {const o=endOverload;endOverload=function(){const r=o.apply(this,arguments);try{const v=P().pw.pcorr;if(v)alive().forEach(e=>apply(e,'rust',v))}catch(e){}return r}}
-{const o=playCard;playCard=function(i,t){try{const k=S&&S.combat,c=k&&k.hand[i];if(c&&baseId(c.id)==='hook'&&t&&t.st&&t.st.venom&&has('eeltooth')&&C[c.id].c<=k.energy&&!busy)apply(t,'venom',1)}catch(e){}return o.apply(this,arguments)}}
+{const o=playCard;playCard=function(i,t){try{const k=S&&S.combat,c=k&&k.hand[i];if(c&&baseId(c.id)==='hook'&&t&&t.st&&t.st.venom&&has('eeltooth')&&cc(c)<=k.energy&&!busy)apply(t,'venom',1)}catch(e){}return o.apply(this,arguments)}}
 
 /* ===== v107 divers, part 2: upgrades, unlocks, art, icons, Ambush glow, Leech Jar and Scrap Magnet ===== */
 ['contra','shank','decoy','pickp'].forEach(id=>{delete C[id+'+'];try{mkUp(id)}catch(e){}});
@@ -8022,8 +8017,8 @@ function crGrant(i){const kind=S.crate.box[i],T0=CRT[i].n;let w=null;
  else if(kind==='card'){w={title:'Inside the '+T0.toLowerCase(),gold:0,cards:rollCards(3,i?'rare':undefined),got:{}}}
  else if(kind==='pot'){w={title:'Inside the '+T0.toLowerCase(),gold:0,potion:pick(Object.keys(T)),got:{}}}
  else if(kind==='rel'){let id=null;try{id=rollRelic('elite')}catch(e){}w=id?{title:'Inside the '+T0.toLowerCase(),gold:0,relic:id,got:{}}:{title:'Inside the '+T0.toLowerCase(),gold:90,got:{}}}
- else if(kind==='salv'){let g=null;try{const own=Object.keys(GFAM).filter(b=>E[b]&&E[b].boss&&GK[gKind(b)]&&GK[gKind(b)].tier==='b');if(R01()<.5&&own.length){const b=pick(own);g=mkGraft(b,0,gKind(b))}else{const pool=Object.keys(GK).filter(x=>GK[x].tier==='r'||GK[x].tier==='u');const kd=pick(pool);g={k:kd,l:GK[kd].tier==='r'?1:2,n:'Smuggled '+GK[kd].p,key:'ev'}}}catch(e){}
-  w=g&&S.deck.some(canGraft)?{title:'A salvage part in the black crate',gold:0,graft:[g],got:{}}:{title:'Inside the black crate',gold:150,got:{}}}
+ else if(kind==='salv'){let g=null;try{const own=Object.keys(GFAM).filter(b=>E[b]&&E[b].boss&&GK[gKind(b)]&&GK[gKind(b)].tier==='b');if(R01()<.5&&own.length){const b=pick(own);g=mkGraft(b,0,gKind(b))}else{const G=salvPick(null,{ev:1,tiers:['u','r','x'],pre:'Smuggled',cursedP:.35});g=G&&G[0];if(g&&GK[g.k].tier==='u')g.l=Math.max(2,g.l)}}catch(e){}
+  w=g&&S.deck.some(c=>canGraft(c)||canFuse(c,g))?{title:'A salvage part in the black crate',gold:0,graft:[g],got:{}}:{title:'Inside the black crate',gold:150,got:{}}}
  else if(kind==='junk'){S.deck.push(newCard('sea'));w={title:'Just seawater. A Seawater card joins your deck.',gold:i?20:8,got:{}}}
  else{S.deck.push(newCard('sea'),newCard('sea'));w={title:'Cursed! Two Seawater cards join your deck.',gold:0,got:{}}}
  S.crate=null;S.reward=w;S.screen='reward';render()}
@@ -8285,6 +8280,95 @@ function laShadows(A,ar,gy){const d=A.querySelector('.lasd');if(!d)return;const 
 try{const _sa=syncArena;syncArena=function(){_sa.apply(this,arguments);try{laFit()}catch(e){}}}catch(e){}
 addEventListener('resize',()=>{laFeet=null;laKey=''});
 
+/*V120 salvage overhaul: cursed parts, new triggers, parts that change the card, growing parts, fusing, diver parts, a new set of parts each dive*/
+GTIER.x='Cursed';GCOL.x='#d9a2ff';
+const GROW_CAP=12;
+Object.assign(GK,{
+ // cursed: much stronger, with a catch that lasts the whole dive
+ bloodg:{p:'bloodied gear',tier:'x',cur:1,ic:'gear',dmul:2,nofuse:1,quiet:1,t:l=>`this card deals double damage. Catch: lose 2 HP every time you play it`,f:l=>{},after:()=>loseHP(2,'Bloodied gear')},
+ gfurn:{p:'greedy furnace',tier:'x',cur:1,ic:'ember',nofuse:1,t:l=>`gain 2 energy. Catch: adds a useless Seawater card to your discard pile`,f:l=>{S.combat.energy+=2},after:()=>{S.combat.disc.push(newCard('sea'));addFx('p','+1 Seawater','st')}},
+ dlung:{p:'drowned lung',tier:'x',cur:1,ic:'drop',cost:1,nofuse:1,t:l=>`deal 12 damage to every enemy. Catch: this card costs 1 more`,f:l=>allA(e=>dealTo(e,12))},
+ hbarn:{p:'hungry barnacle',tier:'x',cur:1,ic:'shell',nofuse:1,t:l=>`gain 15 Block. Catch: lose 5 gold every time you play it`,f:l=>gainB(15),after:()=>{const g=Math.min(5,S.gold);if(g){S.gold-=g;addFx('p','-'+g+' gold','st')}}},
+ slens:{p:'split lens',tier:'x',cur:1,ic:'eye',twice:1,sinks:1,nofuse:1,quiet:1,t:l=>`this card plays twice. Catch: it sinks after you play it`,f:l=>{}},
+ rhook:{p:'rotten hook',tier:'x',cur:1,ic:'hook',nofuse:1,t:l=>`deal 16 damage to a random enemy. Catch: you get 1 Weak`,f:l=>rA(e=>dealTo(e,16)),after:()=>apply(P(),'weak',1)},
+ // new ways for a part to go off
+ capac:{p:'capacitor',tier:'u',tr:'charge',ic:'bolt',t:l=>`every 3rd time you play this card, deal ${8+4*l} damage to every enemy`,f:l=>allA(e=>dealTo(e,8+4*l))},
+ lbolt:{p:'loose bolt',tier:'c',tr:'disc',ic:'bolt',t:l=>`deal ${4*l} damage to a random enemy when you discard this card`,f:l=>rA(e=>dealTo(e,4*l))},
+ srivet:{p:'spiked rivet',tier:'u',tr:'hit',ic:'spike',t:l=>`if this card is in your hand when you take damage, deal ${3*l} damage to a random enemy`,f:l=>rA(e=>dealTo(e,3*l))},
+ scoil:{p:'starter coil',tier:'c',tr:'first',ic:'coil',t:l=>`draws ${l+1} cards if it is the first card you play in a turn`,f:l=>draw(l+1)},
+ plight:{p:'pilot light',tier:'u',tr:'sot',ic:'lamp',keep:1,t:l=>`stays in your hand. While it's there, gain ${2+l} Block at the start of each turn`,f:l=>gainB(2+l)},
+ lgasp:{p:'last gasp',tier:'r',tr:'sink',ic:'heart',nofuse:1,t:l=>`gives 1 energy and draws 2 when this card sinks or is used up`,f:l=>{S.combat.energy++;draw(2)}},
+ // parts that change the card itself
+ lframe:{p:'light frame',tier:'u',ic:'plate',cost:-1,nofuse:1,quiet:1,t:l=>`this card costs 1 less`,f:l=>{}},
+ sclip:{p:'spring clip',tier:'u',ic:'pipe',keep:1,nofuse:1,quiet:1,t:l=>`this card stays in your hand when your turn ends`,f:l=>{}},
+ tbarrel:{p:'twin barrel',tier:'r',ic:'pipe',twice:1,cost:1,nofuse:1,quiet:1,t:l=>`this card plays twice. It costs 1 more`,f:l=>{}},
+ tcase:{p:'thick casing',tier:'c',ic:'hull',dmul:1.5,bmul:1.5,nofuse:1,quiet:1,t:l=>`this card deals 50% more damage and gives 50% more Block`,f:l=>{}},
+ hfin:{p:'homing fin',tier:'u',ic:'eye',innate:1,nofuse:1,quiet:1,t:l=>`you always draw this card on the first turn of a fight`,f:l=>{}},
+ towln:{p:'tow line',tier:'c',ic:'hook',nofuse:1,t:l=>`the next card you play this turn costs 1 less`,f:l=>{S.combat.tow=1;addFx('p','Tow line: next card -1','st')}},
+ // parts that grow
+ kroot:{p:'kelp root',tier:'c',ic:'claw',grow:1,l0:3,nofuse:1,t:l=>`deal ${l} damage to a random enemy${l<GROW_CAP?'. Grows by 1 after every fight you play it in, up to '+GROW_CAP:''}`,f:l=>rA(e=>dealTo(e,l))},
+ gshell:{p:'growing shell',tier:'u',ic:'shell',grow:1,l0:3,nofuse:1,t:l=>`gain ${l} Block${l<GROW_CAP?'. Grows by 1 after every fight you play it in, up to '+GROW_CAP:''}`,f:l=>gainB(l)},
+ pearl:{p:'pearl seed',tier:'r',ic:'heart',pearl:1,nofuse:1,quiet:1,t:l=>`does nothing yet. After ${Math.max(1,5-l)} more fight${Math.max(1,5-l)===1?'':'s'} you play it in, it opens into a rare part you pick`,f:l=>{}},
+ // parts for each diver
+ cbolt:{p:'corroded bolt',tier:'c',h:'wren',ic:'plate',t:l=>`apply ${2+l} Rust to a random enemy`,f:l=>rA(e=>apply(e,'rust',2+l))},
+ rbloomp:{p:'rust bloom',tier:'u',h:'wren',ic:'plate',t:l=>`double the Rust on a random enemy${l>1?', then add 2':''}`,f:l=>rA(e=>{if(e.st.rust)apply(e,'rust',e.st.rust+(l>1?2:0));else if(l>1)apply(e,'rust',2)})},
+ sjaw:{p:'scrap jaw',tier:'r',h:'wren',ic:'fang',nofuse:1,t:l=>`every enemy loses HP equal to its Rust`,f:l=>allA(e=>{if(e.st.rust)dealTo(e,e.st.rust)})},
+ rgear:{p:'rusted gear',tier:'u',h:'wren',ic:'gear',t:l=>`apply ${l} Rust to every enemy`,f:l=>allA(e=>apply(e,'rust',l))},
+ wick:{p:'wick',tier:'c',h:'marla',ic:'lamp',t:l=>`apply ${2+l} Glow to a random enemy`,f:l=>rA(e=>apply(e,'glow',2+l))},
+ refl:{p:'reflector',tier:'u',h:'marla',ic:'eye',t:l=>`apply ${l+1} Glow to every enemy`,f:l=>allA(e=>apply(e,'glow',l+1))},
+ fbulb:{p:'flash bulb',tier:'r',h:'marla',ic:'lamp',nofuse:1,t:l=>`every enemy with Glow takes damage equal to its Glow`,f:l=>allA(e=>{if(e.st.glow)dealTo(e,e.st.glow)})},
+ oilw:{p:'oiled wick',tier:'u',h:'marla',ic:'ember',t:l=>`apply ${l} Glow to a random enemy and draw 1 card`,f:l=>{rA(e=>apply(e,'glow',l));draw(1)}},
+ pbarb:{p:'poison barb',tier:'c',h:'nix',ic:'gland',t:l=>`apply ${2+l} Venom to a random enemy`,f:l=>rA(e=>apply(e,'venom',2+l))},
+ shook:{p:'spare hook',tier:'u',h:'nix',ic:'hook',t:l=>`add ${l} Hook${l>1?'s':''} to your hand`,f:l=>addHooks(l)},
+ bgland:{p:'black gland',tier:'r',h:'nix',ic:'gland',nofuse:1,t:l=>`a random enemy loses HP equal to its Venom, and its Venom stays`,f:l=>rA(e=>{if(e.st.venom)dealTo(e,e.st.venom)})},
+ vsac:{p:'venom sac',tier:'u',h:'nix',ic:'gland',t:l=>`apply ${l} Venom to every enemy`,f:l=>allA(e=>apply(e,'venom',l))},
+});
+const GP=g=>g&&GK[g.k]||{};
+const gHas=(c,f)=>!!(c&&c.g&&GP(c.g)[f]);
+/* effective cost of a card */
+function cc(c){const d=C[c.id];if(!d)return 0;let v=d.c;if(c.g){v+=GP(c.g).cost||0}const k=S&&S.combat;if(k&&k.tow&&k.hand&&k.hand.includes(c))v--;return Math.max(0,v)}
+const gMul=(c,w)=>c&&c.g?(GP(c.g)[w==='d'?'dmul':'bmul']||0):0;
+const gTwice=c=>gHas(c,'twice');
+const gSinks=c=>gHas(c,'sinks');
+const gRet=c=>gHas(c,'keep');
+const deckOf=c=>c&&S.deck.find(x=>x.u===c.u);
+/* after a card with a part is played: charge, first card, catches, growth marks */
+function gAfter(c,first){if(!c||!c.g||!S.combat)return;const P_=GP(c.g),k=S.combat;
+ if(P_.tr==='charge'){c.gc=(c.gc||0)+1;if(c.gc>=3){c.gc=0;graftFx(c.g,c,'charge')}else addFx('p','Charge '+c.gc+'/3','st')}
+ if(P_.tr==='first'&&first)graftFx(c.g,c,'first');
+ if(P_.after)try{P_.after()}catch(e){}
+ if(P_.grow||P_.pearl){c.g.gp=1;const dk=deckOf(c);if(dk&&dk.g&&dk.g.k===c.g.k)dk.g.gp=1}}
+function gSunk(c){if(c&&c.g&&GP(c.g).tr==='sink')graftFx(c.g,c,'sink')}
+function gDisc(c){if(c&&c.g&&GP(c.g).tr==='disc')graftFx(c.g,c,'disc')}
+function gHurt(){const k=S.combat;if(!k||!k.eturn)return;for(const c of k.hand)if(c.g&&GP(c.g).tr==='hit'&&alive().length)graftFx(c.g,c,'hit')}
+function gStartTurn(){const k=S.combat;if(!k)return;if(k.turn>1)for(const c of k.hand)if(c.g&&GP(c.g).tr==='sot')graftFx(c.g,c,'sot')}
+/* growing parts and pearls move on after each won fight */
+function gGrowAfterWin(){let opened=null;for(const c of S.deck){const g=c.g;if(!g||!g.gp)continue;delete g.gp;const P_=GP(g);
+ if(P_.grow&&g.l<GROW_CAP){g.l++}
+ if(P_.pearl){g.l=(g.l||1)+1;if(g.l>=5&&!opened)opened=c}}
+ return opened}
+/* fusing two of the same part */
+const gRoman=n=>['','',' II',' III',' IV'][Math.min(4,n)]||'';
+const canFuse=(c,g)=>!!(c&&c.g&&g&&c.g.k===g.k&&!GP(g).nofuse&&GP(g).tier!=='b'&&(c.g.fz||1)<3);
+function fusedOf(g){const fz=(g.fz||1)+1,base=String(g.n).replace(/ (II|III|IV)$/,'');return {...g,l:(g.l||1)+1,fz,n:base+gRoman(fz)}}
+/* a different set of parts each dive */
+const gDiverParts=h=>Object.keys(GK).filter(x=>GK[x].h===h);
+const gCursed=()=>Object.keys(GK).filter(x=>GK[x].cur);
+function gPool(){if(!S)return[];const h=typeof hero==='function'?hero():'wren';if(!S.sp||!S.sp.length||S.spH!==h){const all=Object.keys(GK).filter(x=>{const P_=GK[x];return P_.tier!=='b'&&!P_.cur&&!P_.h&&x!=='clapper'&&x!=='netg'});S.sp=shuffle(all).slice(0,16).concat(gDiverParts(h));S.spH=h}return S.sp}
+function mkPart(kind,key,el,pre){const P_=GK[kind];const big=P_.tier==='r'||P_.tier==='x';const l=P_.l0||(big?1:el?2:1);const nm=pre||(key&&E[key]?E[key].n.replace(/^The /,'').split(',')[0]:'Sunken');return {k:kind,l,n:nm+' '+P_.p,key:key||'ev'}}
+/* three parts from an elite: half match your diver, about one elite in four also brings a cursed part */
+function salvPick(keys,opt){opt=opt||{};const pool=gPool(),h=typeof hero==='function'?hero():'wren',dv=pool.filter(x=>GK[x].h===h),gen=pool.filter(x=>!GK[x].h),picks=[],seen=new Set();
+ const add=(kind,key)=>{if(!kind||seen.has(kind)||!GK[kind])return false;if(opt.tiers&&!opt.tiers.includes(GK[kind].tier))return false;seen.add(kind);picks.push(mkPart(kind,key,!opt.ev,opt.pre));return true};
+ /* the monster's own family part first, when it's in this dive's set */
+ if(keys&&keys.length&&!opt.ev){for(const key of shuffle(keys.slice()))for(const kd of gFam(key))if(picks.length<1&&pool.includes(kd)&&R01()<.6)add(kd,key)}
+ let guard=0;while(picks.length<3&&guard++<60){const src=R01()<.5&&dv.length?dv:gen;add(pick(src),keys&&keys.length?pick(keys):null)}
+ if(opt.cursed!==false&&R01()<(opt.cursedP??.25)){const cu=gCursed().filter(x=>!seen.has(x));if(cu.length){const g=mkPart(pick(cu),keys&&keys.length?pick(keys):null,0,opt.pre);picks[picks.length?R01()*picks.length|0:0]=g}}
+ return picks.length?picks:null}
+
+
+/* hooks: homing fins come first, pilot lights warm up each turn, parts grow after a win, pearls open */
+try{const _stt=startTurn;startTurn=function(){const k=S.combat;if(k&&k.turn===0){const fin=k.draw.filter(c=>gHas(c,'innate'));if(fin.length){k.draw=k.draw.filter(c=>!fin.includes(c)).concat(fin)}}_stt.apply(this,arguments);try{gStartTurn()}catch(e){}}}catch(e){}
+try{const _wf=winFight;winFight=function(){let op=null;try{gGrowAfterWin();op=S.deck.find(c=>c.g&&GP(c.g).pearl&&c.g.l>=5)}catch(e){}const r=_wf.apply(this,arguments);try{if(op&&S.reward&&!rGrafts(S.reward).length){const h=hero(),G=shuffle(Object.keys(GK).filter(x=>{const q=GK[x];return q.tier==='r'&&!q.pearl&&(!q.h||q.h===h)})).slice(0,3).map(x=>mkPart(x,null,0,'Pearl'));if(G&&G.length){S.reward.graft=G;S.reward.pearl=op.u;S.reward.got=S.reward.got||{};render()}}}catch(e){}return r}}catch(e){}
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
 </script>
