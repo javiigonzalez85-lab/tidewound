@@ -1765,6 +1765,7 @@ body.deskz .ups-in{zoom:var(--dz,1)}
 .evkg .evexp,.evkg small{font-size:12px}
 .evkg:disabled{opacity:1;cursor:default}
 .evtr.tr-bub{pointer-events:auto}
+@media(max-width:440px){.top{column-gap:3px!important;padding-left:6px!important;padding-right:6px!important}.top .deckb{padding-left:9px!important;padding-right:9px!important}}
 </style>
 </head>
 <body>
@@ -5593,7 +5594,7 @@ const pickCards=(title,n,mode)=>{S.reward={title,gold:0,cards:n===3&&PRE()?preCa
 const fightE=()=>{const r=preRelic();S.event=null;S.nextFight={erel:r};startFight(pick(chap().pools.elite),'elite',S.stats.depth||8)};
 const rm=msg=>{S.modal={k:'remove',from:'event',msg}};
 const up1=msg=>{if(!S.deck.some(canUp)){evDone('Every card in your deck is already upgraded.');return}upView=true;S.modal={k:'upgrade',from:'event',msg}};
-const coin50=()=>R01()<.5;
+const coin50=()=>R01()<.5;window.EVH={lose,maxHp,curse,keep,tonic,upR,morph,fightE,rm,up1,coin50,pickCards};
 Object.assign(EV,{
 /* chapter 1, the Sunken Streets */
 post:{c:1,n:'The Drowned Post Office',d:'A clockwork clerk still sorts soggy letters behind the counter. A shelf of parcels waits for owners who never came.',ch:[
@@ -7620,7 +7621,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 125</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 126</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8301,7 +8302,7 @@ function keeperIn(){if(!S||showTitle||S.screen!=='bless'||!S.bless)return;const 
 let peekEl=null,peekI=-1,peekY=0,peekTouch=false;
 function peekOff(){if(peekEl){peekEl.remove();peekEl=null}peekI=-1}
 function peekShow(i,cardEl,y,touch){const k=S&&S.combat;if(!k||!k.hand[i]){peekOff();return}
- if(peekI!==i){peekOff();peekI=i;peekEl=document.createElement('div');peekEl.className='cpeek';peekEl.innerHTML=cardV(k.hand[i],'none',0,'big');document.body.appendChild(peekEl);if(canFx())peekEl.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:110,easing:'cubic-bezier(.2,.9,.3,1.3)'})}
+ if(peekI!==i){peekOff();peekI=i;peekEl=document.createElement('div');peekEl.className='cpeek';peekEl.innerHTML=cardV(k.hand[i],'hand',i,'big').replace('data-act="hand"','data-act="none"');document.body.appendChild(peekEl);if(canFx())peekEl.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:110,easing:'cubic-bezier(.2,.9,.3,1.3)'})}
  const r=cardEl.getBoundingClientRect(),pw=peekEl.offsetWidth,ph=peekEl.offsetHeight,W=innerWidth;let x=r.left+r.width/2-pw/2;x=Math.max(6,Math.min(W-pw-6,x));let yy=Math.min(touch?y:r.top,r.top)-ph-(touch?Math.max(36,innerHeight*.05):12);yy=Math.max(6,yy);peekEl.style.left=x+'px';peekEl.style.top=yy+'px'}
 function peekTick(){if(!S||S.screen!=='combat'||showTitle){peekOff();return}const lifted=document.querySelector('.hand .card.lifted'),pop=document.querySelector('.hand .card.pop');
  if(lifted||!pop||!peekTouch){peekOff();return}const i=+pop.dataset.i;if(isNaN(i)){peekOff();return}peekShow(i,pop,peekY,true)}
@@ -8527,6 +8528,7 @@ try{const _vb=victoryBeat;victoryBeat=async function(){try{const k=S.combat;if(k
 /* low air */
 try{const _hp=hurtP;hurtP=function(d){const r=_hp.apply(this,arguments);try{if(S&&S.combat&&S.hp>0&&S.hp<=S.maxHp*.3)setTimeout(()=>dvSay('low'),600)}catch(e){}return r}}catch(e){}
 
+{const {lose,maxHp,curse,keep,tonic,upR,morph,rm,up1,pickCards}=window.EVH||{};
 /* ===== Events overhaul (Javi, Dec 23): own place, Keeper-style menu, more choices, diver and keepsake choices, two-part events, typed lines, result icons, music, bubble transition ===== */
 const EVSC={chapel:['coral-cathedral','verger','cool'],tinker:['flooded-market','crab','warm'],pocket:['pipe-gallery','spinner','cool'],vend:['flooded-market','press','warm'],
 post:['canal-bridge','lampwatch','warm'],post2:['canal-bridge','lampwatch','warm'],tram:['tram-depot','rat',''],fountain:['clock-square','jelly','cool'],bakery:['flooded-market','eel','warm'],lamp:['canal-bridge','moth','dark'],
@@ -8607,7 +8609,7 @@ function vEventX(){const ev=S.event,d=EV[ev.k];if(!d)return'';if(!ev.res&&!ev.pr
 VIEWS.event=vEventX;
 /* typed line with a voice, tap to finish; option sounds */
 function evAfter(){const q=document.querySelector('.evkscene .evkq[data-full]');const ev=S&&S.event;if(!q||!ev||ev.res)return;
- document.querySelectorAll('.evkg').forEach(g=>{if(g.__s)return;g.__s=1;g.addEventListener('pointerenter',()=>{try{Snd.sfx('hover')}catch(_){}});g.addEventListener('pointerdown',()=>{if(!g.disabled)try{Snd.sfx('hover')}catch(_){}})});
+ document.querySelectorAll('.evkg').forEach(g=>{if(g.__s)return;g.__s=1;g.addEventListener('pointerenter',()=>{try{Snd.sfx('hover')}catch(_){}});g.addEventListener('pointerdown',()=>{if(!g.disabled)try{Snd.sfx('hover')}catch(_){}});g.addEventListener('click',()=>{if(!g.disabled)try{Snd.sfx('nodePick')}catch(_){}})});
  if(ev.typed||q.__t)return;q.__t=1;const full=q.dataset.full;let i=0;const sc=document.querySelector('.evkscene');
  const fin=()=>{ev.typed=1;q.textContent=full;clearInterval(t);sc&&sc.removeEventListener('pointerdown',tap,true)};
  const tap=e=>{if(i<full.length){fin();if(!e.target.closest('.evkg')){e.stopPropagation()}}};
@@ -8625,7 +8627,8 @@ function evAfter(){const q=document.querySelector('.evkscene .evkq[data-full]');
  const t1=setTimeout(go,620),t2=setTimeout(end,1400);
  ov.addEventListener('pointerdown',e=>{e.stopPropagation();clearTimeout(t1);clearTimeout(t2);end()})}}
 /* event music */
-try{TR.event={bpm:58,root:47,sc:[0,2,3,5,7,8,10],prog:[0,5,3,4],arp:[0,3,7,3,10,7,3,2],al:.02,pad:.05,bass:0,drum:0,wave:'sine',bell:1,whale:1,ml:.045,mel:['5 _ _ 4 3 _ _ _','2 _ 3 _ 5 _ _ _','7 _ _ 5 4 _ 3 _','2 _ _ _ _ _ _ _']}}catch(e){}
+try{TR.event={bpm:58,root:47,sc:[0,2,3,5,7,8,10],prog:[0,5,3,4],arp:[0,3,7,3,10,7,3,2],al:.03,pad:.065,bass:0,drum:0,wave:'sine',bell:1,whale:1,ml:.045,mel:['5 _ _ 4 3 _ _ _','2 _ 3 _ 5 _ _ _','7 _ _ 5 4 _ 3 _','2 _ _ _ _ _ _ _']}}catch(e){}
+}
 /* show which cards a random upgrade hit */
 let upLog=[],upT=0;
 {const o=upCard;upCard=function(i){const c=S.deck[i];const r=o.apply(this,arguments);try{if(r&&c&&!(S.modal&&S.modal.k==='upgrade')){upLog.push(c);clearTimeout(upT);upT=setTimeout(upShow,350)}}catch(e){}return r}}
@@ -8634,6 +8637,22 @@ function upShow(){if(!upLog.length)return;if(document.querySelector('.sinkfx,.kp
  const o=document.createElement('div');o.className='upshow';
  o.innerHTML=`<div class="ups-in"><span class="ups-k">Upgraded</span><h2>${cs.length===1?'1 card':cs.length+' cards'}</h2><div class="ups-g">${cs.map((c,i)=>`<div class="ups-c" style="--d:${(i*.12).toFixed(2)}s">${cardV(c,'none',i,'big')}</div>`).join('')}</div><p class="ups-t">Tap to continue</p></div>`;
  o.addEventListener('click',e=>{e.stopPropagation();o.classList.add('out');setTimeout(()=>o.remove(),250)});document.body.appendChild(o);try{Snd.sfx('upgrade')}catch(e){}}
+
+/* every chapter map has at least 2 shops (Javi, Dec 23): one in the first half and one in the second, on stops you can reach, never two shops in a row */
+function ensureShops(m,from){try{if(!m||!m.nodes||!m.edges)return m;const N=m.nodes,E=m.edges,L=MROWS;
+ let ahead=null;if(from&&N[from]){ahead=new Set();const q=[from];while(q.length){const a=q.shift();for(const[x,y]of E)if(x===a&&!ahead.has(y)){ahead.add(y);q.push(y)}}}
+ const ok=k=>{const n=N[k];return n&&n.r>=2&&n.r<L-1&&n.r!==6&&(n.t==='fight'||n.t==='event')&&!n.err&&(!ahead||ahead.has(k))};
+ const nearShop=k=>E.some(([a,b])=>(a===k&&N[b]&&N[b].t==='shop')||(b===k&&N[a]&&N[a].t==='shop'));
+ const shops=()=>Object.keys(N).filter(k=>N[k].t==='shop'&&(!ahead||ahead.has(k)));
+ const half=[[2,5],[7,L-2]];
+ for(const[lo,hi]of half){if(shops().length>=2)break;if(shops().some(k=>N[k].r>=lo&&N[k].r<=hi))continue;
+  const c=Object.keys(N).filter(k=>ok(k)&&N[k].r>=lo&&N[k].r<=hi&&!nearShop(k));if(c.length)N[pick(c)].t='shop'}
+ let guard=0;while(shops().length<2&&guard++<5){const c=Object.keys(N).filter(k=>ok(k)&&!nearShop(k));if(!c.length)break;N[pick(c)].t='shop'}
+ /* never two air pockets one right after another (Javi, Dec 23) */
+ for(let pass=0;pass<3;pass++)for(const[a,b]of E){const A=N[a],B=N[b];if(A&&B&&A.t==='rest'&&B.t==='rest'){const k=A.r<L-1?a:b;if(!ahead||ahead.has(k))N[k].t='fight'}}
+ }catch(e){}return m}
+{const o=genMap;genMap=function(){return ensureShops(o.apply(this,arguments),null)}}
+{const r0=render;render=function(){try{if(S&&S.map&&!S.map.sh3&&!S.trench){S.map.sh3=1;ensureShops(S.map,S.pos)}}catch(e){}return r0.apply(this,arguments)}}
 
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
