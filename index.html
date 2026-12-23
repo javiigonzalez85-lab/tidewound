@@ -1643,6 +1643,128 @@ html body .s-combat .field>.player.ent:not(.dead):not(.dying):not(.jhit) .spr:ha
 .lar .lafr{inset:0}.lar .lafr i{position:absolute;background-size:100% 100%;image-rendering:pixelated;image-rendering:crisp-edges}
 .kpov .kmapb{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:3;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1.5px solid #e0ac4588;background:#06222add;color:#f5c76a;font:800 14px system-ui,sans-serif;cursor:pointer}.kpov .kmapb svg{width:20px;height:20px}.kpov .kmapv{position:absolute;inset:0;z-index:5;background:#031015f2;display:flex;flex-direction:column;align-items:center;padding:max(12px,env(safe-area-inset-top)) 8px 14px;overflow:auto;image-rendering:auto}.kpov .kmapin{width:100%;max-width:900px;flex:1 1 auto}.kpov .kmapx{margin-top:10px;flex:none}
 .errnote{margin:4px auto 8px;max-width:560px;padding:6px 10px;border-radius:10px;background:#2a1a08cc;border:1px solid #e0ac4588;color:#f3e6c4;font-size:13px;text-align:center}.errnote b{color:#f5c76a}
+.evscene{gap:12px;padding-top:14px}
+.evl{position:absolute;left:0;right:0;background-repeat:no-repeat;image-rendering:pixelated}
+.evfar{top:0;bottom:0;background-size:cover;background-position:center 30%}
+.evmid{bottom:18%;height:82%;background-size:cover;background-position:center bottom}
+.evfl{bottom:0;height:26%;background-size:100% 100%}
+.evd,.evf{position:absolute;bottom:9%;width:30%;height:58%;display:flex;align-items:flex-end;justify-content:center}
+.evd{left:6%}.evf{right:8%}
+.evd>svg,.evf>svg{width:100%;height:100%;overflow:visible}
+.evf.hop svg{animation:evhop .9s steps(4) infinite}
+@keyframes evhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
+.evgift{position:absolute;right:42%;bottom:10%;width:9%;aspect-ratio:1;filter:drop-shadow(0 0 6px #ffd76a)}
+.evgift svg,.evgift img{width:100%;height:100%}
+.evbub i{position:absolute;bottom:-10px;width:5px;height:5px;border:1px solid #bfe9ef88;border-radius:50%;animation:evb 6s linear infinite}
+.evbub i:nth-child(1){left:12%}.evbub i:nth-child(2){left:24%;animation-delay:-2s}.evbub i:nth-child(3){left:38%;animation-delay:-4s}.evbub i:nth-child(4){left:52%;animation-delay:-1s}.evbub i:nth-child(5){left:63%;animation-delay:-3s}.evbub i:nth-child(6){left:74%;animation-delay:-5s}.evbub i:nth-child(7){left:86%;animation-delay:-2.5s}.evbub i:nth-child(8){left:45%;animation-delay:-3.5s}.evbub i:nth-child(9){left:92%;animation-delay:-.5s}
+@keyframes evb{to{transform:translateY(-420px)}}
+.evttl{position:absolute;left:10px;top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}
+.evttl b{font-family:var(--hfont,inherit);font-variant:small-caps;font-size:clamp(18px,4.6vw,26px);color:#f0c25a;text-shadow:0 2px 0 #000,0 0 10px #000}
+.evstep{font-size:12px;font-weight:800;color:#d8eef0;background:#041418cc;border:1px solid #2a5a62;border-radius:8px;padding:1px 7px}
+.evsay{position:relative;width:min(100%,600px);text-align:left;background:#071c21;border:2px solid #2a5a62;border-radius:12px;padding:16px 14px 10px;box-shadow:inset 0 0 0 2px #04121588}
+.evsay p{margin:0;font-size:16px;line-height:1.4;color:#e4f1f2}
+.evname{position:absolute;top:-11px;left:12px;background:#f0c25a;color:#231502;font-weight:900;font-size:12px;padding:1px 8px;border-radius:6px}
+.evtap{display:block;text-align:right;font-size:11px;color:#7fa3a8;margin-top:4px}
+.evchs{display:flex;flex-direction:column;gap:9px;width:min(100%,600px)}
+.evch{display:flex;gap:11px;align-items:flex-start;text-align:left;padding:11px 12px;border-radius:12px;background:#0b2a31;border:2px solid #24525a;color:inherit;font:inherit;width:100%}
+.evico{flex:none;width:38px;height:38px;border-radius:9px;background:#041418;border:1px solid #2a5a62;display:flex;align-items:center;justify-content:center}
+.evico svg,.evico img{max-width:30px;max-height:30px}
+.evtx{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.evtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.evtop b{font-size:16px;color:#f3e6c4}
+.evtag{flex:none;font-size:11px;font-weight:900;padding:2px 7px;border-radius:7px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.evtag svg,.evtag img{width:15px;height:15px}
+.t-safe .evtag{background:#16402b;color:#8ff0b0;border:1px solid #3d9a64}
+.t-gamble .evtag{background:#2c1a4a;color:#d6b8ff;border:1px solid #8a63cc}
+.t-diver .evtag{background:#132f4d;color:#9fd0ff;border:1px solid #4f8fd0}
+.t-keep .evtag{background:#3a2a08;color:#f5d27a;border:1px solid #c39a3a}
+.t-diver{border-color:#35699a}.t-keep{border-color:#9a7a2a}.t-gamble{border-color:#6a4b9e}
+.evs{font-size:14px;color:#bcd2d5;line-height:1.35}
+.evchips{display:flex;flex-wrap:wrap;gap:5px}
+.evchip{font-size:12px;font-weight:800;padding:2px 7px;border-radius:7px;background:#041418;border:1px solid #2a5a62;display:inline-flex;align-items:center;gap:4px}
+.evchip svg{width:14px;height:14px}
+.evchip.eg{color:#8ff0b0;border-color:#3d9a64}.evchip.eb{color:#ff9d8a;border-color:#a0483a}.evchip.en{color:#d8eef0}
+.evchip.evbig{font-size:16px;padding:6px 12px}.evchip.big svg{width:22px;height:22px}
+.evch.lock{background:#0a1d21;border-style:dashed;border-color:#5a3a34}
+.evch.lock .evtop b{color:#c9b8a8}.evch.lock .evs{color:#a9bcbf}.evch.lock .evico{opacity:.55}
+.evwhy{font-size:13px;font-weight:800;color:#ff8c75}
+.evgot{display:flex;flex-direction:column;align-items:center;gap:8px}
+.evgoth{font-size:13px;font-weight:900;color:#7fa3a8;text-transform:uppercase;letter-spacing:.08em}
+.evgotrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+body.deskz .evscene{zoom:var(--dz,1)}
+@media(min-width:900px){.evscene{max-width:1100px}.evsay,.evchs{width:min(100%,760px)}.evchs{display:grid;grid-template-columns:1fr 1fr}}
+/* transitions: one 1.4s timeline, the screen switches at 0.65s under full cover */
+.evtr{position:fixed;inset:0;z-index:9000;pointer-events:none;overflow:hidden}
+.trdk{position:absolute;inset:0;background:#031014;opacity:0}
+.tr-bub .trdk{animation:trbd 1.4s steps(7) forwards}
+@keyframes trbd{0%,25%{opacity:0}43%,57%{opacity:1}93%,100%{opacity:0}}
+.tr-bub i{position:absolute;left:var(--x);bottom:-60px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 30%,#e9fbff 0 12%,#7fd3df55 13% 60%,#2a7f8c33 61%);border:2px solid #bfe9efaa;animation:trb .9s var(--d) cubic-bezier(.4,0,.6,1) forwards;z-index:2}
+@keyframes trb{to{transform:translateY(-125vh)}}
+.trw{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#0b3a44,#031014 35%);animation:trw 1.4s steps(10) forwards}
+.trw::before{content:'';position:absolute;left:0;right:0;top:-8px;height:8px;background:repeating-linear-gradient(90deg,#1d6b78 0 8px,transparent 8px 16px)}
+@keyframes trw{0%{height:0;opacity:1}43%{height:110%;opacity:1}57%{height:110%;opacity:1}93%,100%{height:110%;opacity:0}}
+.trr i{position:absolute;top:0;width:9%;height:100%;background:linear-gradient(#bfefff40,transparent 75%);transform:skewX(-14deg);opacity:0;animation:trr 1.4s steps(6) forwards}
+.trr i:nth-child(1){left:8%}.trr i:nth-child(2){left:30%}.trr i:nth-child(3){left:52%}.trr i:nth-child(4){left:72%}.trr i:nth-child(5){left:90%}
+@keyframes trr{0%,50%{opacity:0}70%{opacity:1}100%{opacity:0}}
+@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+.trl{position:absolute;inset:0;background:radial-gradient(circle at var(--lx,72%) var(--ly,26%),transparent 0,transparent var(--r),#031014 calc(var(--r) + 3px));opacity:0;animation:trl 1.4s steps(12) forwards}
+@keyframes trl{0%{opacity:0;--r:0px}25%{opacity:1;--r:0px}46%{opacity:1;--r:0px}62%{opacity:1;--r:70px}75%{opacity:1;--r:70px}100%{opacity:1;--r:1500px}}
+
+/* keeper-menu style */
+.evkscene{padding:0 0 30px;gap:10px;max-width:none}
+.evk{position:relative;width:100%;flex:none}
+.evkpic{position:relative;width:100%;height:min(46vh,78vw);overflow:hidden;image-rendering:pixelated}
+.evkpic .evd,.evkpic .evf{bottom:12%;height:62%}
+.evkpic .evd{left:max(4%,calc(50% - 330px))}.evkpic .evf{right:max(6%,calc(50% - 330px))}
+.evkpic .evd,.evkpic .evf{width:min(30%,260px)}
+.evkfade{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(transparent,#031015 92%)}
+.evkhead{position:relative;margin-top:-58px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 14px;text-align:center}
+.evkkick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#d8eef0;font-weight:800}
+.evkname{margin:0;font-variant:small-caps;color:#f0c25a;font-size:clamp(22px,6vw,34px);text-shadow:0 2px 0 #000}
+.evkq{margin:4px 0 0;font-style:italic;color:#eef6f4;font-size:15px;max-width:560px;line-height:1.35}
+.evkgifts{display:grid;grid-template-columns:1fr;gap:8px;width:calc(100% - 24px);max-width:980px;margin:4px auto 0}
+@media(min-width:560px){.evkgifts{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.evkgifts{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.evkg{font:inherit;text-align:left;padding:9px 12px;border-radius:10px;border:2px solid #2c5a5a;background:#06222acc;color:#e8f6f4;display:flex;flex-direction:column;gap:3px}
+.evkt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.evkt b{color:#f5c76a;font-size:15px}
+.evks{font-size:14px;line-height:1.35}
+.evktag{font-style:normal;font-size:11px;font-weight:900;padding:1px 6px;border-radius:6px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
+.evktag svg,.evktag img{width:14px!important;height:14px!important}
+.evkg.k-cost{border-color:#ff9b80aa}
+.evkg.k-gamble{border-color:#9b7ad8aa}.k-gamble .evktag{background:#2c1a4a;color:#d6b8ff}
+.evkg.k-diver{border-color:#5f9fdcaa}.k-diver .evktag{background:#132f4d;color:#9fd0ff}
+.evkg.k-keep{border-color:#d8b04aaa}.k-keep .evktag{background:#3a2a08;color:#f5d27a}
+.evkg.lock{border-style:dashed;border-color:#6a4a40;background:#06191ecc}
+.evkg.lock .evkt b{color:#c9b08a}.evkg.lock .evks{color:#b5c4c4}
+body.deskz .evkscene{zoom:var(--dz,1)}
+
+.evmood,.evlight{position:absolute;inset:0;pointer-events:none}
+.mood-cool .evmood{background:linear-gradient(#3a7fd033,#0a1a4a55);mix-blend-mode:multiply}
+.mood-cool .evlight{background:radial-gradient(ellipse at 50% 0%,#bfe0ff33,transparent 60%)}
+.mood-warm .evmood{background:#ffb05a22;mix-blend-mode:soft-light}
+.mood-warm .evlight{background:radial-gradient(circle at 68% 60%,#ffcf7a40,transparent 45%),radial-gradient(ellipse at 50% 50%,transparent 55%,#0008)}
+.mood-heat .evmood{background:linear-gradient(transparent 40%,#ff5a1a55);mix-blend-mode:screen}
+.mood-heat .evlight{background:radial-gradient(ellipse at 50% 100%,#ff7a2a44,transparent 60%)}
+.mood-dark .evmood{background:#02080a66}
+.mood-dark .evlight{background:radial-gradient(circle at 70% 52%,#9fe6ff33 0,transparent 16%),radial-gradient(ellipse at 50% 55%,transparent 30%,#010506aa 75%)}
+
+.upshow{position:fixed;inset:0;z-index:420;background:#020b0ee8;display:flex;align-items:center;justify-content:center;padding:16px;cursor:pointer;animation:upsIn .2s steps(3)}
+.upshow.out{opacity:0;transition:opacity .25s}
+@keyframes upsIn{from{opacity:0}}
+.ups-in{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:1000px;width:100%}
+.ups-k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#d8eef0;font-weight:800}
+.upshow h2{margin:0 0 6px;font-variant:small-caps;color:#f0c25a;font-size:clamp(22px,6vw,34px);text-shadow:0 2px 0 #000}
+.ups-g{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ups-c{animation:upsPop .45s var(--d) steps(4) both}
+.ups-c .card{pointer-events:none;box-shadow:0 0 0 2px #8ff0b0,0 0 18px 2px #8ff0b066}
+@keyframes upsPop{0%{opacity:0;transform:translateY(14px) scale(.9)}60%{opacity:1;transform:translateY(-4px) scale(1.04)}100%{opacity:1;transform:none}}
+.ups-t{margin:8px 0 0;font-size:13px;color:#9fc0c4}
+body.deskz .ups-in{zoom:var(--dz,1)}
+
+.evkg .evexp,.evkg small{font-size:12px}
+.evkg:disabled{opacity:1;cursor:default}
+.evtr.tr-bub{pointer-events:auto}
 </style>
 </head>
 <body>
@@ -2823,7 +2945,7 @@ function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain(
    const tm=setInterval(()=>{if(!ctx||ctx.state!=='running')return;const end=ctx.currentTime+.4;if(nt<ctx.currentTime-.5)nt=ctx.currentTime+.05;
     while(nt<end){pt(BS[(n>>2)%4],.18,'sawtooth',.035,nt);if(n%2)pt(ML[(n>>2)%4]*(n%4===3?2:1),.08,'square',.02,nt);n++;nt+=st}},90);
    mus={b:bb,tm,name};return}
-  if(!ctx||!on||!TR[name])return;busses();stopMus();const T0=TR[name],calm=name==='shop'||name==='rest'||name==='keeper',T=calm?T0:{drone:1,creak:1,bell:1,dark:1,whale:1,...T0,al:(T0.al||0)*.7},b=ctx.createGain(),t0=ctx.currentTime+.1;b.gain.setValueAtTime(.0001,t0);b.gain.exponentialRampToValueAtTime(1,t0+2.5);b.connect(musB);if(revIn)b.connect(revIn);
+  if(!ctx||!on||!TR[name])return;busses();stopMus();const T0=TR[name],calm=name==='shop'||name==='rest'||name==='keeper'||name==='event',T=calm?T0:{drone:1,creak:1,bell:1,dark:1,whale:1,...T0,al:(T0.al||0)*.7},b=ctx.createGain(),t0=ctx.currentTime+.1;b.gain.setValueAtTime(.0001,t0);b.gain.exponentialRampToValueAtTime(1,t0+2.5);b.connect(musB);if(revIn)b.connect(revIn);
   const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=T.dark?(T.drum>1?1300:950):name==='fight'||name==='boss'||name==='elite'?2200:1400;lp.connect(b);
   const step=60/T.bpm/2;let nt=t0,i=0;
   const deg=(d,o=0)=>{const n=T.sc.length;return T.root+12*(Math.floor(d/n)+o)+T.sc[((d%n)+n)%n]};
@@ -4529,7 +4651,7 @@ function render(){
  fxRest(fxS);loopSync(app);handSlide(hR);
  
  runFx();dealFx();
- Snd.scene(scr==='combat'&&S.combat?fightKind(S.combat):scr==='title'?'home':scr==='pick'?'menu':scr==='shop'?'shop':scr==='rest'?'rest':scr==='bless'?'keeper':scr==='win'||scr==='over'?null:['map','event','reward','chest','chapter','wreck','trench'].includes(scr)?((S.ch||1)>2?'map3':(S.ch||1)>1?'map2':'map'):null,scr==='combat'&&S.combat&&S.combat.enemies.some(e=>e.p2&&e.hp>0)?`x2:${S.combat.enemies.find(e=>e.p2&&e.hp>0).key}:1:${Math.min(3,S.ch||1)}`:scr==='combat'&&S.combat&&(S.combat.kind==='boss'||S.combat.kind==='elite')&&S.combat.enemies[0]?`x:${S.combat.enemies[0].key}:${S.combat.kind==='boss'?1:0}:${Math.min(3,S.ch||1)}`:null);
+ Snd.scene(scr==='combat'&&S.combat?fightKind(S.combat):scr==='title'?'home':scr==='pick'?'menu':scr==='shop'?'shop':scr==='rest'?'rest':scr==='bless'?'keeper':scr==='event'&&TR.event?'event':scr==='win'||scr==='over'?null:['map','event','reward','chest','chapter','wreck','trench'].includes(scr)?((S.ch||1)>2?'map3':(S.ch||1)>1?'map2':'map'):null,scr==='combat'&&S.combat&&S.combat.enemies.some(e=>e.p2&&e.hp>0)?`x2:${S.combat.enemies.find(e=>e.p2&&e.hp>0).key}:1:${Math.min(3,S.ch||1)}`:scr==='combat'&&S.combat&&(S.combat.kind==='boss'||S.combat.kind==='elite')&&S.combat.enemies[0]?`x:${S.combat.enemies[0].key}:${S.combat.kind==='boss'?1:0}:${Math.min(3,S.ch||1)}`:null);
  if((scr==='win'||scr==='over')&&lastSting!==S){lastSting=S;Snd.sting(scr==='win')}
  if(!busy&&S)save();
 }
@@ -5465,7 +5587,7 @@ const maxHp=n=>{S.maxHp=Math.max(10,S.maxHp+n);S.hp=n>0?S.hp+n:Math.min(S.hp,S.m
 const curse=(id,n=1)=>{for(let i=0;i<n;i++)S.deck.push(newCard(id))};
 const keep=()=>{const r=preRelic();if(r){gainRelic(r);return 'the '+R[r].n}S.gold+=60;return '60 gold'};
 const tonic=()=>{const t=preTonic(),an=(/^[AEIOU]/.test(T[t].n)?'an ':'a ')+T[t].n;return givePot(t)?an:an+', but your tonic slots are full, so it floats away'};
-const upR=n=>{const out=[],pu=(PRE()||{}).up||[];for(let i=0;i<n;i++){const ix=S.deck.map((c,j)=>canUp(c)?j:-1).filter(j=>j>=0);if(!ix.length)break;const nm=upCard(ix.includes(pu[i])?pu[i]:pick(ix));if(nm)out.push(nm)}if(out.length)setTimeout(()=>toast('Upgraded: '+out.join(', ')),400);return out.length?out.join(' and '):'nothing, since every card is already upgraded'};
+const upR=n=>{const out=[],pu=(PRE()||{}).up||[];for(let i=0;i<n;i++){const ix=S.deck.map((c,j)=>canUp(c)?j:-1).filter(j=>j>=0);if(!ix.length)break;const nm=upCard(ix.includes(pu[i])?pu[i]:pick(ix));if(nm)out.push(nm)}return out.length?out.join(' and '):'nothing, since every card is already upgraded'};
 const morph=n=>{const out=[],pm=(PRE()||{}).morph||[];for(let i=0;i<n;i++){const ix=S.deck.map((c,j)=>C[c.id].t!=='J'&&C[c.id].r>=-1?j:-1).filter(j=>j>=0);if(!ix.length)break;const q=pm[i],ok=q&&ix.includes(q[0]),j=ok?q[0]:pick(ix),old=C[S.deck[j].id].n,nw=ok?q[1]:rollCards(1)[0];if(!nw)break;S.deck[j]={...S.deck[j],id:nw};out.push(old+' into '+C[nw].n)}return out.length?out.join(', and '):'nothing'};
 const pickCards=(title,n,mode)=>{S.reward={title,gold:0,cards:n===3&&PRE()?preCards(mode):upRoll(rollCards(n,mode)),got:{}};S.screen='reward'};
 const fightE=()=>{const r=preRelic();S.event=null;S.nextFight={erel:r};startFight(pick(chap().pools.elite),'elite',S.stats.depth||8)};
@@ -7498,7 +7620,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 124</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 125</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8404,6 +8526,114 @@ try{const _sf=startFight;startFight=function(keys,kind){const r=_sf.apply(this,a
 try{const _vb=victoryBeat;victoryBeat=async function(){try{const k=S.combat;if(k&&(k.kind==='elite'||k.kind==='boss'))dvSay('part',1)}catch(e){}return _vb.apply(this,arguments)}}catch(e){}
 /* low air */
 try{const _hp=hurtP;hurtP=function(d){const r=_hp.apply(this,arguments);try{if(S&&S.combat&&S.hp>0&&S.hp<=S.maxHp*.3)setTimeout(()=>dvSay('low'),600)}catch(e){}return r}}catch(e){}
+
+/* ===== Events overhaul (Javi, Dec 23): own place, Keeper-style menu, more choices, diver and keepsake choices, two-part events, typed lines, result icons, music, bubble transition ===== */
+const EVSC={chapel:['coral-cathedral','verger','cool'],tinker:['flooded-market','crab','warm'],pocket:['pipe-gallery','spinner','cool'],vend:['flooded-market','press','warm'],
+post:['canal-bridge','lampwatch','warm'],post2:['canal-bridge','lampwatch','warm'],tram:['tram-depot','rat',''],fountain:['clock-square','jelly','cool'],bakery:['flooded-market','eel','warm'],lamp:['canal-bridge','moth','dark'],
+crabbet:['canal-bridge','ccrab','warm'],mayor:['clock-square','gargoyle',''],school:['coral-cathedral','wisp','cool'],dog:['clock-square','hound',''],dog2:['clock-square','hound','warm'],
+anvil:['anvil-hall','anvil','heat'],crucible:['crucible-line','crucible','heat'],golem:['anvil-hall','golem','warm'],bellowsroom:['smelter-floor','pump','heat'],smith:['anvil-hall','smelter','heat'],
+slagpool:['smelter-floor','cinder','heat'],toolbox:['pipe-gallery','stevedore','warm'],furnace:['smelter-floor','pyre','heat'],oil:['pipe-gallery','drainmaw','dark'],
+lure:['kelp-forest','lure','dark'],whale:['fathom','','cool'],idol:['leviathan-ribs','sentinel','dark'],echo:['coral-cathedral','echoshell','cool'],crew:['fathom','deckhand','dark'],
+garden:['kelp-forest','jelly','cool'],mirror:['coral-cathedral','figurehead','dark'],door:['pipe-gallery','warden','dark'],ribs:['leviathan-ribs','rigspider','dark'],
+champ1:['clock-square','','dark'],champ2:['anvil-hall','','heat'],champ3:['fathom','','dark'],mdoor1:['canal-bridge','','dark'],mdoor2:['crucible-line','','heat'],mdoor3:['leviathan-ribs','','dark']};
+const EVPART={dog:'Part 1 of 2',post:'Part 1 of 2',dog2:'Part 2 of 2',post2:'Part 2 of 2'};
+const dvC=(h,c)=>Object.assign(c,{dv:h,need:()=>hero()===h});
+const kpC=(r,c)=>Object.assign(c,{kp:r,need:()=>has(r)&&(!c.need2||c.need2())});
+const odds=(p,a,b)=>R01()<p?a():b();
+/* the clockwork dog bites the boss first */
+{const o=startFight;startFight=function(keys,kind){const r=o.apply(this,arguments);try{if(kind==='boss'&&S.dogBite&&S.combat){const n=S.dogBite;S.dogBite=0;S.combat.enemies.forEach(e=>{if(e.hp>0){e.hp=Math.max(1,e.hp-n);try{addFx(e.uid,'-'+n,'dmg')}catch(_){}}});setTimeout(()=>{try{toast('The clockwork dog bites first for '+n+'!')}catch(_){}},900)}}catch(e){}return r}}
+try{
+const D=EV.dog.ch;D[0]={l:'Fix its leg',s:'Pay 20 gold. It follows you and comes back later with a gift.',need:()=>S.gold>=20,f(){S.gold-=20;S.evNext='dog2';evDone('You buy a spare part from a passing salvager and bend the leg straight. The dog licks your helmet and runs off ahead, ticking happily.')}};
+D.splice(1,0,dvC('wren',{l:'Vent pressure into its spring',s:'Lose 4 HP. It follows you and bites the boss first for 8.',f(){lose(4);S.dogBite=8;evDone('A blast of steam winds its spring tight. The dog yips and trots after you, ready for a fight.')}}),
+ {l:'Take its gear',s:'Half the time gain 60 gold. Otherwise it bites, and you have to fight it.',f(){odds(.5,()=>{S.gold+=60;evDone('You twist the gear free and the dog sits down, quiet. You gain 60 gold.')},()=>{S.event=null;startFight(['hound'],'fight',S.stats.depth||4)})}});
+EV.dog.d='A brass diving dog limps out from under the clock, one leg bent. Its tail still ticks.';
+EV.dog2={c:9,n:'The Clockwork Dog',d:'The dog is back, its leg ticking straight. It drops something shiny at your boots.',ch:[
+ {l:'Take the gift',s:'Get a keepsake.',f(){evDone(`You pick up ${keep()}. The dog wags so hard its spring rattles.`)}},
+ kpC('spring',{l:'Wind it with your Mainspring',s:'It keeps watch, and bites the boss first for 12.',f(){S.dogBite=12;evDone('You wind it tight with your Mainspring. It trots ahead of you into the dark, on guard.')}}),
+ {l:'Let it keep the gift',s:'Heal 12 HP.',f(){heal(12);evDone('The dog curls up beside you while you rest. You heal 12 HP.')}}]};
+const P=EV.post.ch;P[1]={l:'Post a letter home',s:'Heal 10 HP. A reply comes later in the dive.',f(){heal(10);S.evNext='post2';evDone('The clerk stamps your letter with a happy click. You feel lighter. You heal 10 HP.')}};
+P.push(kpC('bottle',{l:'Send your Message in a Bottle',s:'Get a keepsake.',f(){evDone(`The clerk files your bottle and hands you a parcel: ${keep()}.`)}}));
+EV.post2={c:9,n:'A Reply from Home',d:'The clockwork clerk swims up with a soggy envelope. Your name is on it.',ch:[
+ {l:'Read the letter',s:'Choose 1 of 3 cards.',f(){pickCards('Tucked inside the letter',3)}},
+ {l:'Open the package',s:'Gain 50 gold and a random tonic.',f(){S.gold+=50;evDone(`Inside is 50 gold and ${tonic()}, wrapped in a note that says "Come home safe."`)}}]};
+const add=(k,...cs)=>{if(EV[k])EV[k].ch.push(...cs)};
+add('chapel',dvC('wren',{l:'Ring the bell with a steam blast',s:'Lose 4 HP. Upgrade 2 random cards.',f(){lose(4);evDone(`The bell booms back at you. You upgrade ${upR(2)}.`)}}),kpC('lantern',{l:'Light the altar with your Brass Lantern',s:'Choose 1 of 3 rare cards.',f(){pickCards('Gifts on the lit altar',3,'rare')}}));
+add('tinker',{l:'Let it tinker with your tank',s:'Half the time gain 6 max HP. Otherwise lose 6 HP.',f(){odds(.5,()=>{maxHp(6);evDone('It adds a second chamber to your tank. You gain 6 max HP.')},()=>{lose(6);evDone('Something pops. The crab looks away. You lose 6 HP.')})}},dvC('nix',{l:'Pick its pocket',s:'Half the time gain 90 gold. Otherwise it pinches you for 6.',f(){odds(.5,()=>{S.gold+=90;evDone('Your hand comes out of its shell with 90 gold.')},()=>{lose(6);evDone('A claw snaps shut on your fingers. You lose 6 HP.')})}}));
+add('pocket',dvC('marla',{l:'Light up the dome',s:'Heal 15 HP and get a random tonic.',f(){heal(15);evDone(`Your lamp warms the old air. You heal 15 HP and find ${tonic()} by the wall.`)}}));
+add('vend',dvC('wren',{l:'Overload it with steam',s:'Lose 5 HP. Get 2 random tonics.',f(){lose(5);evDone(`The machine shudders and spits out ${tonic()} and ${tonic()}. Its door burns you on the way.`)}}));
+add('tram',dvC('wren',{l:'Restart the motor with steam',s:'Lose 8 HP. Get a keepsake.',f(){lose(8);evDone(`The motor coughs back to life for a moment and shakes loose ${keep()}.`)}}));
+add('fountain',kpC('cog',{l:'Toss in your Lucky Cog\u2019s luck',s:'Upgrade 2 random cards. You keep the cog.',f(){evDone(`The cog spins and the water glows. You upgrade ${upR(2)}.`)}}));
+add('bakery',{l:'Fight the eels for the last loaf',s:'Half the time gain 8 max HP. Otherwise lose 8 HP.',f(){odds(.5,()=>{maxHp(8);evDone('You win the loaf. You gain 8 max HP.')},()=>{lose(8);evDone('The eels win. You lose 8 HP.')})}},dvC('nix',{l:'Poison the crumbs',s:'Remove a card from your deck. Gain 30 gold.',f(){S.gold+=30;rm('The eels go quiet. You sell the stale bread for 30 gold.')}}));
+add('lamp',dvC('marla',{l:'Trim the wick',s:'Upgrade 3 random cards.',f(){evDone(`The flame burns bright and clean. You upgrade ${upR(3)}.`)}}),kpC('mothjar',{l:'Let a moth out of your Moth Jar',s:'Heal 15 HP.',f(){heal(15);evDone('The moth dances round the lamp and the light feels warm. You heal 15 HP.')}}));
+add('crabbet',dvC('nix',{l:'Swap its coin for a fake',s:'Gain 40 gold.',f(){S.gold+=40;evDone('The crab never notices. You gain 40 gold.')}}));
+add('mayor',{l:'Climb for the other eye',s:'Half the time gain 150 gold. Otherwise lose 10 HP.',f(){odds(.5,()=>{S.gold+=150;evDone('The second jewel pops free. You gain 150 gold.')},()=>{lose(10);evDone('You slip off the statue\u2019s arm. You lose 10 HP.')})}},kpC('sextant',{l:'Read the map on its base with your Sextant',s:'Choose 1 of 3 rare cards.',f(){pickCards('Hidden under the plaque',3,'rare')}}));
+add('school',{l:'Wipe the board clean',s:'Remove a card from your deck.',f(){rm('You wipe away a lesson you never liked.')}},dvC('marla',{l:'Light the blackboard',s:'Lose 4 HP. Choose 1 of 3 rare cards.',f(){lose(4);pickCards('Lessons in the light',3,'rare')}}));
+add('anvil',dvC('wren',{l:'Hammer out your suit',s:'Lose 6 HP. Gain 6 max HP.',f(){lose(6);maxHp(6);evDone('You beat the dents out of your suit. You gain 6 max HP.')}}),kpC('gauntlet',{l:'Strike it with your Gauntlet',s:'Upgrade 3 random cards.',f(){evDone(`Your gauntlet takes the heat. You upgrade ${upR(3)}.`)}}));
+add('crucible',{l:'Dip your tools',s:'Half the time upgrade 2 random cards. Otherwise lose 10 HP.',f(){odds(.5,()=>evDone(`Your tools come out gleaming. You upgrade ${upR(2)}.`),()=>{lose(10);evDone('The brass splashes. You lose 10 HP.')})}},dvC('marla',{l:'Fill your lamp with molten light',s:'Get 2 random tonics.',f(){evDone(`Your lamp glows gold, and you bottle ${tonic()} and ${tonic()}.`)}}));
+add('golem',dvC('nix',{l:'Sell it a fake part',s:'Gain 80 gold.',f(){S.gold+=80;evDone('It bolts in your painted rock and pays you 80 gold.')}}),kpC('smagnet',{l:'Pull its spare parts with your Magnet',s:'Salvage 1 of 3 parts.',need2:()=>S.deck.some(canGraft),f(){evSalvTake('Parts from the golem')}}));
+add('bellowsroom',{l:'Ride the blast',s:'Half the time upgrade 2 random cards. Otherwise lose 8 HP.',f(){odds(.5,()=>evDone(`The hot wind carries you high. You upgrade ${upR(2)}.`),()=>{lose(8);evDone('You slam into the wall. You lose 8 HP.')})}},dvC('wren',{l:'Fill your boiler',s:'Gain 6 max HP.',f(){maxHp(6);evDone('Your boiler drinks in the heat. You gain 6 max HP.')}}));
+add('smith',dvC('marla',{l:'Borrow its fire',s:'Upgrade 2 random cards.',f(){evDone(`The spirit lights your lamp from its forge. You upgrade ${upR(2)}.`)}}),kpC('tinder',{l:'Light its forge with your Tinderbox',s:'Choose 1 of 3 rare cards.',f(){pickCards('The forge spirit\u2019s thanks',3,'rare')}}));
+add('slagpool',dvC('wren',{l:'Cool it with a steam blast',s:'Lose 4 HP. Get a keepsake.',f(){lose(4);evDone(`The slag cracks and you pull out ${keep()}.`)}}));
+add('toolbox',dvC('nix',{l:'Pocket the IOUs too',s:'Gain 50 gold and a random tonic.',f(){S.gold+=50;evDone(`You cash the IOUs for 50 gold and pocket ${tonic()}.`)}}));
+add('furnace',{l:'Peek through the grate',s:'Get a random tonic.',f(){evDone(`Something hisses at you, but you snatch ${tonic()} from the ledge.`)}});
+add('oil',{l:'Drink it',s:'Half the time gain 8 max HP. Otherwise add 1 Leaky Seal curse.',f(){odds(.5,()=>{maxHp(8);evDone('It tastes awful, but you feel strong. You gain 8 max HP.')},()=>{curse('leak');evDone('It eats through one of your seals.')})}},dvC('marla',{l:'Fill your lamp',s:'Upgrade 2 random cards.',f(){evDone(`Your lamp burns black and bright. You upgrade ${upR(2)}.`)}}));
+add('lure',dvC('marla',{l:'Outshine it',s:'Choose 1 of 3 rare cards.',f(){pickCards('What the lure was hiding',3,'rare')}}),kpC('lantern',{l:'Hold up your Brass Lantern',s:'Get a keepsake.',f(){evDone(`The fish backs away from your light and drops ${keep()}.`)}}));
+add('whale',dvC('nix',{l:'Hitch a ride',s:'Gain 40 gold and heal 10 HP.',f(){S.gold+=40;heal(10);evDone('You ride on its back and pick 40 gold from the barnacles. You heal 10 HP.')}}),kpC('fhorn',{l:'Answer with your Fog Horn',s:'Gain 10 max HP.',f(){maxHp(10);evDone('The whale sings back to you. You gain 10 max HP.')}}));
+add('idol',{l:'Stare into its eyes',s:'Half the time get a keepsake. Otherwise lose 12 HP.',f(){odds(.5,()=>evDone(`Its eyes blink, and ${keep()} rolls out of its mouth.`),()=>{lose(12);evDone('Its eyes burn you. You lose 12 HP.')})}},dvC('nix',{l:'Swap the offerings',s:'Gain 90 gold.',f(){S.gold+=90;evDone('You swap the gold for pebbles. You gain 90 gold.')}}));
+add('echo',dvC('marla',{l:'Light the pool',s:'Upgrade 2 random cards.',f(){evDone(`Your reflection shows you how. You upgrade ${upR(2)}.`)}}),kpC('mshard',{l:'Show it your Mirror Shard',s:'Choose 1 of 3 rare cards.',f(){pickCards('From the other side',3,'rare')}}));
+add('crew',dvC('nix',{l:'Deal from the bottom',s:'Gain 75 gold.',f(){S.gold+=75;evDone('The ghosts never see it coming. You gain 75 gold.')}}));
+add('garden',{l:'Eat the biggest fruit',s:'Half the time gain 12 max HP. Otherwise lose 10 HP.',f(){odds(.5,()=>{maxHp(12);evDone('You glow from inside. You gain 12 max HP.')},()=>{lose(10);evDone('It bites back. You lose 10 HP.')})}},dvC('marla',{l:'Gather glow worms',s:'Get 2 random tonics.',f(){evDone(`You fill two vials: ${tonic()} and ${tonic()}.`)}}));
+add('mirror',dvC('wren',{l:'Punch through it',s:'Lose 6 HP. Gain 60 gold.',f(){lose(6);S.gold+=60;evDone('The glass shatters cleanly. You gain 60 gold.')}}));
+add('door',dvC('wren',{l:'Force it with steam',s:'Lose 10 HP. Get a keepsake.',f(){lose(10);evDone(`The door gives just enough to grab ${keep()}.`)}}),kpC('lodestone',{l:'Pull the lock with your Lodestone',s:'Get a keepsake.',f(){evDone(`The bolts slide open and you take ${keep()}.`)}}));
+add('ribs',dvC('nix',{l:'Pry out a tooth',s:'Lose 4 HP. Gain 100 gold.',f(){lose(4);S.gold+=100;evDone('The tooth is worth 100 gold.')}}));
+}catch(e){console.error('evx',e)}
+/* the two-part events come back at the next event */
+{const o=enterNode;enterNode=function(k){const r=o.apply(this,arguments);try{if(S&&S.screen==='event'&&S.event&&!S.event.res&&S.evNext&&EV[S.evNext]&&!/^(champ|mdoor)/.test(S.event.k)){S.event={k:S.evNext,res:null};S.evNext=null;evPre();render()}}catch(e){}return r}}
+/* --- view --- */
+const LOCKI='<svg viewBox="0 0 10 12" width="12" height="14" style="image-rendering:pixelated;vertical-align:-2px"><rect x="2" y="1" width="6" height="2" fill="#e8705a"/><rect x="1" y="2" width="2" height="4" fill="#e8705a"/><rect x="7" y="2" width="2" height="4" fill="#e8705a"/><rect x="0" y="5" width="10" height="7" fill="#e8705a"/><rect x="4" y="7" width="2" height="3" fill="#3a1410"/></svg>';
+function evWhy(c){const g=(c.l+' '+c.s).match(/(\d+) gold/);if(/^(Feed it|Toss in|Offer|Bet|Play a hand|Fix its leg|Pay)/i.test(c.l)&&g&&S.gold<+g[1])return `Needs ${g[1]} gold. You have ${S.gold}.`;if(/[Ss]alvage/.test(c.s))return 'Needs a card with no part on it.';return 'You can\u2019t take this one right now.'}
+function evTag(c){if(c.dv)return['diver',(HEROES[c.dv]&&HEROES[c.dv].n||c.dv)+' only'];if(c.kp)return['keep',relicIcon(c.kp)+' Your '+R[c.kp].n];if(/Half the time|\d+%/.test(c.s))return['gamble','Gamble'];if(/^Lose|Pay \d|Lose \d+ max|curse|Seawater|Fight /.test(c.s)||/\bLose \d/.test(c.s))return['cost',''];return['safe','']}
+function evScene(k,react){const sc=EVSC[k]||['clock-square','',''],L='art/la/'+sc[0]+'/';const lo=document.body.classList.contains('lowfx');
+ return `<div class="evkpic mood-${sc[2]||'none'}"><div class="evl evfar" style="background-image:url(${L}far.webp)"></div><div class="evl evmid" style="background-image:url(${L}mw.webp)"></div><div class="evl evfl" style="background-image:url(${L}fl.webp)"></div><div class="evmood"></div>${lo?'':`<div class="evbub">${'<i></i>'.repeat(9)}</div>`}<div class="evd">${idl(hero(),'p')}</div>${sc[1]?`<div class="evf ${react?'hop':''}"><img class="evimg" src="art/px-e-${sc[1]}.webp" alt=""></div>`:''}<div class="evlight"></div><div class="evkfade"></div></div>`}
+function vEventX(){const ev=S.event,d=EV[ev.k];if(!d)return'';if(!ev.res&&!ev.pre)evPre();
+ if(!ev.res)ev.b0={g:S.gold,h:S.hp,m:S.maxHp};
+ const kick=EVPART[ev.k]||((CH[Math.min(3,S.ch||1)]||{}).n||'');
+ if(ev.res){const b=ev.b0||{g:S.gold,h:S.hp,m:S.maxHp},dg=S.gold-b.g,dh=S.hp-b.h,dm=S.maxHp-b.m;
+  const ch=[dg?`<span class="evchip ${dg>0?'eg':'eb'} evbig">${ic('coin')} ${dg>0?'+':''}${dg} gold</span>`:'',dm?`<span class="evchip ${dm>0?'eg':'eb'} evbig">${dm>0?'+':''}${dm} max HP</span>`:'',dh&&!dm?`<span class="evchip ${dh>0?'eg':'eb'} evbig"><span style="color:#ff6b6b">\u2665</span> ${dh>0?'+':''}${dh} HP</span>`:''].join('');
+  return `<section class="scene evkscene"><div class="evk">${evScene(ev.k,1)}<div class="evkhead"><span class="evkkick">${kick}</span><h1 class="evkname">${d.n}</h1><p class="evkq">${ev.res}</p></div></div>${ch?`<div class="evgot"><div class="evgotrow">${ch}</div></div>`:''}${evGotV(ev.got)}<button class="pri big" data-act="tomap">Dive on</button></section>`}
+ const opts=d.ch.map((c,i)=>{if((c.dv||c.kp)&&c.need&&!c.need())return'';const lk=c.need&&!c.need();const[t,tl]=evTag(c);
+  return `<button class="evkg k-${t} ${lk?'lock':''}" data-act="ev" data-i="${i}" ${lk?'disabled':''}><span class="evkt"><b>${c.l}</b>${tl?`<i class="evktag">${tl}</i>`:''}</span><span class="evks">${c.s}</span>${lk?`<span class="evwhy">${LOCKI} ${evWhy(c)}</span>`:''}${evExplain(c.s)}</button>`}).join('');
+ return `<section class="scene evkscene"><div class="evk">${evScene(ev.k)}<div class="evkhead"><span class="evkkick">${kick}</span><h1 class="evkname">${d.n}</h1><p class="evkq" data-full="${d.d.replace(/"/g,'&quot;')}">${ev.typed?d.d:''}</p></div></div><div class="evkgifts">${opts}</div></section>`}
+VIEWS.event=vEventX;
+/* typed line with a voice, tap to finish; option sounds */
+function evAfter(){const q=document.querySelector('.evkscene .evkq[data-full]');const ev=S&&S.event;if(!q||!ev||ev.res)return;
+ document.querySelectorAll('.evkg').forEach(g=>{if(g.__s)return;g.__s=1;g.addEventListener('pointerenter',()=>{try{Snd.sfx('hover')}catch(_){}});g.addEventListener('pointerdown',()=>{if(!g.disabled)try{Snd.sfx('hover')}catch(_){}})});
+ if(ev.typed||q.__t)return;q.__t=1;const full=q.dataset.full;let i=0;const sc=document.querySelector('.evkscene');
+ const fin=()=>{ev.typed=1;q.textContent=full;clearInterval(t);sc&&sc.removeEventListener('pointerdown',tap,true)};
+ const tap=e=>{if(i<full.length){fin();if(!e.target.closest('.evkg')){e.stopPropagation()}}};
+ sc&&sc.addEventListener('pointerdown',tap,true);
+ const t=setInterval(()=>{if(!q.isConnected){clearInterval(t);return}i+=1;q.textContent=full.slice(0,i);if(i%3===1&&full[i-1]!==' ')try{Snd.blip('k2',i)}catch(_){}if(i>=full.length)fin()},22)}
+{const r0=render;render=function(){const v=r0.apply(this,arguments);try{if(S&&S.screen==='event')evAfter()}catch(e){}return v}}
+/* bubble transition into an event: bubbles rise over the map, the event opens under the dark, tap skips, not tied to Game speed */
+{const o=enterNode;enterNode=function(k){const n=S&&S.map&&S.map.nodes&&S.map.nodes[k];
+ if(!n||n.t!=='event'||!canFx()||(S.wreck&&!S.wreck.done&&S.wreck.k===k)||document.querySelector('.evtr'))return o.apply(this,arguments);
+ const ov=document.createElement('div');ov.className='evtr tr-bub';ov.innerHTML='<div class="trdk"></div>'+Array.from({length:52},(_,i)=>`<i style="--x:${(i*37)%100}%;--s:${16+(i*13)%40}px;--d:${(i*7)%35/100}s"></i>`).join('');
+ document.body.appendChild(ov);try{Snd.sfx('whoosh')}catch(e){}
+ let went=false,done=false;const self=this,args=arguments;
+ const go=()=>{if(went)return;went=true;o.apply(self,args)};
+ const end=()=>{if(done)return;done=true;go();ov.remove()};
+ const t1=setTimeout(go,620),t2=setTimeout(end,1400);
+ ov.addEventListener('pointerdown',e=>{e.stopPropagation();clearTimeout(t1);clearTimeout(t2);end()})}}
+/* event music */
+try{TR.event={bpm:58,root:47,sc:[0,2,3,5,7,8,10],prog:[0,5,3,4],arp:[0,3,7,3,10,7,3,2],al:.02,pad:.05,bass:0,drum:0,wave:'sine',bell:1,whale:1,ml:.045,mel:['5 _ _ 4 3 _ _ _','2 _ 3 _ 5 _ _ _','7 _ _ 5 4 _ 3 _','2 _ _ _ _ _ _ _']}}catch(e){}
+/* show which cards a random upgrade hit */
+let upLog=[],upT=0;
+{const o=upCard;upCard=function(i){const c=S.deck[i];const r=o.apply(this,arguments);try{if(r&&c&&!(S.modal&&S.modal.k==='upgrade')){upLog.push(c);clearTimeout(upT);upT=setTimeout(upShow,350)}}catch(e){}return r}}
+function upShow(){if(!upLog.length)return;if(document.querySelector('.sinkfx,.kpov,.divefx,.evtr')){upT=setTimeout(upShow,400);return}
+ const cs=upLog.splice(0);document.querySelectorAll('.upshow').forEach(x=>x.remove());
+ const o=document.createElement('div');o.className='upshow';
+ o.innerHTML=`<div class="ups-in"><span class="ups-k">Upgraded</span><h2>${cs.length===1?'1 card':cs.length+' cards'}</h2><div class="ups-g">${cs.map((c,i)=>`<div class="ups-c" style="--d:${(i*.12).toFixed(2)}s">${cardV(c,'none',i,'big')}</div>`).join('')}</div><p class="ups-t">Tap to continue</p></div>`;
+ o.addEventListener('click',e=>{e.stopPropagation();o.classList.add('out');setTimeout(()=>o.remove(),250)});document.body.appendChild(o);try{Snd.sfx('upgrade')}catch(e){}}
 
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
