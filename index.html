@@ -1555,6 +1555,10 @@ body.deskz .s-combat .hand{translate:0 24px}
 body.deskz .s-combat .field .ent{zoom:calc(var(--dz,1)*1.45)}
 body.deskz .s-combat .field .ent.boss{zoom:calc(var(--dz,1)*1.3)}
 body.deskz .s-combat .field .foes{padding-left:4vw!important;column-gap:2vw!important}
+
+/*V113 reward Continue on the right*/
+.scene .rwgo{display:flex;justify-content:flex-end;width:100%;align-self:stretch;margin-top:10px}
+.scene .rwgo .pri{margin:0}
 </style>
 </head>
 <body>
@@ -4043,7 +4047,7 @@ function vReward(){
  {const hg=errHoldG(w);if(hg)o.push(`<button class="loot ehold" data-act="rhold"><span class="jarI">${SPR[hg.key]||''}</span><span>Hold the ${hg.n} for Ottilie<small>Keep it in a jar for her errand instead of grafting it. She pays at her next shop.</small></span></button>`)}
  const bossk=w.relics&&w.relics.length&&!w.got.relic?`<h2>Choose a boss keepsake</h2><p class="mute">Each one is strong, but comes with a downside.</p><div class="loots bossk">${w.relics.map((id,i)=>`<button class="loot boss" data-act="rboss" data-i="${i}">${relicIcon(id)}<span>${R[id].n}<small>${relD(id,1)}</small></span></button>`).join('')}</div><button class="ghost" data-act="rbskip">Take none</button>`:'';
  const cards=w.cards&&w.cards.length&&!w.got.card?`<h2>Add a card to your deck</h2>${upToggle()}<div class="pick">${w.cards.map((id,i)=>`<div class="rwc${C[id].r===2?' jr2':''}${rwCls(w,i)}">${C[id].up?'<span class="uptag">Upgraded</span>':''}${cardV(pv({id}),'rcard',i,'big')}</div>`).join('')}</div>${tw('net')?'<p class="mute">Wide Net: pick one of these cards to dive on.</p>':'<button class="ghost" data-act="rskip">Skip the card</button>'}`:'';
- return `<section class="scene"><h1>${w.title}</h1>${o.length?`<div class="loots">${o.join('')}</div>`:''}${bossk}${cards}<button class="pri big" data-act="tomap" ${tw('net')&&w.cards&&w.cards.length&&!w.got.card?'disabled':''}>Dive on</button></section>`;
+ return `<section class="scene"><h1>${w.title}</h1>${o.length?`<div class="loots">${o.join('')}</div>`:''}${bossk}${cards}<div class="rwgo"><button class="pri big" data-act="tomap" ${tw('net')&&w.cards&&w.cards.length&&!w.got.card?'disabled':''}>Continue</button></div></section>`;
 }
 function vRest(){
  return `<section class="scene"><div class="pic wide restpic">${ART.rest()}<div class="rglow"></div><div class="rdv">${idl(hero(),'rest')}</div></div>
@@ -7409,7 +7413,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 112</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 113</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -7459,7 +7463,7 @@ function lootFx(){const w=S&&S.screen==='reward'&&!showTitle&&S.reward;if(!w||w.
   for(let i=0;i<n;i++)setTimeout(()=>{const c=document.createElement('div');c.className='jcoin';const sx=gr.left+gr.width*(.15+Math.random()*.35),sy=gr.top+gr.height/2;c.style.left=sx+'px';c.style.top=sy+'px';document.body.appendChild(c);const tx=tr.left+10-sx,ty=tr.top+tr.height/2-sy;
    const a=c.animate([{transform:'translate(-50%,-50%) scale(.5)',opacity:0},{transform:`translate(calc(-50% + ${((Math.random()-.5)*90).toFixed(0)}px),calc(-50% + ${(-40-Math.random()*60).toFixed(0)}px)) scale(1.1)`,opacity:1,offset:.35},{transform:`translate(calc(-50% + ${tx.toFixed(0)}px),calc(-50% + ${ty.toFixed(0)}px)) scale(.7)`,opacity:1}],{duration:620,easing:'ease-in'});
    a.onfinish=()=>{c.remove();got++;bump(got>=n?S.gold:from+Math.round(amt*got/n));try{Snd.juice('coin',got)}catch(e){}};setTimeout(()=>c.remove(),1200)},i*45);
-  setTimeout(()=>{bump(S.gold);if(gb.isConnected)gb.remove();try{save()}catch(e){}},n*45+760);t=n*45+820}
+  setTimeout(()=>{bump(S.gold);if(gb.isConnected&&!gb.getAttribute('data-act')&&gb.classList.contains('jgone'))gb.remove();try{save()}catch(e){}},n*45+760);t=n*45+820}
  const rw=[...document.querySelectorAll('.pick .rwc')];
  if(!rw.length||!w.cards||w.got.card)return;
  const st={dropped:0,flipped:0};RVW.set(w,st);
