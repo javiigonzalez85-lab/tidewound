@@ -1782,6 +1782,8 @@ body.deskz .ups-in{zoom:var(--dz,1)}
 
 /* v131 PC map in a popup */ body.deskz .modal>div:has(.mapwrap.mland){width:calc((100vw - 40px) / var(--dz,1));max-width:none}
 
+
+/* v132 PC fight: bigger hand cards (computers only) */ body.deskz .s-combat .hand{zoom:calc(var(--dz,1)*var(--hz,1.22))} body.deskz.lay2 .s-combat main>.field{padding-bottom:calc((var(--cw,90px)*1.56 + 116px)*var(--dz,1)*1.08 - 110px*var(--dz,1))!important}
 </style>
 </head>
 <body>
@@ -4247,7 +4249,7 @@ function vMap(){
 }
 function vCombat(){
  const k=S.combat,p=k.p,sc=k.sel>=0?k.hand[k.sel]:null,sd=sc&&C[sc.id],aim=!!(sd&&sd.tg&&sd.c<=k.energy&&!busy);
- const W=clamp(vw(),320,1240),IH=innerHeight||800,tall=IH/W>1.45,cw=clamp(Math.round(Math.min(W*.195,IH*.142)),66,116),n=k.hand.length,ov=n>1?Math.min(8,(W-30-n*cw)/(n-1)):0;
+ const W=clamp(vw(),320,1240),IH=innerHeight||800,tall=IH/W>1.45,cw=clamp(Math.round(Math.min(W*.195,IH*.142)),66,116),n=k.hand.length,WH=pcHandW(W),ov=n>1?Math.min(8,(WH-30-n*cw)/(n-1)):0;
  let info;
  if(acting)info=`<span><b>${acting}</b></span>`;
  else if(busy)info=alive().length?'The monsters are moving…':'The last one sinks.';
@@ -4266,7 +4268,7 @@ function vCombat(){
  <button class="ent player ${stCls(p.st)} ${tst?'tstart':''}" id="ent-p" data-act="me" aria-label="You">${idl(hero(),'p')}${aura(p.st,p.pw)}<span class="nm">${HN()}</span>${hpv(S.hp,S.maxHp,p.block)}${busy?'':incomingV(k)}${stv(p.st,p.pw,hero()==='wren'?k:null)}</button>
  <div class="foes n${k.enemies.length}">${k.enemies.map((e,i)=>{const dv=e.hp<=0?deathV(e):null;return `<button class="ent ${E[e.key].boss?'boss':''} ${e.p2&&e.hp>0?'p2':''} ${typeof RXG!=='undefined'&&RXG.has(e.key)?'gnd':''} ${e.hp>0?stCls(e.st):''} ${e.hp<=0?(dv?dv.cls:'dead'):''} ${aim&&e.hp>0?'aim':''}" ${dv?`style="${dv.st}"`:(gshT('ent-'+e.uid)?`style="translate:0 ${gshT('ent-'+e.uid)}px"`:'')} id="ent-${e.uid}" data-act="tgt" data-i="${i}" aria-label="${e.nm||E[e.key].n}">${e.p2&&e.hp>0?'<i class="p2e" aria-hidden="true"></i>':''}${e.hp>0?intentV(e):''}${e.hp>0?mechV(e):''}${idl(e.key,e.uid+e.key)}<span class="nm">${e.nm||E[e.key].n}</span>${hpv(e.hp,e.max,e.block)}${e.hp>0?stv(e.st,null,null,e):''}${e.hp>0?aura(e.st):''}${dv?dv.fx:''}</button>`}).join('')}</div></div>
  <div class="info ${info?'':'quiet'}">${info}</div>
- <div class="hand" style="--cw:${cw}px;--ov:${ov.toFixed(1)}px;--ov2:${(n>1?Math.min(-cw*.2,(W-120-n*cw)/(n-1)):0).toFixed(1)}px">${k.hand.map((c,i)=>{const t=i-(n-1)/2,st=Math.min(5,26/Math.max(n,1));return cardV(c,'hand',i).replace('<button class="card',`<button style="--fr:${(t*st).toFixed(2)}deg;--fy:${(t*t*cw*.014).toFixed(1)}px" class="card`)}).join('')||'<span class="mute">No cards in hand</span>'}</div>
+ <div class="hand" style="--cw:${cw}px;--ov:${ov.toFixed(1)}px;--ov2:${(n>1?Math.min(-cw*.2,((WH!==W?WH+80:W)-120-n*cw)/(n-1)):0).toFixed(1)}px">${k.hand.map((c,i)=>{const t=i-(n-1)/2,st=Math.min(5,26/Math.max(n,1));return cardV(c,'hand',i).replace('<button class="card',`<button style="--fr:${(t*st).toFixed(2)}deg;--fy:${(t*t*cw*.014).toFixed(1)}px" class="card`)}).join('')||'<span class="mute">No cards in hand</span>'}</div>
  <div class="ctrl" style="--cw:${cw}px"><div class="orb ${k.energy?'':'zero'} ${tst?'refill':''}" style="--td:-${Math.min(tdl,9).toFixed(2)}s" aria-label="Energy">${k.energy}/${k.emax||3}</div><button class="pile" data-act="pile" data-p="draw" aria-label="Draw pile, ${k.draw.length} cards"><span class="pico"><svg viewBox="0 0 30 36" aria-hidden="true"><rect x="7" y="2" width="20" height="28" rx="3" fill="#0e3a40" stroke="#6fd0b6" stroke-width="1.5"/><rect x="4" y="5" width="20" height="28" rx="3" fill="#124850" stroke="#6fd0b6" stroke-width="1.5"/><rect x="1" y="8" width="20" height="27" rx="3" fill="#1a5a62" stroke="#bff3e6" stroke-width="1.6"/><path d="M6 21l5-6 5 6-5 6z" fill="#e0ac45"/></svg></span><span class="ptx">Draw</span> <b>${k.draw.length}</b></button><button class="pile" data-act="pile" data-p="disc" aria-label="Discard pile, ${k.disc.length} cards"><span class="pico"><svg viewBox="0 0 30 36" aria-hidden="true"><rect x="5" y="6" width="20" height="27" rx="3" fill="#3a1a16" stroke="#ff8a6a" stroke-width="1.5" transform="rotate(-12 15 20)"/><rect x="5" y="6" width="20" height="27" rx="3" fill="#4a2018" stroke="#ffb49a" stroke-width="1.6" transform="rotate(8 15 20)"/><path d="M11 16l8 8M19 16l-8 8" stroke="#ffcf9a" stroke-width="2" stroke-linecap="round"/></svg></span><span class="ptx">Discard</span> <b>${k.disc.length}</b></button><button class="pri ${k.eturn?'foe':''}" data-act="end" ${busy?'disabled':''}>${k.eturn?'Enemy turn':'End turn'}</button></div>`;
 }
 /* Show upgrades: a switch that shows each card as its upgraded (+) version, only for looking */
@@ -7666,7 +7668,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 131</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 132</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8790,6 +8792,9 @@ function pcLandMap(){try{if(!document.body.classList.contains('deskz')||!S||!S.m
 /* v131 PC: an upgraded card is shown big on a computer screen */
 function pcCardK(w){try{if(!document.body.classList.contains('deskz'))return 1;const c=w.querySelector('.card')||w.firstElementChild;const h=c&&c.offsetHeight;if(!h)return 1;return Math.max(1,Math.min(3.2,innerHeight*.62/h))}catch(e){return 1}}
 function pcUpsFit(o){if(!document.body.classList.contains('deskz'))return;const inn=o.querySelector('.ups-in');if(!inn)return;inn.style.setProperty('--dz','1');const c=inn.querySelector('.card'),n=inn.querySelectorAll('.ups-c').length||1;const ch=c?c.offsetHeight:250,H=inn.scrollHeight,W=[...inn.querySelectorAll('.ups-c')].reduce((a,x)=>a+x.offsetWidth+10,0);let z=Math.min(innerHeight*(n>3?.4:.6)/ch,innerHeight*.9/H,innerWidth*.94/Math.max(300,W));z=Math.max(1,Math.min(3.2,z));inn.style.setProperty('--dz',z.toFixed(3));inn.style.maxWidth=Math.floor(innerWidth*.94/z)+'px'}
+
+/* v132 PC: the hand's own width once it is zoomed, leaving room for the energy orb and End turn */
+function pcHandW(W){try{if(!document.body.classList.contains('deskz'))return W;const dz=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dz'))||1;return Math.max(320,(vw()-560)/(dz*1.22))}catch(e){return W}}
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
 </script>
