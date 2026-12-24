@@ -1790,6 +1790,20 @@ body.deskz .ups-in{zoom:var(--dz,1)}
 /* v133 controller highlight */ .gpring{position:fixed;display:none;pointer-events:none;z-index:9999;border:3px solid #5aa0e0;transition:left .12s ease,top .12s ease,width .12s ease,height .12s ease} body:not(.gpon) .gpring{display:none!important} body.gpon .hand .card.gpf{z-index:20!important;translate:0 -14px}
 @media(min-width:1100px) and (min-height:560px){body .panel:has(>.setrow){display:grid;grid-template-columns:1fr 1fr;column-gap:34px;align-content:start}body .panel:has(>.setrow)>h2,body .panel:has(>.setrow)>.cloud,body .panel:has(>.setrow)>.pri,body .panel:has(>.setrow)>:not(.setrow){grid-column:1/-1}body .panel:has(>.setrow)>.pri{justify-self:center}}
 body.deskz .dvsay{font-size:calc(14px*var(--dz,1));padding:calc(7px*var(--dz,1)) calc(11px*var(--dz,1));max-width:calc(230px*var(--dz,1))!important}
+/* draw on the map */
+.planbar .drawtog{display:inline-flex;align-items:center;gap:6px}
+.planbar .drawtog.on{border-color:var(--dcol,#5aa0e0);color:var(--dcol,#5aa0e0);background:#0e2630}
+.drawbar{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0 4px}
+.drawbar button{display:inline-flex;align-items:center;gap:6px}
+.drawbar button.on{border-color:var(--dcol,#5aa0e0);background:#0e2630;color:#fff;box-shadow:0 0 0 2px var(--dcol,#5aa0e0) inset}
+.drawbar .ddot{width:14px;height:14px;border-radius:50%;background:var(--dcol,#5aa0e0);border:2px solid #000;display:inline-block}
+.drawbar .dclr.sure{border-color:#e05a4a;color:#ffb3a8}
+svg.map.drawing{touch-action:none;cursor:crosshair}
+svg.map.drawing.erasing{cursor:cell}
+svg.map.drawing .node{pointer-events:none}
+svg.map .mdraw{pointer-events:none}
+.drawhint{font-size:12px;opacity:.8;text-align:center;margin:-2px 0 4px}
+.drawbar.dicons{gap:10px}.drawbar .dib{width:52px;height:52px;padding:0;justify-content:center;border-radius:12px}.drawbar .dib svg{image-rendering:pixelated}.drawbar .dib.on{transform:translateY(-2px)}.drawbar .dib.dclr.sure{box-shadow:0 0 0 2px #e05a4a inset;background:#3a1210;animation:dSure .5s ease-in-out infinite alternate}@keyframes dSure{to{transform:scale(1.06)}}
 </style>
 </head>
 <body>
@@ -7678,7 +7692,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 134</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 135</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -9036,6 +9050,60 @@ return {play,has,start,_A:A}})();
 window.TWNM=TWNS;
 
 {const _sx=Snd.sfx;Snd.sfx=function(n){try{if(!window.TWNM_off&&TWNS.play(n))return}catch(e){}if(n==='foeatk'||n==='heavyhit')n=n==='foeatk'?'whoosh':'thud';return _sx.call(this,n)}}
+/* --- draw on the map: pencil, eraser and Clear all, in the diver's colour. Drawings stay for the chapter. --- */
+let drawMode=false,drawTool='pen',drawLive=null,drawSure=0;
+const DCOL={wren:'#5aa0e0',marla:'#f2c14e',nix:'#b37cf0'};
+function drawCol(){return DCOL[S&&S.hero]||'#5aa0e0'}
+function drawLay(sv){return sv.closest('.mland')?'land':'port'}
+function drawVB(sv){const v=sv.viewBox&&sv.viewBox.baseVal;return v&&v.width?v:{x:0,y:0,width:800,height:1000}}
+function drawPt(sv,e){const m=sv.getScreenCTM();if(!m)return null;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()),v=drawVB(sv);return [(p.x-v.x)/v.width,(p.y-v.y)/v.height]}
+function drawD(pts,v){return pts.map((q,i)=>(i?'L':'M')+(v.x+q[0]*v.width).toFixed(1)+' '+(v.y+q[1]*v.height).toFixed(1)).join('')+(pts.length===1?'l.1 0':'')}
+function drawPaint(){if(!S)return;document.querySelectorAll('svg.map').forEach(sv=>{sv.querySelectorAll('.mdraw').forEach(x=>x.remove());const L=(S.draw&&S.draw[drawLay(sv)])||[];if(!L.length&&!drawLive)return;const v=drawVB(sv),w=Math.max(3.5,v.width/105);
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','mdraw');
+ g.innerHTML=L.map(st=>`<path d="${drawD(st.p,v)}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="${(w*2.1).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${drawD(st.p,v)}" fill="none" stroke="${st.c}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+ sv.appendChild(g);sv.classList.toggle('drawing',drawMode&&!!sv.closest('#app'));sv.classList.toggle('erasing',drawMode&&drawTool==='erase')})}
+function drawErase(sv,q){const lay=drawLay(sv),L=S.draw&&S.draw[lay];if(!L||!L.length)return false;const v=drawVB(sv),r=.025*Math.max(1,v.width/v.height);let hit=false;
+ S.draw[lay]=L.filter(st=>{const near=st.p.some(p=>Math.hypot((p[0]-q[0])*v.width/v.height,p[1]-q[1])<r);if(near)hit=true;return !near});return hit}
+document.addEventListener('pointerdown',e=>{if(!drawMode||!S||S.screen!=='map')return;const sv=e.target.closest&&e.target.closest('#app svg.map');if(!sv)return;e.preventDefault();e.stopPropagation();const q=drawPt(sv,e);if(!q)return;
+ try{sv.setPointerCapture(e.pointerId)}catch(_){}
+ if(drawTool==='erase'){drawLive={sv,erase:1,id:e.pointerId};if(drawErase(sv,q)){drawPaint();try{Snd.sfx('ui')}catch(_){}}return}
+ S.draw=S.draw||{};const lay=drawLay(sv);S.draw[lay]=S.draw[lay]||[];const st={c:drawCol(),p:[q]};S.draw[lay].push(st);drawLive={sv,st,id:e.pointerId};drawPaint()},true);
+document.addEventListener('pointermove',e=>{if(!drawLive||e.pointerId!==drawLive.id)return;const q=drawPt(drawLive.sv,e);if(!q)return;e.preventDefault();
+ if(drawLive.erase){if(drawErase(drawLive.sv,q))drawPaint();return}
+ const P=drawLive.st.p,l=P[P.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])<.004)return;if(P.length>600)return;P.push([+q[0].toFixed(4),+q[1].toFixed(4)]);
+ const v=drawVB(drawLive.sv),ps=drawLive.sv.querySelectorAll('.mdraw path');if(ps.length>=2){const d=drawD(P,v);ps[ps.length-1].setAttribute('d',d);ps[ps.length-2].setAttribute('d',d)}},true);
+const drawEnd=e=>{if(!drawLive||e.pointerId!==drawLive.id)return;drawLive=null;try{save()}catch(_){}};
+document.addEventListener('pointerup',drawEnd,true);document.addEventListener('pointercancel',drawEnd,true);
+document.addEventListener('click',e=>{if(drawMode&&S&&S.screen==='map'&&e.target.closest&&e.target.closest('#app svg.map')){e.preventDefault();e.stopPropagation()}},true);
+{const v1=vMap;const vm=function(){let h=v1();const n=S&&S.draw?((S.draw.port||[]).length+(S.draw.land||[]).length):0;const col=drawCol();
+ const tog=`<button class="ghost drawtog${drawMode?' on':''}" data-act="drawtog" style="--dcol:${col}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="${col}" stroke="#000" stroke-width="1.4"/></svg>${drawMode?'Done drawing':'Draw'}</button>`;
+ h=h.replace('<div class="planbar">','<div class="planbar">'+tog);
+ if(drawMode){const ic=(rows,pal)=>{let o='';rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=pal[r[x]];if(c)o+=`<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="${c}"/>`}});return `<svg viewBox="0 0 12 12" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`};
+  const pen=ic(['.........kk.','........kpk.','.......kccpk','......kcccck','.....kcccck.','....kcccck..','...kcccck...','..kcccck....','.kwcccck....','.kkwcck.....','kkkkkk......','kk..........'],{k:'#0a0a0a',c:col,p:'#f0a0b0',w:'#f4e2b8'});
+  const era=ic(['............','......kkk...','.....kpppk..','....kpppppk.','...kpppppppk','..kwwpppppk.','.kwwwwpppk..','kwwwwwwpk...','kkwwwwwk....','.kkkkkkk....','............','.ssssssssss.'],{k:'#0a0a0a',p:'#f08aa0',w:'#f4f0e8',s:col});
+  const brm=ic(['.........kk.','........kbk.','.......kbk..','......kbk...','.....kbk....','...kkbkk....','..kyyyyyk...','.kyyYyYyk...','kyyYyYyyk...','kyYyYyYk....','kYyYyYk.....','.kkkkk..s.s.'],{k:'#0a0a0a',b:'#8a5a2a',y:'#f2c14e',Y:'#c08a20',s:col});
+  const bar=`<div class="drawbar dicons" style="--dcol:${col}"><button class="ghost dib${drawTool==='pen'?' on':''}" data-act="drawpen" aria-label="Pencil" title="Pencil">${pen}</button><button class="ghost dib${drawTool==='erase'?' on':''}" data-act="drawerase" aria-label="Eraser" title="Eraser">${era}</button><button class="ghost dib dclr${drawSure?' sure':''}" data-act="drawclr" aria-label="Clear all" title="Clear all">${brm}</button></div><div class="drawhint">${drawSure?'Tap the broom again to sweep everything away.':drawTool==='erase'?'Rub over a line to erase it.':'Draw on the map with your finger or mouse.'}</div>`;
+  h=h.replace(/(<div class="planbar">[\s\S]*?<\/div>)/,'$1'+bar)}
+ return h};vMap=vm;VIEWS.map=vm}
+{const a2=act;act=function(a,ds){
+ if(a==='drawtog'){drawMode=!drawMode;drawSure=0;drawTool='pen';if(drawMode)planMode=false;try{Snd.sfx('ui')}catch(e){}render();return}
+ if(a==='drawpen'){drawTool='pen';drawSure=0;try{Snd.sfx('ui')}catch(e){}render();return}
+ if(a==='drawerase'){drawTool='erase';drawSure=0;try{Snd.sfx('ui')}catch(e){}render();return}
+ if(a==='drawclr'){if(!drawSure){drawSure=1;render();setTimeout(()=>{if(drawSure){drawSure=0;render()}},4000);return}drawSure=0;if(S)S.draw={};try{save();Snd.sfx('ui')}catch(e){}render();return}
+ if(a==='plantog'&&drawMode)drawMode=false;
+ if(a==='node'&&drawMode)return;
+ return a2.apply(this,arguments)}}
+{const p1=planDraw;planDraw=function(){const r=p1.apply(this,arguments);try{drawPaint()}catch(e){}return r}}
+{const r2=render;render=function(){const o=r2.apply(this,arguments);try{if(drawMode&&(!S||S.screen!=='map'||showTitle))drawMode=false;drawPaint()}catch(e){}return o}}
+{const g1=genMap;genMap=function(){const m=g1.apply(this,arguments);try{if(S)S.draw={}}catch(e){}return m}}
+{const e1=enterNode;enterNode=function(){drawMode=false;return e1.apply(this,arguments)}}
+
+
+/* PC: right click puts a picked-up card back in your hand (Javi, Dec 24) */
+let rcLastPT='mouse';document.addEventListener('pointerdown',e=>{rcLastPT=e.pointerType||'mouse'},{capture:true,passive:true});
+document.addEventListener('contextmenu',e=>{try{if((e.pointerType||rcLastPT)!=='mouse')return;if(!S||S.screen!=='combat'||showTitle)return;const k=S.combat;if(!k)return;e.preventDefault();
+ if(drag){endDrag();noClickUntil=Date.now()+250;render();return}
+ if(k.sel>=0&&!busy){k.sel=-1;try{hideTip()}catch(_){}try{Snd.sfx('ui')}catch(_){}render()}}catch(_){}},true);
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
 </script>
