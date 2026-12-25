@@ -1825,8 +1825,8 @@ html.calm .acc *{animation:none!important}
 .rtrack .rw i{display:block;font-style:normal;color:#ffd35a;font-weight:800;font-size:11px}.rtrack .rw .ri{height:40px;display:grid;place-items:center;margin:2px 0}
 .rtrack .rw .ri svg{height:40px;width:auto}.rtrack .rw .cbm{width:28px;height:38px;border-radius:5px}
 .cbrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}.cbrow .cbo{width:44px;height:60px;border-radius:7px;border:2px solid #2a5a5e;cursor:pointer;position:relative}.cbrow .cbo.on{border-color:#ffd35a}.cbrow .cbo.lk{opacity:.45;cursor:default}
-.cbm,.cbo{background:repeating-linear-gradient(45deg,var(--b1) 0 5px,var(--b2) 5px 10px);box-shadow:inset 0 0 0 2px #04141a,inset 0 0 0 4px var(--b3)}
-body[data-cb] .jfd::after{background:repeating-linear-gradient(45deg,var(--xb1) 0 6px,var(--xb2) 6px 12px)!important;box-shadow:inset 0 0 0 3px #04141a,inset 0 0 0 6px var(--xb3),inset 0 0 0 8px #04141a!important}
+.cbm,.cbo{background:radial-gradient(circle at 50% 42%,#e7b54a 0 3px,#5a3c14 3.5px 5px,#0000 5.5px),radial-gradient(ellipse at 50% 42%,var(--b1) 0,var(--b2) 55%,var(--b3) 100%);box-shadow:inset 0 0 0 2px #04141a,inset 0 0 0 3px #b8863a}
+body[data-cb=coral] .rwc.jfd:not(.jsh){--cb1:#c4505a;--cb2:#6e2030;--cb3:#2a0a12}body[data-cb=gold] .rwc.jfd:not(.jsh){--cb1:#c8961e;--cb2:#6a4806;--cb3:#2a1a00}body[data-cb=abyss] .rwc.jfd:not(.jsh){--cb1:#7a44c8;--cb2:#2e1458;--cb3:#0c0520}body[data-cb=shiny] .rwc.jfd:not(.jsh){--cb1:#ffd84a;--cb2:#b8860b;--cb3:#3a2600}
 .ngoals{margin:12px auto 4px;max-width:420px;width:100%;text-align:left;background:#061a1e;border:2px solid #000;box-shadow:inset 0 0 0 1px #ffffff14,3px 3px 0 #000;border-radius:8px;padding:8px 10px 6px}
 .ngoals h3{margin:0 0 6px;font:900 12px "Courier New",monospace;letter-spacing:1.5px;color:#ffe39a;text-transform:uppercase;text-align:center}
 .ng{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px dashed #ffffff1a}.ng:first-of-type{border-top:0}
@@ -1857,7 +1857,7 @@ body .rwc.jsh.jfd::after{content:'\2605';color:#fff6c0;-webkit-text-stroke:2px #
 .cdxshb.lk .bk{filter:grayscale(1) brightness(.55)}
 .cdxshb b{display:block;color:#ffe39a;font-size:13px}.cdxshb small{display:block;color:#9fc8c0;font-size:11.5px}
 .cdxshb i{display:block;height:7px;margin-top:4px;border-radius:5px;background:#020a0c;border:1px solid #ffffff22;overflow:hidden;max-width:220px}.cdxshb i u{display:block;height:100%;background:linear-gradient(90deg,#c88a20,#ffe38a)}
-body[data-cb=shiny] .jfd::after{content:'\2605'!important;color:#fff6c0!important;-webkit-text-stroke:2px #6a4806!important}
+body[data-cb=shiny] .rwc.jfd:not(.jsh)::before{content:'';position:absolute;inset:0;z-index:7;pointer-events:none;border-radius:10px;background:radial-gradient(circle at 22% 20%,#fff 0 1.5px,#0000 2.5px),radial-gradient(circle at 78% 30%,#fff 0 1.5px,#0000 2.5px),radial-gradient(circle at 70% 78%,#fff 0 1.5px,#0000 2.5px),radial-gradient(circle at 30% 70%,#fff8 0 1px,#0000 2px)}
 .dfloat{position:fixed;z-index:40;right:calc(8px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);flex-direction:column;flex-wrap:nowrap;gap:8px!important;margin:0;padding:6px;border-radius:16px;background:#04141a40;pointer-events:auto}
 .dfloat .dib{width:50px;height:50px;opacity:.55;background:#0b2e33a6!important;border-color:#ffffff55;transition:opacity .15s,transform .15s}
 .dfloat .dib:hover,.dfloat .dib:focus-visible{opacity:.85}
@@ -1865,6 +1865,46 @@ body[data-cb=shiny] .jfd::after{content:'\2605'!important;color:#fff6c0!importan
 .dfloat .dib.dclr.sure{opacity:1;background:#3a1210e6!important}
 .dfloat .ddone{opacity:.7;border-color:#7fe0a888}
 .dfloat .dfhint{font:800 10px/1.1 'Courier New',monospace;color:#fff;text-shadow:1px 1px 0 #000;text-align:center;opacity:.8;max-width:56px}
+
+/* v137: full tonic belt swap, event results, shiny binder */
+.potsw h2{margin:0 0 4px}.potsw .psnew{display:flex;gap:12px;align-items:center;margin:8px 0 12px;padding:10px;border-radius:12px;background:#0b2e33;border:2px solid #ffd35a}
+.potsw .psnew .psf{flex:0 0 64px;height:64px;display:grid;place-items:center}.potsw .psnew .psf svg{width:60px;height:60px}
+.potsw .psnew b{display:block;color:#ffe39a;font-size:16px}.potsw .psnew small{display:block;color:#cfe6e2;font-size:13px;line-height:1.3}
+.potsw .psl{font-size:13px;color:#9fc8c0;margin:0 0 6px}
+.potsw .psrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.potsw .psold{display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;padding:8px 4px;border-radius:12px}
+.potsw .psold .psf svg{width:44px;height:44px}.potsw .psold span{font-size:12px;line-height:1.15}.potsw .psold em{font-style:normal;font-size:11px;color:#ffb3a8}
+.evtrev{display:flex;align-items:center;gap:12px;margin:10px auto 4px;max-width:360px;width:calc(100% - 32px);padding:10px 14px;border-radius:14px;background:radial-gradient(circle at 18% 50%,#ffe39a33,#0000 60%),#0b2e33;border:2px solid #ffd35a;box-shadow:0 0 18px #ffd35a33;text-align:left}
+.evtrev .etf{flex:0 0 70px;height:70px;display:grid;place-items:center}.evtrev .etf svg{width:66px;height:66px}
+.evtrev b{display:block;color:#ffe39a;font-size:16px}.evtrev small{display:block;color:#cfe6e2;font-size:13px;line-height:1.3}.evtrev i{display:block;font-style:normal;font:900 10px "Courier New",monospace;letter-spacing:2px;color:#7fe0a8;text-transform:uppercase}
+.ran .evtrev,.evtrev.pop{animation:etPop .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes etPop{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+html.calm .evtrev{animation:none!important}
+.evhurt{position:fixed;inset:0;z-index:80;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#ff2a2a00 30%,#ff2a2acc 100%);animation:evHurt .6s ease-out both}
+@keyframes evHurt{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.evchip.evpop{animation:evChipPop .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes evChipPop{from{transform:scale(2.4);opacity:0}to{transform:none;opacity:1}}
+html.calm .evchip.evpop{animation:none}
+#meet.shny .mtc{box-shadow:inset 0 0 0 3px #ffd24a,inset 0 0 0 5px #000,6px 6px 0 #000,0 0 30px #ffd24a66}
+#meet.shny .mtp{flex:0 0 42%;aspect-ratio:auto;background:radial-gradient(circle,#ffe39a44,#163a40 70%);padding:8px 4px}
+#meet.shny .mtp .card{width:100%!important;min-height:0!important;height:auto!important;transform:none!important;font-size:10px}
+#meet.shny .mtg{background:#ffd24a}
+.shrays{position:absolute;left:50%;top:44%;width:min(150vw,900px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;background:repeating-conic-gradient(#ffe39a22 0 8deg,#0000 8deg 20deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 20%,#0000 65%);mask:radial-gradient(circle,#000 20%,#0000 65%);animation:shRay 6s linear infinite}
+@keyframes shRay{to{transform:translate(-50%,-50%) rotate(360deg)}}
+html.calm .shrays{animation:none}
+.binder{position:relative;margin:6px 0 10px;padding:14px 12px 12px 30px;border-radius:12px;background:linear-gradient(90deg,#3a2408,#5a3a14 6%,#4a2e0e);border:3px solid #1a0e02;box-shadow:inset 0 0 0 2px #8a5a20,4px 4px 0 #000}
+.binder::before{content:'';position:absolute;left:9px;top:16px;bottom:16px;width:12px;background:radial-gradient(circle at 6px 6px,#d8d0c0 0 4px,#6a6050 4.5px 5.5px,#0000 6px) 0 0/12px 25% repeat-y}
+.binder .bpage{background:#efe2c0;border-radius:6px;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;box-shadow:inset 0 0 0 2px #b8a070}
+.binder .bpk{position:relative;aspect-ratio:3/4;border-radius:6px;background:linear-gradient(160deg,#ffffff88,#ffffff22 40%,#ffffff55);border:2px solid #a89060;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;padding:4px;text-align:center}
+.binder .bpk.got{background:linear-gradient(160deg,#fff3c0,#e8b640 35%,#b8860b 65%,#ffe48a);border-color:#6a4806;box-shadow:0 0 8px #ffcf4a88;cursor:pointer}
+.binder .bpk .bpa{position:absolute;inset:6px 6px 26px;border-radius:4px;background:#0b2e33;overflow:hidden;display:grid;place-items:center}
+.binder .bpk .bpa img,.binder .bpk .bpa svg{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.binder .bpk b{position:relative;font-size:10.5px;line-height:1.1;color:#2a1a00;font-weight:800}
+.binder .bpk.emp b{color:#8a7a58}.binder .bpk.emp .bpa{background:#d8c8a0;color:#a89060;font:900 26px/1 'Courier New',monospace}
+.binder .bpk .bst{position:absolute;right:4px;top:4px;z-index:2;color:#fff6c0;text-shadow:0 0 4px #ffb000,1px 1px 0 #6a4806;font-size:12px}
+.binder .bnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;color:#ffe39a;font:800 12px "Courier New",monospace}
+.binder .bnav button{min-width:44px}
+body.deskz .binder .bpage{grid-template-columns:repeat(6,minmax(0,80px));justify-content:center}.potsw{max-width:520px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -2032,8 +2072,8 @@ pocket:{n:'Air Under the Dome',d:'Stale air is trapped under a collapsed glass d
  {l:'Breathe',s:'Heal 15 HP.',f(){heal(15);evDone('You refill your tank and feel steadier. You heal 15 HP.')}},
  {l:'Pry open the wall',s:'Gain a keepsake. Add 1 Seawater to your deck.',f(){const r=preRelic();S.deck.push(newCard('sea'));if(r)gainRelic(r);else S.gold+=50;evDone(r?`Behind the panel you find the ${R[r].n}. Water floods in too.`:'Behind the panel you find 50 gold. Water floods in too.')}}]},
 vend:{n:'Sunken Tonic Machine',d:'An old tonic dispenser still glows on the seabed. Its coin slot blinks.',ch:[
- {l:'Feed it 30 gold',s:'Get a random tonic.',need:()=>S.gold>=30,f(){S.gold-=30;const t=preTonic();evDone(givePot(t)?`Out drops a ${T[t].n}.`:`Out drops a ${T[t].n}, but your tonic slots are full, so it floats away.`)}},
- {l:'Kick it',s:'Half the time you get a tonic. Otherwise take 7 damage.',f(){if(R01()<.5){const t=preTonic();evDone(givePot(t)?`Clunk. A ${T[t].n} rolls out.`:`Clunk. A ${T[t].n} rolls out, but your slots are full.`)}else{S.hp=Math.max(1,S.hp-7);evDone('It sparks and shocks you. You take 7 damage.')}}}]}
+ {l:'Feed it 30 gold',s:'Get a random tonic.',need:()=>S.gold>=30,f(){S.gold-=30;const t=preTonic();{const a=/^[AEIOU]/.test(T[t].n)?'an':'a';evDone(potGive(t)?`Out drops ${a} ${T[t].n}.`:`Out drops ${a} ${T[t].n}, but your tonic belt is full.`)}}},
+ {l:'Kick it',s:'Half the time you get a tonic. Otherwise take 7 damage.',f(){if(R01()<.5){const t=preTonic();{const A=/^[AEIOU]/.test(T[t].n)?'An':'A';evDone(potGive(t)?`Clunk. ${A} ${T[t].n} rolls out.`:`Clunk. ${A} ${T[t].n} rolls out, but your tonic belt is full.`)}}else{S.hp=Math.max(1,S.hp-7);evDone('It sparks and shocks you. You take 7 damage.')}}}]}
 };
 
 /* ---------- art (all original) ---------- */
@@ -4440,7 +4480,7 @@ function codexV(){const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};sn.e=sn.e||{};
  const cards=Object.keys(C).filter(k=>C[k].r>=-1&&C[k].t!=='J'&&!C[k].up),rel=Object.keys(R),ton=Object.keys(T),parts=Object.keys(GK),W=cdxWhere(),
   mach=Object.keys(E).filter(k=>!E[k].boss&&W[k]),boss=Object.keys(E).filter(k=>E[k].boss);
  const cnt=(L,o)=>L.filter(k=>o[k]).length;
- const tabs=[['c','Cards',cnt(cards,sn.c),cards.length],['r','Keepsakes',cnt(rel,sn.r),rel.length],['t','Tonics',cnt(ton,sn.t),ton.length],['g','Parts',cnt(parts,sn.g),parts.length],['e','Monsters',cnt(mach,sn.e),mach.length],['b','Bosses',cnt(boss,sn.e),boss.length],['l','Logbook',LOG.filter(p=>p.ok(sn,W)).length,LOG.length],['s','\u2605 Shiny',cards.filter(k=>(META.shiny||{})[k]).length,cards.length]];
+ const tabs=[['c','Cards',cnt(cards,sn.c),cards.length],['r','Keepsakes',cnt(rel,sn.r),rel.length],['t','Tonics',cnt(ton,sn.t),ton.length],['g','Parts',cnt(parts,sn.g),parts.length],['e','Monsters',cnt(mach,sn.e),mach.length],['b','Bosses',cnt(boss,sn.e),boss.length],['l','Logbook',LOG.filter(p=>p.ok(sn,W)).length,LOG.length],['s','\u2605 Binder',cards.filter(k=>(META.shiny||{})[k]).length,cards.length]];
  if(!tabs.some(t=>t[0]===libTab))libTab='c';
  let body='';const hn=h=>HEROES[h]?HEROES[h].n:'a diver';
  if(libTab==='c'){const grp=[['wren','Wren'],['marla','Marla'],...(HEROES.nix?[['nix','Nix']]:[]),['any','Neutral']];
@@ -4449,7 +4489,7 @@ function codexV(){const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};sn.e=sn.e||{};
  else if(libTab==='t')body=`<div class="libr">${ton.map(k=>sn.t[k]?`<div class="loot"><span class="cdxi">${flask(T[k].col,k)}</span><span>${T[k].n}<small>${kwify(T[k].d)}</small></span></div>`:`<div class="loot unk cdxu"><span class="cdxi cdxs">${flask(T[k].col,k)}</span><span>???<small>Find it in a run</small></span></div>`).join('')}</div>`;
  else if(libTab==='g'){const own={};for(const b in GFAM)if(E[b]&&E[b].boss)own[GFAM[b]]=b;
   body=['c','u','r','b'].map(tr=>`<h3>${GTIER[tr]} parts</h3><div class="libr">${parts.filter(k=>GK[k].tier===tr).map(k=>{const g={k,l:1};return sn.g[k]?`<div class="loot"><span class="cdxi">${gIcon(g)}</span><span>${cdxCap(GK[k].p)}<small><i style="color:${GCOL[tr]}">${GTIER[tr]}</i> ${kwify(gCap(g))}.</small></span></div>`:`<div class="loot unk cdxu"><span class="cdxi cdxs">${gIcon(g)}</span><span>???<small>${tr==='b'&&own[k]?'Dropped by '+E[own[k]].n:tr==='c'?'Salvaged from elites':'Salvaged from elites and some events'}</small></span></div>`}).join('')}</div>`).join('')}
- else if(libTab==='s')body=shinyCdx(cards);
+ else if(libTab==='s')body=shBinder(cards);
  else if(libTab==='l')body=`<div class="logb">${LOG.map((p,i)=>p.ok(sn,W)?`<div class="logp"><b>${i+1}. ${p.t}</b><p>${p.d}</p></div>`:`<div class="logp unk"><b>${i+1}. ???</b><p>${p.h}</p></div>`).join('')}</div>`;
  else{const L=libTab==='e'?mach:boss;
   body=`<div class="cdxm">${L.map(k=>{const w=W[k],seen=sn.e[k],hint=libTab==='b'?(k==='fathom'?'Waits at the very bottom':w?'Boss of chapter '+w.ch:'Mystery boss behind a sealed door'):(w?'Chapter '+w.ch+(w.el?' elite':''):'');const tr=E[k].tr&&TR[E[k].tr];
@@ -4466,7 +4506,7 @@ const BSETS={
  3:[['hp20','rare3up','rkeep2c'],['gold250','rkeep','gold400c'],['up5','bpart','upallc'],['heal3t','bkeep3','rm3hp'],['rm2','rm1up3','hp40c']]};
 const bUp=n=>{const out=[];for(let i=0;i<n;i++){const ix=S.deck.map((c,j)=>canUp(c)?j:-1).filter(j=>j>=0);if(!ix.length)break;const nm=upCard(pick(ix));if(nm)out.push(nm)}return out.length?(out.length>3?out.length+' cards':out.join(' and ')):'nothing, since every card is already upgraded'};
 const bRel=t=>{const p=Object.keys(R).filter(k=>relicOK(k)&&(R[k].t||'c')===t);if(!p.length){S.gold+=60;return '60 gold'}const r=pick(p);gainRelic(r);return R[r].n};
-const bPot=n=>{const out=[];for(let i=0;i<n;i++){const t=pick(Object.keys(T));if(givePot(t))out.push(T[t].n)}return out.length?out.join(' and '):'nothing, since your tonic slots are full'};
+const bPot=n=>{const out=[],full=[];for(let i=0;i<n;i++){const t=pick(Object.keys(T));if(potGive(t))out.push(T[t].n);else full.push(T[t].n)}return out.length?out.join(' and ')+(full.length?', and '+full.join(' and ')+' waits for room on your belt':''):full.join(' and ')+', but your tonic belt is full'};
 const bMax=n=>{S.maxHp+=n;S.hp+=n};const bCurse=()=>{S.deck.push(newCard('growth'));return C.growth.n};
 const bCards=(title,mode,up)=>{let ids=upRoll(rollCards(3,mode));if(up)ids=ids.map(id=>C[id+'+']&&!C[id].up?id+'+':id);S.reward={title,gold:0,cards:ids,got:{}};S.screen='reward';return null};
 const bParts=(title,boss)=>{if(!S.deck.some(canGraft)){S.gold+=80;return '80 gold, since no card can take a part'}let G;
@@ -4930,7 +4970,7 @@ function act(a,ds){
  case'cs-skip':try{localStorage.setItem(CSW,'1')}catch(e){}csOpenW=false;csMsg='';render();break;case'cs-open':csOpenW=true;csMsg='';render();break;case'cs-in':csSignIn(false);break;case'cs-new':csSignIn(true);break;case'cs-out':csDelAsk=false;csSignOut();break;case'cs-del':csDelAsk=true;csMsg='';render();break;case'cs-del-no':csDelAsk=false;render();break;case'cs-del-yes':csDelete();break;case'cs-sync':csSync(true);break;
  case'abandon':if(busy)break;panel=null;S.abandoned=1;S.combat=null;endRun(0);try{localStorage.removeItem(KEY)}catch(e){}S=null;saved=null;hasSave=false;showTitle=false;pickHero=true;render();0;break;
  case'upview':{const sel=['.sheet','main','#app'],keep=sel.map(q=>{const e=document.querySelector(q);return e?e.scrollTop:0}),wy=window.scrollY||0;upView=!upView;render();sel.forEach((q,i)=>{const e=document.querySelector(q);if(e){if(q==='.sheet')e.style.animation='none';e.scrollTop=keep[i]}});window.scrollTo(0,wy);break}
- case'rcard':{const id=S.reward.cards[+ds.i];{const nc=newCard(id);if(shRoll(S.reward)[+ds.i]){nc.sh=1;META.shiny=META.shiny||{};const b=baseId(id);if(!META.shiny[b])META.shiny[b]=Date.now();saveMeta()}S.deck.push(nc)}S.reward.got.card=1;0;render();break}
+ case'rcard':{const id=S.reward.cards[+ds.i];{const nc=newCard(id);if(shRoll(S.reward)[+ds.i]){nc.sh=1;META.shiny=META.shiny||{};const b=baseId(id);const nw=!META.shiny[b];if(nw)META.shiny[b]=Date.now();saveMeta();setTimeout(()=>{try{shReveal(id,nw)}catch(_){}},380)}S.deck.push(nc)}S.reward.got.card=1;0;render();break}
  case'rskip':S.reward.got.card=1;render();break;
  case'tomap':if(S&&S.screen==='shop'&&S.shop&&canFx()&&!S.shop.byeAt){S.shop.byeAt=1;const sk=!S.shop.boughtAny&&!S.shop.rmDone&&!S.shop.upDone;ottReact(sk?'sulk':'wave');setTimeout(()=>{if(S&&S.screen==='shop'){toMap();scrollMap()}},sk?1200:800);break}toMap();scrollMap();break;
  case'rheal':{if(has('furnace')||restBusy)break;const h0=S.hp;heal(Math.ceil(S.maxHp*.3*(tideNow()>=4?.75:1)));if(canFx()&&S.screen==='rest'){restRest(h0,S.hp);break}toMap();scrollMap();break}
@@ -5718,7 +5758,7 @@ const lose=n=>{S.hp=Math.max(1,S.hp-n)};
 const maxHp=n=>{S.maxHp=Math.max(10,S.maxHp+n);S.hp=n>0?S.hp+n:Math.min(S.hp,S.maxHp)};
 const curse=(id,n=1)=>{for(let i=0;i<n;i++)S.deck.push(newCard(id))};
 const keep=()=>{const r=preRelic();if(r){gainRelic(r);return 'the '+R[r].n}S.gold+=60;return '60 gold'};
-const tonic=()=>{const t=preTonic(),an=(/^[AEIOU]/.test(T[t].n)?'an ':'a ')+T[t].n;return givePot(t)?an:an+', but your tonic slots are full, so it floats away'};
+const tonic=()=>{const t=preTonic(),an=(/^[AEIOU]/.test(T[t].n)?'an ':'a ')+T[t].n;return potGive(t)?an:an+', but your tonic belt is full'};
 const upR=n=>{const out=[],pu=(PRE()||{}).up||[];for(let i=0;i<n;i++){const ix=S.deck.map((c,j)=>canUp(c)?j:-1).filter(j=>j>=0);if(!ix.length)break;const nm=upCard(ix.includes(pu[i])?pu[i]:pick(ix));if(nm)out.push(nm)}return out.length?out.join(' and '):'nothing, since every card is already upgraded'};
 const morph=n=>{const out=[],pm=(PRE()||{}).morph||[];for(let i=0;i<n;i++){const ix=S.deck.map((c,j)=>C[c.id].t!=='J'&&C[c.id].r>=-1?j:-1).filter(j=>j>=0);if(!ix.length)break;const q=pm[i],ok=q&&ix.includes(q[0]),j=ok?q[0]:pick(ix),old=C[S.deck[j].id].n,nw=ok?q[1]:rollCards(1)[0];if(!nw)break;S.deck[j]={...S.deck[j],id:nw};out.push(old+' into '+C[nw].n)}return out.length?out.join(', and '):'nothing'};
 const pickCards=(title,n,mode)=>{S.reward={title,gold:0,cards:n===3&&PRE()?preCards(mode):upRoll(rollCards(n,mode)),got:{}};S.screen='reward'};
@@ -7754,7 +7794,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 136</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 137</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8759,7 +8799,7 @@ function evAfter(){const q=document.querySelector('.evkscene .evkq[data-full]');
  const fin=()=>{ev.typed=1;q.textContent=full;clearInterval(t);sc&&sc.removeEventListener('pointerdown',tap,true)};
  const tap=e=>{if(i<full.length){fin();if(!e.target.closest('.evkg')){e.stopPropagation()}}};
  sc&&sc.addEventListener('pointerdown',tap,true);
- const t=setInterval(()=>{if(!q.isConnected){clearInterval(t);return}i+=1;q.textContent=full.slice(0,i);if(i%3===1&&full[i-1]!==' ')try{Snd.blip('k2',i)}catch(_){}if(i>=full.length)fin()},22)}
+ const t=setInterval(()=>{if(!q.isConnected||ev.res||S.event!==ev){clearInterval(t);return}i+=1;q.textContent=full.slice(0,i);if(i%3===1&&full[i-1]!==' ')try{Snd.blip('k2',i)}catch(_){}if(i>=full.length)fin()},22)}
 {const r0=render;render=function(){const v=r0.apply(this,arguments);try{if(S&&S.screen==='event')evAfter()}catch(e){}return v}}
 /* bubble transition into an event: bubbles rise over the map, the event opens under the dark, tap skips, not tied to Game speed */
 {const o=enterNode;enterNode=function(k){const n=S&&S.map&&S.map.nodes&&S.map.nodes[k];
@@ -9201,7 +9241,7 @@ function accSvg(h,svg,id){const a=ACC.find(x=>x.id===id);if(!a)return svg;let ar
 function gearRow(h){const cur=META.acc[h]||'',n=ACC.filter(a=>accOpen(h,a)).length;skinSvg.__noacc=1;const base=skinSvg(h,SPR[h]);skinSvg.__noacc=0;
  return `<div class="skins gear"><p class="sk-h">Gear <small>${n} of ${ACC.length} unlocked</small></p><div class="sk-row"><button class="sk ${cur?'':'on'}" data-act="acc" data-id=""><span class="sk-art">${base}</span><b>None</b></button>${ACC.map(a=>{const o=accOpen(h,a);return `<button class="sk ${o?'':'lk'} ${cur===a.id?'on':''}" ${o?`data-act="acc" data-id="${a.id}"`:'data-act="acclock"'}><span class="sk-art">${accSvg(h,base,a.id)}</span><b>${a.n}</b>${o?'':`<i>${accHow(a)}</i>`}</button>`}).join('')}</div></div>`}
 /* card backs earned with account levels */
-const CBK=[{id:'',n:'Diver colour',b:['#0b2e33','#0e3940','#b8863a']},{id:'coral',n:'Coral',al:5,b:['#5a1f2a','#7a2a36','#ff9a7a']},{id:'gold',n:'Gold',al:12,b:['#3a2a08','#4e3a0c','#ffd24a']},{id:'abyss',n:'Abyss',al:24,b:['#1a0c2e','#26123e','#b88aff']},{id:'shiny',n:'Shiny',sh:10,b:['#e8b640','#c8961e','#fff0a0']}];
+const CBK=[{id:'',n:'Diver colour',b:['#2a5fa4','#14335e','#0a1a36']},{id:'coral',n:'Coral',al:5,b:['#c4505a','#6e2030','#2a0a12']},{id:'gold',n:'Gold',al:12,b:['#c8961e','#6a4806','#2a1a00']},{id:'abyss',n:'Abyss',al:24,b:['#7a44c8','#2e1458','#0c0520']},{id:'shiny',n:'Shiny',sh:10,b:['#ffd84a','#b8860b','#3a2600']}];
 function shN(){return Object.keys(META.shiny||{}).length}
 function cbOk(c){return c.sh?shN()>=c.sh:(!c.al||acctLvl()>=c.al)}
 function cbApply(){const c=CBK.find(x=>x.id===(META.cb||''));if(c&&c.id&&cbOk(c)){document.body.dataset.cb=c.id;document.body.style.setProperty('--xb1',c.b[0]);document.body.style.setProperty('--xb2',c.b[1]);document.body.style.setProperty('--xb3',c.b[2])}else delete document.body.dataset.cb}
@@ -9244,13 +9284,66 @@ function endCols(){const e=document.querySelector('section.end');if(!e||e.queryS
  for(const c of kids)(rightSel(c)?R:L).appendChild(c);W.appendChild(L);W.appendChild(R);e.insertBefore(W,e.firstChild)}
 {const r4=render;render=function(){const out=r4.apply(this,arguments);try{endCols()}catch(e){}return out}}
 /* ---------- shiny gold cards: each card offered as a reward has a 1 in 25 chance to be shiny. Same card, same power, gold look. ---------- */
-const SH_ODDS=1/25,SH_BACK=10;
+const SH_ODDS=1/120,SH_BACK=10;
 function shRoll(w){if(!w)return [];if(!w.sh)w.sh=(w.cards||[]).map(()=>Math.random()<SH_ODDS?1:0);return w.sh}
 function shinyCdx(cards){const got=META.shiny||{},n=cards.filter(k=>got[k]).length;const lk=n<SH_BACK;
  const hn={wren:'Wren',marla:'Marla',nix:'Nix',any:'Neutral'};
  return `<div class="cdxshb${lk?' lk':''}"><span class="bk">\u2605</span><div><b>Shiny card back${lk?'':' \u00b7 unlocked'}</b><small>${lk?`Collect ${SH_BACK} shiny cards to unlock the shiny card back.`:'Pick it under Card back on the Progress page.'}</small><i><u style="width:${Math.min(100,n/SH_BACK*100)}%"></u></i><small>${Math.min(n,SH_BACK)} / ${SH_BACK}</small></div></div>
  <p class="mute">Any card you're offered as a reward has a small chance to be shiny. It plays the same, it just shines. Every shiny you take is kept here for good.</p>`+
  ['wren','marla','nix','any'].map(g=>{const ks=cards.filter(k=>C[k].h===g);return ks.length?`<h3>${hn[g]}</h3><div class="lib cdxsh">${ks.map((k,i)=>got[k]?cardV({id:k,sh:1},'lib',i,'big'):`<div class="card big unk"><span class="cn">${(META.seen.c||{})[k]?C[k].n:'???'}</span><span class="tx long"><span>Not found shiny yet</span></span></div>`).join('')}</div>`:''}).join('')}
+
+/* ---------- v137: tonics from events when the belt is full, clear event results, shiny binder and sounds ---------- */
+function potGive(id){if(givePot(id))return true;(S.potWait=S.potWait||[]).push(id);return false}
+function potSwapV(){const id=(S.potWait||[])[0];if(!T[id])return '';const t=T[id];
+ return `<div class="potsw"><h2>Your tonic belt is full</h2><div class="psnew"><span class="psf">${flask(t.col,id)}</span><span><b>${t.n}</b><small>${kwify(t.d)}</small></span></div>
+ <p class="psl">Tap a tonic to pour it out and take the ${t.n}.</p><div class="psrow">${S.potions.map((p,i)=>p&&T[p]?`<button class="ghost psold" data-act="potsw" data-i="${i}"><span class="psf">${flask(T[p].col,p)}</span><span>${T[p].n}</span><em>Pour out</em></button>`:'').join('')}</div>
+ <div class="row"><button class="ghost" data-act="potleave">Leave the ${t.n}</button></div></div>`}
+{const vm0=vModal;vModal=function(){if(S&&S.modal&&S.modal.k==='potswap'){const h=potSwapV();if(!h){S.modal=null;return vm0.apply(this,arguments)}return `<div class="modal" data-act="none"><div class="sheet" data-act="none" role="dialog" aria-modal="true">${h}</div></div>`}return vm0.apply(this,arguments)};try{if(VIEWS&&VIEWS.modal)VIEWS.modal=vModal}catch(_){}}
+{const a7=act;act=function(a,ds){
+ if(a==='potsw'&&S.potWait&&S.potWait.length){const id=S.potWait.shift(),i=+ds.i,old=S.potions[i];S.potions[i]=id;S.modal=null;try{Snd.juice('pick')}catch(_){}
+  if(S.event&&S.screen==='event'&&S.event.res){S.event.got=S.event.got||{r:[],p:[],c:[]};(S.event.got.p=S.event.got.p||[]).push(id);S.event.poured=(S.event.poured||[]).concat(old);S.event.revAt=0}
+  try{toast('You poured out the '+(T[old]?T[old].n:'tonic')+' and took the '+T[id].n+'.')}catch(_){}try{save()}catch(_){}render();return}
+ if(a==='potleave'||(a==='close'&&S&&S.modal&&S.modal.k==='potswap')){if(S.potWait)S.potWait.shift();S.modal=null;try{Snd.sfx('menuClose')}catch(_){}render();return}
+ return a7.apply(this,arguments)}}
+{const r7=render;render=function(){if(S&&S.potWait&&S.potWait.length&&!S.modal&&!showTitle&&!panel&&S.screen!=='combat')S.modal={k:'potswap'};const o=r7.apply(this,arguments);try{evResFx()}catch(e){}return o}}
+/* event results: the tonic you got shows big, and a hurt flashes red and shakes the scene */
+{const ve=vEventX;const vx=function(){const ev=S.event;if(!ev||!ev.res)return ve.apply(this,arguments);const g=ev.got,ps=(g&&g.p||[]).filter(id=>T[id]);
+ if(g)ev.got={...g,p:[]};let h;try{h=ve.apply(this,arguments)}finally{if(g)ev.got=g}
+ if(ps.length){const rev=ps.map(id=>`<div class="evtrev"><span class="etf">${flask(T[id].col,id)}</span><span><i>You got a tonic</i><b>${T[id].n}</b><small>${kwify(T[id].d)}</small></span></div>`).join('');h=h.replace('<button class="pri big" data-act="tomap">',rev+'<button class="pri big" data-act="tomap">')}
+ return h};vEventX=vx;VIEWS.event=vx}
+function evResFx(){const ev=S&&S.event;if(!ev||!ev.res||S.screen!=='event'||showTitle)return;
+ if(!ev.fxd){ev.fxd=1;const b=ev.b0||{h:S.hp},dh=S.hp-b.h;const fx=canFx();
+  if(dh<0){try{Snd.sfx('hurt')}catch(_){}const f=document.createElement('div');f.className='evhurt';document.body.appendChild(f);setTimeout(()=>f.remove(),700);
+   if(fx){const sc=document.querySelector('.evk');if(sc&&sc.animate)sc.animate([{transform:'translate(0,0)'},{transform:'translate(-10px,4px)'},{transform:'translate(9px,-3px)'},{transform:'translate(-6px,2px)'},{transform:'translate(4px,-1px)'},{transform:'none'}],{duration:420,easing:'ease-out'})}
+   try{navigator.vibrate&&SET.rumb!==0&&navigator.vibrate(120)}catch(_){}
+   document.querySelectorAll('.evgot .evchip').forEach(c=>{if(/HP/.test(c.textContent))c.classList.add('evpop')})}
+  if((ev.got&&ev.got.p||[]).some(id=>T[id])){try{Snd.juice('pick')}catch(_){}setTimeout(()=>{try{Snd.juice('lite',1)}catch(_){}},180)}}
+ else if(ev.revAt===0){ev.revAt=1;const r=document.querySelectorAll('.evtrev');const l=r[r.length-1];if(l)l.classList.add('pop')}}
+/* shiny binder in the Codex: pages of 9 pockets, gold when you own the shiny */
+let shPg=0;
+function shBinder(cards){const got=META.shiny||{},n=cards.filter(k=>got[k]).length,per=document.body.classList.contains('deskz')?18:9,pages=Math.max(1,Math.ceil(cards.length/per));shPg=Math.max(0,Math.min(pages-1,shPg));
+ const lk=n<SH_BACK,pg=cards.slice(shPg*per,shPg*per+per);
+ const pock=k=>{if(got[k]){const art=cpxK(k)?cpxImg(k,'bpi'):CA[k]?`<svg viewBox="0 0 60 40">${CA[k]}</svg>`:'';return `<button class="bpk got" data-act="none" data-tip="c:${k}" aria-label="Shiny ${C[k].n}"><span class="bst">\u2605</span><span class="bpa">${art}</span><b>${C[k].n}</b></button>`}
+  return `<div class="bpk emp" aria-label="Empty pocket"><span class="bpa">?</span><b>${(META.seen.c||{})[k]?C[k].n:'???'}</b></div>`};
+ return `<div class="cdxshb${lk?' lk':''}"><span class="bk">\u2605</span><div><b>Shiny card back${lk?'':' \u00b7 unlocked'}</b><small>${lk?`Collect ${SH_BACK} shiny cards to unlock the shiny card back.`:'Pick it under Card back on the Progress page.'}</small><i><u style="width:${Math.min(100,n/SH_BACK*100)}%"></u></i><small>${Math.min(n,SH_BACK)} / ${SH_BACK}</small></div></div>
+ <p class="mute">Each card you're offered as a reward has a tiny chance to be shiny. It plays the same, it just shines. Every shiny you take goes in this binder for good.</p>
+ <div class="binder"><div class="bpage">${pg.map(pock).join('')}</div><div class="bnav"><button class="ghost" data-act="shpg" data-v="-1" ${shPg?'':'disabled'} aria-label="Previous page">\u25c0</button><span>Page ${shPg+1} of ${pages} \u00b7 ${n} of ${cards.length} found</span><button class="ghost" data-act="shpg" data-v="1" ${shPg<pages-1?'':'disabled'} aria-label="Next page">\u25b6</button></div></div>`}
+{const a8=act;act=function(a,ds){if(a==='shpg'){shPg+=+ds.v;try{Snd.juice('flip')}catch(_){}render();return}return a8.apply(this,arguments)}}
+/* shiny sounds: a sparkle when you find one, and a fresh little chime each time you play one */
+function shSnd(kind){try{const X=Snd._cx&&Snd._cx();if(!X||!Snd.ok())return;const {ctx,fx}=X,t0=ctx.currentTime+.01;
+ const bell=(f,t,d,v)=>{const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2.01;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);o2.connect(g);g.connect(fx);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)};
+ const N=m=>440*Math.pow(2,(m-69)/12);
+ if(kind==='find'){[72,76,79,84,88,91,96].forEach((m,i)=>bell(N(m),t0+i*.07,.9,.13));[84,91,96].forEach((m,i)=>bell(N(m),t0+.6+i*.02,1.6,.09))}
+ else{const sc=[0,2,4,7,9],base=79+Math.floor(Math.random()*3)*2;const pick=()=>sc[Math.floor(Math.random()*sc.length)];const seq=[pick(),pick()+12,pick()+7].map(x=>base+x);seq.forEach((m,i)=>bell(N(m),t0+i*.06,.6,.11));bell(N(base+24),t0+.2,1.0,.05)}}catch(_){}}
+{const p7=playCard;playCard=function(i,t){const k=S&&S.combat,c=k&&k.hand[i],sh=!!(c&&c.sh),n0=k?k.hand.length:0;const r=p7.apply(this,arguments);try{if(sh&&k&&k.hand.length<n0)shSnd('play')}catch(_){}return r}}
+/* the shiny reveal, like meeting a new monster: tap to put it in your binder */
+function shReveal(id,isNew){if(!C[id]||document.getElementById('meet'))return;const fx=canFx();const o=document.createElement('div');o.id='meet';o.className='shny'+(fx?'':' calm');o.setAttribute('role','dialog');
+ o.innerHTML=`<div class="mtdk"></div>${fx?'<div class="shrays"></div>':''}<div class="mtc"><div class="mtp">${cardV({id,sh:1},'none',0,'big')}</div><div class="mtt"><span class="mtg">${isNew?'New shiny':'Shiny'}</span><b>${C[id].n}</b><p>A shiny card! It plays the same, it just shines.</p><small>${isNew?'Added to your shiny binder in the Codex':'You already have this one in your binder'}</small></div><div class="mtst">${isNew?'Added':'Got it'}</div></div><div class="mthint">Tap to continue</div>`;
+ document.body.appendChild(o);shSnd('find');let dn=false;
+ const c=o.querySelector('.mtc');if(fx&&c.animate)c.animate([{transform:'translate(-50%,-50%) scale(.2) rotate(-10deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.08) rotate(2deg)',opacity:1,offset:.7},{transform:'translate(-50%,-50%)'}],{duration:620,easing:'cubic-bezier(.2,1.1,.4,1)',fill:'both'});
+ const end=()=>{if(dn)return;dn=true;const st=o.querySelector('.mtst');if(st&&st.animate){st.style.opacity='';st.animate([{opacity:0,transform:'rotate(-12deg) scale(3)'},{opacity:1,transform:'rotate(-12deg) scale(1)'}],{duration:220,fill:'forwards'})}try{Snd.juice('slam')}catch(_){}
+  setTimeout(()=>{const dk=o.querySelector('.mtdk');if(dk&&dk.animate){const a=dk.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'});a.onfinish=()=>o.remove();setTimeout(()=>o.remove(),400)}else o.remove()},fx?420:200)};
+ o.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();end()});setTimeout(end,6000)}
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
 </script>
