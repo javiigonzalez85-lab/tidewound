@@ -1905,6 +1905,7 @@ html.calm .shrays{animation:none}
 .binder .bnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;color:#ffe39a;font:800 12px "Courier New",monospace}
 .binder .bnav button{min-width:44px}
 body.deskz .binder .bpage{grid-template-columns:repeat(6,minmax(0,80px));justify-content:center}.potsw{max-width:520px;margin:0 auto}
+.dvsay.tr::after{left:auto;right:18px}.dvsay.tr::before{left:auto;right:20px}
 </style>
 </head>
 <body>
@@ -7794,7 +7795,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 137</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 138</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8995,7 +8996,7 @@ const LAPRE={};function laPre(){try{if(!S||typeof PXARENA==='undefined')return;c
 /* Choose your diver: the diver you point at says a short line */
 let pkT=0,pkLastH='',pkLastT=0;function pkSay(h){try{if(!pickHero||!DVL[h]||!DVL[h].pick||!heroOpen(h))return;const now=performance.now();if(now-pkT<900)return;if(h===pkLastH&&now-pkLastT<5000)return;const art=document.querySelector(`.hpick[data-id="${h}"] .hp-art`)||document.querySelector(`.hpick[data-id="${h}"]`);if(!art)return;const r=art.getBoundingClientRect();if(r.width<8)return;pkT=now;pkLastH=h;pkLastT=now;
  const line=dvPick(h,'pick',DVL[h].pick);document.querySelectorAll('.dvsay').forEach(x=>x.remove());const b=document.createElement('div');b.className='dvsay pksay';b.setAttribute('role','status');b.innerHTML='<span></span>';document.body.appendChild(b);
- const W=Math.min(200,innerWidth*.46);b.style.maxWidth=W+'px';b.style.left=Math.max(6,Math.min(innerWidth-W-6,r.left+r.width*.3))+'px';b.style.top=Math.max(48,r.top+4)+'px';
+ const W=Math.min(200,innerWidth*.46);b.style.maxWidth=W+'px';const ax=r.left+r.width*.5;if(ax+W>innerWidth-6){b.classList.add('tr');b.style.left='auto';b.style.right=Math.max(6,innerWidth-ax-26)+'px'}else{b.style.left=Math.max(6,ax-26)+'px'}b.style.top=Math.max(48,r.top+4)+'px';
  const sp=b.firstChild;let i=0,vi=0;const calm=document.documentElement.classList.contains('calm');const step=()=>{if(!b.isConnected)return;if(calm){sp.textContent=line;return}const c=line[i++];sp.textContent+=c;if(/[A-Za-z]/.test(c)&&vi++%2===0)try{Snd.blip(h,vi)}catch(_){}if(i<line.length)setTimeout(step,32)};step();
  setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),400)},1100+line.length*32+700)}catch(e){}}
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const c=e.target&&e.target.closest&&e.target.closest('.hpick[data-id]');if(c)pkSay(c.dataset.id)});
