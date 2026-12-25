@@ -1912,6 +1912,8 @@ body.deskz .binder .bpage{grid-template-columns:repeat(6,minmax(0,80px));justify
 .card.big.lt2 .art.px,.card.big.lt3 .art.px{height:78px}
 .card .tx.ffit{line-height:1.1}
 .s-combat .hand .card.fx1 .art{margin:1px 0 1px}.s-combat .hand .card.fx1 .cn{margin-bottom:1px}
+.accGlow{filter:drop-shadow(0 0 2px #ffe58a);animation:accGl 2.4s ease-in-out infinite}@keyframes accGl{50%{filter:drop-shadow(0 0 4px #7fe8ff)}}body.lowfx .accGlow{animation:none}
+@media (max-width:560px){.tides.many{gap:3px}.tides.many button{width:28px;height:28px;font-size:13px;padding:0}.tides.many>span{margin-right:2px}}
 </style>
 </head>
 <body>
@@ -3526,7 +3528,7 @@ function twShift(){const ix=shuffle(S.deck.map((c,i)=>i)).slice(0,3),out=[];
  for(const i of ix){const c=S.deck[i],r=Math.max(0,C[c.id].r||0),pool=Object.keys(C).filter(k=>C[k].r===r&&C[k].h===hero()&&cardOpen(k)&&!C[k].up&&k!==c.id.replace('+',''));if(!pool.length)continue;const id=pick(pool);out.push(C[c.id].n+' \u2192 '+C[id].n);S.deck[i]=newCard(id)}
  if(out.length)toast('Shifting Tides: '+out.join(', '))}
 function nextChapter(){const miss=S.maxHp-S.hp,h=Math.ceil(miss*.75);S.hp+=h;S.ch=(S.ch||1)+1;S.map=genMap();S.pos=null;S.path=[];S.stats.depth=0;S.chHeal=h;Object.assign(S,{screen:'chapter',reward:null,event:null,shop:null,chest:null,modal:null});render()}
-function toMap(){if(S.screen==='chapter'&&(S.ch||1)>1&&(S.ch||1)<=3&&(!S.bless||S.bless.ch!==S.ch)){blessStart(S.ch);render();return}if(S.reward&&S.reward.next==='fathom'){S.reward=null;S.stats.depth=(S.map&&S.map.rows||MROWS)+2;startFight(['fathom'],'boss');render();return}if(S.reward&&S.reward.next){nextChapter();return}S.back=S.screen==='shop'&&S.shop?{s:'shop',v:S.shop}:S.screen==='reward'&&S.reward&&!S.reward.next&&rewardLeft(S.reward)?{s:'reward',v:S.reward}:null;Object.assign(S,{screen:'map',reward:null,event:null,shop:null,chest:null,modal:null});render()}
+function toMap(){if(S.screen==='chapter'&&(S.ch||1)>1&&(S.ch||1)<=3&&(!S.bless||S.bless.ch!==S.ch)){blessStart(S.ch);render();return}if(S.reward&&S.reward.next==='fathom'){S.reward=null;S.stats.depth=(S.map&&S.map.rows||MROWS)+2;startFight(['fathom'],'boss');render();return}if(S.reward&&S.reward.next==='boss2'){S.reward=null;S.dbl=2;S.stats.depth=(S.map&&S.map.rows||MROWS)+2;startFight([S.dblK&&E[S.dblK]?S.dblK:'engine'],'boss');render();return}if(S.reward&&S.reward.next){nextChapter();return}S.back=S.screen==='shop'&&S.shop?{s:'shop',v:S.shop}:S.screen==='reward'&&S.reward&&!S.reward.next&&rewardLeft(S.reward)?{s:'reward',v:S.reward}:null;Object.assign(S,{screen:'map',reward:null,event:null,shop:null,chest:null,modal:null});render()}
 
 /* every fight draws a fresh group: this chapter's own machines first, then the other machines of the same chapter, never a group already met this dive, and never one that shares a machine with the last fight */
 function pickFight(tier){const c=CH[(S&&S.ch)||1]||CH[1],own=chap().pools,sets=c.sets?c.sets.map(x=>x.pools):[own];
@@ -3617,7 +3619,7 @@ function skinSvg(h,svg,s){s=s===undefined?skinOf(h):s;if(!s||!s.id)return svg;if
 
 const cardOpen=k=>!LOCK[k]||lvlOf(hero())>=LOCK[k];
 const rwN=()=>(S&&!S.daily&&lvlOf(hero())>=19?4:3)+(tw('net')?1:0)-(tw('cross')?1:0);
-const TIDES=['No extra danger','Elites are 15% tougher','Bosses are 15% tougher','Every monster hits 1 harder','Air pockets heal 25% less','You start with 1 Seawater in your deck'];
+const TIDES=['No extra danger','Elites are 15% tougher','Bosses are 15% tougher','Every monster hits 1 harder','Air pockets heal 25% less','You start with 1 Seawater in your deck','Tonics drop half as often','Normal monsters have 15% more health','Shops cost 20% more','Every boss learns one extra move','A second boss waits after the last boss'];
 const tideNow=()=>S&&S.tide||0;
 function markSeen(){if(!S)return;const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};sn.e=sn.e||{};let ch=0;const put=(o,k)=>{if(k&&!o[k]){o[k]=1;ch=1}};
  for(const c of S.deck){put(sn.c,baseId(c.id));if(c.g)put(sn.g,c.g.k)}for(const r of S.relics)put(sn.r,r);for(const t of (S.potions||[]))if(t)put(sn.t,t);
@@ -3626,7 +3628,7 @@ function runXP(win){const d=((S.ch||1)-1)*16+Math.min(16,Math.round((S.stats.dep
 function endRun(win){
  if(!S||S.ended)return;S.ended=1;const h=hero(),before=lvlOf(h),xp=S.fun?0:runXP(win),xp0=META.xp[h]||0,skB=(SKINS[h]||[]).filter(x=>skinOpen(h,x)).map(x=>x.id),tdB=tideOf(h),fB=fPend(),hoB=Object.keys(HEROES).filter(heroOpen);
  META.xp[h]=(META.xp[h]||0)+xp;META.runs++;markSeen();try{if(!win&&!S.daily&&!S.fun&&!S.trench)mkWreck()}catch(e){}S.endAt=null;
- if(win&&!S.daily&&!S.fun){META.wins++;META.maxTide=Math.max(META.maxTide,Math.min(TIDES.length-1,(S.tide||0)+1));tideOf(h);META.tideH[h]=Math.max(tideOf(h),Math.min(TIDES.length-1,(S.tide||0)+1));}
+ if(win&&!S.daily&&!S.fun){META.wins++;META.maxTide=Math.max(META.maxTide,Math.min(TIDES.length-1,(S.tide||0)+1));tideOf(h);META.tideH[h]=Math.max(tideOf(h),Math.min(TIDES.length-1,(S.tide||0)+1));META.tideWon=META.tideWon||{};META.tideWon[h]=Math.max(META.tideWon[h]||0,S.tide||0);}
  if(win&&!S.daily&&!S.fun)META.winH[h]=(META.winH[h]||0)+1;
  if(S.fathomBeat){META.beatFathom=(META.beatFathom||0)+1;META.fatH[h]=(META.fatH[h]||0)+1}
  if(S.daily){const sc=dailyScore(win);const d=S.daily;if(!META.best[d]||sc>META.best[d])META.best[d]=sc;S.dailyScore=sc;try{dailySubmit(d,sc,win)}catch(e){}}
@@ -3785,7 +3787,7 @@ function nextIntent(e){
  if(tr==='cannon'){e.cn=(e.cn||0)+1;if(e.cn>=3){e.intent={atk:30,fire:1,nm:'Broadside'};return}}
  if(tr==='tide'){e.tide=(e.tide||0)+1;if(e.tide>=3){e.tide=0;e.intent={atk:12,junk:2,flood:1,nm:'Flood'};return}}
  if(tr==='clock'){e.clk=(e.clk||0)+1;if(e.clk%4===3){e.intent={rewind:1,blk:10,nm:'Rewind'};return}}
- const MV=e.p2?d.moves.concat(p2Moves(e)):d.moves;e.mi=d.rand?rnd(MV.length):(e.mi+1)%MV.length;e.intent={...MV[e.mi]};if(tr==='frenzy'&&e.intent.atk&&e.fz)e.intent.hits=(e.intent.hits||1)+e.fz;
+ const MV=(e.p2?d.moves.concat(p2Moves(e)):d.moves).concat(d.boss&&e.key!=='fathom'&&tideNow()>=9?[{atk:8+2*Math.min(3,S.ch||1),weak:1,exp:1,nm:'Undertow'}]:[]);e.mi=d.rand?rnd(MV.length):(e.mi+1)%MV.length;e.intent={...MV[e.mi]};if(tr==='frenzy'&&e.intent.atk&&e.fz)e.intent.hits=(e.intent.hits||1)+e.fz;
 }
 function bellowsTick(){const k=S.combat;if(!k)return;const q=k.enemies.find(e=>e.hp>0&&trOf(e)==='bellows');if(!q)return;k.cpt=(k.cpt||0)+1;if(k.cpt%3===0){addFx(q.uid,'Bellows breath!','ovl');hurtP(4)}}
 function fightIntro(){
@@ -3886,7 +3888,7 @@ function vPick(){
  const tab=h=>{if(!heroOpen(h)){const H=HEROES[h];return `<button class="hpick lk" data-act="hlock" data-id="${h}" aria-label="${H.n}, locked: unlocks when any diver reaches level ${HUNL[h]}"><span class="hp-art">${idl(h,'pk'+h)}</span><b>${H.n}</b><i>\u{1F512} Unlocks at level ${HUNL[h]}</i><span class="xpb"><em style="width:${Math.min(100,topLvl()/HUNL[h]*100)}%"></em></span></button>`}const H=HEROES[h],L=lvlOf(h),x=META.xp[h]||0,nx=LVLX[L]||null,px=LVLX[L-1]||0;return `<button class="hpick ${pickSel===h?'on':''}" data-act="hero" data-id="${h}" aria-label="Choose ${H.n}" aria-pressed="${pickSel===h}"><span class="hp-art">${idl(h,'pk'+h)}</span><b>${H.n}</b><i>Level ${L}</i><span class="xpb"><em style="width:${nx?Math.min(100,(x-px)/(nx-px)*100):100}%"></em></span></button>`};
  const H=HEROES[pickSel];
  const det=`<div class="hp-det" aria-live="polite"><p class="hp-tag">${H.tag}</p>${H.lore?`<p class="hp-lore">${H.lore}</p>`:''}<p class="hp-bl">${kwify(H.blurb)}</p>${BUILDS[pickSel]?`<ul class="hp-bu">${BUILDS[pickSel].map(([n,d])=>`<li><b>${n}</b>${d.split('.')[0]}.</li>`).join('')}</ul>`:''}<p class="hp-st"><b>${H.hp+hpBonus(pickSel)} HP</b> \u00b7 starts with ${H.relics.map(r=>R[r].n).join(' and ')}</p>${skinRow(pickSel)}</div>`;
- const tides=tideOf(pickSel)?`<div class="tides"><span>Tide</span>${Array.from({length:tideOf(pickSel)+1},(_,i)=>`<button class="${pickTide===i?'on':''}" data-act="tide" data-i="${i}" aria-pressed="${pickTide===i}">${i}</button>`).join('')}<p>${pickTide?TIDES.slice(1,pickTide+1).join('. ')+'.':TIDES[0]+'.'}</p></div>`:'';
+ const tides=tideOf(pickSel)?`<div class="tides${tideOf(pickSel)>6?' many':''}"><span>Tide</span>${Array.from({length:tideOf(pickSel)+1},(_,i)=>`<button class="${pickTide===i?'on':''}" data-act="tide" data-i="${i}" aria-pressed="${pickTide===i}">${i}</button>`).join('')}<p>${pickTide>5?TIDES[pickTide]+', plus every danger from Tides 1 to '+(pickTide-1)+'.':pickTide?TIDES.slice(1,pickTide+1).join('. ')+'.':TIDES[0]+'.'}</p></div>`:'';
  const twv=funPick?`<div class="twists"><h2>Twists</h2><p class="mute">Pick up to 3, or let the sea choose. Fun dives are just for fun: they earn no XP and don\u2019t count toward levels, unlocks, Tides or Fathom.</p><div class="twg">${TWISTS.map(([id,n,u,c])=>`<button class="twc ${funTw.includes(id)?'on':''}" data-act="twt" data-id="${id}" aria-pressed="${funTw.includes(id)}"><b>${n}</b><span>${u}</span><i>${c}</i></button>`).join('')}</div><button class="ghost" data-act="twr">Random twist</button></div>`:'';
  return `<section class="title pick ${funPick?'fun':''}">${pxScreen('pick',1)}<div class="pk-in"><h1>${trPick?'Endless Trench':funPick?'Fun dive':'Choose your diver'}</h1>${trPick?'<p class="mute trnote">Sink one fight at a time. Every 5 depths the pressure rises and monsters get tougher. There\u2019s no boss: dive until you fall and beat your depth record.</p>':''}<div class="hpicks n${HERO_ORDER().length}">${HERO_ORDER().map(tab).join('')}</div>${det}${trPick?'':tides}${twv}${fPend()&&!funPick&&!trPick?'<p class="fathom-note">Fathom, the iron leviathan, waits at the bottom of this dive.</p>':''}<div class="pk-bar"><button class="ghost" data-act="pickback">Back</button><button class="pri big" data-act="go">${trPick?'Sink as '+H.n:funPick?(funTw.length?'Dive with '+funTw.length+' twist'+(funTw.length>1?'s':''):'Dive with a random twist'):'Dive as '+H.n}</button></div></div></section>`;
 }
@@ -4082,7 +4084,7 @@ admiral:`<svg class="spr" viewBox="0 0 300 260">${shadow(150,254,120,8)}<path d=
 <path d="M120 100q30 14 60 0" stroke="url(#gBrass)" stroke-width="4" fill="none"/><path d="M112 98l-10 10M188 98l10 10" stroke="url(#gBrass)" stroke-width="3"/></svg>`
 });
 function startFight(keys,kind,row=0){const nwM=meetNew(keys);setTimeout(()=>{try{markSeen()}catch(e){}},0);
- const enemies=keys.map((key,i)=>{const d=E[key],hp=Math.round((d.hp[0]+rnd(d.hp[1]-d.hp[0]+1))*(d.boss?1:1+.05*Math.max(0,row-6))*(kind==='elite'?1.1*(tideNow()>=1?1.15:1):1)*(d.boss&&tideNow()>=2?1.15:1)),mi=d.start??rnd(d.moves.length);return{uid:'e'+i,key,hp,max:hp,block:0,st:{},mi,intent:{...d.moves[mi]}}});
+ const enemies=keys.map((key,i)=>{const d=E[key],hp=Math.round((d.hp[0]+rnd(d.hp[1]-d.hp[0]+1))*(d.boss?1:1+.05*Math.max(0,row-6))*(kind==='elite'?1.1*(tideNow()>=1?1.15:1):1)*(d.boss&&tideNow()>=2?1.15:1)*(!d.boss&&kind!=='elite'&&kind!=='boss'&&tideNow()>=7?1.15:1)),mi=d.start??rnd(d.moves.length);return{uid:'e'+i,key,hp,max:hp,block:0,st:{},mi,intent:{...d.moves[mi]}}});
  S.combat={kind,enemies,p:{uid:'p',block:0,st:{},pw:{}},draw:shuffle(S.deck.map(c=>({...c}))),hand:[],disc:[],sunk:[],energy:0,turn:0,sel:-1,look:null,pr:has('pvalve')?2:0,ovl:0};
  if(S.nextFight){Object.assign(S.combat,S.nextFight);S.nextFight=null}S.screen='combat';S.combat.fightAt=performance.now();if(nwM.length)meetSched(S.combat,nwM,kind);S.combat.arena=((S.stats.depth||0)+(S.ch||1)*2)%4;
  if(has('shell'))S.combat.p.block=8;
@@ -4221,6 +4223,8 @@ async function endTurn(){
  if(!alive().length){busy=true;await victoryBeat();busy=false;winFight();return}
  startTurn();render();
 }
+/* Tide 10: a second boss the diver hasn't met this dive */
+function dblPick(){const seen=new Set();for(let n=1;n<CH.length;n++){const c=CH[n];if(!c)continue;const st=c.sets&&S.sets?c.sets[S.sets[n]||0]:null;seen.add((st&&st.boss)||c.boss)}const all=Object.keys(E).filter(k=>E[k].boss&&k!=='fathom'&&!seen.has(k));return all.length?pick(all):null}
 function winFight(){
  const k=S.combat;if(!k)return;
  if(has('boiler')||has('tinder'))S.hp=Math.min(S.maxHp,S.hp+6);
@@ -4230,6 +4234,7 @@ function winFight(){
   S.stats.bosses=(S.stats.bosses||0)+1;if(tw('shift'))twShift();
   if((S.ch||1)<CH.length-1){const b=E[k.enemies[0].key].n;let gold=70+rnd(21);if(has('purse'))gold=Math.round(gold*1.5);if(has('greedcoin'))gold*=2;if(tw('gold'))gold*=2;
    S.reward={title:b+' falls silent',gold,cards:upRoll(rollCards(rwN(),'elite'),1),potion:pick(Object.keys(T)),relic:null,relics:bossTrio(),graft:salvageFor(k),got:{},next:1};S.screen='reward';render();return}
+  if(tideNow()>=10&&!S.dbl&&k.enemies[0].key!=='fathom'){const nk=dblPick();if(nk){S.dbl=1;S.dblK=nk;let gold=60;S.reward={title:E[k.enemies[0].key].n+' falls silent. Another boss stirs below',gold,cards:upRoll(rollCards(rwN(),'rare'),1),potion:pick(Object.keys(T)),relic:null,got:{},next:'boss2'};S.screen='reward';render();return}}
   if(S.fathom&&!S.fathomBeat&&k.enemies[0].key!=='fathom'){let gold=60;S.reward={title:E[k.enemies[0].key].n+' falls silent',gold,cards:upRoll(rollCards(rwN(),'rare'),1),potion:pick(Object.keys(T)),relic:null,got:{},next:'fathom'};S.screen='reward';render();return}
   if(k.enemies[0].key==='fathom'){S.fathomBeat=1}
   endRun(1);S.screen='win';render();return}
@@ -4237,7 +4242,7 @@ function winFight(){
   S.reward={title:E[k.enemies[0].key].n+' falls silent',gold,cards:upRoll(rollCards(rwN(),'rare'),1),potion:pick(Object.keys(T)),relic:null,relics:bossTrio(),graft:salvageFor(k),got:{}};S.screen='reward';render();return}
  const el=k.kind==='elite';
  let gold=el?25+rnd(11)+(k.champ?40:0):10+rnd(11);if(has('purse'))gold=Math.round(gold*1.5);if(has('greedcoin'))gold*=2;if(tw('gold'))gold*=2;
- S.reward={title:k.champ?'The champion falls':el?'The elite falls':'You won the fight',gold,cards:upRoll(rollCards(rwN(),k.champ?'rare':el?'elite':''),el),potion:((el?R01()<.5:potRoll())||tw('brew')&&R01()<.4)?pick(Object.keys(T)):null,relic:el&&!tw('scrap')?(k.erel&&!S.relics.includes(k.erel)?k.erel:rollRelic('elite')):null,graft:salvageFor(k),got:{}};
+ S.reward={title:k.champ?'The champion falls':el?'The elite falls':'You won the fight',gold,cards:upRoll(rollCards(rwN(),k.champ?'rare':el?'elite':''),el),potion:(tideNow()>=6&&R01()<.5)?null:((el?R01()<.5:potRoll())||tw('brew')&&R01()<.4)?pick(Object.keys(T)):null,relic:el&&!tw('scrap')?(k.erel&&!S.relics.includes(k.erel)?k.erel:rollRelic('elite')):null,graft:salvageFor(k),got:{}};
  S.screen='reward';render();
 }
 function genShop(){
@@ -5406,7 +5411,7 @@ function rollRelic(src){
 }
 function bossTrio(){const pool=shuffle(Object.keys(R).filter(k=>relicOK(k)&&R[k].t==='b'));return pool.slice(0,3)}
 const relPrice=id=>{const b={c:110,r:160,s:135}[R[id].t||'c']||120;return b+rnd(25)};
-const shopMul=()=>(has('ledger')?.75:1)*(has('sirenp')?1.5:1);
+const shopMul=()=>(has('ledger')?.75:1)*(has('sirenp')?1.5:1)*(tideNow()>=8?1.2:1);
 function loseHP(n,why){if(!S||n<=0)return;S.hp=Math.max(S.combat?1:1,S.hp-n);if(S.combat)addFx('p','-'+n+(why?' '+why:''),'dmg')}
 function relicKill(t){
  const k=S.combat;if(!k)return;
@@ -7801,7 +7806,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 140</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 141</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8107,7 +8112,7 @@ const trOpen=()=>!!(META.beatFathom||META.trOpen);
 /* ---------- achievements ---------- */
 const ACH=[['first','First Dive','Win your first fight.','b'],['salv','Salvager','Graft your first salvage part.','b'],['shop','Window Shopper','Buy something from Ottilie.','b'],['clean','Clean Hands','Win a fight without losing any HP.','b'],['bottoms','Bottoms Up','Drink 10 tonics.','b'],['bell','Bell Silencer','Beat the Bellringer.','b'],
  ['splash','Big Splash','Deal 40 damage with one hit.','s'],['kit','Full Kit','Hold 5 keepsakes at once.','s'],['combo','Combo','Play 10 cards in one turn.','s'],['surf','Surfaced','Win a run.','s'],['bronze','Bronze Trim','Get a card to 50 plays.','s'],['daily','Daily Diver','Finish 7 daily dives.','s'],['graft5','Graft Master','Graft 5 parts in one run.','s'],['errand','Errand Runner','Finish 3 of Ottilie\u2019s errands.','s'],
- ['three','Three Divers','Win a run with Wren, Marla and Nix.','g'],['tide5','Tide Turner','Win a run on Tide 5.','g'],['fathom','Fathom Slayer','Beat the Fathom trench fight.','g'],['thin','Thin Deck','Win a run with 15 cards or fewer.','g'],['lungs','Iron Lungs','Win a run without resting at an air pocket.','g'],['noheal','No Heals','Win a run without healing at all.','g']];
+ ['three','Three Divers','Win a run with Wren, Marla and Nix.','g'],['tide5','Tide Turner','Win a run on Tide 5.','g'],['tide10','Tide Master','Win a run on Tide 10.','g'],['fathom','Fathom Slayer','Beat the Fathom trench fight.','g'],['thin','Thin Deck','Win a run with 15 cards or fewer.','g'],['lungs','Iron Lungs','Win a run without resting at an air pocket.','g'],['noheal','No Heals','Win a run without healing at all.','g']];
 const ACHC={b:['#e0a066','#8a5226'],s:['#eef2f4','#8a96a0'],g:['#ffe38a','#c88a20']};
 const cupSvg=t=>{const [a,b]=ACHC[t]||ACHC.b;return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14v5a7 7 0 0 1-14 0z" fill="${a}" stroke="#000" stroke-width="1.5"/><path d="M9 7H5v2a4 4 0 0 0 4 4M23 7h4v2a4 4 0 0 1-4 4" fill="none" stroke="${b}" stroke-width="2"/><rect x="14" y="16" width="4" height="5" fill="${b}" stroke="#000"/><rect x="10" y="21" width="12" height="4" fill="${a}" stroke="#000" stroke-width="1.5"/><path d="M12 7v4" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/></svg>`};
 META.ach=META.ach||{};META.ac=META.ac||{};
@@ -8118,7 +8123,7 @@ function achNext(){if(achBusy||!achQ.length||!document.body)return;achBusy=true;
  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));try{Snd.sfx('chime')}catch(_){}
  setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{el.remove();achBusy=false;achNext()},450)},3000)}
 function achRetro(){try{const M=META;const set=id=>{if(!M.ach[id])M.ach[id]=1};
- if((M.runs||0)>0)set('first');if((M.wins||0)>0)set('surf');const w=M.winH||{};if(w.wren&&w.marla&&w.nix)set('three');if((M.hist||[]).some(h=>h.win&&(h.tide||0)>=5&&!h.fun))set('tide5');
+ if((M.runs||0)>0)set('first');if((M.wins||0)>0)set('surf');const w=M.winH||{};if(w.wren&&w.marla&&w.nix)set('three');if((M.hist||[]).some(h=>h.win&&(h.tide||0)>=5&&!h.fun))set('tide5');if((M.hist||[]).some(h=>h.win&&(h.tide||0)>=10&&!h.fun))set('tide10');
  if(M.beatFathom)set('fathom');if(M.plays&&Object.values(M.plays).some(v=>v>=50))set('bronze');if(Object.keys(M.best||{}).length>=7)set('daily');if((M.ac.ton||0)>=10)set('bottoms');if((M.ac.err||0)>=3)set('errand');saveMeta()}catch(e){}}
 achRetro();
 function trophyV(){const got=ACH.filter(a=>META.ach[a[0]]).length,sel=ACH.find(a=>a[0]===trSel);let rows='';for(let r=0;r<ACH.length;r+=5)rows+=`<div class="trow">${ACH.slice(r,r+5).map(a=>`<button class="tro ${META.ach[a[0]]?'on':'off'} ${trSel===a[0]?'sel':''}" data-act="trophy" data-id="${a[0]}" aria-label="${a[1]}${META.ach[a[0]]?'':', not earned yet'}">${cupSvg(a[3])}</button>`).join('')}</div>`;
@@ -8153,7 +8158,7 @@ function trDive(){const T0=S.trench;if(!T0||S.ended)return;const d=++T0.d;S.stat
 {const o=heal;heal=function(n){const h=S.hp,r=o.apply(this,arguments);try{if(S.hp>h)S.stats.healed=1}catch(e){}return r}}
 {const o=winFight;winFight=function(){const k=S&&S.combat;try{if(k){achGet('first');if(!k.hurt&&S.hp>=(k.hp0||0))achGet('clean');if(k.kind==='boss'&&k.enemies.some(e=>e.key==='bellringer'))achGet('bell')}}catch(e){}return o.apply(this,arguments)}}
 {const o=endRun;endRun=function(win){const was=S&&S.ended;const r=o.apply(this,arguments);try{if(S&&!was){
- if(win){achGet('surf');const w=META.winH||{};if(w.wren&&w.marla&&w.nix)achGet('three');if((S.tide||0)>=5&&!S.fun)achGet('tide5');if(S.deck.length<=15)achGet('thin');if(!S.stats.rested)achGet('lungs');if(!S.stats.healed)achGet('noheal')}
+ if(win){achGet('surf');const w=META.winH||{};if(w.wren&&w.marla&&w.nix)achGet('three');if((S.tide||0)>=5&&!S.fun)achGet('tide5');if((S.tide||0)>=10&&!S.fun)achGet('tide10');if(S.deck.length<=15)achGet('thin');if(!S.stats.rested)achGet('lungs');if(!S.stats.healed)achGet('noheal')}
  if(S.fathomBeat)achGet('fathom');if(S.daily&&Object.keys(META.best||{}).length>=7)achGet('daily');
  if(S.trench){const d=S.trench.d;S.trench.rec=d>(META.tBest||0);META.tBest=Math.max(META.tBest||0,d);saveMeta();if(typeof dlyOk==='function'&&dlyOk()&&d>0)dbRpc('tw_trench_submit',{p_depth:d,p_diver:hero()}).then(()=>{TRB.at=0}).catch(()=>{})}}}catch(e){}return r}}
 {const o=useTonic;useTonic=function(i,tw){const had=S&&S.potions[i];const r=o.apply(this,arguments);try{if(had&&!S.potions[i]){META.ac.ton=(META.ac.ton||0)+1;saveMeta();if(META.ac.ton>=10)achGet('bottoms')}}catch(e){}return r}}
@@ -9242,9 +9247,16 @@ const ACC=[
  {id:'fish',n:'Fish charm',how:'Win on Tide 2',tw:2,d:h=>{const[x,y]=ACC_P[h].side;return `<g class="accDang"><rect x="${x}" y="${y}" width="1" height="7" fill="#d8c07a"/>`+pxArt(['.kkk..k','kyyyk.k','kyYyykk','kyyyk.k','.kkk..k'],{k:'#2a1a00',y:'#ffd24a',Y:'#1a1a1a'},x-6,y+7,2.2)+'</g>'}},
  {id:'kelp',n:'Kelp crown',al:13,d:h=>{const[x,y]=ACC_P[h].top;return pxArt(['.g...g.g','.gG.gG.g','gGgGgGgG','kgGgGgGk'],{g:'#4cc070',G:'#2a8048',k:'#0a2a12'},x-10,y-6)}},
  {id:'pearls',n:'Pearl necklace',al:17,d:h=>{const[x,y]=ACC_P[h].neck;return pxArt(['p.p.p.p.p','.p.p.p.p.'],{p:'#f4eef8'},x-11,y+1,2.4)}},
+ {id:'vial',n:'Tonic vial',how:'Win on Tide 6',tww:6,d:h=>{const[x,y]=ACC_P[h].side;return `<g class="accDang"><rect x="${x}" y="${y}" width="1" height="6" fill="#d8c07a"/>`+pxArt(['.bb.','kbbk','kggk','kgGk','kggk','kggk','.kk.'],{k:'#04140c',b:'#c08040',g:'#3cff9a',G:'#ffffff'},x-5,y+6,2.8)+'</g>'}},
+ {id:'urchin',n:'Urchin pin',how:'Win on Tide 7',tww:7,d:h=>{const[x,y]=ACC_P[h].chest;return pxArt(['p..p..p','.kpppk.','.pPPPp.','ppPwPpp','.pPPPp.','.kpppk.','p..p..p'],{k:'#2a0a3a',p:'#c070ff',P:'#7a2ab8',w:'#ffe0ff'},x-10,y-10,2.9)}},
+ {id:'coins',n:'Coin chain',how:'Win on Tide 8',tww:8,d:h=>{const[x,y]=ACC_P[h].neck;return pxArt(['k.......k','ky.....yk','.yy...yy.','..yYyYy..','...yYy...','....y....'],{y:'#ffd24a',Y:'#fff4b0',k:'#5a3a00'},x-12,y-2,2.7)}},
+ {id:'tooth',n:'Boss tooth',how:'Win on Tide 9',tww:9,d:h=>{const[x,y]=ACC_P[h].neck;return pxArt(['k.......k','.k.....k.','..kwwwk..','..kwwwk..','...kwk...','...kwk...','....k....'],{k:'#2a1a0a',w:'#fff8e8'},x-12,y-2,2.7)}},
+ {id:'tcrown',n:'Tide crown',how:'Win on Tide 10',tww:10,d:h=>{const[x,y]=ACC_P[h].top;return `<g class="accGlow">`+pxArt(['y..y..y','yy.y.yy','yYyYyYy','ybyByby','yyyyyyy','kkkkkkk'],{y:'#ffd24a',Y:'#b8860b',b:'#3ad0ff',B:'#ff5a8a',k:'#3a2a00'},x-11,y-12,3.2)+'</g>'}},
  {id:'jelly',n:'Jelly pet',how:'Beat Fathom',fat:1,d:h=>`<g class="accPet">${pxArt(['..kkkk..','.kppppk.','kpPppPpk','kppppppk','.kkkkkk.','.p.p.p..','p..p..p.','..p...p.'],{k:'#4a0a3a',p:'#ff6ac8',P:'#ffffff'},h==='nix'?20:94,8,3)}<circle cx="${h==='nix'?32:106}" cy="17" r="14" fill="#ff8ad0" opacity=".22"/></g>`}];
 META.acc=META.acc||{};
-const accOpen=(h,a)=>(a.al&&acctLvl()>=a.al)||(a.tw&&((META.tideH||{})[h]||0)>=a.tw)||(a.fat&&(META.fatH||{})[h]>0);
+const accOpen=(h,a)=>(a.al&&acctLvl()>=a.al)||(a.tw&&((META.tideH||{})[h]||0)>=a.tw)||(a.tww&&((META.tideWon||{})[h]||0)>=a.tww)||(a.fat&&(META.fatH||{})[h]>0);
+/* Tides 6 to 10 (v141): heroes who already won Tide 5 get Tide 6, and wins on each Tide are remembered for the Tide gear */
+try{if(!META.tmig10){tideOf('wren');META.tmig10=1;META.tideH=META.tideH||{};META.tideWon=META.tideWon||{};for(const r of META.hist||[])if(r.win&&!r.fun&&!r.daily&&HEROES[r.h]){META.tideWon[r.h]=Math.max(META.tideWon[r.h]||0,r.tide||0);META.tideH[r.h]=Math.max(META.tideH[r.h]||0,Math.min(TIDES.length-1,(r.tide||0)+1))}saveMeta()}}catch(e){}
 const accHow=a=>a.how||('Account level '+a.al);
 function accSvg(h,svg,id){const a=ACC.find(x=>x.id===id);if(!a)return svg;let art='';try{art=a.d(h)}catch(e){}return svg.replace(/<\/g>(\s*)<\/svg>\s*$/,`<g class="acc">${art}</g></g>$1</svg>`)}
 {const _ss=skinSvg;skinSvg=function(h,svg,s){const out=_ss.apply(this,arguments);const id=META.acc&&META.acc[h];if(id&&!skinSvg.__noacc){const a=ACC.find(x=>x.id===id);if(a&&accOpen(h,a))return accSvg(h,out,id)}return out}}
