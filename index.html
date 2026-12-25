@@ -1906,6 +1906,12 @@ html.calm .shrays{animation:none}
 .binder .bnav button{min-width:44px}
 body.deskz .binder .bpage{grid-template-columns:repeat(6,minmax(0,80px));justify-content:center}.potsw{max-width:520px;margin:0 auto}
 .dvsay.tr::after{left:auto;right:18px}.dvsay.tr::before{left:auto;right:20px}
+
+/* v140: card art keeps its full size; long text shrinks to fit instead */
+.card .art{flex-shrink:0}
+.card.big.lt2 .art.px,.card.big.lt3 .art.px{height:78px}
+.card .tx.ffit{line-height:1.1}
+.s-combat .hand .card.fx1 .art{margin:1px 0 1px}.s-combat .hand .card.fx1 .cn{margin-bottom:1px}
 </style>
 </head>
 <body>
@@ -7795,7 +7801,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 139</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 140</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8088,9 +8094,9 @@ let recapK=null;function recapRun(){if(!S||(S.screen!=='win'&&S.screen!=='over')
 function handFit(){const cs=document.querySelectorAll('.s-combat .hand .card');for(const c of cs){const t=c.querySelector('.tx.long'),a=c.querySelector('.art');if(!t)continue;{const y=c.querySelector('.ty');if(y)y.style.display=''}t.style.fontSize='';t.style.lineHeight='';if(a)a.style.height='';if(a)a.style.flex='';
  if(t.scrollHeight<=t.clientHeight+1)continue;let fs=parseFloat(getComputedStyle(t).fontSize)||12,g=0;t.style.lineHeight='1.12';
  while(t.scrollHeight>t.clientHeight+1&&fs>9&&g++<12){fs-=.5;t.style.fontSize=fs+'px'}
- if(a&&t.scrollHeight>t.clientHeight+1){let h=a.offsetHeight;const mn=c.clientHeight*.2;a.style.flex='0 0 auto';g=0;while(t.scrollHeight>t.clientHeight+1&&h>mn&&g++<30){h-=3;a.style.height=h+'px'}}
- if(t.scrollHeight>t.clientHeight+1){const y=c.querySelector('.ty');if(y)y.style.display='none';if(a){let h=a.offsetHeight;g=0;while(t.scrollHeight>t.clientHeight+1&&h>c.clientHeight*.12&&g++<20){h-=3;a.style.height=h+'px'}}}
- if(t.scrollHeight>t.clientHeight+1){g=0;while(t.scrollHeight>t.clientHeight+1&&fs>7.5&&g++<6){fs-=.5;t.style.fontSize=fs+'px'}}}}
+ /* v140: the picture keeps its full size; the words get smaller instead */
+ if(t.scrollHeight>t.clientHeight+1){const y=c.querySelector('.ty');if(y)y.style.display='none'}
+ if(t.scrollHeight>t.clientHeight+1){t.style.lineHeight='1.05';g=0;while(t.scrollHeight>t.clientHeight+1&&fs>7.5&&g++<6){fs-=.5;t.style.fontSize=fs+'px'}}}}
 {const r3=render;render=function(){const out=r3.apply(this,arguments);try{if(S&&S.screen==='combat')handFit()}catch(e){}return out}}
 addEventListener('resize',()=>{try{if(S&&S.screen==='combat')handFit()}catch(e){}});
 
@@ -8263,15 +8269,18 @@ Object.assign(RI,{
 /* ===== v108 speed: hand text fitting is remembered per card, and painted looks are made only when shown ===== */
 const HFC=new Map();
 {const fit1=handFit;handFit=function(){const cs=[...document.querySelectorAll('.s-combat .hand .card')];if(!cs.length)return;const hs=(document.querySelector('.s-combat .hand')||{}).getAttribute?document.querySelector('.s-combat .hand').getAttribute('style'):'';const cwm=/--cw:([\d.]+)px/.exec(hs||''),cw=cwm?cwm[1]:'?';const vp=innerWidth+'x'+innerHeight+'|'+cw+'|'+(document.body.className.includes('lowfx')?1:0);
- const todo=[];for(const c of cs){const t=c.querySelector('.tx.long');if(!t)continue;const k=vp+'|'+t.textContent+'|'+(c.querySelector('.cn')||{}).textContent;const v=HFC.get(k);if(v){const a=c.querySelector('.art'),y=c.querySelector('.ty');t.style.fontSize=v[0];t.style.lineHeight=v[1];if(a){a.style.height=v[2];a.style.flex=v[3]}if(y)y.style.display=v[4]}else todo.push([c,t,k])}
- for(const [c,t,k] of todo){fit1.__one(c);const a=c.querySelector('.art'),y=c.querySelector('.ty');HFC.set(k,[t.style.fontSize,t.style.lineHeight,a?a.style.height:'',a?a.style.flex:'',y?y.style.display:''])}
+ const todo=[];for(const c of cs){const t=c.querySelector('.tx.long');if(!t)continue;const k=vp+'|'+t.textContent+'|'+(c.querySelector('.cn')||{}).textContent;const v=HFC.get(k);if(v){const a=c.querySelector('.art'),y=c.querySelector('.ty');t.style.fontSize=v[0];t.style.lineHeight=v[1];if(a){a.style.height=v[2];a.style.flex=v[3]}if(y)y.style.display=v[4];const n=c.querySelector('.cn');if(n&&v[5]){n.style.minHeight=v[5][0];n.style.whiteSpace=v[5][1];n.style.fontSize=v[5][2];n.style.lineHeight=v[5][3]||'';n.style.paddingTop=v[5][4]||'';n.style.paddingBottom=v[5][4]||'';n.style.paddingLeft=n.style.paddingRight=v[5][5]||''}c.classList.toggle('fx1',!!v[6]);}else todo.push([c,t,k])}
+ for(const [c,t,k] of todo){fit1.__one(c);const a=c.querySelector('.art'),y=c.querySelector('.ty');HFC.set(k,[t.style.fontSize,t.style.lineHeight,a?a.style.height:'',a?a.style.flex:'',y?y.style.display:'',(n=>n?[n.style.minHeight,n.style.whiteSpace,n.style.fontSize,n.style.lineHeight,n.style.paddingTop,n.style.paddingLeft]:0)(c.querySelector('.cn')),c.classList.contains('fx1')?1:0])}
  if(HFC.size>400)HFC.clear()};
- fit1.__one=function(c){const t=c.querySelector('.tx.long'),a=c.querySelector('.art');if(!t)return;{const y=c.querySelector('.ty');if(y)y.style.display=''}t.style.fontSize='';t.style.lineHeight='';if(a)a.style.height='';if(a)a.style.flex='';
+ fit1.__one=function(c){const t=c.querySelector('.tx.long'),a=c.querySelector('.art');if(!t)return;{const y=c.querySelector('.ty');if(y)y.style.display=''}{const n=c.querySelector('.cn');if(n){n.style.minHeight='';n.style.whiteSpace='';n.style.fontSize='';n.style.lineHeight='';n.style.paddingTop='';n.style.paddingBottom='';n.style.paddingLeft='';n.style.paddingRight=''}}c.classList.remove('fx1');t.style.fontSize='';t.style.lineHeight='';if(a)a.style.height='';if(a)a.style.flex='';
  if(t.scrollHeight<=t.clientHeight+1)return;let fs=parseFloat(getComputedStyle(t).fontSize)||12,g=0;t.style.lineHeight='1.12';
  while(t.scrollHeight>t.clientHeight+1&&fs>9&&g++<12){fs-=.5;t.style.fontSize=fs+'px'}
- if(a&&t.scrollHeight>t.clientHeight+1){let h=a.offsetHeight;const mn=c.clientHeight*.2;a.style.flex='0 0 auto';g=0;while(t.scrollHeight>t.clientHeight+1&&h>mn&&g++<30){h-=3;a.style.height=h+'px'}}
- if(t.scrollHeight>t.clientHeight+1){const y=c.querySelector('.ty');if(y)y.style.display='none';if(a){let h=a.offsetHeight;g=0;while(t.scrollHeight>t.clientHeight+1&&h>c.clientHeight*.12&&g++<20){h-=3;a.style.height=h+'px'}}}
- if(t.scrollHeight>t.clientHeight+1){g=0;while(t.scrollHeight>t.clientHeight+1&&fs>7.5&&g++<6){fs-=.5;t.style.fontSize=fs+'px'}}}}
+ /* v140: the picture keeps its full size; the name goes on one line and the words get smaller instead */
+ if(t.scrollHeight>t.clientHeight+1){const n=c.querySelector('.cn');if(n){n.style.minHeight='0';n.style.whiteSpace='nowrap';{const nr=n.getBoundingClientRect();let pd=0;for(const b of c.querySelectorAll('.cost,.pk')){const br=b.getBoundingClientRect();if(br.bottom<=nr.top+2||br.top>=nr.bottom-2||!br.width)continue;pd=Math.max(pd,br.left<nr.left+nr.width/2?br.right-nr.left:nr.right-br.left)}if(pd>0){n.style.paddingLeft=n.style.paddingRight=Math.round(pd/((c.getBoundingClientRect().width/c.offsetWidth)||1))+'px'}}const ov=()=>{const d=n.style.display;n.style.display='block';const r=n.scrollWidth>n.clientWidth+1;n.style.display=d;return r};let f=parseFloat(getComputedStyle(n).fontSize)||13,q=0;while(ov()&&f>8&&q++<12){f-=.5;n.style.fontSize=f+'px'}if(ov()){n.style.whiteSpace='';n.style.fontSize='';n.style.paddingLeft=n.style.paddingRight=''}}}
+ if(t.scrollHeight>t.clientHeight+1){const y=c.querySelector('.ty');if(y)y.style.display='none'}
+ if(t.scrollHeight>t.clientHeight+1){t.style.lineHeight='1.05';g=0;while(t.scrollHeight>t.clientHeight+1&&fs>8&&g++<6){fs-=.5;t.style.fontSize=fs+'px'}}
+ if(t.scrollHeight>t.clientHeight+1){c.classList.add('fx1');t.style.lineHeight='1';g=0;while(t.scrollHeight>t.clientHeight+1&&fs>7.5&&g++<2){fs-=.5;t.style.fontSize=fs+'px'}}
+ if(t.scrollHeight>t.clientHeight+1){t.style.lineHeight='.94';const n=c.querySelector('.cn');if(n&&t.scrollHeight>t.clientHeight+1){n.style.lineHeight='1';n.style.paddingTop='0';n.style.paddingBottom='0'}}}}
 /* painted looks: recolour a hero's pictures only for the look on screen, one picture at a time in idle moments, kept as small blob links */
 const PSKQ=[],PSKW=new Set();let pskBusy=0,pskRT=0;
 function pskIdle(){return new Promise(r=>{if(window.requestIdleCallback)requestIdleCallback(()=>r(),{timeout:400});else setTimeout(r,30)})}
@@ -9347,6 +9356,14 @@ function shReveal(id,isNew){if(!C[id]||document.getElementById('meet'))return;co
  o.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();end()});setTimeout(end,6000)}
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
 }
+
+;(function(){/* v140 cardFit: shrink card text so it fits under full-size art */
+function fitOne(c){if(c.closest('.s-combat .hand'))return;const txs=c.querySelectorAll('.tx');for(const tx of txs){if(tx.offsetParent===null)continue;const sp=tx.firstElementChild;if(!sp)continue;const key=tx.clientWidth+'x'+tx.clientHeight+':'+sp.textContent.length;if(tx.dataset.fk===key)continue;tx.style.fontSize='';tx.classList.remove('ffit');let fs=parseFloat(getComputedStyle(tx).fontSize)||12,n=0;if(sp.offsetHeight>tx.clientHeight+1)tx.classList.add('ffit');while(sp.offsetHeight>tx.clientHeight+1&&fs>7.5&&n++<14){fs-=.5;tx.style.fontSize=fs+'px'}tx.dataset.fk=key}}
+let q=0;function all(){q=0;try{document.querySelectorAll('.card').forEach(fitOne)}catch(e){}}
+window.cardFit=()=>{if(!q)q=requestAnimationFrame(all)};
+try{new MutationObserver(ms=>{for(const m of ms)if(m.addedNodes.length){cardFit();return}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+addEventListener('resize',()=>setTimeout(cardFit,60));try{document.fonts&&document.fonts.ready.then(()=>{document.querySelectorAll('.card .tx').forEach(t=>delete t.dataset.fk);cardFit()})}catch(e){}
+})();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}</script>
 </body>
