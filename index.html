@@ -1927,6 +1927,30 @@ body:not(.deskz) .pkc .sk .sk-art,body:not(.deskz) .pkc .sk .sk-art svg{height:4
 body:not(.deskz) .pkc .sk b{font-size:9.5px}
 body:not(.deskz) .pkc .sk i{font-size:8.5px}
 body:not(.deskz) .title.pick .pkc~.hpicks,body:not(.deskz) .title.pick .hpicks:has(+.pkc){margin-bottom:8px}
+
+/* v144 phones: home menu over the moving divers' sub (PC unchanged) */
+body:not(.deskz) .title.home .pxbg .pxbgi{background-image:url(art/px-home-sub.webp)!important;background-position:center top!important;animation:none!important;transform:none!important}
+html.calm body:not(.deskz) .title.home .pxbg .pxbgi{background-image:url(art/px-home-sub-still.webp)!important}
+body:not(.deskz) .title.home .pxbg::after{background:linear-gradient(#0003,#0000 20%,#0000 45%,#0007)}
+body:not(.deskz) .home .hm{min-height:100dvh;box-sizing:border-box;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) 16px 14px;gap:6px;margin:0 auto}
+body:not(.deskz) .home .hm .logo{font-size:clamp(34px,9vw,56px)}
+body:not(.deskz) .home .hm .sub{font-size:12.5px;margin:-4px 0 auto;text-shadow:0 2px 4px #000}
+body:not(.deskz) .home .hm .alv{margin:0 auto 2px;padding:5px 10px}
+body:not(.deskz) .home .hm-btns{gap:6px}
+body:not(.deskz) .home .hm-btns .ghost{padding:8px 12px;font-size:14px}
+body:not(.deskz) .home .hm-btns .pri.big{min-height:56px;font-size:20px}
+body:not(.deskz) .home .hm-foot{font-size:12px;margin:2px 0 0}
+@media (min-aspect-ratio:7/10){
+body:not(.deskz) .title.home .pxbg .pxbgi{background-position:center 22%!important}
+body:not(.deskz) .home .hm-btns{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;width:min(100%,520px)}
+body:not(.deskz) .home .hm-btns>button{width:auto}
+body:not(.deskz) .home .hm-btns .pri.big,body:not(.deskz) .home .hm-btns>[data-act="new"],body:not(.deskz) .home .hm-btns .cw-open{grid-column:1/3}
+body:not(.deskz) .home .hm-btns .pri.big{min-height:48px;font-size:19px}
+body:not(.deskz) .home .hm-btns .ghost{padding:5px 8px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not(.deskz) .home .hm-btns .hm-row{grid-column:1/3;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+body:not(.deskz) .home .hm .alv{padding:3px 10px}
+body:not(.deskz) .home .hm .alv .alvn{width:30px;height:30px;font-size:15px;min-width:30px}
+}
 </style>
 </head>
 <body>
@@ -2084,16 +2108,16 @@ chest:'<rect x="-10" y="-4" width="20" height="12" rx="2" fill="#a8742a"/><path 
 boss:`<path d="${gearD(0,0,20,10,5)}" fill="#e0ac45"/><circle r="9" fill="#34464a"/><circle r="4" fill="#ff6a4d"/>`
 };
 const EV={
-chapel:{n:'The Flooded Chapel',d:'A bell tolls somewhere under the water. Whatever lives in the chapel answers prayers, for a price.',ch:[
+chapel:{n:'The Flooded Chapel',d:'A bell tolls somewhere under the water. The ghost bosun who haunts the chapel answers prayers, for a price.',ch:[
  {l:'Pray',s:'Lose 8 HP. Choose 1 of 3 rare cards.',f(){S.hp=Math.max(1,S.hp-8);S.reward={title:'The bell answers',gold:0,cards:preCards('rare'),got:{}};S.screen='reward'}},
  {l:'Walk on',s:'Nothing happens.',f(){toMap()}}]},
 tinker:{n:'The Hermit Tinkerer',d:'A hermit crab with a jeweller\'s loupe waves you into its shell. "I take apart what you don\'t need," it clicks.',ch:[
  {l:'Let it tinker',s:'Remove a card from your deck.',f(){S.modal={k:'remove',from:'event'}}},
  {l:'Trade stories',s:'Gain 35 gold.',f(){S.gold+=35;evDone('The tinkerer pays you in old coins for a good story. You gain 35 gold.')}}]},
-pocket:{n:'Air Under the Dome',d:'Stale air is trapped under a collapsed glass dome. Gears tick inside the walls.',ch:[
+pocket:{n:'Air Under the Dome',d:'Stale air is trapped under a collapsed glass dome. Gears tick inside the walls. A void slime sleeps against the glass.',ch:[
  {l:'Breathe',s:'Heal 15 HP.',f(){heal(15);evDone('You refill your tank and feel steadier. You heal 15 HP.')}},
  {l:'Pry open the wall',s:'Gain a keepsake. Add 1 Seawater to your deck.',f(){const r=preRelic();S.deck.push(newCard('sea'));if(r)gainRelic(r);else S.gold+=50;evDone(r?`Behind the panel you find the ${R[r].n}. Water floods in too.`:'Behind the panel you find 50 gold. Water floods in too.')}}]},
-vend:{n:'Sunken Tonic Machine',d:'An old tonic dispenser still glows on the seabed. Its coin slot blinks.',ch:[
+vend:{n:'Sunken Tonic Machine',d:'An old tonic dispenser still glows on the seabed. Its coin slot blinks. A furnace diver warms its hands at the glow.',ch:[
  {l:'Feed it 30 gold',s:'Get a random tonic.',need:()=>S.gold>=30,f(){S.gold-=30;const t=preTonic();{const a=/^[AEIOU]/.test(T[t].n)?'an':'a';evDone(potGive(t)?`Out drops ${a} ${T[t].n}.`:`Out drops ${a} ${T[t].n}, but your tonic belt is full.`)}}},
  {l:'Kick it',s:'Half the time you get a tonic. Otherwise take 7 damage.',f(){if(R01()<.5){const t=preTonic();{const A=/^[AEIOU]/.test(T[t].n)?'An':'A';evDone(potGive(t)?`Clunk. ${A} ${T[t].n} rolls out.`:`Clunk. ${A} ${T[t].n} rolls out, but your tonic belt is full.`)}}else{S.hp=Math.max(1,S.hp-7);evDone('It sparks and shocks you. You take 7 damage.')}}}]}
 };
@@ -5793,63 +5817,63 @@ const up1=msg=>{if(!S.deck.some(canUp)){evDone('Every card in your deck is alrea
 const coin50=()=>R01()<.5;window.EVH={lose,maxHp,curse,keep,tonic,upR,morph,fightE,rm,up1,coin50,pickCards};
 Object.assign(EV,{
 /* chapter 1, the Sunken Streets */
-post:{c:1,n:'The Drowned Post Office',d:'A clockwork clerk still sorts soggy letters behind the counter. A shelf of parcels waits for owners who never came.',ch:[
+post:{c:1,n:'The Drowned Post Office',d:'A drowned diver, now the clerk, still sorts soggy letters behind the counter. A shelf of parcels waits for owners who never came.',ch:[
  {l:'Open a parcel',s:'Get a random tonic and 40 gold. Add 1 Seawater to your deck.',f(){S.gold+=40;curse('sea');evDone(`Inside you find ${tonic()} and 40 gold, packed in wet straw. Some of the seawater comes with you.`)}},
  {l:'Post a letter home',s:'Heal 10 HP.',f(){heal(10);evDone('The clerk stamps your letter with a happy click. You feel lighter. You heal 10 HP.')}}]},
-tram:{c:1,n:'The Stalled Tram',d:'A tram car lies on its side in the street, its cable still humming. Something rattles in the driver\u2019s cabin.',ch:[
+tram:{c:1,n:'The Stalled Tram',d:'A tram car lies on its side in the street, its cable still humming. A bilge slime rattles in the driver\u2019s cabin.',ch:[
  {l:'Search the cabin',s:'Half the time get a keepsake. Otherwise lose 8 HP.',f(){if(coin50())evDone(`Under the seat you find ${keep()}.`);else{lose(8);evDone('The cabin door slams on your arm. You lose 8 HP.')}}},
  {l:'Ride the cable down',s:'Upgrade 1 random card.',f(){evDone(`The ride shakes your gear into place. You upgrade ${upR(1)}.`)}},
  {l:'Strip the motor',s:'Lose 6 HP. Salvage 1 of 3 parts.',need:()=>S.deck.some(canGraft),f(){lose(6);evSalvTake('Parts from the tram motor')}}]},
-fountain:{c:1,n:'The Wishing Fountain',d:'A stone fountain stands in a flooded square. Coins glitter at the bottom, left by people who wished for the water to go down.',ch:[
+fountain:{c:1,n:'The Wishing Fountain',d:'A stone fountain stands in a flooded square. Coins glitter at the bottom, left by people who wished for the water to go down. A siphon jelly drifts above it, drinking the shine.',ch:[
  {l:'Toss in 25 gold',s:'Upgrade a card of your choice.',need:()=>S.gold>=25,f(){S.gold-=25;up1('The fountain glows and your wish comes true.')}},
  {l:'Take the coins',s:'Gain 60 gold. Add 1 Barnacle Growth curse.',f(){S.gold+=60;curse('growth');evDone('You scoop up 60 gold. Barnacles creep up your arm as you do.')}},
  {l:'Leave it',s:'Nothing happens.',f(){toMap()}}]},
 bakery:{c:1,n:'The Sunken Bakery',d:'The ovens of an old bakery still glow faintly. Eels circle the shelves, waiting for crumbs.',ch:[
  {l:'Eat what is left',s:'Gain 5 max HP.',f(){maxHp(5);evDone('The bread is salty but filling. You gain 5 max HP.')}},
  {l:'Feed the eels',s:'Remove a card from your deck.',f(){rm('The eels swim off with it, very pleased.')}}]},
-lamp:{c:1,n:'The Last Streetlamp',d:'One streetlamp still stands above the flood, its glass cracked. A ladder leads up to it.',ch:[
+lamp:{c:1,n:'The Last Streetlamp',d:'One streetlamp still stands above the flood, its glass cracked. A ladder leads up to it. An ember eel coils around the post, drawn to the flame.',ch:[
  {l:'Climb up and light it',s:'Lose 6 HP. Upgrade 2 random cards.',f(){lose(6);evDone(`The climb hurts, but the light shows you a better way. You upgrade ${upR(2)}.`)}},
  {l:'Rest under it',s:'Heal 10 HP.',f(){heal(10);evDone('You rest in the circle of light. You heal 10 HP.')}}]},
-crabbet:{c:1,n:'The Coin-Flip Crab',d:'A crab with a single gold coin clacks its claws. "Heads or tails?" it seems to say.',ch:[
- {l:'Bet 40 gold',s:'Half the time gain 40 gold. Otherwise lose 40 gold.',need:()=>S.gold>=40,f(){if(coin50()){S.gold+=40;evDone('Heads! The crab grumbles and pays you. You end up 40 gold richer.')}else{S.gold-=40;evDone('Tails. The crab scuttles off with your 40 gold.')}}},
- {l:'Bet your blood',s:'Lose 8 HP. Half the time get a keepsake.',f(){lose(8);evDone(coin50()?`The crab nips you, then hands over ${keep()}.`:'The crab nips you and keeps its prize. You lose 8 HP.')}},
+crabbet:{c:1,n:'The Coin-Flip Shark',d:'A ghost shark circles a single gold coin and snaps its jaws. "Heads or tails?" it seems to say.',ch:[
+ {l:'Bet 40 gold',s:'Half the time gain 40 gold. Otherwise lose 40 gold.',need:()=>S.gold>=40,f(){if(coin50()){S.gold+=40;evDone('Heads! The shark grumbles and pays you. You end up 40 gold richer.')}else{S.gold-=40;evDone('Tails. The shark swims off with your 40 gold.')}}},
+ {l:'Bet your blood',s:'Lose 8 HP. Half the time get a keepsake.',f(){lose(8);evDone(coin50()?`The shark nips you, then hands over ${keep()}.`:'The shark nips you and keeps its prize. You lose 8 HP.')}},
  {l:'Walk on',s:'Nothing happens.',f(){toMap()}}]},
-mayor:{c:1,n:'Statue of the Tide Mayor',d:'A brass statue of the city\u2019s last mayor points at the sea. One of its eyes is a large red jewel.',ch:[
+mayor:{c:1,n:'Statue of the Tide Mayor',d:'A brass statue of the city\u2019s last mayor points at the sea. One of its eyes is a large red jewel. A skeleton sailor keeps watch at its feet.',ch:[
  {l:'Pry out the jewel',s:'Gain 100 gold. Add 1 Tangled Line curse.',f(){S.gold+=100;curse('tangle');evDone('The jewel pops free and is worth 100 gold. Fishing line from the statue\u2019s hand tangles around you.')}},
  {l:'Polish the plaque',s:'Gain 3 max HP.',f(){maxHp(3);evDone('"Hold fast," the plaque reads. You do. You gain 3 max HP.')}}]},
-school:{c:1,n:'The Glass Schoolhouse',d:'Chalk lessons still cover the blackboard of a glass-walled classroom. Fish drift between the desks.',ch:[
+school:{c:1,n:'The Glass Schoolhouse',d:'Chalk lessons still cover the blackboard of a glass-walled classroom. Bone fish drift between the desks.',ch:[
  {l:'Study the lesson',s:'Choose 1 of 3 cards.',f(){pickCards('Lessons from the blackboard',3)}},
  {l:'Rewrite the lesson',s:'Change 1 random card into another of your cards.',f(){evDone(`You rub out the old lesson and write a new one. You change ${morph(1)}.`)}}]},
-dog:{c:1,n:'The Clockwork Dog',d:'A brass diving dog limps toward you, one leg bent. Its tail still wags.',ch:[
- {l:'Fix its leg',s:'Pay 20 gold. Get a keepsake.',need:()=>S.gold>=20,f(){S.gold-=20;evDone(`You buy a spare part from a passing salvager. The dog fetches you ${keep()} in thanks.`)}},
+dog:{c:1,n:'The Magma Shark Pup',d:'A young magma shark drags itself along the street, one fin bent. Its tail still glows.',ch:[
+ {l:'Fix its fin',s:'Pay 20 gold. Get a keepsake.',need:()=>S.gold>=20,f(){S.gold-=20;evDone(`You buy a splint from a passing salvager. The shark fetches you ${keep()} in thanks.`)}},
  {l:'Pat it',s:'Heal 6 HP.',f(){heal(6);evDone('It nuzzles your hand and trots off. You heal 6 HP.')}}]},
 /* chapter 2, the Foundry Deeps */
-anvil:{c:2,n:'The Living Anvil',d:'An anvil the size of a cart glows red. A hammer floats beside it, waiting for a hand.',ch:[
+anvil:{c:2,n:'The Living Anvil',d:'An old turtle with an anvil for a shell glows red. A hammer floats beside it, waiting for a hand.',ch:[
  {l:'Strike it',s:'Lose 7 HP. Upgrade a card of your choice.',f(){lose(7);up1('Sparks fly and your card comes out stronger.')}},
  {l:'Strike it hard',s:'Lose 14 HP. Upgrade 3 random cards.',f(){lose(14);evDone(`The hammer jumps in your hands. You upgrade ${upR(3)}.`)}}]},
-crucible:{c:2,n:'The Overflowing Crucible',d:'A crucible of molten brass spills over the floor and cools into shining puddles.',ch:[
+crucible:{c:2,n:'The Overflowing Crucible',d:'A crucible slime spills molten brass over the floor, and it cools into shining puddles.',ch:[
  {l:'Gather the brass',s:'Gain 120 gold. Add 1 Leaky Seal curse.',f(){S.gold+=120;curse('leak');evDone('You fill your bag with 120 gold worth of brass. The heat cracks one of your suit\u2019s seals.')}},
  {l:'Cool off nearby',s:'Heal 8 HP.',f(){heal(8);evDone('A cold current runs past the crucible. You heal 8 HP.')}}]},
-golem:{c:2,n:'The Scrap Golem',d:'A golem made of spare parts holds out its open hand. "Trade," it rumbles.',ch:[
- {l:'Trade a card',s:'Remove a card from your deck. Gain 30 gold.',f(){S.gold+=30;rm('The golem bolts it into its chest and pays you 30 gold.')}},
- {l:'Trade your strength',s:'Lose 6 max HP. Get a keepsake.',f(){maxHp(-6);evDone(`The golem takes a little of your strength and gives you ${keep()}.`)}}]},
-bellowsroom:{c:2,n:'The Bellows Chamber',d:'Huge bellows push hot air through the room. Each breath rattles the walls.',ch:[
+golem:{c:2,n:'The Anchor Ghoul',d:'A drowned ghoul chained to an old anchor holds out its open hand. "Trade," it rumbles.',ch:[
+ {l:'Trade a card',s:'Remove a card from your deck. Gain 30 gold.',f(){S.gold+=30;rm('The ghoul ties it to its chain and pays you 30 gold.')}},
+ {l:'Trade your strength',s:'Lose 6 max HP. Get a keepsake.',f(){maxHp(-6);evDone(`The ghoul takes a little of your strength and gives you ${keep()}.`)}}]},
+bellowsroom:{c:2,n:'The Bellows Chamber',d:'Huge bellows push hot air through the room. Each breath rattles the walls. A scald shrimp basks in the hot blast.',ch:[
  {l:'Pump the bellows',s:'Lose 5 HP. Gain 4 max HP.',f(){lose(5);maxHp(4);evDone('Your arms burn, then grow stronger. You gain 4 max HP.')}},
  {l:'Hide from the heat',s:'Heal 8 HP.',f(){heal(8);evDone('You shelter behind a pipe and catch your breath. You heal 8 HP.')}}]},
-smith:{c:2,n:'The Forge Spirit',d:'The ghost of a smith works at an empty forge. It nods at you and holds out its tools.',ch:[
- {l:'Take its blessing',s:'Upgrade 2 random cards. Add 1 Tangled Line curse.',f(){curse('tangle');evDone(`The spirit works your cards like iron. You upgrade ${upR(2)}, but its chains tangle in your kit.`)}},
+smith:{c:2,n:'The Skeleton Smith',d:'A skeleton foreman works at an empty forge. It nods at you and holds out its tools.',ch:[
+ {l:'Take its blessing',s:'Upgrade 2 random cards. Add 1 Tangled Line curse.',f(){curse('tangle');evDone(`The skeleton works your cards like iron. You upgrade ${upR(2)}, but its chains tangle in your kit.`)}},
  {l:'Ask for a tool',s:'Lose 10 HP. Choose 1 of 3 rare cards.',f(){lose(10);pickCards('The forge spirit\u2019s tools',3,'rare')}}]},
-slagpool:{c:2,n:'The Slag Pool',d:'Something glints at the bottom of a pool of cooling slag.',ch:[
+slagpool:{c:2,n:'The Slag Pool',d:'Something glints at the bottom of a pool of cooling slag. A magma slime bubbles at its edge.',ch:[
  {l:'Reach in',s:'Lose 12 HP. Get a keepsake.',f(){lose(12);evDone(`It burns, but you pull out ${keep()}.`)}},
  {l:'Fish for it with a chain',s:'Half the time gain 75 gold. Otherwise lose 5 HP.',f(){if(coin50()){S.gold+=75;evDone('The chain snags a bar of gold worth 75.')}else{lose(5);evDone('The chain whips back and hits you. You lose 5 HP.')}}}]},
-toolbox:{c:2,n:'The Foreman\u2019s Toolbox',d:'The foreman\u2019s locker hangs open. Inside are a tool roll and a ledger full of IOUs.',ch:[
+toolbox:{c:2,n:'The Foreman\u2019s Toolbox',d:'The foreman\u2019s locker hangs open. Inside are a tool roll and a ledger full of IOUs. An old diver keeps watch over it, half asleep.',ch:[
  {l:'Take the tool roll',s:'Get 2 random tonics.',f(){evDone(`You find ${tonic()} and ${tonic()} wrapped in the cloth.`)}},
  {l:'Cash the ledger',s:'Gain 50 gold.',f(){S.gold+=50;evDone('A drowned clerk pays out 50 gold for the old IOUs.')}},
  {l:'Pry open the false bottom',s:'Lose 6 HP. Salvage 1 of 3 parts.',need:()=>S.deck.some(canGraft),f(){lose(6);evSalvTake('Parts from the toolbox')}}]},
-furnace:{c:2,n:'The Sealed Furnace',d:'A furnace door is chained shut. Something big moves behind it, guarding a glow.',ch:[
+furnace:{c:2,n:'The Sealed Furnace',d:'A furnace door is chained shut. A furnace crab clicks in front of it, and something big moves behind it, guarding a glow.',ch:[
  {l:'Break the chains',s:'Fight an elite monster for its treasure.',f(){fightE()}},
  {l:'Leave it sealed',s:'Nothing happens.',f(){toMap()}}]},
-oil:{c:2,n:'The Oil Rain',d:'Black oil drips from the pipes overhead like rain.',ch:[
+oil:{c:2,n:'The Oil Rain',d:'Black oil drips from the pipes overhead like rain. A kraken spawn wriggles in the puddles below.',ch:[
  {l:'Collect the oil',s:'Get a random tonic. Add 1 Seawater to your deck.',f(){curse('sea');evDone(`You bottle ${tonic()}. Some dirty water gets in your kit too.`)}},
  {l:'Grease your gear',s:'Upgrade 1 random card.',f(){evDone(`Everything moves more smoothly. You upgrade ${upR(1)}.`)}}]},
 /* chapter 3, the Abyssal Heart */
@@ -5859,25 +5883,25 @@ lure:{c:3,n:'The Angler\u2019s Light',d:'A light bobs in the dark, as gentle as 
 whale:{c:3,n:'The Whale\u2019s Song',d:'A great whale drifts above you. Its song fills the trench.',ch:[
  {l:'Listen',s:'Heal 25 HP.',f(){heal(25);evDone('The song washes the ache out of you. You heal 25 HP.')}},
  {l:'Sing back',s:'Gain 6 max HP. Add 1 Tangled Line curse.',f(){maxHp(6);curse('tangle');evDone('The whale answers and you feel bigger inside. Your air line tangles as it swims away.')}}]},
-idol:{c:3,n:'The Trench Idol',d:'A stone idol with glowing eyes sits in a hollow, surrounded by old offerings.',ch:[
+idol:{c:3,n:'The Trench Idol',d:'A stone idol with glowing eyes sits in a hollow, surrounded by old offerings. A harpoon diver kneels before it, perfectly still.',ch:[
  {l:'Offer 60 gold',s:'Get a keepsake.',need:()=>S.gold>=60,f(){S.gold-=60;evDone(`The idol\u2019s eyes flare. Where the gold was, you find ${keep()}.`)}},
  {l:'Take an offering',s:'Gain 45 gold. Add 1 Barnacle Growth curse.',f(){S.gold+=45;curse('growth');evDone('You pocket 45 gold. The idol\u2019s barnacles come with it.')}}]},
-echo:{c:3,n:'The Pool of Echoes',d:'A still pool shows your reflection, but it moves a moment late.',ch:[
+echo:{c:3,n:'The Pool of Echoes',d:'A still pool shows your reflection, but it moves a moment late. A siren sister hums at its edge.',ch:[
  {l:'Remember',s:'Remove a card from your deck.',f(){rm('Your reflection keeps it, and lets you go.')}},
  {l:'Forget',s:'Change 2 random cards into other cards of yours.',f(){evDone(`The pool swaps your memories around. You change ${morph(2)}.`)}}]},
-crew:{c:3,n:'The Drowned Crew',d:'Ghost sailors play cards around a sunken table. One of them deals you in.',ch:[
- {l:'Play a hand for 50 gold',s:'Half the time gain 50 gold. Otherwise lose 50 gold.',need:()=>S.gold>=50,f(){if(coin50()){S.gold+=50;evDone('You win the hand. The crew laughs and pays up. You end up 50 gold richer.')}else{S.gold-=50;evDone('The ghosts win and your 50 gold sinks into the table.')}}},
+crew:{c:3,n:'The Drowned Crew',d:'Skeleton sailors play cards around a sunken table. One of them deals you in.',ch:[
+ {l:'Play a hand for 50 gold',s:'Half the time gain 50 gold. Otherwise lose 50 gold.',need:()=>S.gold>=50,f(){if(coin50()){S.gold+=50;evDone('You win the hand. The crew laughs and pays up. You end up 50 gold richer.')}else{S.gold-=50;evDone('The skeletons win and your 50 gold sinks into the table.')}}},
  {l:'Join their song',s:'Upgrade 1 random card.',f(){evDone(`You sing a sea shanty with the crew. You upgrade ${upR(1)}.`)}}]},
-garden:{c:3,n:'The Glow Garden',d:'A garden of glowing plants grows in the dark. Their fruit pulses with light.',ch:[
+garden:{c:3,n:'The Glow Garden',d:'A garden of glowing plants grows in the dark. Their fruit pulses with light. A siphon jelly drifts between the plants, sipping their light.',ch:[
  {l:'Eat a glowing fruit',s:'Gain 8 max HP. Add 1 Leaky Seal curse.',f(){maxHp(8);curse('leak');evDone('You feel stronger, but the fruit\u2019s juice eats at a seal. You gain 8 max HP.')}},
  {l:'Pick a flower',s:'Get a random tonic.',f(){evDone(`The flower holds ${tonic()}.`)}}]},
-mirror:{c:3,n:'The Black Mirror',d:'A tall mirror of black glass shows a stronger version of you.',ch:[
+mirror:{c:3,n:'The Black Mirror',d:'A tall mirror of black glass shows a lost diver, a stronger version of you.',ch:[
  {l:'Step through',s:'Upgrade 3 random cards. Lose 8 max HP.',f(){maxHp(-8);evDone(`Your reflection takes some of you and gives you its skill. You upgrade ${upR(3)}.`)}},
  {l:'Break it',s:'Gain 60 gold. Add 1 Tangled Line curse.',f(){S.gold+=60;curse('tangle');evDone('The glass is worth 60 gold, but shards catch in your line.')}}]},
 door:{c:3,n:'The Pressure Door',d:'A round vault door with a wheel lock. Through the glass you see a treasure and its guard.',ch:[
  {l:'Turn the wheel',s:'Fight an elite monster for its treasure.',f(){fightE()}},
  {l:'Rest by the door',s:'Heal 12 HP.',f(){heal(12);evDone('The door hums quietly and keeps you warm. You heal 12 HP.')}}]},
-ribs:{c:3,n:'The Leviathan\u2019s Ribs',d:'The ribs of a creature bigger than a ship rise from the mud like pillars.',ch:[
+ribs:{c:3,n:'The Leviathan\u2019s Ribs',d:'The ribs of a creature bigger than a ship rise from the mud like pillars. A gulper eel lurks between them.',ch:[
  {l:'Search between the bones',s:'Choose 1 of 3 rare cards.',f(){pickCards('Found among the bones',3,'rare')}},
  {l:'Climb through for treasure',s:'Lose 6 HP. Gain 80 gold.',f(){lose(6);S.gold+=80;evDone('You scrape yourself on the bones but find 80 gold.')}},
  {l:'Pull the old harpoons',s:'Lose 6 HP. Salvage 1 of 3 parts.',need:()=>S.deck.some(canGraft),f(){lose(6);evSalvTake('Parts from the leviathan')}}]}
@@ -7819,7 +7843,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 143</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 144</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8756,19 +8780,19 @@ const dvC=(h,c)=>Object.assign(c,{dv:h,need:()=>hero()===h});
 const kpC=(r,c)=>Object.assign(c,{kp:r,need:()=>has(r)&&(!c.need2||c.need2())});
 const odds=(p,a,b)=>R01()<p?a():b();
 /* the clockwork dog bites the boss first */
-{const o=startFight;startFight=function(keys,kind){const r=o.apply(this,arguments);try{if(kind==='boss'&&S.dogBite&&S.combat){const n=S.dogBite;S.dogBite=0;S.combat.enemies.forEach(e=>{if(e.hp>0){e.hp=Math.max(1,e.hp-n);try{addFx(e.uid,'-'+n,'dmg')}catch(_){}}});setTimeout(()=>{try{toast('The clockwork dog bites first for '+n+'!')}catch(_){}},900)}}catch(e){}return r}}
+{const o=startFight;startFight=function(keys,kind){const r=o.apply(this,arguments);try{if(kind==='boss'&&S.dogBite&&S.combat){const n=S.dogBite;S.dogBite=0;S.combat.enemies.forEach(e=>{if(e.hp>0){e.hp=Math.max(1,e.hp-n);try{addFx(e.uid,'-'+n,'dmg')}catch(_){}}});setTimeout(()=>{try{toast('The magma shark bites first for '+n+'!')}catch(_){}},900)}}catch(e){}return r}}
 try{
-const D=EV.dog.ch;D[0]={l:'Fix its leg',s:'Pay 20 gold. It follows you and comes back later with a gift.',need:()=>S.gold>=20,f(){S.gold-=20;S.evNext='dog2';evDone('You buy a spare part from a passing salvager and bend the leg straight. The dog licks your helmet and runs off ahead, ticking happily.')}};
-D.splice(1,0,dvC('wren',{l:'Vent pressure into its spring',s:'Lose 4 HP. It follows you and bites the boss first for 8.',f(){lose(4);S.dogBite=8;evDone('A blast of steam winds its spring tight. The dog yips and trots after you, ready for a fight.')}}),
- {l:'Take its gear',s:'Half the time gain 60 gold. Otherwise it bites, and you have to fight it.',f(){odds(.5,()=>{S.gold+=60;evDone('You twist the gear free and the dog sits down, quiet. You gain 60 gold.')},()=>{S.event=null;startFight(['hound'],'fight',S.stats.depth||4)})}});
-EV.dog.d='A brass diving dog limps out from under the clock, one leg bent. Its tail still ticks.';
-EV.dog2={c:9,n:'The Clockwork Dog',d:'The dog is back, its leg ticking straight. It drops something shiny at your boots.',ch:[
- {l:'Take the gift',s:'Get a keepsake.',f(){evDone(`You pick up ${keep()}. The dog wags so hard its spring rattles.`)}},
- kpC('spring',{l:'Wind it with your Mainspring',s:'It keeps watch, and bites the boss first for 12.',f(){S.dogBite=12;evDone('You wind it tight with your Mainspring. It trots ahead of you into the dark, on guard.')}}),
- {l:'Let it keep the gift',s:'Heal 12 HP.',f(){heal(12);evDone('The dog curls up beside you while you rest. You heal 12 HP.')}}]};
+const D=EV.dog.ch;D[0]={l:'Fix its fin',s:'Pay 20 gold. It follows you and comes back later with a gift.',need:()=>S.gold>=20,f(){S.gold-=20;S.evNext='dog2';evDone('You buy a splint from a passing salvager and set the fin straight. The shark nudges your helmet and swims off ahead, glowing happily.')}};
+D.splice(1,0,dvC('wren',{l:'Warm it with a steam blast',s:'Lose 4 HP. It follows you and bites the boss first for 8.',f(){lose(4);S.dogBite=8;evDone('A blast of steam stokes its fire. The shark snaps its jaws and swims after you, ready for a fight.')}}),
+ {l:'Take its glowing scale',s:'Half the time gain 60 gold. Otherwise it bites, and you have to fight it.',f(){odds(.5,()=>{S.gold+=60;evDone('You pry the glowing scale loose and the shark sinks down, quiet. You gain 60 gold.')},()=>{S.event=null;startFight(['hound'],'fight',S.stats.depth||4)})}});
+EV.dog.d='A young magma shark drags itself out from under the clock, one fin bent. Its tail still glows.';
+EV.dog2={c:9,n:'The Magma Shark Pup',d:'The shark is back, its fin straight. It drops something shiny at your boots.',ch:[
+ {l:'Take the gift',s:'Get a keepsake.',f(){evDone(`You pick up ${keep()}. The shark wags its tail so hard it throws sparks.`)}},
+ kpC('spring',{l:'Brace its fin with your Mainspring',s:'It keeps watch, and bites the boss first for 12.',f(){S.dogBite=12;evDone('You brace its fin with your Mainspring. It swims ahead of you into the dark, on guard.')}}),
+ {l:'Let it keep the gift',s:'Heal 12 HP.',f(){heal(12);evDone('The shark curls up beside you while you rest. You heal 12 HP.')}}]};
 const P=EV.post.ch;P[1]={l:'Post a letter home',s:'Heal 10 HP. A reply comes later in the dive.',f(){heal(10);S.evNext='post2';evDone('The clerk stamps your letter with a happy click. You feel lighter. You heal 10 HP.')}};
 P.push(kpC('bottle',{l:'Send your Message in a Bottle',s:'Get a keepsake.',f(){evDone(`The clerk files your bottle and hands you a parcel: ${keep()}.`)}}));
-EV.post2={c:9,n:'A Reply from Home',d:'The clockwork clerk swims up with a soggy envelope. Your name is on it.',ch:[
+EV.post2={c:9,n:'A Reply from Home',d:'The drowned clerk swims up with a soggy envelope. Your name is on it.',ch:[
  {l:'Read the letter',s:'Choose 1 of 3 cards.',f(){pickCards('Tucked inside the letter',3)}},
  {l:'Open the package',s:'Gain 50 gold and a random tonic.',f(){S.gold+=50;evDone(`Inside is 50 gold and ${tonic()}, wrapped in a note that says "Come home safe."`)}}]};
 const add=(k,...cs)=>{if(EV[k])EV[k].ch.push(...cs)};
@@ -8780,14 +8804,14 @@ add('tram',dvC('wren',{l:'Restart the motor with steam',s:'Lose 8 HP. Get a keep
 add('fountain',kpC('cog',{l:'Toss in your Lucky Cog\u2019s luck',s:'Upgrade 2 random cards. You keep the cog.',f(){evDone(`The cog spins and the water glows. You upgrade ${upR(2)}.`)}}));
 add('bakery',{l:'Fight the eels for the last loaf',s:'Half the time gain 8 max HP. Otherwise lose 8 HP.',f(){odds(.5,()=>{maxHp(8);evDone('You win the loaf. You gain 8 max HP.')},()=>{lose(8);evDone('The eels win. You lose 8 HP.')})}},dvC('nix',{l:'Poison the crumbs',s:'Remove a card from your deck. Gain 30 gold.',f(){S.gold+=30;rm('The eels go quiet. You sell the stale bread for 30 gold.')}}));
 add('lamp',dvC('marla',{l:'Trim the wick',s:'Upgrade 3 random cards.',f(){evDone(`The flame burns bright and clean. You upgrade ${upR(3)}.`)}}),kpC('mothjar',{l:'Let a moth out of your Moth Jar',s:'Heal 15 HP.',f(){heal(15);evDone('The moth dances round the lamp and the light feels warm. You heal 15 HP.')}}));
-add('crabbet',dvC('nix',{l:'Swap its coin for a fake',s:'Gain 40 gold.',f(){S.gold+=40;evDone('The crab never notices. You gain 40 gold.')}}));
+add('crabbet',dvC('nix',{l:'Swap its coin for a fake',s:'Gain 40 gold.',f(){S.gold+=40;evDone('The shark never notices. You gain 40 gold.')}}));
 add('mayor',{l:'Climb for the other eye',s:'Half the time gain 150 gold. Otherwise lose 10 HP.',f(){odds(.5,()=>{S.gold+=150;evDone('The second jewel pops free. You gain 150 gold.')},()=>{lose(10);evDone('You slip off the statue\u2019s arm. You lose 10 HP.')})}},kpC('sextant',{l:'Read the map on its base with your Sextant',s:'Choose 1 of 3 rare cards.',f(){pickCards('Hidden under the plaque',3,'rare')}}));
 add('school',{l:'Wipe the board clean',s:'Remove a card from your deck.',f(){rm('You wipe away a lesson you never liked.')}},dvC('marla',{l:'Light the blackboard',s:'Lose 4 HP. Choose 1 of 3 rare cards.',f(){lose(4);pickCards('Lessons in the light',3,'rare')}}));
 add('anvil',dvC('wren',{l:'Hammer out your suit',s:'Lose 6 HP. Gain 6 max HP.',f(){lose(6);maxHp(6);evDone('You beat the dents out of your suit. You gain 6 max HP.')}}),kpC('gauntlet',{l:'Strike it with your Gauntlet',s:'Upgrade 3 random cards.',f(){evDone(`Your gauntlet takes the heat. You upgrade ${upR(3)}.`)}}));
 add('crucible',{l:'Dip your tools',s:'Half the time upgrade 2 random cards. Otherwise lose 10 HP.',f(){odds(.5,()=>evDone(`Your tools come out gleaming. You upgrade ${upR(2)}.`),()=>{lose(10);evDone('The brass splashes. You lose 10 HP.')})}},dvC('marla',{l:'Fill your lamp with molten light',s:'Get 2 random tonics.',f(){evDone(`Your lamp glows gold, and you bottle ${tonic()} and ${tonic()}.`)}}));
-add('golem',dvC('nix',{l:'Sell it a fake part',s:'Gain 80 gold.',f(){S.gold+=80;evDone('It bolts in your painted rock and pays you 80 gold.')}}),kpC('smagnet',{l:'Pull its spare parts with your Magnet',s:'Salvage 1 of 3 parts.',need2:()=>S.deck.some(canGraft),f(){evSalvTake('Parts from the golem')}}));
+add('golem',dvC('nix',{l:'Sell it a fake part',s:'Gain 80 gold.',f(){S.gold+=80;evDone('It bolts in your painted rock and pays you 80 gold.')}}),kpC('smagnet',{l:'Pull its spare parts with your Magnet',s:'Salvage 1 of 3 parts.',need2:()=>S.deck.some(canGraft),f(){evSalvTake('Parts from the ghoul\u2019s anchor')}}));
 add('bellowsroom',{l:'Ride the blast',s:'Half the time upgrade 2 random cards. Otherwise lose 8 HP.',f(){odds(.5,()=>evDone(`The hot wind carries you high. You upgrade ${upR(2)}.`),()=>{lose(8);evDone('You slam into the wall. You lose 8 HP.')})}},dvC('wren',{l:'Fill your boiler',s:'Gain 6 max HP.',f(){maxHp(6);evDone('Your boiler drinks in the heat. You gain 6 max HP.')}}));
-add('smith',dvC('marla',{l:'Borrow its fire',s:'Upgrade 2 random cards.',f(){evDone(`The spirit lights your lamp from its forge. You upgrade ${upR(2)}.`)}}),kpC('tinder',{l:'Light its forge with your Tinderbox',s:'Choose 1 of 3 rare cards.',f(){pickCards('The forge spirit\u2019s thanks',3,'rare')}}));
+add('smith',dvC('marla',{l:'Borrow its fire',s:'Upgrade 2 random cards.',f(){evDone(`The skeleton lights your lamp from its forge. You upgrade ${upR(2)}.`)}}),kpC('tinder',{l:'Light its forge with your Tinderbox',s:'Choose 1 of 3 rare cards.',f(){pickCards('The forge spirit\u2019s thanks',3,'rare')}}));
 add('slagpool',dvC('wren',{l:'Cool it with a steam blast',s:'Lose 4 HP. Get a keepsake.',f(){lose(4);evDone(`The slag cracks and you pull out ${keep()}.`)}}));
 add('toolbox',dvC('nix',{l:'Pocket the IOUs too',s:'Gain 50 gold and a random tonic.',f(){S.gold+=50;evDone(`You cash the IOUs for 50 gold and pocket ${tonic()}.`)}}));
 add('furnace',{l:'Peek through the grate',s:'Get a random tonic.',f(){evDone(`Something hisses at you, but you snatch ${tonic()} from the ledge.`)}});
@@ -8796,7 +8820,7 @@ add('lure',dvC('marla',{l:'Outshine it',s:'Choose 1 of 3 rare cards.',f(){pickCa
 add('whale',dvC('nix',{l:'Hitch a ride',s:'Gain 40 gold and heal 10 HP.',f(){S.gold+=40;heal(10);evDone('You ride on its back and pick 40 gold from the barnacles. You heal 10 HP.')}}),kpC('fhorn',{l:'Answer with your Fog Horn',s:'Gain 10 max HP.',f(){maxHp(10);evDone('The whale sings back to you. You gain 10 max HP.')}}));
 add('idol',{l:'Stare into its eyes',s:'Half the time get a keepsake. Otherwise lose 12 HP.',f(){odds(.5,()=>evDone(`Its eyes blink, and ${keep()} rolls out of its mouth.`),()=>{lose(12);evDone('Its eyes burn you. You lose 12 HP.')})}},dvC('nix',{l:'Swap the offerings',s:'Gain 90 gold.',f(){S.gold+=90;evDone('You swap the gold for pebbles. You gain 90 gold.')}}));
 add('echo',dvC('marla',{l:'Light the pool',s:'Upgrade 2 random cards.',f(){evDone(`Your reflection shows you how. You upgrade ${upR(2)}.`)}}),kpC('mshard',{l:'Show it your Mirror Shard',s:'Choose 1 of 3 rare cards.',f(){pickCards('From the other side',3,'rare')}}));
-add('crew',dvC('nix',{l:'Deal from the bottom',s:'Gain 75 gold.',f(){S.gold+=75;evDone('The ghosts never see it coming. You gain 75 gold.')}}));
+add('crew',dvC('nix',{l:'Deal from the bottom',s:'Gain 75 gold.',f(){S.gold+=75;evDone('The skeletons never see it coming. You gain 75 gold.')}}));
 add('garden',{l:'Eat the biggest fruit',s:'Half the time gain 12 max HP. Otherwise lose 10 HP.',f(){odds(.5,()=>{maxHp(12);evDone('You glow from inside. You gain 12 max HP.')},()=>{lose(10);evDone('It bites back. You lose 10 HP.')})}},dvC('marla',{l:'Gather glow worms',s:'Get 2 random tonics.',f(){evDone(`You fill two vials: ${tonic()} and ${tonic()}.`)}}));
 add('mirror',dvC('wren',{l:'Punch through it',s:'Lose 6 HP. Gain 60 gold.',f(){lose(6);S.gold+=60;evDone('The glass shatters cleanly. You gain 60 gold.')}}));
 add('door',dvC('wren',{l:'Force it with steam',s:'Lose 10 HP. Get a keepsake.',f(){lose(10);evDone(`The door gives just enough to grab ${keep()}.`)}}),kpC('lodestone',{l:'Pull the lock with your Lodestone',s:'Get a keepsake.',f(){evDone(`The bolts slide open and you take ${keep()}.`)}}));

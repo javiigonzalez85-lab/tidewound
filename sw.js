@@ -1,5 +1,5 @@
 // Tidewound offline support: keeps the game and its icons so it opens without a connection.
-const CACHE = 'tidewound-v143';
+const CACHE = 'tidewound-v144';
 const ART = 'tidewound-art-1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
