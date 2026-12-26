@@ -2002,6 +2002,62 @@ body.deskz .title.home .hm{margin:0 6vw 0 auto}
 @keyframes foeRoar{0%{transform:none}30%{transform:scale(1.06);filter:brightness(1.5) drop-shadow(0 0 24px #ff4d3a)}100%{transform:none}}
 html.calm .foes .ent.roar .spr{animation:none!important}
 html.calm .foes .ent.lunge,html.calm .foes .ent.hit .spr,html.calm .foes .ent.buff .spr,html.calm .foes .ent.guard .spr{animation:none!important}
+
+/* v148 title scene */
+.intro{background:#0a2f38}
+.tw{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.tw i,.tw b{position:absolute;display:block}
+.tw{background:linear-gradient(#4f9dab,#458d9b 16%,#3d7281 35%,#2b4f5c 55%,#163240 75%,#11232f 90%,#0f212b)}
+.tw-far{top:-4%;bottom:-4%;left:50%;aspect-ratio:1;max-width:none;margin-left:-54vh;width:108vh;background:url(art/px-ttl-far.webp) 50% 50%/100% 100%;image-rendering:pixelated;-webkit-mask:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000);animation:twFar 40s ease-in-out infinite alternate}
+@media (max-aspect-ratio:1/1){.tw-far{left:-4%;right:-4%;width:auto;margin-left:0;aspect-ratio:auto;background-size:cover;-webkit-mask:none;mask:none}}
+@keyframes twFar{from{transform:translateX(-1.6%)}to{transform:translateX(1.6%)}}
+.tw-rays{left:-20%;right:-20%;top:-10%;height:80%;background:repeating-linear-gradient(104deg,#0000 0 80px,#d8fff526 80px 120px,#0000 120px 210px,#d8fff514 210px 236px,#0000 236px 330px);-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000);mix-blend-mode:screen;animation:twRay 16s ease-in-out infinite alternate}
+@keyframes twRay{from{transform:translateX(-3%) skewX(-2deg);opacity:.55}to{transform:translateX(3%) skewX(2deg);opacity:.9}}
+.tw-city{background-size:100% 100%;image-rendering:pixelated}
+.tw-cw{left:-2%;width:104%;aspect-ratio:512/190;bottom:-9vw;background-image:url(art/px-ttl-cw.webp);animation:twCity 30s ease-in-out infinite alternate}
+.tw .tw-ct{display:none}.tw-ct{left:0;width:100%;aspect-ratio:288/294;bottom:0;background-image:url(art/px-ttl-ct.webp)}
+@keyframes twCity{from{transform:translateX(1%)}to{transform:translateX(-1%)}}
+.tw-win{width:6px;height:6px;margin:-3px;border-radius:50%;background:#ffd27a;box-shadow:0 0 8px 3px #ffb34788;opacity:.2;animation:twWin 5s ease-in-out infinite}
+@keyframes twWin{0%,100%{opacity:.15}50%{opacity:.85}}
+.tw-eng{right:7vw;bottom:8vh;height:min(44vh,27vw);aspect-ratio:223/220;animation:twEng 9s ease-in-out infinite alternate}
+.tw-eng img{position:relative;width:100%;height:100%;image-rendering:pixelated}
+.tw-glow{left:20%;right:20%;top:20%;bottom:20%;border-radius:50%;background:radial-gradient(circle,#3ff0d066,#3ff0d000 70%);animation:twGlow 3.6s ease-in-out infinite;filter:blur(6px)}
+@keyframes twGlow{0%,100%{opacity:.9;transform:scale(1.1)}50%{opacity:.35;transform:scale(.95)}}
+@keyframes twEng{from{transform:translateY(0)}to{transform:translateY(-1.2%)}}
+.tw-kelp{bottom:-2vh;height:30vh;aspect-ratio:1;background:url(art/la/kelp-forest/pa.webp) 50% 100%/contain no-repeat;image-rendering:pixelated;transform-origin:50% 100%;animation:twKelp 7s ease-in-out infinite alternate}
+.tw-kelp.l{left:-4vh}.tw-kelp.r{right:-4vh;background-image:url(art/la/kelp-forest/pb.webp);animation-duration:8.5s;animation-delay:-3s}
+@keyframes twKelp{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.tw-bub{bottom:-12px;width:var(--bs);height:var(--bs);border-radius:50%;border:1px solid #dffcffaa;animation:twBub 14s linear infinite}
+@keyframes twBub{from{transform:translateY(0);opacity:0}10%{opacity:.8}to{transform:translateY(-105vh);opacity:0}}
+.tw-fish{left:-60px;width:calc(40px*var(--fs));opacity:.45;animation:twFish 48s linear infinite}
+.tw-fish svg{width:100%;fill:#0a222a}
+.tw-fish.rv{transform:scaleX(-1)}
+@keyframes twFish{from{left:-8%}to{left:108%}}
+.tw-fish.rv{animation-name:twFishR}@keyframes twFishR{from{left:108%}to{left:-8%}}
+.tw-vig{inset:0;background:radial-gradient(60% 46% at 50% 44%,#03141acc,#03141a55 60%,#0000 80%)}
+.intro .in-logo{z-index:1}
+.intro .in-logo h1{animation:twLogo 6s ease-in-out infinite alternate}
+@keyframes twLogo{from{text-shadow:0 0 18px #e0ac4566,0 3px 0 #3a2200}to{text-shadow:0 0 36px #ffcf6aaa,0 3px 0 #3a2200}}
+.intro .in-lore span{text-shadow:0 1px 3px #000,0 0 10px #000}
+.intro .in-tap{z-index:1;text-shadow:0 1px 4px #000}
+@media (max-aspect-ratio:4/5){
+ .tw .tw-cw{display:none}.tw .tw-ct{display:block}
+ .tw-eng{right:auto;left:50%;bottom:11vh;height:min(26vh,54vw);margin-left:calc(min(26vh,54vw)*-.507)}
+ .tw-vig{background:radial-gradient(80% 34% at 50% 34%,#03141acc,#03141a55 60%,#0000 82%)}
+ .intro .in-logo{margin-bottom:30vh}
+ .tw-kelp{height:22vh}
+}
+@media (min-aspect-ratio:4/5) and (max-aspect-ratio:5/4){
+ .tw-cw{bottom:-4vw}
+ .tw-eng{right:3vw;bottom:4vh;height:min(30vh,30vw)}
+ .intro .in-logo{margin-bottom:14vh}
+}
+body.deskz .intro .in-logo,body.deskz .intro .in-tap{zoom:var(--dz,1)}
+@media (min-aspect-ratio:4/5) and (max-aspect-ratio:5/4){.tw .tw-eng{right:5vw;bottom:3vh;height:min(27vh,27vw)}.tw-kelp{height:20vh}.tw-kelp.r{right:-7vh}}
+/* v148: no gear above the title; the logo is a little bigger instead */
+.intro .in-gear{display:none}
+.intro .in-logo h1{font-size:clamp(46px,13vw,96px);margin-top:0}
+.tw .tw-kelp.r{display:none}
 </style>
 </head>
 <body>
@@ -3959,8 +4015,14 @@ function hitFlavor(u,sp){
 /* ---------- home, intro, character select, settings, library, progress ---------- */
 let panel=null,pickSel='wren',pickTide=0,introDone=false,confirmEnd=false,libTab='c';
 const HERO_ORDER=()=>Object.keys(HEROES);
+/* v148: the title screen is a living scene of the drowned city with the Tide Engine; everything moves slowly in code and the Engine plays its own idle forward then back */
+function twScene(){const r=(i,k)=>{let h=Math.sin((i+1)*(k+1)*91.7)*43758.5453;return h-Math.floor(h)};
+ const win=(L)=>L.map(([x,y],i)=>`<b class="tw-win" style="left:${x}%;top:${y}%;animation-delay:-${(r(i,9)*5).toFixed(1)}s;animation-duration:${(4+r(i,8)*3).toFixed(1)}s"></b>`).join('');
+ let fx='';for(let i=0;i<12;i++)fx+=`<b class="tw-bub" style="left:${(4+r(i,1)*92).toFixed(1)}%;--bs:${(3+r(i,2)*4).toFixed(1)}px;animation-duration:${(10+r(i,3)*8).toFixed(1)}s;animation-delay:-${(r(i,4)*18).toFixed(1)}s"></b>`;
+ for(let i=0;i<3;i++)fx+=`<b class="tw-fish${i%2?' rv':''}" style="top:${(16+i*11+r(i,5)*6).toFixed(1)}%;--fs:${(0.7+r(i,6)*0.6).toFixed(2)};animation-duration:${(38+r(i,7)*20).toFixed(0)}s;animation-delay:-${(r(i,8)*40).toFixed(0)}s"><svg viewBox="0 0 40 16"><path d="M2 8q10-8 24-4l8-4-2 8 2 8-8-4q-14 4-24-4z"/></svg></b>`;
+ return `<div class="tw" aria-hidden="true"><i class="tw-far"></i><i class="tw-rays"></i><i class="tw-city tw-cw">${win([[25,15.8],[28.1,32.1],[47.9,65.3],[54.5,75.8],[30.3,84.7]])}</i><i class="tw-city tw-ct">${win([[86.8,33.3],[21.9,40.1],[12.8,56.5],[89.2,59.2],[83.3,64.3],[36.5,85.4]])}</i><i class="tw-eng"><i class="tw-glow"></i><img src="art/px-ttl-enga.webp" alt="" draggable="false"></i><i class="tw-kelp l"></i><i class="tw-kelp r"></i>${fx}<i class="tw-vig"></i></div>`}
 function vHome(){
- const intro=!introDone?`<div class="intro" id="intro" data-act="skipintro"><div class="in-sea"></div><div class="in-logo"><svg viewBox="-60 -60 120 120" class="in-gear"><path d="${gearD(0,0,52,14,10)}" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/><circle r="22" fill="#062228" stroke="#5e3d0e" stroke-width="3"/><path d="M-12 4q12-18 24 0" stroke="#6fd0b6" stroke-width="4" fill="none"/></svg><h1>Tidewound</h1><p>A descent into the drowned clockwork city</p><div class="in-lore"><span>Gearhaven held back the sea with the Tide Engine, a clockwork heart wound tighter every year.</span><span>One night it was wound too far. The spring snapped, and the sea came home.</span><span>Now the Engine beats out of time in the deep, and every tide the water climbs. Dive down and wind it back.</span></div></div><span class="in-tap">Tap to start</span></div>`:'';
+ const intro=!introDone?`<div class="intro" id="intro" data-act="skipintro">${twScene()}<div class="in-logo"><svg viewBox="-60 -60 120 120" class="in-gear"><path d="${gearD(0,0,52,14,10)}" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="2"/><circle r="22" fill="#062228" stroke="#5e3d0e" stroke-width="3"/><path d="M-12 4q12-18 24 0" stroke="#6fd0b6" stroke-width="4" fill="none"/></svg><h1>Tidewound</h1><p>A descent into the drowned clockwork city</p><div class="in-lore"><span>Gearhaven held back the sea with the Tide Engine, a clockwork heart wound tighter every year.</span><span>One night it was wound too far. The spring snapped, and the sea came home.</span><span>Now the Engine beats out of time in the deep, and every tide the water climbs. Dive down and wind it back.</span></div></div><span class="in-tap">Tap to start</span></div>`:'';
  const toF=3-(META.wins%3);
  return `<section class="title home">${pxScreen('home')}<div class="hm">
   <h1 class="logo">Tidewound</h1><p class="sub">A deckbuilding descent into the drowned clockwork city</p>
@@ -7988,7 +8050,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 147</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 148</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
