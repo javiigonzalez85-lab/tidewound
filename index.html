@@ -1951,6 +1951,17 @@ body:not(.deskz) .home .hm-btns .hm-row{grid-column:1/3;grid-template-columns:re
 body:not(.deskz) .home .hm .alv{padding:3px 10px}
 body:not(.deskz) .home .hm .alv .alvn{width:30px;height:30px;font-size:15px;min-width:30px}
 }
+
+/* v145 pixel salvage icons */
+.gpx{display:block;image-rendering:pixelated;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.pt-ic .gpx{width:30px;height:30px}.cdxi .gpx{width:36px;height:36px}
+.card .gft .gpx,.loot.salv .sp .gb .gpx,.ech.part .pti .gpx{width:16px;height:16px}
+#gmo .gm-orb .gpx{width:60%;height:60%}
+body.deskz .card .gft .gpx,body.deskz .loot.salv .sp .gb .gpx,body.deskz .ech.part .pti .gpx{image-rendering:auto}
+
+/* v145 pixel pets */
+.acc .accBreathe{animation:accBr 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes accBr{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.96)}}
 </style>
 </head>
 <body>
@@ -6020,6 +6031,10 @@ const PXMI={"boss-admiral":[27,30],"boss-bellows":[35,29],"boss-bellringer":[30,
 function pxMI(n,box){const d=PXMI[n];if(!d)return '';const sc=box/Math.max(d[0],d[1]),w=d[0]*sc,h=d[1]*sc;return `<image class="pxmi" href="art/px-icon-${n}.png" x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`}
 for(const [t,n] of [['fight','fight'],['elite','elite'],['event','event'],['shop','shop'],['rest','rest'],['chest','chest']])if(PXMI[n])NG[t]=pxMI(n,26);
 {const _bi=window.bossIcon;window.bossIcon=k=>PXMI['boss-'+k]?pxMI('boss-'+k,44):_bi(k)}
+/* v145: new pixel map stops (SpriteCook sheets); boss stops keep each boss's own emblem */
+const PXST={fight:[45,46],elite:[44,47],event:[43,44],shop:[39,42],rest:[38,53],chest:[42,42],crate:[44,47]};
+function pxST(n,box){const d=PXST[n],sc=box/Math.max(d[0],d[1]),w=d[0]*sc,h=d[1]*sc;return `<image class="pxmi" href="art/px-stop-${n}.webp" x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`}
+for(const t in PXST)NG[t]=pxST(t,t==='rest'?28:27);
 for(const k of ['mdoor1','mdoor2','mdoor3'])if(PXMI['mystery-door'])EVI[k]=`<g transform="translate(30 20)">${pxMI('mystery-door',38)}</g>`;
 for(const k in EVI)ART[k]=()=>{const ch=EV[k].c||1,[a,b]=EVCOL[ch];return scene(360,200,`${SEA(360,200,a,b)}${rays(4,360,200,ch)}<path d="M0 200v-26q180-18 360 0v26z" fill="#000" opacity=".35"/><circle cx="180" cy="96" r="78" fill="url(#gGlow)" opacity=".18"/><g transform="translate(90 34) scale(3)">${EVI[k]}</g>${[[40,60],[320,40],[300,140],[60,150]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${3+i%2*2}" fill="none" stroke="#d6fff4" stroke-opacity=".4"/>`).join('')}`)};
 }
@@ -6186,7 +6201,9 @@ const gText=g=>g&&GK[g.k]?GK[g.k].t(g.l):'';
 const gTr=g=>g&&GK[g.k]&&GK[g.k].tr||'play';
 const gText3=g=>{const t=gText(g),tr=gTr(g);if(tr!=='play')return t.replace(/^gives/,'gives').replace(/^heals/,'heals');return t.replace(/^(\w+)/,m=>({gain:'gains',deal:'deals',apply:'applies',draw:'draws',heal:'heals',strip:'strips'})[m]||m)};
 const gCap=g=>{const t=gText(g),tr=gTr(g);const s=tr==='play'?t:tr==='kill'?'This card '+t:'This card: '+t;return s.charAt(0).toUpperCase()+s.slice(1)};
-const gIcon=g=>g&&GK[g.k]?`<svg viewBox="-10 -10 20 20">${IC[GK[g.k].ic]||IC.gear}</svg>`:'';
+/* v145: pixel salvage icons (22 types); a type without one shows the gear */
+const ICPX=new Set(['anchor','bell','bolt','claw','coil','coin','drop','ember','eye','fang','gear','gland','heart','hook','hull','lamp','net','pipe','plate','shard','shell','spike']);
+const gIcon=g=>g&&GK[g.k]?`<img class="gpx" src="art/px-ic-${ICPX.has(GK[g.k].ic)?GK[g.k].ic:'gear'}.webp" alt="" draggable="false">`:'';
 function graftFx(g,c,why){if(!g||!GK[g.k]||!S.combat)return;const P_=GK[g.k];if((P_.tr||'play')!==(why||'play'))return;const k=S.combat;
  if(P_.once){k.gOnce=k.gOnce||{};const id=(c&&c.u)||g.n;if(k.gOnce[id])return;k.gOnce[id]=1}
  if(!P_.quiet)addFx('p',g.n.split(' ').slice(-1)[0]+'!','st');try{P_.f(g.l)}catch(e){}}
@@ -7771,7 +7788,86 @@ ART.rest=()=>pxPic('rest');
 ART.shop=()=>pxPic('shop',`<img class="pxotti" src="${PXI('ottilie')}" alt="">`);
 /* maps: the chapter's painted sea floor, with bubbles */
 mapBack=function(W,H){const ch=Math.min(3,S&&S.ch||1);return `<image href="${PXI('map-ch'+ch)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" style="image-rendering:pixelated"/><rect width="${W}" height="${H}" fill="#021014" opacity=".28"/><g>${[...Array(12).keys()].map(i=>{const x=(i*97+31)%W,d=8+i%5*2;return `<circle class="mBub" cx="${x}" cy="${H-10}" r="${2+i%4}" fill="none" stroke="#dffcff" stroke-opacity=".6" stroke-width="1.4" style="animation-duration:${d}s;animation-delay:-${(i*1.7)%d}s"/>`}).join('')}</g>`};
-setTimeout(()=>{try{for(const n of ['home-wide','home-tall','pick-wide','pick-tall','rwren-idle','rmarla-idle','rnix-idle','map-ch1'])new Image().src=PXI(n)}catch(e){}},1200);
+/* v145 chapter maps: painted layers (far backdrop, side walls) + code motion, one look per chapter */
+const MPXC={
+ 1:{far:[268,468],l:[151,439],r:[148,466],lg:[[114,86],[60,322]],rg:[[92,360]],gc:['#bff8ff','#5fe6e0'],tint:['#021014',.16],base:'#0b3a44',fg:[],kelp:['#123d2e','#2f7a4e','#5aa868','#3f8f58'],fx:'sea'},
+ 2:{far:[266,474],l:[153,432],r:[140,460],lg:[[49,119],[49,329]],rg:[[87,259],[45,273],[87,161]],gc:['#ffe2a0','#ff7a2a'],tint:['#0c0503',.12],base:'#1a0e08',fg:[[133,445,70,40]],kelp:null,fx:'forge'},
+ 3:{far:[288,512],l:[125,434],r:[133,460],lg:[[35,175],[77,413],[105,189],[91,301]],rg:[[39,91],[53,413],[39,273],[53,245]],gc:['#e6d8ff','#7fe8ff'],tint:['#05030f',.12],base:'#0e0b2c',fg:[[150,420,90,50]],kelp:['#0a0718','#24184a','#5a3f9a','#3a2a70'],fx:'abyss'}};
+function mpxScroller(el){for(let p=el&&el.parentElement;p&&p!==document.body;p=p.parentElement){const cs=getComputedStyle(p);if(/auto|scroll/.test(cs.overflowY)&&p.scrollHeight>p.clientHeight+2)return p}return null}
+function mpxClip(sv){const sc=mpxScroller(sv);let t=0,b=innerHeight;if(sc){const q=sc.getBoundingClientRect();t=Math.max(t,q.top);b=Math.min(b,q.bottom)}const hd=document.querySelector('header');if(hd){const q=hd.getBoundingClientRect(),ps=getComputedStyle(hd).position;if((ps==='fixed'||ps==='sticky')&&q.bottom>t&&q.top<=t+1)t=q.bottom}return[t,b]}
+function mpxSync(){document.querySelectorAll('svg.map .mpxfar[data-fh]').forEach(g=>{const sv=g.ownerSVGElement,r=sv.getBoundingClientRect();if(!r.height)return;const[t,b]=mpxClip(sv),k=sv.viewBox.baseVal.height/r.height,H=sv.viewBox.baseVal.height,fh=+g.dataset.fh,visH=Math.min(H,(b-t)*k);
+ const off=Math.max(0,Math.min(H-visH,(t-r.top)*k)),ty=H>visH?off*(H-fh)/(H-visH):0;g.setAttribute('transform',`translate(0 ${Math.max(0,Math.min(H-fh,ty)).toFixed(1)})`)})}
+document.addEventListener('scroll',()=>requestAnimationFrame(mpxSync),true);addEventListener('resize',()=>requestAnimationFrame(mpxSync));
+function mpxBack(W,H,LM,ch){
+ const C=MPXC[ch],A=n=>'map'+ch+'-'+n,fx=C.fx;
+ const img=(u,x,y,w,h,fl,mk)=>`<image href="${PXI(u)}" x="${fl?-(x+w):x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" class="mpxi"${fl?' transform="scale(-1 1)"':''}${mk?` mask="url(#mpxsm${ch})"`:''}/>`;
+ const R=i=>sr(i*5.3+17+ch*31),gid='mpxg'+ch;
+ let s=`<defs><radialGradient id="${gid}"><stop offset="0" stop-color="${C.gc[0]}" stop-opacity=".85"/><stop offset=".35" stop-color="${C.gc[1]}" stop-opacity=".35"/><stop offset="1" stop-color="${C.gc[1]}" stop-opacity="0"/></radialGradient>
+ <linearGradient id="mpxsg${ch}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".11" stop-color="#fff"/><stop offset=".89" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="mpxsm${ch}" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#mpxsg${ch})"/></mask>
+ <filter id="mpxblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+ <linearGradient id="mpxray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6fff8" stop-opacity=".30"/><stop offset="1" stop-color="#e6fff8" stop-opacity="0"/></linearGradient>
+ <linearGradient id="mpxfade${ch}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.tint[0]}" stop-opacity="0"/><stop offset=".7" stop-color="${C.tint[0]}" stop-opacity="0"/><stop offset="1" stop-color="${C.tint[0]}" stop-opacity=".5"/></linearGradient></defs><rect width="${W}" height="${H}" fill="${C.base}"/>`;
+ // far backdrop: phones slide it slower than the stops as you scroll; PC tiles it across
+ let far='',fs,tiles=[];
+ if(LM){fs=H/C.far[1];const tw=C.far[0]*fs;for(let i=0,x=0;x<W;i++,x+=tw){far+=img(A('far'),x,0,tw+1,H,i%2);tiles.push([x,tw,i%2])}}
+ else{const vis=Math.min(H,innerHeight-(document.querySelector('header')||{offsetHeight:0}).offsetHeight),need=vis+(H-vis)*.25;fs=Math.max(W/C.far[0],need/C.far[1]);const fw=C.far[0]*fs;far=img(A('far'),(W-fw)/2,0,fw,C.far[1]*fs);tiles.push([(W-fw)/2,fw,0])}
+ const fh=LM?H:C.far[1]*fs;
+ // glows painted into the backdrop (molten channel, shipwreck) breathe with it
+ const fglow=C.fg.map(([gx,gy,rx,ry],j)=>tiles.map(([x0,tw,fl],ti)=>{const cx=x0+(fl?tw-gx*fs:gx*fs);return `<ellipse class="mpxfg mpxfg${ch}" style="animation-delay:-${((ti+j)*1.3).toFixed(1)}s" cx="${cx.toFixed(1)}" cy="${(gy*fs).toFixed(1)}" rx="${(rx*fs).toFixed(1)}" ry="${(ry*fs).toFixed(1)}" fill="url(#${gid})"/>`}).join('')).join('');
+ let rays='';if(fx==='sea')rays=[.14,.34,.58,.8].map((x,i)=>`<path class="mpxray" style="animation-delay:-${i*1.7}s;animation-duration:${6+i*1.3}s" d="M${W*x-14} 0h${30+i*6}l${70+i*22} ${fh*.62}h-${120+i*26}z" fill="url(#mpxray)"/>`).join('');
+ s+=`<g class="mpxfar"${LM?'':` data-fh="${fh.toFixed(1)}"`}>${far}${fglow}${rays}<rect width="${W}" height="${fh}" fill="${C.tint[0]}" opacity="${C.tint[1]}"/><rect width="${W}" height="${fh}" fill="url(#mpxfade${ch})"/></g>`;
+ // pixel kelp (chapter 1) or slow dark tendrils (chapter 3) along the bottom
+ if(C.kelp){const K=C.kelp,slow=fx==='abyss';let kelp='';const kn=LM?Math.round(W/(slow?110:85)):Math.round(W/(slow?80:60)),px=3;
+  for(let i=0;i<kn;i++){const x0=Math.round(((i+.5)*W/kn+(R(i)-.5)*34)/px)*px,n=Math.round((LM?14:16)+R(i+9)*(LM?10:14)),base=H,ph=R(i+2)*6;let seg='';
+   for(let j=0;j<n;j++){const x=x0+Math.round(Math.sin(j*.55+ph)*1.6)*px,y=base-(j+1)*px*1.6;seg+=`<rect x="${x-px}" y="${y.toFixed(1)}" width="${px*3}" height="${(px*1.7).toFixed(1)}" fill="${K[0]}"/><rect x="${x}" y="${y.toFixed(1)}" width="${px}" height="${(px*1.7).toFixed(1)}" fill="${j%4===1?K[2]:K[1]}"/>`;if(j%3===2&&j<n-1){const sd=(j%6===2?1:-1);seg+=`<rect x="${sd>0?x+px:x-px*3}" y="${(y+px*.3).toFixed(1)}" width="${px*3}" height="${px}" fill="${K[1]}"/><rect x="${sd>0?x+px*3:x-px*4}" y="${(y-px*.7).toFixed(1)}" width="${px}" height="${px}" fill="${K[3]}"/>`}}
+   kelp+=`<g class="mpxkelp${slow?' mpxslow':''}" style="transform-origin:${x0}px ${base}px;animation-duration:${((slow?7:3.5)+R(i+3)*3).toFixed(1)}s;animation-delay:-${(R(i+5)*5).toFixed(1)}s">${seg}</g>`}
+  s+=`<g class="mpxk" shape-rendering="crispEdges">${kelp}</g>`}
+ // side walls frame the edges, stacked down the map; stops always sit on top
+ let side='';const glow=(cx,cy,r,d)=>`<circle class="mpxlamp" style="animation-delay:-${d.toFixed(2)}s" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${gid})"/>`;
+ if(LM){const sl=H/C.l[1],sr2=H/C.r[1],vl=Math.min(96,W*.05),wl=C.l[0]*sl,wr=C.r[0]*sr2;
+  side+=img(A('l'),vl-wl,0,wl,H)+img(A('r'),W-vl,0,wr,H);
+  side+=C.lg.map(([x,y],i)=>glow(vl-wl+x*sl,y*sl,22*sl,i*.7)).join('')+C.rg.map(([x,y],i)=>glow(W-vl+x*sr2,y*sr2,22*sr2,.4+i*.6)).join('')}
+ else{const vw2=Math.round(W*.13),sc=vw2>60?1.25:1.05;
+  // each side stacks its own column; every piece fades in and out at its ends and overlaps the next, so no straight edge shows
+  for(const left of [1,0]){let y=-60,i=0;while(y<H){const o=(i%2)^(left?0:1)?[A('r'),C.r,C.rg,left?1:0]:[A('l'),C.l,C.lg,left?0:1];
+   const[u,[w,h],gl,fl]=o,ww=w*sc,hh=h*sc,x=left?vw2-ww:W-vw2;side+=img(u,x,y,ww,hh,fl,1);
+   side+=gl.map(([lx,ly],j)=>{const gy=y+ly*sc;return gy<y+hh*.1||gy>y+hh*.9?'':glow(fl?x+ww-lx*sc:x+lx*sc,gy,20*sc,(i*3+j+left)*.55)}).join('');y+=hh*.89;i++}}}
+ s+=`<g class="mpxside">${side}</g>`;
+ // free motion in front: bubbles (sea), embers and steam (forge), drifting glow specks (abyss)
+ let mo='';const n=LM?18:14;
+ if(fx==='sea')for(let i=0;i<n;i++){const x=R(i+30)*W,r=1.5+R(i+40)*2.5,d=(LM?9:12)+R(i+50)*10;mo+=`<circle class="mpxbub" cx="${x.toFixed(1)}" cy="${H+10}" r="${r.toFixed(1)}" style="animation-duration:${d.toFixed(1)}s;animation-delay:-${(R(i+60)*d).toFixed(1)}s;--mh:-${H+30}px"/>`}
+ if(fx==='forge'){for(let i=0;i<n+8;i++){const x=R(i+30)*W,z=2+Math.round(R(i+40)*2),d=(LM?7:9)+R(i+50)*8;mo+=`<rect class="mpxemb" x="${x.toFixed(1)}" y="${H+6}" width="${z}" height="${z}" fill="${i%3?'#ffb347':'#ffe08a'}" style="animation-duration:${d.toFixed(1)}s;animation-delay:-${(R(i+60)*d).toFixed(1)}s;--mh:-${H+20}px;--mx:${((R(i+70)-.5)*60).toFixed(0)}px"/>`}
+  for(let i=0;i<(LM?8:6);i++){const x=(i+.5)*W/(LM?8:6)+(R(i+80)-.5)*40,d=9+R(i+90)*6;mo+=`<ellipse class="mpxsteam" cx="${x.toFixed(1)}" cy="${H-10}" rx="${(26+R(i+95)*18).toFixed(0)}" ry="${(12+R(i+96)*8).toFixed(0)}" fill="#e8e0d8" style="animation-duration:${d.toFixed(1)}s;animation-delay:-${(R(i+97)*d).toFixed(1)}s"/>`}}
+ if(fx==='abyss')for(let i=0;i<n+12;i++){const x=R(i+30)*W,y=R(i+35)*H,r=1+R(i+40)*1.6,d=10+R(i+50)*12;mo+=`<circle class="mpxspk" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${i%3?'#7fe8ff':'#c9a2ff'}" style="animation-duration:${d.toFixed(1)}s;animation-delay:-${(R(i+60)*d).toFixed(1)}s;--mx:${((R(i+70)-.5)*50).toFixed(0)}px;--my:${(-20-R(i+75)*50).toFixed(0)}px"/>`}
+ s+=`<g class="mpxb">${mo}</g>`;if(fx==='forge')s=s.replace(/<ellipse class="mpxsteam"/g,'<ellipse filter="url(#mpxblur)" class="mpxsteam"');
+ setTimeout(mpxSync,0);setTimeout(mpxSync,120);return s}
+{const _mb=mapBack;mapBack=function(W,H){const ch=Math.min(3,S&&S.ch||1);return MPXC[ch]?mpxBack(W,H,pcLandMap(),ch):_mb(W,H)}}
+(()=>{const st=document.createElement('style');st.textContent=`svg.map .mpxi{image-rendering:pixelated}
+svg.map .mpxray{animation:mpxRay 7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes mpxRay{0%,100%{opacity:.45;transform:skewX(0)}50%{opacity:1;transform:skewX(-6deg)}}
+svg.map .mpxkelp{animation:mpxKelp 5s ease-in-out infinite alternate;opacity:.92}
+@keyframes mpxKelp{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+svg.map .mpxkelp.mpxslow{animation-name:mpxKelpS;opacity:.85}
+@keyframes mpxKelpS{from{transform:rotate(-7deg) skewX(3deg)}to{transform:rotate(5deg) skewX(-3deg)}}
+svg.map .mpxlamp{animation:mpxLamp 2.3s ease-in-out infinite;mix-blend-mode:screen;pointer-events:none}
+@keyframes mpxLamp{0%,100%{opacity:.7}40%{opacity:1}55%{opacity:.55}62%{opacity:.95}}
+svg.map .mpxfg{mix-blend-mode:screen;animation:mpxFg 3.2s ease-in-out infinite}
+svg.map .mpxfg2{animation:mpxFg2 1.6s ease-in-out infinite}
+@keyframes mpxFg{0%,100%{opacity:.45}50%{opacity:.9}}
+@keyframes mpxFg2{0%,100%{opacity:.55}30%{opacity:.85}45%{opacity:.6}70%{opacity:1}}
+svg.map .mpxbub{fill:none;stroke:#cdf6ee;stroke-opacity:.6;stroke-width:1;animation:mpxBub 12s linear infinite}
+@keyframes mpxBub{from{transform:translateY(0)}to{transform:translateY(var(--mh))}}
+svg.map .mpxemb{animation:mpxEmb 9s linear infinite}
+@keyframes mpxEmb{0%{transform:translate(0,0);opacity:0}8%{opacity:1}50%{transform:translate(var(--mx),calc(var(--mh) * .5));opacity:.9}100%{transform:translate(0,var(--mh));opacity:0}}
+svg.map .mpxsteam{opacity:0;animation:mpxSteam 10s ease-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes mpxSteam{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:.16}100%{opacity:0;transform:translateY(-160px) scale(1.8)}}
+svg.map .mpxspk{animation:mpxSpk 14s ease-in-out infinite}
+@keyframes mpxSpk{0%,100%{transform:translate(0,0);opacity:.15}30%{opacity:.95}50%{transform:translate(var(--mx),var(--my));opacity:.5}70%{opacity:1}}
+svg.map .mpxside,svg.map .mpxfar,svg.map .mpxk,svg.map .mpxb{pointer-events:none}
+html.calm svg.map .mpxray,html.calm svg.map .mpxkelp,html.calm svg.map .mpxlamp,html.calm svg.map .mpxbub,html.calm svg.map .mpxfg,html.calm svg.map .mpxemb,html.calm svg.map .mpxsteam,html.calm svg.map .mpxspk{animation:none}
+html.calm svg.map .mpxb{display:none}`;document.head.appendChild(st)})();
+
+setTimeout(()=>{try{for(const n of ['home-wide','home-tall','pick-wide','pick-tall','rwren-idle','rmarla-idle','rnix-idle','map1-far','map1-l','map1-r'])new Image().src=PXI(n)}catch(e){}},1200);
 /* ---------- cloud save: sign in with email to keep levels, looks, settings and the current dive on every device (Supabase, same project as the reading shelf) ---------- */
 /* the game's own Supabase project, kept apart from the reading shelf (filled in once it exists) */
 const CS={url:'https://hczuqjsrbxosjdhjyxlr.supabase.co',key:'sb_publishable_5ABFtZLZVeDkUWOQnEU6Mw_niCD88d1',keys:[KEY,METAK,SETK,'tidewound-sound'],sk:'tidewound-cloud'};
@@ -7843,7 +7939,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 144</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 145</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8368,7 +8464,7 @@ function recapHelmFor(h){try{const sv=skinSvg(h,SPR[h]);return sv}catch(e){retur
 
 /* ---------- the shady merchant: a rare stop that sells sealed crates ---------- */
 NT.crate='Shady merchant';
-NG.crate='<g shape-rendering="crispEdges"><path d="M-9 13V2l3-9 6-5 6 5 3 9v11z" fill="#2a1f3a" stroke="#0a0610" stroke-width="1.6"/><path d="M-5 3l2-6 3-3 3 3 2 6v3h-10z" fill="#08050c"/><rect x="-3.5" y="0" width="2" height="2" fill="#ffd75e"/><rect x="1.5" y="0" width="2" height="2" fill="#ffd75e"/><rect x="5" y="7" width="7" height="6" fill="#8a6a3a" stroke="#2a1a08" stroke-width="1"/><path d="M5 9.5h7" stroke="#2a1a08" stroke-width="1"/></g>';
+NG.crate='<g shape-rendering="crispEdges"><path d="M-9 13V2l3-9 6-5 6 5 3 9v11z" fill="#2a1f3a" stroke="#0a0610" stroke-width="1.6"/><path d="M-5 3l2-6 3-3 3 3 2 6v3h-10z" fill="#08050c"/><rect x="-3.5" y="0" width="2" height="2" fill="#ffd75e"/><rect x="1.5" y="0" width="2" height="2" fill="#ffd75e"/><rect x="5" y="7" width="7" height="6" fill="#8a6a3a" stroke="#2a1a08" stroke-width="1"/><path d="M5 9.5h7" stroke="#2a1a08" stroke-width="1"/></g>';try{NG.crate=pxST('crate',27)}catch(e){}
 {const o=genMap;genMap=function(){const m=o.apply(this,arguments);try{if(S&&!S.trench&&R01()<.55){const c=Object.values(m.nodes).filter(n=>(n.t==='shop'||n.t==='event')&&n.r>=3&&n.r<MROWS-1&&n.r!==6);if(c.length)pick(c).t='crate'}}catch(e){}return m}}
 const CRT=[{n:'Driftwood crate',p:40,c:'c1'},{n:'Iron crate',p:90,c:'c2'},{n:'Sealed black crate',p:160,c:'c3'}];
 const CRH={gold:['It jingles.','jing'],card:['Paper rustles inside.','rust'],junk:['It sloshes.','slosh'],pot:['Glass clinks.','clink'],rel:['Something small rattles.','rattle'],salv:['It hums.','hum'],curse:['It hums, and something drips.','hum']};
@@ -9297,6 +9393,11 @@ const ACC=[
  {id:'tooth',n:'Mini angler',how:'Win on Tide 9',tww:9,d:h=>petF(h,['..l......','...k.....','..kkkkk..','.kdddddk.','.kddddwdk','..kdtttdk','...kdddk.','....kkk..'],{k:'#04121a',d:'#2a6a8a',w:'#ffffff',t:'#f4f0e0',l:'#9ff4ff'},2.8)},
  {id:'tcrown',n:'Crowned ray',how:'Win on Tide 10',tww:10,d:h=>petF(h,['....y.y....','...yyyyy...','..kbbbbbk..','kbbBbbbBbbk','.kbbbbbbbk.','...kbbbk...','....kk.....','.....k.....'],{k:'#081a3a',b:'#3a8aff',B:'#c8f0ff',y:'#ffd24a'},2.5,1)},
  {id:'jelly',n:'Jelly pet',how:'Beat Fathom',fat:1,d:h=>`<g class="accPet">${pxArt(['..kkkk..','.kppppk.','kpPppPpk','kppppppk','.kkkkkk.','.p.p.p..','p..p..p.','..p...p.'],{k:'#4a0a3a',p:'#ff6ac8',P:'#ffffff'},h==='nix'?20:94,8,3)}<circle cx="${h==='nix'?32:106}" cy="17" r="14" fill="#ff8ad0" opacity=".22"/></g>`}];
+/* v145: pixel pets (SpriteCook sheets) replace the drawn ones, the jellyfish too; floaters bob, walkers breathe */
+const PETPX={scarf:['bubblefish',51,43,0,27],medal:['brasscrab',50,32,1,32],fish:['lanternfry',56,42,0,28],kelp:['kelpsnail',52,43,1,31],pearls:['pearlclam',45,38,1,28],vial:['tonicslime',46,42,1,29],urchin:['babyurchin',48,39,1,26],coins:['goldseahorse',32,56,0,17],tooth:['miniangler',62,44,0,30],tcrown:['crownedray',74,46,0,33],jelly:['jelly',45,55,0,26]};
+function petPx(h,id){const[n,w0,h0,walk,tw]=PETPX[id],w=tw,hh=w*h0/w0,[x,y]=walk?PET_G[h]:PET_F[h],yy=walk?y-hh:y;const im=`<image href="${PXI('pet-'+n)}" x="${x}" y="${yy.toFixed(1)}" width="${w}" height="${hh.toFixed(1)}" style="image-rendering:pixelated"/>`;
+ return walk?`<g class="accBreathe">${im}</g>`:`<g class="accPet">${id==='tcrown'?`<g class="accGlow">${im}</g>`:im}${id==='jelly'?`<circle cx="${x+w/2}" cy="${(y+hh*.4).toFixed(1)}" r="14" fill="#ff8ad0" opacity=".22"/>`:''}</g>`}
+for(const a of ACC)if(PETPX[a.id])a.d=h=>petPx(h,a.id);
 META.acc=META.acc||{};
 const accOpen=(h,a)=>(a.al&&acctLvl()>=a.al)||(a.tw&&((META.tideH||{})[h]||0)>=a.tw)||(a.tww&&((META.tideWon||{})[h]||0)>=a.tww)||(a.fat&&(META.fatH||{})[h]>0);
 /* Tides 6 to 10 (v141): heroes who already won Tide 5 get Tide 6, and wins on each Tide are remembered for the Tide gear */
