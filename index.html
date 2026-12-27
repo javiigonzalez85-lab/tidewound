@@ -513,7 +513,17 @@ button{transition:transform .08s,filter .12s}button:active:not(:disabled){transf
 .cdxs{filter:brightness(0);opacity:.55}.loot.unk.cdxu{opacity:.75}
 .cdxm{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .cdxe{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 6px;border-radius:10px;background:#0b2a3055;border:1px solid var(--line)}
-.cdxe .cdxsp{width:80px;height:80px;display:grid;place-items:center}.cdxe .cdxsp>svg{width:80px;height:80px;max-width:none}.cdxe .cdxsp *{animation-play-state:paused!important}
+.cdxe .cdxsp{width:80px;height:80px;display:grid;place-items:center}.cdxe .cdxsp>svg{width:80px;height:80px;max-width:none}.cdxe.unk .cdxsp *,.calm .cdxe .cdxsp *,.calm .cdxdsp *{animation-play-state:paused!important}
+.cdxe[data-act]{cursor:pointer}.cdxe[data-act]:hover,.cdxe[data-act]:focus-visible{border-color:#e0ac45}
+.cdxd{position:fixed;inset:0;z-index:80;background:#000a;display:grid;place-items:center;padding:16px}
+.cdxdb{position:relative;width:min(360px,100%);max-height:calc(100% - 20px);overflow:auto;background:#0b2228;border:2px solid #000;box-shadow:inset 0 0 0 2px #2f5a5e,0 8px 30px #000a;border-radius:12px;padding:14px 16px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.cdxdx{position:absolute;top:6px;right:8px;width:34px;height:34px;border-radius:50%;background:#0006;border:1px solid var(--line);color:#cfe;font-size:16px}
+.cdxdsp{width:170px;height:170px;display:grid;place-items:center}.cdxdsp>svg{width:170px;height:170px;max-width:none}
+.cdxdn{font-size:18px;color:#ffe39a}.cdxdh{font-size:12.5px;opacity:.8}
+.cdxdt{font-size:13px;line-height:1.35;margin-top:4px;padding:6px 8px;border-radius:8px;background:#061a1e;text-align:left;width:100%}.cdxdt b{color:#ffcf7a}
+.cdxdb .cdxl{font-size:13px;margin-top:4px}
+.cdxdv{display:flex;gap:10px;align-items:center;text-align:left;width:100%;margin-top:6px;padding:8px 10px;border-radius:8px;background:#12343a;border:1px solid #2f5a5e}
+.cdxdv img{width:34px;height:34px;image-rendering:pixelated;flex:none}.cdxdv span{font-size:13px;line-height:1.35}.cdxdv b{display:block;font-size:12px;color:#9fe0d0;text-transform:uppercase;letter-spacing:.04em}
 .cdxe b{font-size:13px;margin-top:4px}.cdxe small{font-size:11.5px;opacity:.75}
 .cdxe.unk .cdxsp{filter:brightness(0) drop-shadow(0 0 1px #5aa5b0);opacity:.7}.cdxe.unk b{opacity:.6}
 .libr{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.loot.unk{opacity:.45}
@@ -2058,6 +2068,65 @@ body.deskz .intro .in-logo,body.deskz .intro .in-tap{zoom:var(--dz,1)}
 .intro .in-gear{display:none}
 .intro .in-logo h1{font-size:clamp(46px,13vw,96px);margin-top:0}
 .tw .tw-kelp.r{display:none}
+/* v150 treasure maps */
+.tmx .tmxg{animation:tmxP 2.4s ease-in-out infinite alternate;transform-origin:0 0}
+@keyframes tmxP{from{opacity:.75}to{opacity:1;filter:drop-shadow(0 0 3px #ff6a4a)}}
+html.calm .tmx .tmxg{animation:none}
+.tmpic{position:relative;overflow:hidden;cursor:pointer}
+.tmsand{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#c9a86a00,#b99a62cc 40%,#9a7a44)}
+.tmchest{position:absolute;left:50%;bottom:10%;width:clamp(90px,22%,180px);transform:translateX(-50%);image-rendering:pixelated;overflow:visible}
+.tmchest .tmbody,.tmchest .tmlid,.tmchest .tmcoins{transform-box:fill-box}
+.tmpic .tmchest{animation:tmRise 1.2s ease-out both}
+.tmpic .tmlid{animation:tmLid .7s 1.2s ease-out both;transform-origin:100% 100%}
+.tmpic .tmglow{animation:tmGlow 1s 1.5s ease-out both}
+.tmpic .tmcoins{animation:tmCoin .8s 1.5s ease-out both}
+.tmpic.sk .tmchest,.tmpic.sk .tmlid,.tmpic.sk .tmglow,.tmpic.sk .tmcoins{animation-duration:0s!important;animation-delay:0s!important}
+.tmpic.sk .tmtap{display:none}
+@keyframes tmRise{from{transform:translate(-50%,60%);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+@keyframes tmLid{from{transform:none}to{transform:translateY(-3px) rotate(14deg)}}
+@keyframes tmGlow{from{opacity:0}to{opacity:1}}
+@keyframes tmCoin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+html.calm .tmpic .tmchest,html.calm .tmpic .tmlid,html.calm .tmpic .tmglow,html.calm .tmpic .tmcoins{animation-duration:0s!important;animation-delay:0s!important}
+.tmtap{position:absolute;right:10px;bottom:8px;font-size:12px;color:#fff;opacity:.7;text-shadow:0 1px 2px #000;animation:tmTap 0s 2.4s forwards}
+@keyframes tmTap{to{opacity:0}}
+.scene .tmpic svg{box-shadow:none!important;border-radius:0!important;max-height:none!important}
+.scene .tmpic .wdv svg{width:100%!important;height:100%!important}
+.scene .tmpic svg.tmchest{width:clamp(80px,22%,150px)!important;height:auto!important}
+body.deskz .tmscene{padding-top:8px}body.deskz .tmscene .tmpic{width:min(100%,520px,62vh)}body.deskz .tmscene h1{margin:.25em 0 .1em}body.deskz .tmscene .lead{margin:.2em auto .4em}body.deskz .tmscene .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:980px;margin:0 auto}body.deskz .tmscene .choice{margin:0}
+.tmend{margin:.3em auto 0;font-size:.95em;color:#e8d4a0}
+/* v150 pets that grow */
+.acc.pl2{animation:petGlow 4s ease-in-out infinite alternate}
+.acc.pl4{animation:petGold 4s ease-in-out infinite alternate}
+@keyframes petGlow{from{filter:drop-shadow(0 0 0 rgba(255,255,255,0))}to{filter:drop-shadow(0 0 2.5px rgba(220,245,255,.85))}}
+@keyframes petGold{from{filter:drop-shadow(1px 0 0 #ffd24a) drop-shadow(-1px 0 0 #ffd24a) drop-shadow(0 1px 0 #ffd24a) drop-shadow(0 -1px 0 #ffd24a)}to{filter:drop-shadow(1px 0 0 #ffd24a) drop-shadow(-1px 0 0 #ffd24a) drop-shadow(0 1px 0 #ffd24a) drop-shadow(0 -1px 0 #ffd24a) drop-shadow(0 0 3px rgba(255,230,140,.9))}}
+html.calm .acc.pl2,html.calm .acc.pl4{animation:none}
+html.calm .acc.pl2{filter:drop-shadow(0 0 2px rgba(220,245,255,.7))}
+html.calm .acc.pl4{filter:drop-shadow(1px 0 0 #ffd24a) drop-shadow(-1px 0 0 #ffd24a) drop-shadow(0 1px 0 #ffd24a) drop-shadow(0 -1px 0 #ffd24a)}
+.gear .sk .plv{display:block;font-size:.72em;font-weight:800;color:#ffd24a;line-height:1.1;margin-top:1px}
+.gear .sk .pbar{display:block;width:72%;height:4px;margin:3px auto 1px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
+.gear .sk .pbar i{display:block;height:100%;background:linear-gradient(90deg,#7fe0ff,#ffd24a)}
+body.deskz .gear .sk{position:relative}body.deskz .gear .sk .plv{position:absolute;top:3px;right:4px;margin:0;font-size:10px;padding:0 4px;border-radius:6px;background:#041418cc}body.deskz .gear .sk .pbar{position:absolute;left:14%;bottom:3px;width:72%;height:3px;margin:0}
+.gear .ptrick{display:inline;margin-left:10px;font-size:1.05em;line-height:1.3;letter-spacing:0;text-transform:none;opacity:.95;color:#e6f2f4}.gear .ptrick b{color:#ffd24a}
+.petend{margin:.3em auto 0;font-size:.95em;opacity:.9}
+.petend.up{color:#ffd24a;opacity:1;text-shadow:0 0 8px rgba(255,210,74,.5)}
+/* v150 bounty board */
+.btyb{text-align:center}
+.btyw{display:grid;grid-template-columns:1fr;gap:12px;max-width:420px;margin:14px auto 12px;padding:16px 14px;border-radius:10px;background:repeating-linear-gradient(90deg,#5a3a1e 0 22px,#4e321a 22px 23px,#5f3e20 23px 47px);border:3px solid #2a1a0c;box-shadow:inset 0 0 0 2px #7a5430,inset 0 0 18px #0008,0 6px 18px #0008}
+.btyn{position:relative;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:14px 14px 12px;border-radius:3px;background:linear-gradient(#f2e6c8,#e4d3a8);color:#2a1a0c;border:0;box-shadow:2px 3px 0 #0006;cursor:pointer;transform:rotate(-.6deg)}
+.btyn:nth-child(2){transform:rotate(.7deg)}.btyn:nth-child(3){transform:rotate(-.3deg)}
+.btyn:hover,.btyn:focus-visible{outline:2px solid #ffd76a;outline-offset:2px}
+.btyn .pin{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#3a7a8a;box-shadow:inset -2px -2px 0 #0004,0 2px 0 #0006}
+.btyn.hard .pin{background:#c8402e}
+.btyn b{font-size:16px;color:#3a1e0a}.btyn span{font-size:14px;line-height:1.35}
+.btyn small{font-size:12.5px;color:#6a4a20;font-weight:700}
+.btyn em{position:absolute;top:8px;right:10px;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#b8382a;padding:2px 7px;border-radius:999px}
+@media (min-width:560px){.btyw{grid-template-columns:repeat(3,1fr);max-width:760px}.btyn{min-height:150px}}
+.btychip{display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:3px 8px 3px 5px;border-radius:999px;background:#2a1a0c;border:1px solid #7a5430;color:#f2e6c8;font-size:11.5px;line-height:1.2;vertical-align:middle;max-width:170px}
+.btychip i{width:12px;height:14px;flex:none;border-radius:2px;background:linear-gradient(#f2e6c8,#d8c494);box-shadow:inset 0 -2px 0 #0003}
+.btychip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.btychip b{color:#ffd76a}
+.btychip.hard{border-color:#c8402e}.btychip.done{background:#1d3a1e;border-color:#5ac85a}.btychip.done b{color:#8aff8a}.btychip.fail{opacity:.6}
+.btyh{color:#ffd76a}
+.btyend{font-size:14px;color:#cfe}.btyend.done{color:#8aff8a}
 </style>
 </head>
 <body>
@@ -4506,7 +4575,7 @@ function topbar(){
  return `<header class="top"><span class="stat hp">${ic('heart')}${S.hp}/${S.maxHp}</span><span class="stat gold">${ic('coin')}${S.gold}</span><span class="stat">${S.trench?`<span class="dl">Trench </span>depth ${S.trench.d} \u00b7 ${tMeters(S.trench.d)} m`:`${(S.ch||1)>1?'<span class="dlc">Ch </span>'+S.ch+' \u00b7 ':''}${S.stats.depth>(S.map.rows||8)+1||(S.combat&&S.combat.enemies.some(e=>e.key==='fathom'))?'The very bottom':`<span class="dl">Depth </span>${S.stats.depth}/${(S.map.rows||8)+1}`}`}</span>
  ${S.screen!=='map'&&S.map&&!S.trench?'<button class="snd mapb" data-act="showmap" aria-label="Look at the map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.6"/></svg></button>':''}<button class="deckb" data-act="deck">Deck ${S.deck.length}</button><button class="snd gearb" data-act="panel" data-p="settings" aria-label="Settings"><svg viewBox="-12 -12 24 24"><path d="${gearD(0,0,10,8,3)}" fill="currentColor"/><circle r="3.5" fill="#0b2a30"/></svg></button><button class="snd menub" data-act="menu" aria-label="Run menu: save and quit, or abandon the run"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="snd ${Snd.isOn()?'':'off'}" data-act="snd" aria-label="Sound is ${Snd.isOn()?'on':'off'}. Tap to turn it ${Snd.isOn()?'off':'on'}."><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${Snd.isOn()?'<path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg></button>
  <span class="pots">${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}">${flask(T[t].col,t)}</button>`:'<span class="pot empty"></span>').join('')}</span>
- <span class="relics">${errJar()}${S.relics.map(id=>`<button class="relic" data-act="relic" data-id="${id}" data-tip="r:${id}" aria-label="${R[id].n}. Tap to see what it does.">${relicIcon(id)}</button>`).join('')}</span>${!showTitle&&S.screen==='map'?nextBar():''}</header>`;
+ <span class="relics">${errJar()}${S.relics.map(id=>`<button class="relic" data-act="relic" data-id="${id}" data-tip="r:${id}" aria-label="${R[id].n}. Tap to see what it does.">${relicIcon(id)}</button>`).join('')}${btyChip()}</span>${!showTitle&&S.screen==='map'?nextBar():''}</header>`;
 }
 function nextBar(){
  const side=c=>((S.map.cols||5)>5?['far left','left','mid-left','middle','mid-right','right','far right']:['far left','left','middle','right','far right'])[c]||'',N=S.map.nodes;
@@ -4638,6 +4707,9 @@ const LOG=[
  {t:'The foundry',h:'Reach a boss of the foundry to read this page.',ok:(sn,W)=>Object.keys(sn.e).some(k=>E[k]&&E[k].boss&&W[k]&&W[k].ch>=2),d:'The foundry that built the Engine lies below the streets, and its furnaces never went out. The broken pull reaches here too, so the forges now make monsters instead of gears. The parts you salvage are pieces of the Engine itself, which is why they fit a diving suit so well.'},
  {t:'The Clockheart',h:'Reach a boss of the trench to read this page.',ok:(sn,W)=>Object.keys(sn.e).some(k=>E[k]&&E[k].boss&&W[k]&&W[k].ch>=3),d:'At the bottom of the trench the Clockheart, the core of the Tide Engine, still beats, but out of time. Each beat pulls the sea a little higher up the last dry streets, and every higher Tide you dive at means the water has climbed. Stop the heart and the spring settles, for a while.'},
  {t:'Fathom',h:'Something lives in the deepest dark.',ok:sn=>!!sn.e.fathom,d:'When the spring snapped, the mainspring whipped loose into the deepest trench. It coiled, cooled and woke. Divers call it Fathom, the Iron Serpent. It has no master now, only hunger.'}];
+function cdxDetail(W){const k=cdxOpen,sn=META.seen.e||{};if(!k||!E[k]||!sn[k])return '';const e=E[k],w=W[k],tr=e.tr&&TR[e.tr],nt=DNOTE[k],d=nt&&HEROES[nt[0]]?nt[0]:null;
+ const hint=e.boss?(k==='fathom'?'Waits at the very bottom':w?'Boss of chapter '+w.ch:'Mystery boss behind a sealed door'):(w?'Chapter '+w.ch+(w.el?' elite':''):'');
+ return `<div class="cdxd" data-act="cdxx"><div class="cdxdb" data-act="cdxin" role="dialog" aria-label="${e.n}"><button class="cdxdx" data-act="cdxx" aria-label="Close">\u2715</button><div class="cdxdsp">${SPR[k]||''}</div><b class="cdxdn">${e.n}</b><small class="cdxdh">${hint}${e.hp?' \u00b7 '+e.hp[0]+(e.hp[1]!==e.hp[0]?'\u2013'+e.hp[1]:'')+' HP':''}</small>${tr?`<div class="cdxdt"><b>${tr.n}</b> ${kwify(tr.d||'')}</div>`:''}${LORE[k]?`<i class="cdxl">${LORE[k]}</i>`:''}${d?`<div class="cdxdv"><img src="${HELM[d]||''}" alt=""><span><b>${HEROES[d].n}\u2019s note</b>${nt[1]}</span></div>`:''}</div></div>`}
 function codexV(){const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};sn.e=sn.e||{};
  const cards=Object.keys(C).filter(k=>C[k].r>=-1&&C[k].t!=='J'&&!C[k].up),rel=Object.keys(R),ton=Object.keys(T),parts=Object.keys(GK),W=cdxWhere(),
   mach=Object.keys(E).filter(k=>!E[k].boss&&W[k]),boss=Object.keys(E).filter(k=>E[k].boss);
@@ -4655,7 +4727,7 @@ function codexV(){const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};sn.e=sn.e||{};
  else if(libTab==='l')body=`<div class="logb">${LOG.map((p,i)=>p.ok(sn,W)?`<div class="logp"><b>${i+1}. ${p.t}</b><p>${p.d}</p></div>`:`<div class="logp unk"><b>${i+1}. ???</b><p>${p.h}</p></div>`).join('')}</div>`;
  else{const L=libTab==='e'?mach:boss;
   body=`<div class="cdxm">${L.map(k=>{const w=W[k],seen=sn.e[k],hint=libTab==='b'?(k==='fathom'?'Waits at the very bottom':w?'Boss of chapter '+w.ch:'Mystery boss behind a sealed door'):(w?'Chapter '+w.ch+(w.el?' elite':''):'');const tr=E[k].tr&&TR[E[k].tr];
-   return `<div class="cdxe${seen?'':' unk'}"><span class="cdxsp">${SPR[k]||''}</span><b>${seen?E[k].n.replace(/^The /,''):'???'}</b><small>${hint}${seen&&tr?' \u00b7 '+tr.n:''}</small>${seen&&LORE[k]?`<i class="cdxl">${LORE[k]}</i>`:''}</div>`}).join('')}</div>`}
+   return `<div class="cdxe${seen?'':' unk'}"${seen?` data-act="cdxe" data-v="${k}" role="button" tabindex="0"`:''}><span class="cdxsp">${SPR[k]||''}</span><b>${seen?E[k].n.replace(/^The /,''):'???'}</b><small>${hint}${seen&&tr?' \u00b7 '+tr.n:''}</small>${seen&&LORE[k]?`<i class="cdxl">${LORE[k]}</i>`:''}</div>`}).join('')}</div>`+cdxDetail(W)}
  return `<h2>Codex</h2><p class="mute cdxtop">Everything in the deep. Things you haven\u2019t found yet show as dark shapes.</p><div class="seg tabs cdxtabs">${tabs.map(([k,n,a,b])=>`<button class="${libTab===k?'on':''}" data-act="libtab" data-v="${k}">${n} ${a}/${b}</button>`).join('')}</div>${body}`}
 /* ---------- blessings: the Tidekeeper at the start of every dive, and a Keeper at the start of chapters 2 and 3.
    Each chapter has 5 sets of 3 gifts (small, medium, big with a catch); every screen draws each of its 3 gifts from a random set, so dives mix them ---------- */
@@ -5088,8 +5160,11 @@ function act(a,ds){
  case'dadd':{const v=((document.getElementById('dcode')||{}).value||'').trim();if(!v)break;dbRpc('tw_add_friend',{p_code:v}).then(r=>{DLY.msg=(r&&r.name?r.name:'Your friend')+' is on your list now.';dailyLoad()}).catch(e=>{toast(e.message)});break}
  case'skipintro':introDone=true;{let tries=0;const go=()=>{if(Snd.ok()){Snd.sfx('open');return}if(++tries<8)setTimeout(go,120)};setTimeout(go,60)}{const i=document.getElementById('intro');const w=()=>{const h=csWelcome(),hm=document.querySelector('.home');if(h&&hm&&!document.querySelector('.cswel'))hm.insertAdjacentHTML('beforeend',h)};if(i){i.classList.add('out');setTimeout(()=>{i.remove();w()},500)}else w()}break;
  case'panel':Snd.sfx('menuOpen');panel=ds.p;render();break;
- case'panelx':Snd.sfx('menuClose');panel=null;render();break;
- case'libtab':Snd.sfx('ui');libTab=ds.v;render();break;
+ case'panelx':Snd.sfx('menuClose');panel=null;cdxOpen=null;render();break;
+ case'libtab':Snd.sfx('ui');libTab=ds.v;cdxOpen=null;render();break;
+ case'cdxe':Snd.sfx('ui');cdxOpen=ds.v;render();break;
+ case'cdxx':Snd.sfx('menuClose');cdxOpen=null;render();break;
+ case'cdxin':break;
  case'set':Snd.sfx('ui');{const v=ds.v;if(ds.k==='snd'){if((v==='1')!==Snd.isOn())Snd.toggle()}else if(ds.k==='sty')Snd.setRetro(v==='1');else if(ds.k==='speed')SET.speed=+v;else SET[ds.k]=+v;saveSet();for(const k in BGC)delete BGC[k];render();break}
  case'endno':confirmEnd=false;render();break;
  case'endyes':confirmEnd=false;render();endTurn();break;
@@ -8050,7 +8125,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 148</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 150</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8222,6 +8297,71 @@ cslime:'Coral took root in it and grew a shell.',
 gsmith:'He still hammers at a ghost of an anvil.',
 ldiver:'Lost his way in the trench. Now he wants company.'
 };
+/* v149: a diver’s note for every monster in the codex */
+const DNOTE={
+crab:['wren','One turn it pinches, the next it hides behind that chapel stone. Hit hard on the pinch turn.'],
+eel:['nix','Two quick slashes a turn. Bring Block, not big swings.'],
+rat:['marla','Tiny, but it leaves junk in your deck. Pop it early.'],
+urchin:['wren','It makes you Exposed first, then hits hard. Guard on the second turn.'],
+golem:['wren','It spends a turn powering up. That\u2019s your window to hit hard.'],
+sentinel:['nix','Spikes hit back every swing. Fewer, bigger hits.'],
+engine:['wren','Watch the tide count. At 3 it crashes in, so have Block ready.'],
+cinder:['marla','Slow and glowing. Block the big blob, then hit back.'],
+moth:['nix','Small and quick. Kill it before it makes you Exposed.'],
+hound:['wren','It gets stronger every time it bites. Don\u2019t let the fight drag.'],
+hopper:['marla','It spits slag into your deck, then hits big. Strike before it does.'],
+crucible:['wren','It gets 1 Strength hotter every turn. End this one fast.'],
+press:['nix','One huge hit, then it hides. Block the swing, punish the hiding.'],
+bellows:['marla','Every third card makes it breathe fire. Count your cards!'],
+lure:['nix','Don\u2019t look at the light. Look at the teeth.'],
+jelly:['marla','Two stings a turn add up. Glow it before it drains you.'],
+squid:['marla','It makes you Weak, then bites. Save your big attack for after.'],
+diver:['wren','Hits like a falling anchor. Block first, ask questions later.'],
+spinner:['nix','Three little hits a turn. Block beats it better than damage.'],
+warden:['wren','Its Block never wears off. Rust and Glow go straight through.'],
+clock:['marla','Every fourth turn it rewinds and heals. Hit hard right after.'],
+fathom:['nix','Three phases. Save your best hits for when its hide cracks.'],
+gull:['nix','All bite, no brains. Quick kill.'],
+lamprey:['marla','Pretty glow, nasty sting. Don\u2019t swim closer.'],
+gargoyle:['wren','It braces before it swings. Hit it on the brace turn.'],
+verger:['nix','It heals its friends every turn. Take it out first.'],
+bellringer:['marla','Every third turn the bell makes you Weak. Guard that turn.'],
+stevedore:['wren','Steady hits, a bit of Block. Just keep chipping.'],
+buoy:['wren','It blows up when it falls. Have Block up for the last hit.'],
+diver2:['nix','Two hits a turn and it leaves you Exposed. Don\u2019t trade blows.'],
+tug:['nix','The lid snaps every other turn and it hits harder. Kill it early.'],
+krane:['marla','She steals a card from your discard. You get it back if you win!'],
+imp:['marla','Leaky and quick. Block the double hit and it\u2019s harmless.'],
+cart:['wren','The shell is hot, but the guard is weak. Hit through it.'],
+tongs:['nix','It makes you Exposed, then hits for 9. Guard after the mark.'],
+smelter:['nix','It heals the whole crew. Foreman goes down first.'],
+slag:['wren','Every hit you land heats it up. At 6 it erupts, so pace yourself.'],
+cogd:['marla','Little and boiling. Don\u2019t ignore it, it hits twice.'],
+saw:['nix','Glides in, hits twice, leaves you Weak. Block on its double.'],
+spring:['marla','It puffs up before a big bump. Hit it while it\u2019s puffing.'],
+anvil:['wren','Every hit loses 3 damage on that shell. Rust and Glow skip it.'],
+gearwright:['marla','It keeps calling shrimp. Clear them or race the Kraken.'],
+oeel:['nix','It finds your heartbeat. Keep your guard up.'],
+wisp:['marla','All bones. One good hit and it\u2019s scattered.'],
+shellk:['wren','It shells up before it swings. Break the shell first.'],
+cantor:['nix','Her song heals her sisters. She goes first.'],
+siren:['marla','Every second turn her song steals energy. Plan cheap turns.'],
+deckhand:['nix','Good aim. Better Block.'],
+ccrab:['wren','It hides one turn, bites the next. Guard on the bite.'],
+rigspider:['nix','Three bites a turn. Block, then strike.'],
+bosun:['wren','Its Block stays put. Rust it or out-damage it.'],
+admiral:['nix','Three cannons loaded means 30 damage. Block on the third.'],
+lamplighter:['marla','It gets back up once! Save something for round two.'],
+choirengine:['marla','It sings louder every turn. Don\u2019t let it reach the high notes.'],
+drownedheart:['wren','Spikes hurt every swing. Big hits beat many small ones.'],
+drainmaw:['nix','Every attack sprays Seawater into your deck. Keep it short.'],
+alphahound:['marla','She calls her brood every third turn. Clear them or race her.'],
+angler:['wren','It heals off your blood. Block keeps it hungry.'],
+cslime:['marla','A slime with a shell. Still a slime. Pop it!'],
+gsmith:['wren','One heavy swing, then a guard. Know the rhythm.'],
+ldiver:['nix','Lost, but not harmless. Block the big one.']};
+let cdxOpen=null;
+
 
 /*JUICE9 js*/
 function meetNew(keys){const L=META.lore||{};return (keys||[]).filter((x,i,a)=>E[x]&&!L[x]&&a.indexOf(x)===i)}
@@ -8972,6 +9112,11 @@ const DVL={
  marla:{start:['Lights on!','Ooh, company!','Hi there! Bye there!','Stay where I can see you.','Lamp\u2019s bright. Let\u2019s go!','This\u2019ll be fun.'],elite:['Whoa, you\u2019re a big one!','Ooh, fancy armour!','Okay, okay, I can do this!','Bright and brave, Marla.','You look tough. I\u2019m tougher!','Glow time!'],boss:['Biggest thing I\u2019ve ever seen!','Okay. Deep breath. Shine!','You don\u2019t scare me. Much.'],winE:['Easy peasy!','Did you see that?!','Yay! Next!','Too bright for you!','Woo! Piece of cake!','Lights out for you!'],winB:['We did it! We really did it!','Who\u2019s the big one now?','Shine on, Marla!','That was amazing!','Ha! Down you go, big guy!','Best. Dive. Ever!'],pick:['Pick me, pick me!','My lamp\u2019s ready!','Let\u2019s see what\u2019s down there!','Ooh, an adventure!','I\u2019ll light the way!']},
  nix:{start:['Stay sharp.','Quick and quiet.','This won\u2019t take long.','They never see me coming.','In and out.','Don\u2019t blink.'],elite:['You look expensive.','Tough shell. Soft middle.','A real challenge. Finally.','I\u2019ll be quick. You won\u2019t.','Let\u2019s see what you\u2019re worth.','Watch the stinger.'],boss:['Big target. Can\u2019t miss.','Everything bleeds. Even you.','I\u2019ve picked bigger locks.'],winE:['Child\u2019s play.','Didn\u2019t even break a sweat.','Next.','Sloppy. Not me, you.','Piece of cake.','Was that it?'],winB:['Told you I\u2019d find the soft spot.','Big. Slow. Done.','Nobody outruns poison.','That\u2019s one for the stories.','Who\u2019s next?','Sleep tight, monster.'],pick:['Need someone sneaky?','Quiet work, good pay.','I\u2019ll slip in.','You chose well.','Let\u2019s not make a fuss.']}};
  for(const h in X){DVL[h]=DVL[h]||{};for(const k in X[h])DVL[h][k]=k==='boss'?(DVL[h].boss||[]).concat(X[h][k]):X[h][k]}})();
+/* v149: more low air, big hit and salvage lines so they repeat less */
+(()=>{const M={wren:{low:['Patch it later. Fight now.','Gauge is in the red.','Still ticking.'],hit:['Now that\u2019s a dent.','Bolted shut!','Right in the gears.'],part:['Good steel, this.','Off it comes.','Into the toolbox.']},
+ marla:{low:['Ow, ow, okay.','Lamp\u2019s still on. So am I.','Not fading yet!'],hit:['Ha! Look at it go!','Big glow, big hit!','Bullseye!'],part:['Ooh, it still sparkles.','Pretty and useful!','Another one for the collection!']},
+ nix:{low:['Bleeding a little. Fine.','Keep breathing.','Not my best day.'],hit:['Clean cut.','Felt that, didn\u2019t you?','Lights out.'],part:['Worth the dive.','I\u2019ll take that.','Pocketed.']}};
+ for(const h in M)for(const k in M[h])if(DVL[h])DVL[h][k]=(DVL[h][k]||[]).concat(M[h][k])})();
 /* a shuffled bag per diver and kind: every line comes up before any repeats, never the same one twice in a row */
 const DVB={};function dvPick(h,kind,L){const key=h+'|'+kind;let b=DVB[key];if(!b||!b.q.length){const q=L.slice();for(let i=q.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[q[i],q[j]]=[q[j],q[i]]}if(b&&q.length>1&&q[q.length-1]===b.last)q.unshift(q.pop());b=DVB[key]={q,last:b&&b.last}}const line=b.q.pop();b.last=line;return line}
 let dvLast=0,dvLastT={},dvLastLine='';
@@ -8988,7 +9133,7 @@ function dvSay(kind,force){try{if(!S||!S.combat||S.screen!=='combat')return;cons
 /* boss entrance: once the intro is over */
 try{const _sf=startFight;startFight=function(keys,kind){const r=_sf.apply(this,arguments);try{const k=S.combat;const kd=k&&(kind==='boss'||k.kind==='boss')?'boss':k&&(kind==='elite'||k.kind==='elite')?'elite':'start';if(k&&(kd!=='start'||Math.random()<.6)){let n=0;const go=()=>{if(!S||S.combat!==k||n++>40)return;if(k.intro&&(k.intro.wait||performance.now()-k.intro.at<2600)||busy){setTimeout(go,500);return}dvSay(kd,1)};setTimeout(go,kd==='start'?1200:2800)}}catch(e){}return r}}catch(e){}
 /* a part is coming: elites and bosses drop salvage */
-try{const _vb=victoryBeat;victoryBeat=async function(){try{const k=S.combat;if(k&&(k.kind==='elite'||k.kind==='boss'))dvSay(k.kind==='boss'?'winB':'winE',1)}catch(e){}return _vb.apply(this,arguments)}}catch(e){}
+try{const _vb=victoryBeat;victoryBeat=async function(){try{const k=S.combat;if(k&&(k.kind==='elite'||k.kind==='boss'))dvSay(Math.random()<.4?'part':k.kind==='boss'?'winB':'winE',1)}catch(e){}return _vb.apply(this,arguments)}}catch(e){}
 /* low air */
 try{const _hp=hurtP;hurtP=function(d){const r=_hp.apply(this,arguments);try{if(S&&S.combat&&S.hp>0&&S.hp<=S.maxHp*.3)setTimeout(()=>dvSay('low'),600)}catch(e){}return r}}catch(e){}
 
@@ -9650,7 +9795,143 @@ function shReveal(id,isNew){if(!C[id]||document.getElementById('meet'))return;co
   setTimeout(()=>{const dk=o.querySelector('.mtdk');if(dk&&dk.animate){const a=dk.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'});a.onfinish=()=>o.remove();setTimeout(()=>o.remove(),400)}else o.remove()},fx?420:200)};
  o.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();end()});setTimeout(end,6000)}
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
+/* ===== v150 bounty board (Javi, Dec 26): pick 1 of 3 side goals before a normal dive ===== */
+const BTY={
+ clean:{n:'Clean hands',d:'Win a fight without playing a Block card.',g:1},
+ quick:{n:'Quick work',d:'Win 3 fights in 3 turns or less.',g:3},
+ big:{n:'Big hit',d:'Deal 30 or more damage with one card.',g:1},
+ combo:{n:'Combo',d:'Play 6 cards in one turn.',g:1},
+ shop:{n:'Shopper',d:'Spend 200 gold in shops.',g:200},
+ salv:{n:'Salvager',d:'Bolt 2 parts onto cards.',g:2},
+ hunt:{n:'Monster hunter',d:'Beat 2 elites.',g:2},
+ lungs:{n:'Iron lungs',d:'Reach the chapter 1 boss with more than half your HP.',g:1},
+ dwren:{n:'Full vent',d:'Vent 10 Pressure at once.',g:1,h:'wren'},
+ dmarla:{n:'Blinding light',d:'Put 10 Glow on one monster.',g:1,h:'marla'},
+ dnix:{n:'Deadly dose',d:'Put 15 Venom on one monster.',g:1,h:'nix'},
+ untouched:{n:'Untouched',d:'Beat an elite without losing any HP.',g:1,hard:1},
+ notonic:{n:'No tonics',d:'Beat a boss without drinking a tonic.',g:1,hard:1},
+ thin:{n:'Thin air',d:'Win a fight with 10 HP or less left.',g:1,hard:1}};
+const btyOn=()=>S&&S.bty&&BTY[S.bty.id]&&!S.bty.done&&!S.bty.fail;
+function btyRoll(){const h=hero(),norm=Object.keys(BTY).filter(k=>!BTY[k].hard&&(!BTY[k].h||BTY[k].h===h)),hard=Object.keys(BTY).filter(k=>BTY[k].hard);const a=shuffle(norm.slice());return [a[0],a[1],pick(hard)]}
+function btyAdd(id,n){if(!btyOn()||S.bty.id!==id)return;const b=S.bty,B=BTY[id];b.p=Math.min(B.g,(b.p||0)+(n||1));if(b.p>=B.g)btyWin()}
+function btySet(id,v){if(!btyOn()||S.bty.id!==id)return;const b=S.bty,B=BTY[id];b.p=Math.min(B.g,Math.max(b.p||0,v));if(b.p>=B.g)btyWin()}
+function btyWin(){const b=S.bty,B=BTY[b.id];b.done=1;b.p=B.g;if(B.hard){b.rare=1}else{S.gold+=60}
+ const t=B.hard?'Pick a rare card after this':'+60 gold';try{if(S.combat)banner('Bounty done!',B.n+' \u00b7 '+t)}catch(e){}try{toast('Bounty done: '+B.n+'. '+(B.hard?'You get to pick a rare card.':'You get 60 gold.'))}catch(e){}try{Snd.sfx('coin')}catch(e){}}
+function btyChip(){if(!S||!S.bty||!BTY[S.bty.id])return '';const b=S.bty,B=BTY[b.id],g=B.g,p=Math.min(g,b.p||0);const st=b.done?'done':b.fail?'fail':'';
+ return `<button class="btychip ${st}${B.hard?' hard':''}" data-act="btyinfo" aria-label="Bounty: ${B.n}. ${B.d}"><i></i><span>${B.n}</span><b>${b.done?'\u2713':b.fail?'\u2715':g>1?p+'/'+g:'0/1'}</b></button>`}
+function vBounty(){const L=S.btyPick||[];const rw=B=>B.hard?'Pick 1 of 3 rare cards, plus 30 diver XP at the end':'60 gold right away, plus 15 diver XP at the end';
+ return `<section class="scene btyb"><p class="kicker">Before the dive</p><h1>Bounty board</h1><p class="lead small">Pick one side goal for this dive, or skip it. If you don\u2019t finish it, you lose nothing.</p>
+ <div class="btyw">${L.map((id,i)=>{const B=BTY[id];return `<button class="btyn${B.hard?' hard':''}" data-act="btypick" data-i="${i}"><i class="pin"></i>${B.hard?'<em>Hard</em>':''}<b>${B.n}</b><span>${B.d}</span><small>${rw(B)}</small></button>`}).join('')}</div>
+ <button class="ghost" data-act="btyskip">Skip the bounty</button></section>`}
+VIEWS.bounty=vBounty;
+/* start: after picking a diver, on normal dives only (not the very first one, daily, fun or trench) */
+{const _nr=newRun;newRun=function(h,opts){const r=_nr.apply(this,arguments);try{const o=opts||{};if(S&&!S.daily&&!S.fun&&!S.trench&&!o.daily&&!o.fun&&(META.runs||0)>=1){S.btyPick=btyRoll();S.btyAfter=S.screen;S.screen='bounty';render()}}catch(e){}return r}}
+function btyLeave(){S.btyPick=null;S.screen=S.btyAfter&&S.btyAfter!=='bounty'?S.btyAfter:'map';S.btyAfter=null;render()}
+{const _act=act;act=function(a,ds){if(a==='btypick'){const id=S&&S.btyPick&&S.btyPick[+ds.i];if(id){S.bty={id,p:0,g0:S.deck.filter(c=>c.g).length,gold:S.gold};try{Snd.sfx('ui')}catch(e){}}btyLeave();save();return}
+ if(a==='btyskip'){try{Snd.sfx('ui')}catch(e){}btyLeave();save();return}
+ if(a==='btyinfo'){const b=S&&S.bty,B=b&&BTY[b.id];if(B)toast((b.done?'Done: ':b.fail?'Missed: ':'Bounty: ')+B.d);return}
+ if(a==='btycard'){const w=S&&S.reward;if(w&&w.bty&&!w.got.bty){const id=w.bty[+ds.i];if(id){S.deck.push(newCard(id));w.got.bty=1;try{Snd.sfx('ui')}catch(e){}render()}}return}
+ if(a==='btycskip'){const w=S&&S.reward;if(w){w.got.bty=1;render()}return}
+ return _act.apply(this,arguments)}}
+/* tracking */
+const btyK=()=>{const k=S&&S.combat;if(!k)return null;return k.bt=k.bt||{blk:0,pl:{},lost:0,ton:0}};
+{const _pc=playCard;playCard=function(i,t){const k=S&&S.combat,c=k&&k.hand&&k.hand[i];let id=c&&c.id;const r=_pc.apply(this,arguments);try{if(id&&k&&k.hand&&!k.hand.includes(c)){const b=btyK();if(b){if(/Gain [^.]*Block/i.test(C[id].d||''))b.blk=1;b.pl[k.turn]=(b.pl[k.turn]||0)+1;if(b.pl[k.turn]>=6)btyAdd('combo')}}}catch(e){}return r}}
+{const _hp=hurtP;hurtP=function(d){const h0=S&&S.hp;const r=_hp.apply(this,arguments);try{const b=btyK();if(b&&S.hp<h0)b.lost+=h0-S.hp}catch(e){}return r}}
+if(typeof loseHP==='function'){const _lh=loseHP;loseHP=function(){const h0=S&&S.hp;const r=_lh.apply(this,arguments);try{const b=btyK();if(b&&S.hp<h0)b.lost+=h0-S.hp}catch(e){}return r}}
+{const _ut=useTonic;useTonic=function(i){const inF=!!(S&&S.combat&&S.screen==='combat');const had=S&&S.potions&&S.potions[i];const r=_ut.apply(this,arguments);try{if(inF&&had&&!S.potions[i]){const b=btyK();if(b)b.ton=1}}catch(e){}return r}}
+{const _vp=ventPr;ventPr=function(){const n=_vp.apply(this,arguments);try{if(n>=10)btyAdd('dwren')}catch(e){}return n}}
+{const _sf=startFight;startFight=function(keys,kind){const r=_sf.apply(this,arguments);try{if(btyOn()&&S.bty.id==='lungs'&&(kind==='boss'||(S.combat&&S.combat.kind==='boss'))&&(S.ch||1)===1){if(S.hp>S.maxHp/2)btyAdd('lungs');else{S.bty.fail=1;toast('Bounty missed: Iron lungs.')}}}catch(e){}return r}}
+{const _wf=winFight;winFight=function(){const k=S&&S.combat;let b=null,kind=null,turn=0,hp=0;try{if(k){b=k.bt||{blk:0,lost:0,ton:0};kind=k.kind;turn=k.turn||0;hp=S.hp}}catch(e){}
+ try{if(k&&btyOn()){const id=S.bty.id;if(id==='clean'&&!b.blk)btyAdd('clean');if(id==='quick'&&turn<=3)btyAdd('quick');if(id==='hunt'&&kind==='elite')btyAdd('hunt');if(id==='untouched'&&kind==='elite'&&!b.lost)btyAdd('untouched');if(id==='notonic'&&kind==='boss'&&!b.ton)btyAdd('notonic');if(id==='thin'&&hp>0&&hp<=10)btyAdd('thin')}}catch(e){}
+ return _wf.apply(this,arguments)}}
+/* polled checks: big hit, shop spending, grafts, Glow and Venom; rare card pick on the next reward screen */
+{const _r=render;render=function(){try{if(S&&S.bty){if(btyOn()){const id=S.bty.id;
+  if(id==='big'&&(S.stats.big||0)>=30)btyAdd('big');
+  if(id==='salv')btySet('salv',Math.max(0,S.deck.filter(c=>c.g).length-(S.bty.g0||0)));
+  if(id==='shop'){const g=S.gold,l=S.bty.gold==null?g:S.bty.gold;if(S.screen==='shop'&&g<l)btyAdd('shop',l-g)}
+  if((id==='dmarla'||id==='dnix')&&S.combat&&S.combat.enemies){let m=0;for(const e of S.combat.enemies)if(e&&e.st)m=Math.max(m,id==='dmarla'?(e.st.glow||0):(e.st.venom||0));if(m>=(id==='dmarla'?10:15))btyAdd(id)}}
+  S.bty.gold=S.gold;
+  if(S.bty.rare&&S.screen==='reward'&&S.reward&&!S.reward.bty){S.reward.bty=rollCards(3,'rare');S.bty.rare=0}}}catch(e){}return _r.apply(this,arguments)}}
+{const _vr=vReward;vReward=function(){let h=_vr.apply(this,arguments);try{const w=S.reward;if(w&&w.bty&&w.bty.length&&!w.got.bty){const sec=`<h2 class="btyh">Bounty reward: pick a rare card</h2><div class="pick">${w.bty.map((id,i)=>`<div class="rwc jr2">${cardV(pv({id}),'btycard',i,'big')}</div>`).join('')}</div><button class="ghost" data-act="btycskip">Skip the rare card</button>`;h=h.replace('<div class="rwgo">',sec+'<div class="rwgo">')}}catch(e){}return h}}
+{const _rx=runXP;runXP=function(win){let x=_rx.apply(this,arguments);try{if(S&&S.bty&&S.bty.done&&BTY[S.bty.id])x+=BTY[S.bty.id].hard?30:15}catch(e){}return x}}
+{const _ve=vEnd;vEnd=function(win){let h=_ve.apply(this,arguments);try{if(S&&S.bty&&BTY[S.bty.id]){const B=BTY[S.bty.id];h=h.replace('</h1>',`</h1><p class="btyend${S.bty.done?' done':''}">Bounty: ${B.n} \u00b7 ${S.bty.done?'done, +'+(B.hard?30:15)+' XP':'not finished'}</p>`)}}catch(e){}return h}}
+
+VIEWS.reward=vReward;
+/* v150: treasure maps. Torn chart pieces stay on the account (up to 3). With 3, the next normal dive shows an X on one stop of a random chapter; reaching it opens a treasure: pick 1 of 3 big rewards, then the stop goes on as usual. */
+ACH.push(['xmark','X Marks the Spot','Find a sunken treasure.','g']);
+LOG.push({t:'The treasure chart',h:'Find a sunken treasure to read this page.',ok:()=>!!(META.tmapFound),d:'The chart was drawn by the Engine\u2019s last paymaster, who saw the spring was wound too tight and quietly moved the city\u2019s gold down into the trench, a little each night, in watertight brass chests. The flood came before the paymaster could come back for it. They tore the chart in pieces and gave one to each diver they trusted, so that only divers working together could ever find the X.'});
+const tmOk=()=>S&&!S.daily&&!S.fun&&!S.trench;
+function tmGive(why){if(!tmOk()||S.tmapX)return;const n=META.tmap||0;if(n>=3)return;META.tmap=n+1;S.tmapGot=(S.tmapGot||0)+1;try{saveMeta()}catch(e){}try{Snd.sfx('sparkle')}catch(e){}
+ try{toast(META.tmap>=3?'You found the last torn map piece. The chart is whole: on your next dive, look for the X on the map.':'You found a torn treasure map piece ('+META.tmap+' of 3).')}catch(e){}}
+{const _nr=newRun;newRun=function(h,opts){const r=_nr.apply(this,arguments);try{const o=opts||{};if(S&&tmOk()&&!o.daily&&!o.fun&&(META.tmap||0)>=3){const nch=Math.max(1,Math.min(3,CH.length-1));S.tmapX={ch:1+Math.floor(Math.random()*nch),at:Math.floor(Math.random()*1e6),done:0};setTimeout(()=>{try{toast('Your treasure chart is whole. Look for the X on the map in chapter '+S.tmapX.ch+'.')}catch(e){}},1200)}}catch(e){}return r}}
+function tmapK(){const x=S&&S.tmapX;if(!x||x.done||x.ch!==(S.ch||1)||!S.map||!S.map.nodes)return null;const N=S.map.nodes;if(x.k&&N[x.k])return x.k;
+ const E2=S.map.edges||[],ins=k=>E2.filter(e=>e[1]===k).length,outs=k=>E2.filter(e=>e[0]===k).length,MR=S.map.rows||8,wk=(typeof wreckK==='function'?wreckK():null);
+ let ks=Object.keys(N).filter(k=>{const n=N[k];return n.t!=='boss'&&n.t!=='chest'&&n.r>=2&&n.r<=MR-3&&k!==wk});if(!ks.length)ks=Object.keys(N).filter(k=>N[k].t!=='boss'&&N[k].r>=1);if(!ks.length)return null;
+ const side=ks.filter(k=>ins(k)===1&&outs(k)===1&&/^(fight|event)$/.test(N[k].t));const pool=(side.length?side:ks).sort();x.k=pool[x.at%pool.length];return x.k}
+function tmapV(xy,N){const k=tmapK();if(!k)return '';const[x,y]=xy(N[k]);const px=pxArt(['r.....r','rr...rr','.rr.rr.','..rrr..','.rr.rr.','rr...rr','r.....r'],{r:'#e0322a'},-10.5,-10.5,3);
+ return `<g class="tmx" aria-hidden="true" transform="translate(${(x-23).toFixed(1)} ${(y-14).toFixed(1)})"><rect x="-13" y="-13" width="26" height="26" rx="3" fill="#e8d4a0" stroke="#7a5a2a" stroke-width="2" transform="rotate(-8)"/><g class="tmxg">${px}</g></g>`}
+{const _wv=wreckV;wreckV=function(xy,N){let o='';try{o=_wv.apply(this,arguments)}catch(e){}try{o+=tmapV(xy,N)}catch(e){}return o}}
+{const _en=enterNode;enterNode=function(k){try{if(tmapK()===k){S.tmapX.done=1;S.tmapX.go=k;S.tmapX.sk=0;S.screen='treasure';try{Snd.sfx('sparkle')}catch(e){}render();return}const n=S.map&&S.map.nodes[k];if(n&&n.t==='chest'&&Math.random()<.1)setTimeout(()=>tmGive('chest'),900)}catch(e){}return _en.apply(this,arguments)}}
+{const _wf=winFight;winFight=function(){const el=S&&S.combat&&S.combat.kind==='elite';const r=_wf.apply(this,arguments);try{if(el&&Math.random()<.25)tmGive('elite')}catch(e){}return r}}
+{const _ed=evDone;evDone=function(t){const r=_ed.apply(this,arguments);try{if(S&&S.event&&!S.event.tmr){S.event.tmr=1;if(Math.random()<.05)tmGive('event')}}catch(e){}return r}}
+function tmRare(){const p=Object.keys(R).filter(k=>relicOK(k)&&(R[k].t||'c')==='r');return p.length?pick(p):rollRelic('chest')}
+function tmChest(open){const rows=['..kkkkkkkkkk..','.kyYYYYYYYYyk.','kyybbbbbbbbyyk','kybbbbyybbbbyk','kkkkkkyykkkkkk','kybbbbyybbbbyk','kybbbbbbbbbbyk','kybbbbbbbbbbyk','kyyyyyyyyyyyyk','.kkkkkkkkkkkk.'],pal={k:'#2a1606',y:'#e8b440',Y:'#fff0a0',b:'#8a4a1c'};
+ return `<svg class="tmchest${open?' open':''}" viewBox="0 0 56 48" aria-hidden="true"><g class="tmglow"><ellipse cx="28" cy="20" rx="20" ry="12" fill="#ffe07a" opacity=".55"/></g><g class="tmcoins">${pxArt(['.y.Y.y..y.','yYyyYyyYyy'],{y:'#ffd24a',Y:'#fff6b0'},8,15,4)}</g><g class="tmbody">${pxArt(rows.slice(4),pal,0,16,4)}</g><g class="tmlid">${pxArt(rows.slice(0,4),pal,0,0,4)}</g></svg>`}
+const tmNames=a=>a.length===2&&a[0]===a[1]?'two '+a[0]+' cards':a.join(' and ');
+function vTreasure(){const x=S.tmapX||{},bg=PXI('arena-r1-'+['canal-bridge','smelter-floor','leviathan-ribs'][Math.min(3,S.ch||1)-1]);
+ if(!x.opts){const up=S.deck.map((c,i)=>i).filter(i=>canUp(S.deck[i]));x.opts={r:tmRare(),t:pick(Object.keys(T)),u:shuffle(up).slice(0,2)}}
+ const o=x.opts,rr=o.r&&R[o.r],ups=(o.u||[]).map(i=>S.deck[i]&&C[S.deck[i].id]?C[S.deck[i].id].n:'').filter(Boolean);
+ const pick3=x.took?`<p class="lead">You took ${x.took}. The chest sinks back into the sand, empty.</p><div class="row"><button class="pri big" data-act="tmswim">Swim on</button></div>`:
+ `<p class="mute">Take one thing:</p><div class="choices">${rr?`<button class="choice" data-act="tmtake" data-v="r"><b>${rr.n}</b><span>A rare keepsake. ${kwify(rr.d||'')}</span></button>`:''}<button class="choice" data-act="tmtake" data-v="g"><b>150 gold and ${T[o.t]?(/^[AEIOU]/.test(T[o.t].n)?'an ':'a ')+T[o.t].n:'a tonic'}</b><span>The paymaster\u2019s coins, and a sealed flask.</span></button>${ups.length?`<button class="choice" data-act="tmtake" data-v="u"><b>Upgrade ${ups.length} cards</b><span>${tmNames(ups)}.</span></button>`:''}</div>`;
+ return `<section class="scene tmscene"><div class="pic wide wpic tmpic${x.sk?' sk':''}" data-act="tmskip" style="background-image:url(${bg})"><div class="tmsand"></div>${tmChest(1)}<i class="wbb"></i><i class="wbb"></i><i class="wbb"></i><div class="wdv">${idl(hero(),'rest')}</div><span class="tmtap">Tap to skip</span></div>
+ <h1>X marks the spot</h1><p class="lead">The torn chart was right. Under the sand at the X is one of the paymaster\u2019s brass chests.</p>${pick3}</section>`}
+VIEWS.treasure=vTreasure;
+{const _ac=act;act=function(a,ds){if(a==='tmskip'){if(S&&S.tmapX&&!S.tmapX.sk){S.tmapX.sk=1;render()}return}
+ if(a==='tmtake'){const x=S&&S.tmapX;if(!x||x.took||!x.opts)return;const o=x.opts;
+  if(ds.v==='r'&&o.r&&R[o.r]){gainRelic(o.r);x.took=R[o.r].n}
+  else if(ds.v==='g'){S.gold+=150;let t='150 gold';if(T[o.t]){if(givePot(o.t))t+=' and the '+T[o.t].n;else{potGive(o.t);t+=' and the '+T[o.t].n}}x.took=t;try{Snd.juice('coin')}catch(e){}}
+  else if(ds.v==='u'){const n=(o.u||[]).map(i=>upCard(i)).filter(Boolean);x.took=n.length?'upgrades for '+tmNames(n):'nothing'}else return;
+  META.tmap=0;META.tmapFound=(META.tmapFound||0)+1;try{saveMeta()}catch(e){}try{achGet('xmark')}catch(e){}render();return}
+ if(a==='tmswim'){const x=S.tmapX,k2=x&&x.go;if(x)x.go=null;if(k2)enterNode(k2);else{S.screen='map';render()}return}
+ return _ac.apply(this,arguments)}}
+{const _ve=vEnd;vEnd=function(win){let h=_ve.apply(this,arguments);try{if(S&&S.tmapGot&&!S.tmapX)h=h.replace('</h1>',`</h1><p class="tmend">You found ${S.tmapGot>1?S.tmapGot+' torn map pieces':'a torn map piece'} \u00b7 ${META.tmap||0} of 3${(META.tmap||0)>=3?', the chart is whole':''}</p>`);else if(S&&S.tmapX&&S.tmapX.took)h=h.replace('</h1>','</h1><p class="tmend">You found the sunken treasure.</p>')}catch(e){}return h}}
+
+/* v150: pets that grow. The pet you bring earns 1 XP a dive plus 1 per boss; levels at 3/8/15/25 XP; level 3 learns a small trick, level 5 makes it a bit stronger. Normal dives only (not daily, fun or race). */
+const PLV=[0,3,8,15,25];
+const PTR={jelly:['zaps a random monster for 2 at the start of each fight','for 3'],scarf:['you start each fight with 2 Block','3 Block'],medal:['pinches the first monster for 2 at the start of each fight','for 3'],fish:['puts 1 Glow on a random monster at the start of each fight','2 Glow'],kelp:['heals 2 HP after each fight','3 HP'],pearls:['finds 5 extra gold after each fight','8 gold'],vial:['25% chance to find a tonic at the start of each chapter','40%'],urchin:['the first time a monster hits you each fight, it takes 2 back','3 back'],coins:['shop prices 5% lower','8% lower'],tooth:['makes a random monster Exposed for 1 turn at the start of each fight','2 turns'],tcrown:['1 extra energy on the first turn of boss fights','elite fights too']};
+function petXP(id){return ((META.petxp||{})[id])||0}
+function petLv(id){const x=petXP(id);let l=1;for(let i=1;i<PLV.length;i++)if(x>=PLV[i])l=i+1;return l}
+function petNext(id){const l=petLv(id);return l>=5?0:PLV[l]}
+function petTrick(id){const t=PTR[id];if(!t)return '';return t[0]+(petLv(id)>=5?' (now '+t[1]+')':'')}
+/* the trick is live only in normal dives, for the pet brought at the start */
+function petOn(){return S&&S.petId&&PTR[S.petId]&&petLv(S.petId)>=3?S.petId:''}
+const pet5=()=>petLv(S.petId)>=5;
+function petFx(uid,t){try{addFx(uid,t,'st')}catch(e){}}
+{const _nr=newRun;newRun=function(h,opts){const r=_nr.apply(this,arguments);try{const o=opts||{};if(S&&!S.daily&&!S.fun&&!S.trench&&!o.daily&&!o.fun){const id=META.acc&&META.acc[hero()];if(id&&ACC.find(a=>a.id===id)){S.petId=id;S.petCh=S.ch||1;petChap()}}}catch(e){}return r}}
+function petChap(){if(petOn()!=='vial')return;if(Math.random()<(pet5()?.4:.25)){const ids=Object.keys(T);const id=ids[Math.floor(Math.random()*ids.length)];try{potGive(id);toast('Your Tonic slime found a '+T[id].n+'.')}catch(e){}}}
+{const _sf=startFight;startFight=function(){const r=_sf.apply(this,arguments);try{const id=petOn(),k=S.combat;if(id&&k){k.petHit=0;const al=k.enemies.filter(e=>e.hp>0),n5=pet5();
+ const nick=(t,n,w)=>{if(!t)return;const d=Math.min(n,Math.max(0,t.hp-1));if(d>0){t.hp-=d;addFx(t.uid,'-'+d+' '+w,'dmg')}};
+ if(id==='jelly')nick(pick(al),n5?3:2,'Zap!');
+ if(id==='medal')nick(al[0],n5?3:2,'Pinch!');
+ if(id==='scarf'){k.p.block+=n5?3:2;petFx('p','+'+(n5?3:2)+' Block')}
+ if(id==='fish'&&al.length){const t=pick(al);t.st.glow=(t.st.glow||0)+(n5?2:1);petFx(t.uid,'+'+(n5?2:1)+' Glow')}
+ if(id==='tooth'&&al.length){const t=pick(al);t.st.exp=Math.max(t.st.exp||0,n5?2:1);petFx(t.uid,'Exposed')}
+ }}catch(e){}return r}}
+{const _st=startTurn;startTurn=function(){const r=_st.apply(this,arguments);try{const k=S.combat;if(petOn()==='tcrown'&&k&&k.turn===1&&(k.kind==='boss'||(k.kind==='elite'&&pet5()))){k.energy++;petFx('p','+1 energy')}}catch(e){}return r}}
+{const _ce=calcE;calcE=function(e){window.__petE=e;return _ce.apply(this,arguments)}}
+{const _hp=hurtP;hurtP=function(d){const e=window.__petE,h0=S&&S.hp;window.__petE=null;const r=_hp.apply(this,arguments);try{const k=S.combat;if(e&&k&&petOn()==='urchin'&&!k.petHit&&S.hp<h0&&e.hp>0&&k.enemies.includes(e)){k.petHit=1;dealTo(e,pet5()?3:2)}}catch(x){}return r}}
+{const _rd=render;render=function(){const r=_rd.apply(this,arguments);window.__petE=null;try{if(S&&S.petId&&(S.ch||1)!==S.petCh){S.petCh=S.ch||1;petChap()}}catch(e){}return r}}
+{const _wf=winFight;winFight=function(){const id=petOn(),n5=id&&pet5(),had=!!(S&&S.combat);const r=_wf.apply(this,arguments);try{if(had&&id==='kelp'&&S.hp>0){const n=n5?3:2;S.hp=Math.min(S.maxHp,S.hp+n);toast('Your Kelp snail healed '+n+' HP.')}if(had&&id==='pearls'){const n=n5?8:5;S.gold+=n;toast('Your Pearl clam found '+n+' gold.')}}catch(e){}return r}}
+{const _gs=genShop;genShop=function(){const r=_gs.apply(this,arguments);try{if(petOn()==='coins'&&S.shop){const m=pet5()?.92:.95,f=x=>Math.round(x*m);['cards','ncards','relics','pots'].forEach(g=>(S.shop[g]||[]).forEach(o=>o.p=f(o.p)));if(S.shop.rm)S.shop.rm=f(S.shop.rm);if(S.shop.up)S.shop.up=f(S.shop.up)}}catch(e){}return r}}
+{const _er=endRun;endRun=function(win){const go=S&&!S.ended&&S.petId;let id,l0,x0;if(go){id=S.petId;l0=petLv(id);x0=petXP(id)}const r=_er.apply(this,arguments);try{if(go){const g=1+Math.min(3,S.stats.bosses||0);META.petxp=META.petxp||{};META.petxp[id]=x0+g;S.petUp={id,g,l0,l1:petLv(id),x:x0+g};saveMeta()}}catch(e){}return r}}
+{const _ve=vEnd;vEnd=function(win){let h=_ve.apply(this,arguments);try{const u=S&&S.petUp,a=u&&ACC.find(z=>z.id===u.id);if(a){const nx=petNext(u.id),up=u.l1>u.l0;const what=up?(u.l1===3?' and learned a trick: '+PTR[u.id][0]:u.l1===5?' and its trick got stronger: '+PTR[u.id][1]:u.l1===2?' and got a sparkle':' and got gold trim'):'';
+ h=h.replace('</h1>',`</h1><p class="petend${up?' up':''}">${up?'<b>Level up!</b> ':''}${a.n} ${up?'grew to level '+u.l1+what:'+'+u.g+' pet XP'}${nx?' \u00b7 '+u.x+'/'+nx+' XP':' \u00b7 max level'}</p>`)}}catch(e){}return h}}
+{const _as=accSvg;accSvg=function(h,svg,id){const out=_as.apply(this,arguments);try{const l=petLv(id);if(l>=2)return out.replace('<g class="acc">',`<g class="acc pl${l>=4?4:2}">`)}catch(e){}return out}}
+{const _gr=gearRow;gearRow=function(h){let o=_gr.apply(this,arguments);try{o=o.replace(/(data-act="acc" data-id="(\w+)"[^>]*>[\s\S]*?<b>[^<]*<\/b>)/g,(m,a,id)=>{if(!id)return m;const l=petLv(id),nx=petNext(id),x=petXP(id),pc=nx?Math.round(100*(x-PLV[l-1])/(nx-PLV[l-1])):100;return a+`<span class="plv">Lv ${l}</span><span class="pbar"><i style="width:${pc}%"></i></span>`});const cur=META.acc&&META.acc[h];const a=cur&&ACC.find(z=>z.id===cur);if(a){const l=petLv(cur),nx=petNext(cur);const t=l>=3?`Trick: ${petTrick(cur)}.`:`Learns a trick at level 3. 1 XP a dive, +1 per boss.`;o=o.replace(/unlocked<\/small><\/p>/,`unlocked</small><span class="ptrick"><b>${a.n}, level ${l}</b> ${nx?'('+petXP(cur)+'/'+nx+' XP)':'(max level)'}. ${t}</span></p>`)}}catch(e){}return o}}
+
+
 }
+
 
 ;(function(){/* v140 cardFit: shrink card text so it fits under full-size art */
 function fitOne(c){if(c.closest('.s-combat .hand'))return;const txs=c.querySelectorAll('.tx');for(const tx of txs){if(tx.offsetParent===null)continue;const sp=tx.firstElementChild;if(!sp)continue;const key=tx.clientWidth+'x'+tx.clientHeight+':'+sp.textContent.length;if(tx.dataset.fk===key)continue;tx.style.fontSize='';tx.classList.remove('ffit');let fs=parseFloat(getComputedStyle(tx).fontSize)||12,n=0;if(sp.offsetHeight>tx.clientHeight+1)tx.classList.add('ffit');while(sp.offsetHeight>tx.clientHeight+1&&fs>7.5&&n++<14){fs-=.5;tx.style.fontSize=fs+'px'}tx.dataset.fk=key}}
