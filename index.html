@@ -2198,6 +2198,25 @@ body.deskz .lbp{zoom:var(--dz,1);width:min(440px,calc(34vw / var(--dz,1)))}
 body.deskz .lbseat .lbnm{font-size:1.75vh;padding:.1vh .9vh}
 body.deskz .lbseat .lbrd{font-size:1.45vh;padding:0 .8vh}
 body.deskz .lbseat .lbem{font-size:1.5vh}
+/* v153: shared map for Dive together */
+.cowrap{width:100%;display:flex;justify-content:center;margin:0 0 6px}
+.cobar{width:min(100%,640px);box-sizing:border-box;background:linear-gradient(#0b2a30ee,#041418f2);border:1px solid #e0ac4566;border-radius:12px;padding:6px 8px 6px;display:flex;flex-wrap:wrap;gap:5px}
+.cobar .coc{flex:1 1 calc(50% - 5px);min-width:0;display:grid;grid-template-columns:22px 1fr;grid-template-rows:auto auto;column-gap:6px;align-items:center;padding:3px 6px;border-radius:8px;background:#ffffff08}
+.cobar .coc img{grid-row:1/3;width:22px;height:22px;image-rendering:pixelated}
+.cobar .coc b{font-size:12px;color:#ffe7a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cobar .coc b small{color:#9fd8cf;font-weight:600}
+.cobar .coc small{font-size:11px;color:#cfe7e3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cobar .coc.me{background:#ffd76a14;box-shadow:inset 0 0 0 1px #ffd76a55}
+.cobar .coc.off{opacity:.5}
+.cobar .coln{flex:1 1 100%;margin:2px 2px 0;font-size:12.5px;color:#ffe7a0;text-align:center}
+.covt{pointer-events:none}
+@media (min-width:560px){.cobar .coc{flex:1 1 calc(25% - 5px)}}
+body.deskz .cowrap{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:40;margin:0;width:auto;zoom:var(--dz,1)}
+body.deskz .cobar{width:min(calc(52vw / var(--dz,1)),720px);padding:4px 6px}
+body.deskz .cobar .coc{flex:1 1 calc(25% - 5px);padding:2px 5px}
+body.deskz .cobar .coln{margin:1px 0 0;font-size:12px}
+body.deskz .cobar .coc b{font-size:13px}
+body.deskz .cobar .coc small{font-size:12px}
 </style>
 </head>
 <body>
@@ -8196,7 +8215,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 152</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 153</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -10175,7 +10194,7 @@ function mpConnect(code){mpClose();MP.code=code;MP.peers={};MP.ok=0;MP.msg='Conn
   if(m.event==='phx_reply'&&m.topic===mpTopic()){if(m.payload&&m.payload.status==='ok'){if(!MP.ok){MP.ok=1;MP.msg='';mpCast('hi',mpMe());mpRedraw()}}else{MP.msg='The online connection said no. Try again in a moment.';mpRedraw()}}
   if(m.event==='broadcast'&&m.payload){const e=m.payload.event,p=m.payload.payload||{};if(!p.id||p.id===MP.id)return;
    if(e==='bye'){delete MP.peers[p.id];mpRedraw();return}
-   if(e==='go'){if(Array.isArray(p.seats)&&p.seats.includes(MP.id))mpGo(p.code||MP.code,false);return}
+   if(e==='go'){if(Array.isArray(p.seats)&&p.seats.some(x=>(x&&x.id||x)===MP.id))mpGo(p.code||MP.code,false,p.seats);return}
    const old=MP.peers[p.id];MP.peers[p.id]={id:p.id,name:String(p.name||'Diver').slice(0,16),h:HEROES[p.h]?p.h:'wren',r:p.r?1:0,host:p.host?1:0,at:+p.at||Date.now(),t:Date.now()};
    if(!MP.seen[p.id])MP.seen[p.id]=Date.now();
    if(e==='hi'&&!old)mpCast('st',mpMe());
@@ -10187,10 +10206,11 @@ function mpLeave(){if(MP.code&&MP.ok)mpCast('bye',{id:MP.id});MP.code=null;mpClo
 function mpCode(){let c='';for(let i=0;i<4;i++)c+=RCH[Math.floor(Math.random()*RCH.length)];return c}
 function mpHostRoom(){MP.host=1;mpConnect(mpCode());render()}
 function mpJoinRoom(v){const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(c.length!==4){toast('Type the 4-letter code from your friend.');return}MP.host=0;mpConnect(c);render()}
-function mpGo(code,first){const seats=mpSeats();if(first){if(seats.length<2){toast('Wait for at least one friend to join.');return}if(!seats.every(p=>p.r)){toast('Everyone needs to tap Ready first.');return}mpCast('go',{id:MP.id,code,seats:seats.map(p=>p.id)})}
- const h=mpHero(),nm=mpMe().name;MP.open=0;mpClose();MP.code=null;MP.peers={};MP.seen={};MP.ready=0;MP.host=0;
+function mpGo(code,first,seatsIn){const seats=mpSeats();const crew=(seatsIn&&seatsIn.length&&typeof seatsIn[0]==='object')?seatsIn:seats.map(p=>({id:p.id,name:p.name,h:p.h}));if(first){if(seats.length<2){toast('Wait for at least one friend to join.');return}if(!seats.every(p=>p.r)){toast('Everyone needs to tap Ready first.');return}mpCast('go',{id:MP.id,code,seats:crew})}
+ const h=mpHero(),nm=mpMe().name,myId=MP.id;MP.open=0;mpClose();MP.code=null;MP.peers={};MP.seen={};MP.ready=0;MP.host=0;
  try{RACE.name=nm;RACE.hero=h;RACE.host=0;raceConnect(code);raceGo(false)}catch(e){showTitle=false;newRun(h,{seed:seedFrom('race-'+code)})}
- setTimeout(()=>{try{toast('You\u2019re diving together: same map, same monsters. The top shows how deep your friends are.')}catch(e){}},300)}
+ try{if(typeof coStart==='function'&&S)coStart(code,crew,myId)}catch(e){}
+ setTimeout(()=>{try{toast('You\u2019re diving together. Tap the stop you want on the map: the group goes where most of you point.')}catch(e){}},300)}
 setInterval(()=>{try{if(MP.code&&MP.ok){mpCast('st',mpMe());const n=Object.keys(MP.peers).length;for(const k in MP.peers)if(Date.now()-MP.peers[k].t>20000)delete MP.peers[k];if(Object.keys(MP.peers).length!==n)mpRedraw()}}catch(e){}},4000);
 const MPX=[24.1,41.7,59.2,76.8];
 function vLobby(){const now=Date.now(),on=typeof csOn==='function'&&csOn(),seats=MP.code?mpSeats():[],full=mpFull();
@@ -10220,6 +10240,59 @@ function vLobby(){const now=Date.now(),on=typeof csOn==='function'&&csOn(),seats
  if(a==='mpleave'){mpLeave();render();return}
  }catch(e){}return _act.apply(this,arguments)}}
 addEventListener('beforeunload',()=>{try{if(MP.code&&MP.ok)mpCast('bye',{id:MP.id})}catch(e){}});
+
+/* v153 multiplayer stage 2: the shared map. Everyone in a Dive together group moves through the map together. Each player taps the stop they want; the group goes where most players point (the host's pick breaks a tie, and a 20 second timer stops the group from waiting forever). Each player plays out the stop on their own (fights, shops, air pockets, events and rewards), and the group votes again once everyone is back on the map. Chapter maps are the same for everyone. */
+const CO={ws:null,ok:0,code:null,ref:0,hb:0,peers:{},tAll:0,last:null,t0:0};
+const coTopic=()=>'realtime:tw-mp-'+CO.code;
+function coSend(o){try{if(CO.ws&&CO.ws.readyState===1)CO.ws.send(JSON.stringify({...o,ref:String(++CO.ref)}))}catch(e){}}
+function coCast(ev,p){coSend({topic:coTopic(),event:'broadcast',payload:{type:'broadcast',event:ev,payload:p}})}
+const coOn=()=>!!(S&&S.coop&&S.coop.code);
+function coMe(){const c=S.coop;return {id:c.me,step:c.step,ch:S.ch||1,v:c.vote||null,scr:S.screen,hp:Math.max(0,S.hp),mx:S.maxHp,sank:S.screen==='over'||S.hp<=0?1:0,win:S.screen==='win'?1:0}}
+function coConnect(code){coClose();CO.code=code;CO.ok=0;CO.t0=Date.now();
+ let ws;try{ws=new WebSocket(mpUrl())}catch(e){return}CO.ws=ws;
+ ws.onopen=()=>{coSend({topic:coTopic(),event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false}}});clearInterval(CO.hb);CO.hb=setInterval(()=>coSend({topic:'phoenix',event:'heartbeat',payload:{}}),25000)};
+ ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
+  if(m.event==='phx_reply'&&m.topic===coTopic()&&m.payload&&m.payload.status==='ok'&&!CO.ok){CO.ok=1;coSay()}
+  if(m.event==='broadcast'&&m.payload&&coOn()){const e=m.payload.event,p=m.payload.payload||{};if(!p.id||p.id===S.coop.me)return;
+   if(e==='cs'){const old=CO.peers[p.id];CO.peers[p.id]={...p,t:Date.now()};if(p.last)coApply(p.last);if(!old||old.v!==p.v||old.scr!==p.scr||old.step!==p.step||old.sank!==p.sank)coRedraw();coDecide()}
+   if(e==='mv')coApply(p)}};
+ ws.onclose=()=>{CO.ok=0;clearInterval(CO.hb);if(CO.ws===ws){CO.ws=null;setTimeout(()=>{if(coOn()&&!CO.ws)coConnect(S.coop.code)},4000)}};
+ ws.onerror=()=>{}}
+function coClose(){const w=CO.ws;CO.ws=null;clearInterval(CO.hb);try{w&&w.close()}catch(e){}}
+function coSay(){if(!coOn()||!CO.ok)return;const me=coMe();if(coIsHost()){if(CO.last)me.last=CO.last;if(CO.tAll)me.rem=Math.max(0,20000-(Date.now()-CO.tAll))}coCast('cs',me)}
+function coRedraw(){try{if(coOn()&&S.screen==='map'&&!showTitle&&!pickHero&&!busy)render()}catch(e){}}
+/* the group: seats in lobby order; a player who sank, surfaced or went silent for a minute no longer holds the group up */
+function coCrew(){const c=S.coop,now=Date.now();return c.seats.map(s=>{if(s.id===c.me)return {...s,me:1,...coMe(),live:1};const p=CO.peers[s.id];return {...s,...(p||{}),live:p?now-p.t<60000:now-CO.t0<60000,wait:!p}})}
+const coActive=x=>x.live&&!x.sank&&!x.win;
+function coIsHost(){const a=coCrew().filter(coActive);return !!(a.length&&a[0].me)}
+const coReady=x=>x.scr==='map'&&x.step===S.coop.step&&x.ch===(S.ch||1);
+function coDecide(){if(!coOn()||!coIsHost()||S.screen!=='map')return;const a=coCrew().filter(coActive);if(!a.every(coReady)){CO.tAll=0;return}
+ const av=avail(),votes=a.map(x=>x.v).filter(v=>v&&av.includes(v));if(!votes.length){CO.tAll=0;return}
+ if(votes.length<a.length){if(!CO.tAll){CO.tAll=Date.now();coRedraw()}if(Date.now()-CO.tAll<20000)return}
+ const n={};votes.forEach(v=>n[v]=(n[v]||0)+1);const top=Math.max(...Object.values(n)),tied=Object.keys(n).filter(k=>n[k]===top);const mine=S.coop.vote;
+ const k=tied.length===1?tied[0]:tied.includes(mine)?mine:a.map(x=>x.v).find(v=>tied.includes(v));
+ const mv={id:S.coop.me,step:S.coop.step,ch:S.ch||1,k};CO.last=mv;coCast('mv',mv);coApply(mv)}
+function coApply(mv){if(!coOn()||!mv||mv.step!==S.coop.step||mv.ch!==(S.ch||1)||S.screen!=='map'||busy)return;if(!avail().includes(mv.k))return;
+ S.coop.step++;S.coop.vote=null;CO.tAll=0;if(!coIsHost())CO.last=null;try{Snd.sfx('nodePick')}catch(e){}if(!mapSwim(mv.k))enterNode(mv.k);setTimeout(coSay,200)}
+function coStart(code,seats,me){S.coop={code,seats:seats.slice(0,4).map(s=>({id:s.id,name:String(s.name||'Diver').slice(0,16),h:HEROES[s.h]?s.h:'wren'})),me,step:0,vote:null};delete S.wreck;S.tmapX=null;S.coop.n=S.coop.seats.length;try{save()}catch(e){}coConnect(code)}
+setInterval(()=>{try{if(coOn()){if(!CO.ws&&S.screen!=='over'&&S.screen!=='win')coConnect(S.coop.code);coSay();coDecide();if(S.screen==='map'&&(CO.tAll||Object.values(CO.peers).some(p=>p.rem)))coRedraw()}else if(CO.ws&&(!S||!S.coop))coClose()}catch(e){}},1000);
+/* how a friend's status reads */
+function coStat(x){if(!x.live)return x.me?'':'No signal';if(x.wait)return 'Connecting';if(x.sank)return 'Sank';if(x.win)return 'Surfaced';if(x.ch!==(S.ch||1)&&x.scr!=='map')return 'Between chapters';
+ return {combat:'In a fight',shop:'Shopping',rest:'Air pocket',event:'Event',reward:'Picking a reward',chest:'Chest',bless:'With the Keeper',chapter:'Between chapters',bounty:'Bounty board',wreck:'Wreck',treasure:'Treasure'}[x.scr]||(x.scr==='map'?(x.step===S.coop.step?(x.v?'Picked':'Picking'):'Moving'):'Busy')}
+function coBar(){const crew=coCrew(),a=crew.filter(coActive),wait=a.filter(x=>!coReady(x)),av=avail(),voted=a.filter(x=>coReady(x)&&x.v&&av.includes(x.v));
+ let line;if(wait.length)line='Waiting for '+wait.map(x=>esc18(x.name)).join(', ')+' to finish their stop.';
+ else if(!voted.length)line='Tap the stop you want. The group goes where most of you point.';
+ else if(voted.length<a.length){let s=20;if(coIsHost()){if(CO.tAll)s=Math.max(0,20-Math.floor((Date.now()-CO.tAll)/1000))}else{const h=a.find(x=>!x.me&&x.rem!=null&&x.t);if(h)s=Math.max(0,Math.ceil((h.rem-(Date.now()-h.t))/1000))}line=(S.coop.vote?'Waiting for the others to pick.':'Tap the stop you want.')+` Moving in ${s} s.`}
+ else line='Everyone picked. Moving\u2026';
+ return `<div class="cobar">${crew.map(x=>`<div class="coc${x.me?' me':''}${!x.live||x.sank?' off':''}"><img src="${HELM[x.h]||HELM.wren}" alt=""><b>${esc18(x.name)}${x.me?' <small>(you)</small>':''}</b><small>${coStat(x)}${x.mx&&!x.sank?' \u00b7 '+x.hp+'/'+x.mx:''}</small></div>`).join('')}<p class="coln">${line}</p></div>`}
+{const _vm=VIEWS.map;VIEWS.map=function(){let h=_vm.apply(this,arguments);try{if(coOn()){const crew=coCrew().filter(x=>x.live&&!x.sank&&coReady(x)&&x.v),by={};crew.forEach(x=>{(by[x.v]=by[x.v]||[]).push(x)});
+  for(const k in by){const L=by[k],w=18,html=`<g class="covt">${L.map((x,i)=>`<g transform="translate(${(i-(L.length-1)/2)*(w+3)} -31)"><circle r="${w/2+3}" fill="${x.me?'#ffd76a':'#0b2a30'}" stroke="#e0ac45" stroke-width="1.5"/><image href="${HELM[x.h]||HELM.wren}" x="${-w/2}" y="${-w/2}" width="${w}" height="${w}" style="image-rendering:pixelated"/></g>`).join('')}</g>`;
+   h=h.replace(new RegExp('(<g class="node[^>]*data-k="'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'"[^>]*>)'),'$1'+html)}
+  h=h.replace('<div class="mapwrap','<div class="cowrap">'+coBar()+'</div><div class="mapwrap')}}catch(e){}return h}}
+{const _act=act;act=function(a,ds){try{if(a==='node'&&coOn()&&S.screen==='map'){if(!avail().includes(ds.k))return;if(S.coop.vote!==ds.k){S.coop.vote=ds.k;try{Snd.sfx('ui')}catch(e){}coSay();render();setTimeout(coDecide,50)}return}}catch(e){}return _act.apply(this,arguments)}}
+{const _gm=genMap;genMap=function(){if(S&&S.coop&&S.coop.code){const rs=S.rs;S.rs=seedFrom('mp-'+S.coop.code+'-ch'+(S.ch||1));try{return _gm.apply(this,arguments)}finally{S.rs=rs}}return _gm.apply(this,arguments)}}
+
+{const _rp=rPill;rPill=function(){if(coOn()){const el=document.getElementById('racePill');if(el)el.remove();return}return _rp.apply(this,arguments)}}
 
 
 
