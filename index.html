@@ -2157,6 +2157,47 @@ html.calm .tkbadge .pop{animation:none}
 .info.tkbi{color:#ffe7a0}
 .info.tkbi .tkbx{margin-left:8px;padding:2px 10px;border-radius:10px;border:1px solid #ffd76a88;background:#0b2a30;color:#ffe7a0;font:inherit;font-size:.9em;cursor:pointer;pointer-events:auto}
 .title.pick .hpicks.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* v152: Dive together lobby inside the sub */
+.title.lobby{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:12px 12px 28px;min-height:100%;box-sizing:border-box;overflow-y:auto;background:#041418}
+.lbsc{position:relative;flex:none;width:min(100%,60vh,560px);aspect-ratio:1/1;background-size:cover;background-position:center;image-rendering:pixelated;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px #e0ac4566,0 10px 30px #000c}
+.lbsc .lbglow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#4fe0d01a,transparent 60%);pointer-events:none}
+.lbseat{position:absolute;bottom:7.5%;width:19%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.lbseat .lbdk{position:absolute;left:-10%;right:-10%;bottom:4%;height:210%;background:radial-gradient(ellipse at 50% 62%,#000000b0,transparent 68%)}
+.lbseat .lblt{position:absolute;left:-25%;right:-25%;bottom:0;height:200%;background:radial-gradient(ellipse at 50% 70%,#ffcf7a3a,transparent 65%)}
+.lbseat .lbem{position:relative;margin-bottom:46%;font-size:clamp(8px,1.7vh,12px);color:#cfe7e3;opacity:.55;text-shadow:0 1px 2px #000;white-space:nowrap}
+.lbseat .lbdv{position:relative;display:block;width:118%;order:2}
+.lbseat .lbdv>svg{display:block;width:100%;height:auto;overflow:visible}
+.lbseat .lbnm{position:relative;order:1;margin-bottom:-2%;padding:1px 7px;border-radius:9px;background:#041418d0;border:1px solid #e0ac4588;color:#ffe7a0;font-size:clamp(9px,1.8vh,13px);font-weight:700;white-space:nowrap;max-width:150%;overflow:hidden;text-overflow:ellipsis}
+.lbseat .lbnm small{color:#9fd8cf;font-weight:600}
+.lbseat.me .lbnm{border-color:#ffd76a;box-shadow:0 0 8px #ffd76a66}
+.lbseat .lbrd{position:relative;order:3;margin-top:-4%;padding:0 6px;border-radius:8px;background:#1d5a2e;color:#b8ffcc;font:700 clamp(8px,1.6vh,11px) system-ui,sans-serif;font-style:normal}
+.lbseat .lbrd.no{background:#2a3a3c;color:#cfe}
+.lbseat.new .lbdv{animation:lbIn 1.1s ease-out}
+.lbseat.new .lbnm,.lbseat.new .lbrd{animation:lbFade 1.1s ease-out}
+@keyframes lbIn{0%{transform:translateY(-120%);opacity:0}45%{opacity:1}75%{transform:translateY(4%)}100%{transform:none}}
+@keyframes lbFade{0%,60%{opacity:0}100%{opacity:1}}
+html.calm .lbseat.new .lbdv,html.calm .lbseat.new .lbnm,html.calm .lbseat.new .lbrd{animation:none}
+.lbp{flex:none;width:min(100%,560px);box-sizing:border-box;background:linear-gradient(#0b2a30e8,#041418f0);border:1px solid #e0ac4555;border-radius:14px;padding:10px 14px 12px;text-align:left}
+.lbp h2{margin:2px 0 6px;font-size:1.25em}
+.lbp p{margin:4px 0 8px}
+.lbp .lbcode{letter-spacing:.18em;color:#ffd76a;font-size:1.15em}
+.lbp .lbh{margin:6px 0 4px;font-weight:700;color:#e0ac45;font-size:.92em}
+.lbp .lbhs{display:flex;flex-wrap:wrap;gap:6px}
+.lbp .lbhs button{padding:6px 12px}
+.lbp .lbb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.lbp .lbb .dim{opacity:.55}
+.lbp .lbw{min-height:1em;margin:4px 0 0}
+.lbp .dline{margin:8px 0}
+@media (min-width:560px) and (min-aspect-ratio:17/20){.title.lobby{flex-direction:row;align-items:center;justify-content:center;gap:14px;padding:12px}.lbsc{width:min(52vw,86vh,620px)}.lbp{width:min(40vw,420px)}}
+body.deskz .title.lobby{flex-direction:row;align-items:center;justify-content:center;gap:26px;height:100vh;padding:20px}
+body.deskz .lbsc{width:min(80vh,52vw)}
+body.deskz .lbp{zoom:var(--dz,1);width:min(440px,calc(34vw / var(--dz,1)))}
+.lbp input{background:#041418;border:1px solid #e0ac4588;color:#e8f3ef;border-radius:8px;padding:7px 9px;font:inherit;width:9em;margin:0 4px}
+.lbp #mpcode{width:5em;text-transform:uppercase;letter-spacing:.15em}
+.lbseat .lbdv:has(.tkspr){transform:translateX(-16%)}
+body.deskz .lbseat .lbnm{font-size:1.75vh;padding:.1vh .9vh}
+body.deskz .lbseat .lbrd{font-size:1.45vh;padding:0 .8vh}
+body.deskz .lbseat .lbem{font-size:1.5vh}
 </style>
 </head>
 <body>
@@ -8155,7 +8196,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 151</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 152</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -10112,6 +10153,74 @@ function tkBadges(k){const t=k.tk||{w:0,sh:0},now=performance.now(),sf=now-(k.tk
  }catch(e){}return _act.apply(this,arguments)}}
 {const _vp=vPick;vPick=function(){let h=_vp.apply(this,arguments);try{if(!heroOpen('tinker')){const p=Math.min(100,acctLvl()/15*100);h=h.replace(/(data-id="tinker" aria-label="Tinker, locked: )unlocks when any diver reaches level 15/,'$1unlocks at account level 15').replace(/(data-id="tinker"[\s\S]*?)Unlocks at level 15<\/i><span class="xpb"><em style="width:[^"]*"/,`$1Unlocks at account level 15</i><span class="xpb"><em style="width:${p}%"`)}}catch(e){}return h}}
 if(VIEWS.pick===vPick)VIEWS.pick=vPick;
+
+/* v152 multiplayer stage 1: Dive together. A lobby inside the divers' sub: the host gets a 4-letter code, up to 4 divers join, each takes a seat (climbing down the hatch), picks a diver and taps Ready. The host dives when everyone is ready. For now the group starts the same dive (same map and monsters) and sees each other's progress, like Race a friend; shared map and team fights come in the next stages. */
+const MP={open:0,code:null,ws:null,ok:0,host:0,id:Math.random().toString(36).slice(2,10),ref:0,hb:0,tk:0,peers:{},hero:null,name:null,ready:0,at:0,msg:'',seen:{}};
+const mpUrl=()=>window.__rtURL||(CS.url.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(CS.key)+'&vsn=1.0.0');
+const mpTopic=()=>'realtime:tw-mp-'+MP.code;
+function mpSend(o){try{if(MP.ws&&MP.ws.readyState===1)MP.ws.send(JSON.stringify({...o,ref:String(++MP.ref)}))}catch(e){}}
+function mpCast(ev,p){mpSend({topic:mpTopic(),event:'broadcast',payload:{type:'broadcast',event:ev,payload:p}})}
+function mpHero(){const o=HERO_ORDER().filter(h=>heroOpen(h));return MP.hero&&o.includes(MP.hero)?MP.hero:(o[0]||'wren')}
+function mpMe(){return {id:MP.id,name:String(MP.name||META.rname||'Diver').slice(0,16),h:mpHero(),r:MP.ready?1:0,host:MP.host?1:0,at:MP.at}}
+function mpLive(){const now=Date.now();return Object.values(MP.peers).filter(p=>now-p.t<20000)}
+function mpAll(){const L=[{...mpMe(),me:1}].concat(mpLive());return L.sort((a,b)=>(b.host-a.host)||(a.at-b.at)||(a.id<b.id?-1:1))}
+function mpSeats(){return mpAll().slice(0,4)}
+const mpFull=()=>MP.code&&!mpSeats().some(p=>p.me);
+const mpIsHost=()=>{const s=mpSeats();return !!(s.length&&s[0].me)};
+function mpRedraw(){try{if(MP.open&&!pickHero&&(showTitle||!S))render()}catch(e){}}
+function mpConnect(code){mpClose();MP.code=code;MP.peers={};MP.ok=0;MP.msg='Connecting\u2026';MP.at=Date.now();MP.ready=0;
+ let ws;try{ws=new WebSocket(mpUrl())}catch(e){MP.msg='Could not reach the game\u2019s online connection.';return}MP.ws=ws;
+ ws.onopen=()=>{mpSend({topic:mpTopic(),event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false}}});clearInterval(MP.hb);MP.hb=setInterval(()=>mpSend({topic:'phoenix',event:'heartbeat',payload:{}}),25000)};
+ ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
+  if(m.event==='phx_reply'&&m.topic===mpTopic()){if(m.payload&&m.payload.status==='ok'){if(!MP.ok){MP.ok=1;MP.msg='';mpCast('hi',mpMe());mpRedraw()}}else{MP.msg='The online connection said no. Try again in a moment.';mpRedraw()}}
+  if(m.event==='broadcast'&&m.payload){const e=m.payload.event,p=m.payload.payload||{};if(!p.id||p.id===MP.id)return;
+   if(e==='bye'){delete MP.peers[p.id];mpRedraw();return}
+   if(e==='go'){if(Array.isArray(p.seats)&&p.seats.includes(MP.id))mpGo(p.code||MP.code,false);return}
+   const old=MP.peers[p.id];MP.peers[p.id]={id:p.id,name:String(p.name||'Diver').slice(0,16),h:HEROES[p.h]?p.h:'wren',r:p.r?1:0,host:p.host?1:0,at:+p.at||Date.now(),t:Date.now()};
+   if(!MP.seen[p.id])MP.seen[p.id]=Date.now();
+   if(e==='hi'&&!old)mpCast('st',mpMe());
+   if(!old||old.h!==MP.peers[p.id].h||old.r!==MP.peers[p.id].r||old.name!==MP.peers[p.id].name)mpRedraw()}};
+ ws.onclose=()=>{MP.ok=0;clearInterval(MP.hb);if(MP.ws===ws){MP.ws=null;if(MP.code&&MP.open){MP.msg='Lost the connection. Trying again\u2026';setTimeout(()=>{if(MP.code&&!MP.ws&&MP.open){const c=MP.code,r=MP.ready,a=MP.at;mpConnect(c);MP.ready=r;MP.at=a}},4000)}}mpRedraw()};
+ ws.onerror=()=>{MP.msg='Lost the connection. Trying again\u2026'}}
+function mpClose(){const w=MP.ws;MP.ws=null;clearInterval(MP.hb);try{w&&w.close()}catch(e){}}
+function mpLeave(){if(MP.code&&MP.ok)mpCast('bye',{id:MP.id});MP.code=null;mpClose();MP.peers={};MP.seen={};MP.msg='';MP.ready=0;MP.host=0}
+function mpCode(){let c='';for(let i=0;i<4;i++)c+=RCH[Math.floor(Math.random()*RCH.length)];return c}
+function mpHostRoom(){MP.host=1;mpConnect(mpCode());render()}
+function mpJoinRoom(v){const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(c.length!==4){toast('Type the 4-letter code from your friend.');return}MP.host=0;mpConnect(c);render()}
+function mpGo(code,first){const seats=mpSeats();if(first){if(seats.length<2){toast('Wait for at least one friend to join.');return}if(!seats.every(p=>p.r)){toast('Everyone needs to tap Ready first.');return}mpCast('go',{id:MP.id,code,seats:seats.map(p=>p.id)})}
+ const h=mpHero(),nm=mpMe().name;MP.open=0;mpClose();MP.code=null;MP.peers={};MP.seen={};MP.ready=0;MP.host=0;
+ try{RACE.name=nm;RACE.hero=h;RACE.host=0;raceConnect(code);raceGo(false)}catch(e){showTitle=false;newRun(h,{seed:seedFrom('race-'+code)})}
+ setTimeout(()=>{try{toast('You\u2019re diving together: same map, same monsters. The top shows how deep your friends are.')}catch(e){}},300)}
+setInterval(()=>{try{if(MP.code&&MP.ok){mpCast('st',mpMe());const n=Object.keys(MP.peers).length;for(const k in MP.peers)if(Date.now()-MP.peers[k].t>20000)delete MP.peers[k];if(Object.keys(MP.peers).length!==n)mpRedraw()}}catch(e){}},4000);
+const MPX=[24.1,41.7,59.2,76.8];
+function vLobby(){const now=Date.now(),on=typeof csOn==='function'&&csOn(),seats=MP.code?mpSeats():[],full=mpFull();
+ const scene=`<div class="lbsc" style="background-image:url(${PXI('lobby')})"><i class="lbglow"></i>${[0,1,2,3].map(i=>{const p=seats[i];if(!p)return `<div class="lbseat s${i}" style="left:${MPX[i]}%"><i class="lbdk"></i><span class="lbem">Empty</span></div>`;
+  const nw=!p.me&&now-(MP.seen[p.id]||0)<1600;return `<div class="lbseat on s${i}${nw?' new':''}${p.me?' me':''}" style="left:${MPX[i]}%"><i class="lblt"></i><span class="lbdv">${idl(p.h,'lb'+p.id)}</span><span class="lbnm">${esc18(p.name)}${p.me?' <small>(you)</small>':''}${i===0?' <small>host</small>':''}</span>${p.r?'<i class="lbrd">Ready</i>':'<i class="lbrd no">Picking\u2026</i>'}</div>`}).join('')}</div>`;
+ let pn;
+ if(!on)pn=`<h2>Dive together</h2><p>Diving together works in the installed game and on the GitHub site, because it needs the game\u2019s online connection.</p><div class="lbb"><button class="ghost" data-act="mpback">Back</button></div>`;
+ else if(!MP.code)pn=`<h2>Dive together</h2><p>Up to 4 friends dive the same map, each with their own diver. One of you hosts and gets a code. The others type it in and take a seat.</p><div class="dline">Your name: <input id="mpname" maxlength="16" value="${esc18(MP.name||META.rname||'')}" placeholder="Diver"><button class="ghost" data-act="mpname">Save</button></div><div class="lbb"><button class="pri" data-act="mphost">Host a dive</button></div><div class="dline">Join with a code: <input id="mpcode" maxlength="4" placeholder="ABCD" autocapitalize="characters"><button class="ghost" data-act="mpjoin">Join</button></div><div class="lbb"><button class="ghost" data-act="mpback">Back</button></div>`;
+ else if(full)pn=`<h2>This sub is full</h2><p>Room ${MP.code} already has 4 divers. Ask them for a new code, or host your own dive.</p><div class="lbb"><button class="ghost" data-act="mpleave">Back</button></div>`;
+ else{const me=mpMe(),host=mpIsHost(),n=seats.length,allR=seats.every(p=>p.r),H0=HERO_ORDER().filter(h=>heroOpen(h));
+  pn=`<h2>Room <b class="lbcode">${MP.code}</b></h2><p class="mute">${MP.ok?(n<2?'Send this code to your friends. Up to 4 divers can join.':(n<4?n+' of 4 seats taken. More friends can still join with the code.':'All 4 seats are taken.')):esc18(MP.msg||'Connecting\u2026')}</p>
+  <p class="lbh">Your diver</p><div class="rhs lbhs">${H0.map(h=>`<button class="ghost ${h===me.h?'on':''}" data-act="mphero" data-h="${h}">${HEROES[h].n}</button>`).join('')}</div>
+  <div class="lbb"><button class="${me.r?'ghost on':'pri'}" data-act="mpready">${me.r?'Ready \u2713 (tap to change)':'Ready'}</button>${host?`<button class="pri big ${n>=2&&allR?'':'dim'}" data-act="mpgo">${n<2?'Waiting for friends':allR?'Dive with '+n:'Waiting for Ready'}</button>`:''}</div>
+  <p class="mute lbw">${host?(n>=2&&!allR?'You can dive once everyone taps Ready.':''):'The host starts the dive once everyone is ready.'}</p>
+  <div class="lbb"><button class="ghost" data-act="mpleave">Leave</button></div>`}
+ return `<section class="title lobby">${scene}<div class="lbp">${pn}</div></section>`}
+{const _vh=vHome;vHome=function(){if(MP.open)return vLobby();return _vh.apply(this,arguments).replace('<button class="ghost" data-act="daily">','<button class="ghost" data-act="mpopen">Dive together <small>2 to 4 divers</small></button><button class="ghost" data-act="daily">')}}
+{const _act=act;act=function(a,ds){try{
+ if(a==='mpopen'){MP.open=1;Snd.sfx('ui');render();return}
+ if(a==='mpback'){MP.open=0;mpLeave();render();return}
+ if(a==='mphost'){mpHostRoom();return}
+ if(a==='mpjoin'){mpJoinRoom((document.getElementById('mpcode')||{}).value||'');return}
+ if(a==='mpname'){const v=((document.getElementById('mpname')||{}).value||'').trim().slice(0,16);MP.name=v;META.rname=v;try{saveMeta()}catch(e){}if(MP.ok)mpCast('st',mpMe());toast(v?'Name saved.':'Name cleared.');render();return}
+ if(a==='mphero'){if(HEROES[ds.h]&&heroOpen(ds.h)){MP.hero=ds.h;MP.ready=0;Snd.sfx('ui');if(MP.ok)mpCast('st',mpMe());render()}return}
+ if(a==='mpready'){MP.ready=MP.ready?0:1;Snd.sfx('ui');if(MP.ok)mpCast('st',mpMe());render();return}
+ if(a==='mpgo'){if(mpIsHost())mpGo(MP.code,true);return}
+ if(a==='mpleave'){mpLeave();render();return}
+ }catch(e){}return _act.apply(this,arguments)}}
+addEventListener('beforeunload',()=>{try{if(MP.code&&MP.ok)mpCast('bye',{id:MP.id})}catch(e){}});
+
 
 
 
