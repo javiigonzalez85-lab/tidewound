@@ -2217,6 +2217,68 @@ body.deskz .cobar .coc{flex:1 1 calc(25% - 5px);padding:2px 5px}
 body.deskz .cobar .coln{margin:1px 0 0;font-size:12px}
 body.deskz .cobar .coc b{font-size:13px}
 body.deskz .cobar .coc small{font-size:12px}
+/* v154 team fights */
+.cofight .cfrow{position:absolute;inset:0;pointer-events:none;z-index:0}
+.cff{position:absolute;pointer-events:auto}
+.cffeed{position:absolute;left:50%;top:calc(var(--sat,0px) + 6px);transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;gap:4px;align-items:center;pointer-events:none}
+.cffeed span{display:flex;align-items:center;gap:6px;background:rgba(4,20,24,.86);border:1px solid #2d6a6a;border-radius:999px;padding:3px 10px 3px 4px;font-size:12px;color:#d6f3ee;white-space:nowrap;animation:cffd .3s ease-out both}
+.cffeed img{width:18px;height:18px;image-rendering:pixelated}
+.cffeed b{color:#ffd76a;font-weight:700}
+@keyframes cffd{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.intent .cftg{display:flex;align-items:center;gap:3px;font-style:normal;font-size:10px;line-height:1;color:#d6f3ee;background:rgba(4,20,24,.85);border:1px solid #2d6a6a;border-radius:999px;padding:2px 6px 2px 2px;margin-left:4px;white-space:nowrap}
+.intent .cftg img{width:14px;height:14px;image-rendering:pixelated}
+.intent .cftg.me{border-color:#ff8a6a;color:#ffd2c4}
+.intent .cftg.all{padding:2px 6px;border-color:#ff8a6a;color:#ffb49a}
+.hand.cfwait{opacity:.55;filter:saturate(.6);pointer-events:none}
+.cfinfo span{color:#ffd76a}
+.cfme-ko .ent.player .spr{filter:grayscale(1) brightness(.6);transform:rotate(-8deg);transform-origin:50% 90%}
+.cff .cfa{width:100%;height:100%}
+.cff .cfa svg{width:100%;height:100%;overflow:visible}
+.cff .cfa>svg svg{overflow:hidden}
+.cff.ko .cfa{filter:grayscale(1) brightness(.6);transform:rotate(-8deg);transform-origin:50% 90%}
+.cff .cfok,.cff .cfko{position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%);font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.cff .cfok{background:#1f5a2a;color:#d8ffd8;border:1px solid #6fd07a}
+.cff .cfko{background:#3a1414;color:#ffc4b8;border:1px solid #a04030}
+.cff .cfhc{position:absolute;left:50%;top:6%;transform:translateX(-50%);min-width:17px;height:21px;padding:0 3px;border-radius:4px;background:#124850;border:1.5px solid #bff3e6;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px #000}
+.cff .cfok,.cff .cfko{top:6%;transform:translate(-50%,-110%)}
+.cfcrew{position:absolute;z-index:6;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.cfc{display:flex;align-items:center;gap:5px;background:rgba(4,20,24,.82);border:1px solid #2d6a6a;border-radius:8px;padding:3px 7px 3px 3px;min-width:132px}
+.cfc img{width:20px;height:20px;image-rendering:pixelated}
+.cfc b{font-size:11px;color:#e8f6f2;min-width:34px;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cfc .cfh{position:relative;flex:1;min-width:56px;height:12px;border-radius:6px;background:#2a0c0c;border:1px solid #000;overflow:hidden}
+.cfc .cfh i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#ff7a6a,#c8342a)}
+.cfc .cfh em{position:absolute;inset:0;font-style:normal;font-size:9px;line-height:10px;text-align:center;color:#fff;text-shadow:0 0 2px #000;font-weight:700;white-space:nowrap}
+.cfc .cfb{font-size:10px;font-weight:800;color:#fff;background:#1d6a86;border:1px solid #bfe8ff;border-radius:50% 50% 45% 45%;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center}
+.cfc.ko{opacity:.7}.cfc.ko .cfh em{color:#ffc4b8}
+body.deskz .cfcrew{zoom:var(--dz,1)}
+body.deskz .cfc{min-width:170px;padding:4px 9px 4px 4px}body.deskz .cfc img{width:24px;height:24px}body.deskz .cfc b{font-size:13px;max-width:90px}body.deskz .cfc .cfh{height:14px}body.deskz .cfc .cfh em{font-size:10px;line-height:12px}
+
+.cfcrew.row{flex-direction:row;flex-wrap:wrap;max-width:calc(100% - 140px)}.cfcrew.row .cfc{min-width:0}.cfcrew.row .cfc .cfh{min-width:50px}
+body.deskz .cffeed{zoom:var(--dz,1)}
+body.deskz .cfcrew.row{max-width:none;flex-wrap:nowrap}
+.kcd{display:flex;justify-content:center;margin:6px 0 10px}
+.kcd svg{width:min(52vw,210px);height:auto;filter:drop-shadow(0 4px 10px #000a)}
+.kcneedle{animation:kcspin linear infinite;transform-origin:0 0}
+@keyframes kcspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.kcn{filter:drop-shadow(0 0 6px #ffd76a);animation:kcglow 1s ease-in-out infinite alternate}
+@keyframes kcglow{from{opacity:.75}to{opacity:1}}
+.kcl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px auto 4px;max-width:520px}
+.kcl span{display:flex;align-items:center;gap:6px;background:rgba(4,20,24,.8);border:1px solid #2d6a6a;border-radius:999px;padding:3px 10px 3px 4px;font-size:13px;color:#e8f6f2}
+.kcl span.w{border-color:#ffd76a;box-shadow:0 0 0 1px #ffd76a inset}
+.kcl img{width:22px;height:22px;image-rendering:pixelated}
+.kcl em{font-style:normal;font-weight:800;color:#ffd76a;min-width:22px;text-align:right}
+.kcwin{color:#ffd76a}
+.scene.kc-play .pic,.scene.kc-wait .pic{display:none}
+.scene.kc-play h1,.scene.kc-wait h1{margin-top:4px}
+@media (max-height:760px){.scene.kc-done .pic{zoom:.62}.scene.kcs .kcd svg{width:min(40vh,200px)}}
+body.deskz .scene.kc-done .pic{zoom:.7}
+.kc-play .kcl,.kc-wait .kcl{margin-top:12px}
+.cff .cfo{position:absolute;left:50%;top:2%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
+.cff .cfo .cfhc,.cff .cfo .cfok,.cff .cfo .cfko{position:static;transform:none;left:auto;top:auto}
+.cff .cfo .cfhc{min-width:15px;height:18px;font-size:10px}
+.cofight .ent.player .tkbadge.on{transform:translate(-36px,16px)}
+body.deskz .cff .cfo{zoom:var(--dz,1)}
+@media (max-width:519px){.cff .cfok b{display:none}.cff .cfok::before{content:'\2713'}.cff .cfok{padding:1px 5px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -2459,7 +2521,7 @@ function idl(key,uid){
  const d=IDLE[key]||3;let h=0;for(const ch of String(uid||key))h=(h*31+ch.charCodeAt(0))%997;
  const off=((performance.now()/1000+h*.37)%d).toFixed(2);
  let svg=SPR[key];if(E[key]&&SET.art&&!(ROBOT_KEYS&&ROBOT_KEYS.has(key)))svg=menSvg(key,svg);
- if(key==='wren'||key==='marla'||key==='nix'){svg=skinSvg(key,svg,uid&&String(uid).startsWith('sk:')?(SKINS[key]||[]).find(x=>x.id===String(uid).slice(3))||null:undefined);const sh=shadow(62,152,40,7);svg=svg.replace('<g class="bob">'+sh,(HEROIMG[key]&&HEROIMG[key].px?shadow(62,146,34,5.5):sh)+'<g>');if(!HEROIMG[key])svg=svg.replace(/<\/svg>$/,`<g class="hbubs" fill="none" stroke="#d8fbff" stroke-opacity=".6" stroke-width="1.2"><circle cx="${key==='marla'?66:62}" cy="${key==='marla'?4:12}" r="2.6"/><circle cx="${key==='marla'?70:66}" cy="${key==='marla'?4:12}" r="1.8"/><circle cx="${key==='marla'?63:59}" cy="${key==='marla'?4:12}" r="1.4"/></g></svg>`)}
+ if(key==='tinker')svg=skinSvg(key,svg,uid&&String(uid).startsWith('sk:')?(SKINS[key]||[]).find(x=>x.id===String(uid).slice(3))||null:undefined);if(key==='wren'||key==='marla'||key==='nix'){svg=skinSvg(key,svg,uid&&String(uid).startsWith('sk:')?(SKINS[key]||[]).find(x=>x.id===String(uid).slice(3))||null:undefined);const sh=shadow(62,152,40,7);svg=svg.replace('<g class="bob">'+sh,(HEROIMG[key]&&HEROIMG[key].px?shadow(62,146,34,5.5):sh)+'<g>');if(!HEROIMG[key])svg=svg.replace(/<\/svg>$/,`<g class="hbubs" fill="none" stroke="#d8fbff" stroke-opacity=".6" stroke-width="1.2"><circle cx="${key==='marla'?66:62}" cy="${key==='marla'?4:12}" r="2.6"/><circle cx="${key==='marla'?70:66}" cy="${key==='marla'?4:12}" r="1.8"/><circle cx="${key==='marla'?63:59}" cy="${key==='marla'?4:12}" r="1.4"/></g></svg>`)}
  const lit=SET.art&&!(E[key]&&E[key].boss)&&!HEROIMG[key]&&!PXK.has(key)?`<g filter="url(#${E[key]&&!(ROBOT_KEYS&&ROBOT_KEYS.has(key))?'fMen':'fLit'})">`:'<g>';
  return svg.replace(/^(<svg[^>]*>)(<ellipse[^>]*gShade[^>]*\/>)?/,(m,a,b)=>a+(b||'')+`<g class="idl i-${key}" style="animation-duration:${d}s;animation-delay:-${off}s">`+lit).replace(/<\/svg>$/,'</g></g></svg>');
 }
@@ -4495,7 +4557,7 @@ async function endTurn(){
  {const lk=k.hand.filter(c=>c.id==='leak').length;if(lk)loseHP(2*lk,'Leaky Seal')}
  {const kp=k.hand.filter(c=>gRet(c));k.disc.push(...k.hand.filter(c=>c.id!=='hook'&&!gRet(c)));k.hand=kp}tick(P());
  k.eturn=1;banner('Enemy turn','');Snd.sfx('turnfoe');
- render();await sleep(760);
+ render();await sleep(760);if(window.cfMid)await cfMid();
  for(const e of k.enemies){
   if(e.hp<=0)continue;
   if(trOf(e)!=='ward')e.block=0;
@@ -4503,14 +4565,14 @@ async function endTurn(){
   if(e.st.glow){const g=e.st.glow,gb=g+1;e.hp=Math.max(0,e.hp-gb);addFx(e.uid,'-'+gb+' Glow','burn');if(e.hp<=0&&downed(e))S.stats.kills++;if(!P().pw.eternal&&!has('sunstone')){e.st.glow=Math.floor(g*2/3);if(!e.st.glow)delete e.st.glow}render();await sleep(320);if(e.hp<=0)continue}
   if(e.st.rust){const rb=e.st.rust+(has('rflask')?1:0);e.hp=Math.max(0,e.hp-rb);addFx(e.uid,'-'+rb+' Rust','rot');if(e.hp<=0&&downed(e))S.stats.kills++;e.st.rust--;if(!e.st.rust)delete e.st.rust;render();await sleep(320);if(e.hp<=0)continue}
   if(canFx()&&!has('eyepatch')&&heavyI(e)){k.actE=e.uid;render();await sleep(560);k.actE=null}
-  const m=e.intent;S.stats.killer=E[e.key].n;
+  const m=window.cfInt?cfInt(e):e.intent;S.stats.killer=E[e.key].n;
   if(m.atk)addFx(e.uid,'','lunge');
   if(m.blk){const xb=trOf(e)==='plate'?4*(e.pl||0):0;if(trOf(e)==='plate')e.pl=(e.pl||0)+1;let bg=m.blk+xb;if(e.st.rust)bg=Math.round(bg*.7);e.block+=bg;addFx(e.uid,'+'+bg+' Block','blk')}
   if(m.str)apply(e,'str',m.str);
   const etr=trOf(e),hp0e=S.hp;
-  if(m.atk&&etr==='breaker'&&P().block>0){const lost=Math.ceil(P().block/2);P().block-=lost;addFx('p','-'+lost+' Block','st')}
-  if(m.atk){for(let h=0;h<(m.hits||1);h++){if(e.st.daz){e.st.daz--;if(!e.st.daz)delete e.st.daz;addFx('p','Miss!','miss');if(has('prism'))apply(e,'glow',2);if(P().pw.gworm)apply(e,'glow',P().pw.gworm);if(has('mshard'))dealTo(e,4)}else hurtP(calcE(e,m.atk));if(m.hits>1&&h<m.hits-1){render();await sleep(200)}if(S.hp<=0||e.hp<=0)break}}
-  if(m.atk&&e.hp>0){if(etr==='leech'&&S.hp<hp0e){const hl=Math.ceil((hp0e-S.hp)/2),b=e.hp;e.hp=Math.min(e.max,e.hp+hl);if(e.hp>b)addFx(e.uid,'+'+(e.hp-b)+' HP','heal')}if(etr==='clog'){k.disc.push(newCard('sea'));addFx('p','+1 Seawater','st')}if(etr==='frenzy')e.fz=Math.min(3,(e.fz||0)+1)}
+  if(m.atk&&!m._sk&&etr==='breaker'&&P().block>0){const lost=Math.ceil(P().block/2);P().block-=lost;addFx('p','-'+lost+' Block','st')}
+  if(m.atk){for(let h=0;h<(m.hits||1);h++){if(e.st.daz){e.st.daz--;if(!e.st.daz)delete e.st.daz;addFx('p','Miss!','miss');if(has('prism'))apply(e,'glow',2);if(P().pw.gworm)apply(e,'glow',P().pw.gworm);if(has('mshard'))dealTo(e,4)}else if(!m._sk)hurtP(calcE(e,m.atk));if(m.hits>1&&h<m.hits-1){render();await sleep(200)}if(S.hp<=0||e.hp<=0)break}}
+  if(m.atk&&e.hp>0){if(etr==='leech'&&S.hp<hp0e){const hl=Math.ceil((hp0e-S.hp)/2),b=e.hp;e.hp=Math.min(e.max,e.hp+hl);if(e.hp>b)addFx(e.uid,'+'+(e.hp-b)+' HP','heal')}if(etr==='clog'&&!m._sk){k.disc.push(newCard('sea'));addFx('p','+1 Seawater','st')}if(etr==='frenzy')e.fz=Math.min(3,(e.fz||0)+1)}
   if(e.hp<=0){render();await sleep(300);continue}
   if(m.weak)apply(P(),'weak',m.weak);
   if(m.exp)apply(P(),'exp',m.exp);
@@ -4525,10 +4587,11 @@ async function endTurn(){
   if(trOf(e)==='fathom'&&e.fp===2)apply(e,'str',2);
   nextIntent(e);
   render();await sleep(480);
-  if(S.hp<=0)break;
+  if(S.hp<=0&&!(S.combat&&S.combat.team))break;
  }
+ if(window.cfPost)await cfPost();
  busy=false;
- if(S.hp<=0){const fz=S.combat&&S.combat.enemies.some(e=>e.key==='fathom');S.combat=null;if(fz){S.fathomLost=1;endRun(1);S.screen='win'}else{endRun(0);S.screen='over'}render();return}
+ if(S.hp<=0&&!(window.cfKO&&cfKO())){const fz=S.combat&&S.combat.enemies.some(e=>e.key==='fathom');S.combat=null;if(fz){S.fathomLost=1;endRun(1);S.screen='win'}else{endRun(0);S.screen='over'}render();return}
  if(!alive().length){busy=true;await victoryBeat();busy=false;winFight();return}
  startTurn();render();
 }
@@ -8215,7 +8278,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 153</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 154</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -10247,7 +10310,7 @@ const coTopic=()=>'realtime:tw-mp-'+CO.code;
 function coSend(o){try{if(CO.ws&&CO.ws.readyState===1)CO.ws.send(JSON.stringify({...o,ref:String(++CO.ref)}))}catch(e){}}
 function coCast(ev,p){coSend({topic:coTopic(),event:'broadcast',payload:{type:'broadcast',event:ev,payload:p}})}
 const coOn=()=>!!(S&&S.coop&&S.coop.code);
-function coMe(){const c=S.coop;return {id:c.me,step:c.step,ch:S.ch||1,v:c.vote||null,scr:S.screen,hp:Math.max(0,S.hp),mx:S.maxHp,sank:S.screen==='over'||S.hp<=0?1:0,win:S.screen==='win'?1:0}}
+function coMe(){const c=S.coop;return {id:c.me,step:c.step,ch:S.ch||1,v:c.vote||null,scr:S.screen,hp:Math.max(0,S.hp),mx:S.maxHp,sank:S.screen==='over'||(S.hp<=0&&!(S.combat&&S.combat.ko))?1:0,win:S.screen==='win'?1:0,f:(window.cfStat?cfStat():null)}}
 function coConnect(code){coClose();CO.code=code;CO.ok=0;CO.t0=Date.now();
  let ws;try{ws=new WebSocket(mpUrl())}catch(e){return}CO.ws=ws;
  ws.onopen=()=>{coSend({topic:coTopic(),event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false}}});clearInterval(CO.hb);CO.hb=setInterval(()=>coSend({topic:'phoenix',event:'heartbeat',payload:{}}),25000)};
@@ -10255,11 +10318,11 @@ function coConnect(code){coClose();CO.code=code;CO.ok=0;CO.t0=Date.now();
   if(m.event==='phx_reply'&&m.topic===coTopic()&&m.payload&&m.payload.status==='ok'&&!CO.ok){CO.ok=1;coSay()}
   if(m.event==='broadcast'&&m.payload&&coOn()){const e=m.payload.event,p=m.payload.payload||{};if(!p.id||p.id===S.coop.me)return;
    if(e==='cs'){const old=CO.peers[p.id];CO.peers[p.id]={...p,t:Date.now()};if(p.last)coApply(p.last);if(!old||old.v!==p.v||old.scr!==p.scr||old.step!==p.step||old.sank!==p.sank)coRedraw();coDecide()}
-   if(e==='mv')coApply(p)}};
+   if(e==='mv')coApply(p);else if(e!=='cs'&&window.cfMsg)cfMsg(e,p)}};
  ws.onclose=()=>{CO.ok=0;clearInterval(CO.hb);if(CO.ws===ws){CO.ws=null;setTimeout(()=>{if(coOn()&&!CO.ws)coConnect(S.coop.code)},4000)}};
  ws.onerror=()=>{}}
 function coClose(){const w=CO.ws;CO.ws=null;clearInterval(CO.hb);try{w&&w.close()}catch(e){}}
-function coSay(){if(!coOn()||!CO.ok)return;const me=coMe();if(coIsHost()){if(CO.last)me.last=CO.last;if(CO.tAll)me.rem=Math.max(0,20000-(Date.now()-CO.tAll))}coCast('cs',me)}
+function coSay(){if(!coOn()||!CO.ok)return;const me=coMe();if(coIsHost()){if(CO.last)me.last=CO.last;if(CO.tAll)me.rem=Math.max(0,20000-(Date.now()-CO.tAll));try{const k=S.combat;if(k&&k.team){if(CF.lastGo&&CF.lastGo.fs===k.fs&&CF.lastGo.t===k.turn)me.go=CF.lastGo;if(CF.lastSn&&CF.lastSn.fs===k.fs&&CF.lastSn.t===k.turn-1)me.sn=CF.lastSn}}catch(e){}}coCast('cs',me)}
 function coRedraw(){try{if(coOn()&&S.screen==='map'&&!showTitle&&!pickHero&&!busy)render()}catch(e){}}
 /* the group: seats in lobby order; a player who sank, surfaced or went silent for a minute no longer holds the group up */
 function coCrew(){const c=S.coop,now=Date.now();return c.seats.map(s=>{if(s.id===c.me)return {...s,me:1,...coMe(),live:1};const p=CO.peers[s.id];return {...s,...(p||{}),live:p?now-p.t<60000:now-CO.t0<60000,wait:!p}})}
@@ -10271,9 +10334,9 @@ function coDecide(){if(!coOn()||!coIsHost()||S.screen!=='map')return;const a=coC
  if(votes.length<a.length){if(!CO.tAll){CO.tAll=Date.now();coRedraw()}if(Date.now()-CO.tAll<20000)return}
  const n={};votes.forEach(v=>n[v]=(n[v]||0)+1);const top=Math.max(...Object.values(n)),tied=Object.keys(n).filter(k=>n[k]===top);const mine=S.coop.vote;
  const k=tied.length===1?tied[0]:tied.includes(mine)?mine:a.map(x=>x.v).find(v=>tied.includes(v));
- const mv={id:S.coop.me,step:S.coop.step,ch:S.ch||1,k};CO.last=mv;coCast('mv',mv);coApply(mv)}
+ const mv={id:S.coop.me,step:S.coop.step,ch:S.ch||1,k,n:a.length,ids:a.map(x=>x.id)};CO.last=mv;coCast('mv',mv);coApply(mv)}
 function coApply(mv){if(!coOn()||!mv||mv.step!==S.coop.step||mv.ch!==(S.ch||1)||S.screen!=='map'||busy)return;if(!avail().includes(mv.k))return;
- S.coop.step++;S.coop.vote=null;CO.tAll=0;if(!coIsHost())CO.last=null;try{Snd.sfx('nodePick')}catch(e){}if(!mapSwim(mv.k))enterNode(mv.k);setTimeout(coSay,200)}
+ S.coop.team={k:mv.k,step:S.coop.step,n:mv.n,ids:mv.ids};S.coop.step++;S.coop.vote=null;CO.tAll=0;if(!coIsHost())CO.last=null;try{Snd.sfx('nodePick')}catch(e){}if(!mapSwim(mv.k))enterNode(mv.k);setTimeout(coSay,200)}
 function coStart(code,seats,me){S.coop={code,seats:seats.slice(0,4).map(s=>({id:s.id,name:String(s.name||'Diver').slice(0,16),h:HEROES[s.h]?s.h:'wren'})),me,step:0,vote:null};delete S.wreck;S.tmapX=null;S.coop.n=S.coop.seats.length;try{save()}catch(e){}coConnect(code)}
 setInterval(()=>{try{if(coOn()){if(!CO.ws&&S.screen!=='over'&&S.screen!=='win')coConnect(S.coop.code);coSay();coDecide();if(S.screen==='map'&&(CO.tAll||Object.values(CO.peers).some(p=>p.rem)))coRedraw()}else if(CO.ws&&(!S||!S.coop))coClose()}catch(e){}},1000);
 /* how a friend's status reads */
@@ -10293,6 +10356,171 @@ function coBar(){const crew=coCrew(),a=crew.filter(coActive),wait=a.filter(x=>!c
 {const _gm=genMap;genMap=function(){if(S&&S.coop&&S.coop.code){const rs=S.rs;S.rs=seedFrom('mp-'+S.coop.code+'-ch'+(S.ch||1));try{return _gm.apply(this,arguments)}finally{S.rs=rs}}return _gm.apply(this,arguments)}}
 
 {const _rp=rPill;rPill=function(){if(coOn()){const el=document.getElementById('racePill');if(el)el.remove();return}return _rp.apply(this,arguments)}}
+
+/* v154: Tinker looks and pets. His looks recolour his own pixel art (suit, apron, helmet metal and glass) and the crab with him, and pets now sit beside him like the other divers. */
+const TKSK={iron:{c:[215,1.2,.85],l:[28,.45,.95]},verd:{c:[165,1.1,.85],l:[95,.6,.75],m:[165,.22,.95],g:150},black:{c:[0,.12,.55],l:[352,1.5,1.0],m:[0,0,.72],g:22},gild:{c:[40,.35,1.15],l:[25,.9,.85],m:[45,.55,1.2],g:48},abyss:{c:[268,.9,.6],l:[285,.9,.65],m:[270,.25,.78],g:276},coral:{c:[6,1.3,1.0],l:[36,.8,1.05],g:185},pearl:{c:[152,.9,1.1],l:[330,.4,1.0],m:[330,.12,1.2],g:330},ink:{c:[232,1.0,.52],l:[250,.6,.6],m:[235,.2,.72],g:276}};
+SKINS.tinker=[{id:'',n:'Classic tinker'},{id:'iron',n:'Tin Plate',lv:5},{id:'verd',n:'Mossworks',lv:10},{id:'black',n:'Soot and Spark',lv:15},{id:'gild',n:'Gilded',win:1},{id:'abyss',n:'Abyssal',fat:1},{id:'coral',n:'Coral Workshop',al:8},{id:'pearl',n:'Pearl Gears',al:15},{id:'ink',n:'Squid Ink',al:25}];
+PSK_G.tinker={};
+PSK_P.tinker={runes:[[53,78],[22,58],[80,62]],lamp:[62,2],rivets:[[38,14],[68,14],[42,30],[64,30]],weed:[[28,52],[78,50],[48,104]],barn:[[40,10],[66,8],[26,106],[74,110],[52,70]]};
+function tkPix(d,sk){const T=TKSK[sk.id];if(!T)return;
+ for(let i=0;i<d.length;i+=4){if(d[i+3]<8)continue;const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),df=mx-mn;let v=mx,s=mx?df/mx:0,hh=0;
+  if(df){hh=mx===r?((g-b)/df)%6:mx===g?(b-r)/df+2:(r-g)/df+4;hh*=60;if(hh<0)hh+=360}
+  let nh,ns,nv,hit=0;
+  if(s<=.12){if(T.m){nh=T.m[0];ns=Math.min(1,T.m[1]*(.6+v*.6));nv=Math.min(1,v*T.m[2]);hit=1}}
+  else if(hh>=180&&hh<=235&&s>.25){if(T.g!=null){nh=T.g+(hh-205)*.3;ns=s;nv=v;hit=1}}
+  else if(hh>=36&&hh<=60&&s>.45&&v>.6){if(T.m&&sk.id==='gild'){nh=48;ns=s;nv=Math.min(1,v*1.08);hit=1}}
+  else if(hh>=45&&hh<=125&&s>.12){if(T.c){nh=T.c[0]+(hh-80)*.3;ns=Math.min(1,s*T.c[1]);nv=Math.min(1,v*T.c[2]);hit=1}}
+  else if((hh<=36||hh>=330)&&s>.2){if(T.l){nh=T.l[0]+((hh>180?hh-360:hh)-18)*.3;ns=Math.min(1,s*T.l[1]);nv=Math.min(1,v*T.l[2]);hit=1}}
+  if(!hit)continue;nh=(nh%360+360)%360;const c=nv*ns,x=c*(1-Math.abs((nh/60)%2-1)),m=nv-c,k=Math.floor(nh/60);
+  const [rr,gg,bb]=k===0?[c,x,0]:k===1?[x,c,0]:k===2?[0,c,x]:k===3?[0,x,c]:k===4?[x,0,c]:[c,0,x];d[i]=(rr+m)*255;d[i+1]=(gg+m)*255;d[i+2]=(bb+m)*255}}
+{const _pp=pskPixels;pskPixels=function(d,sk,h){if(h==='tinker')return tkPix(d,sk);return _pp.apply(this,arguments)}}
+{const _s=skinSvg;skinSvg=function(h,svg,s){if(h!=='tinker')return _s.apply(this,arguments);s=s===undefined?skinOf(h):s;let out=svg;if(s&&s.id)out=paintSkinSvg(h,svg,s);const id=META.acc&&META.acc[h];if(id&&!skinSvg.__noacc){const a=ACC.find(x=>x.id===id);if(a&&accOpen(h,a))out=accSvg(h,out,id)}return out}}
+PET_G.tinker=[166,154];
+
+/* v154 multiplayer stage 3: team fights. When a Dive together group steps onto a fight, elite or boss together, everyone fights the same monsters at the same time, each with their own diver, deck, hand and energy. The host's game is the referee: friends' card plays reach every screen as changes to the monsters, the host sends the monsters' true state at every turn change, and monsters act once everyone has ended their turn, each aiming at one diver (a few big attacks hit everyone). A diver at 0 HP is knocked out; if the team wins they wake with a quarter of their HP, and the dive only ends if every diver goes down. */
+const CF={base:null,seq:0,log:[],ack:{},feed:[],ed:{},sn:null,lastGo:null,lastSn:null,rsAt:0,winning:0};
+const CF_MULT={1:1,2:1.7,3:2.4,4:3};
+const CF_ENR=['lens','lantern','mcharm','vialbelt','seaglass','fhorn'];
+const cfOn=()=>!!(S&&S.coop&&S.combat&&S.combat.team);
+const cfClone=o=>JSON.parse(JSON.stringify(o));
+function cfSnap(en){return en.map(e=>({uid:e.uid,hp:e.hp,max:e.max,block:e.block,st:{...e.st}}))}
+/* what changed on the monsters since the last shared state */
+function cfDiff(){const k=S.combat,b=CF.base;if(!b)return [];const d=[];
+ for(const e of k.enemies){const o=b.find(x=>x.uid===e.uid);if(!o)continue;const st={};let any=0;
+  for(const s of new Set([...Object.keys(e.st||{}),...Object.keys(o.st||{})])){const a=e.st[s],z=o.st[s];if(a===z)continue;
+   if((a==null||typeof a==='number')&&(z==null||typeof z==='number')){st[s]=(a||0)-(z||0)}else st[s]=a===undefined?null:a;any=1}
+  const dh=Number.isFinite(e.hp-o.hp)?e.hp-o.hp:0,db=Number.isFinite(e.block-o.block)?e.block-o.block:0;if(dh||db||any)d.push([e.uid,dh,db,any?st:0])}
+ return d}
+function cfApplyD(en,d){for(const [uid,dh,db,st] of d){const e=en.find(x=>x.uid===uid);if(!e)continue;if(Number.isFinite(dh))e.hp=Math.max(0,Math.min(e.max??Infinity,e.hp+dh));if(Number.isFinite(db))e.block=Math.max(0,(e.block||0)+db);e.st=e.st||{};
+  if(st)for(const s in st){const v=st[s];if(typeof v==='number'){const n=(typeof e.st[s]==='number'?e.st[s]:0)+v;if(n>0)e.st[s]=n;else delete e.st[s]}else if(v==null)delete e.st[s];else e.st[s]=v}}}
+function cfFlush(){if(!cfOn()||!CF.base)return;const k=S.combat;if(k.eturn)return;const d=cfDiff();if(!d.length)return;const seq=++CF.seq;CF.log.push({from:S.coop.me,seq,d,at:Date.now()});CF.base=cfSnap(k.enemies);coCast('fd',{id:S.coop.me,fs:k.fs,seq,d})}
+function cfDeaths(before){const k=S.combat;for(const e of k.enemies){const b=before.find(x=>x.uid===e.uid);if(b&&b.hp>0&&e.hp<=0)try{markDeath(e)}catch(_){}}}
+/* adopt the host's state, then put back any change the host had not counted yet */
+function cfAdopt(sn){const k=S.combat;if(!k||!sn)return;cfFlush();const before=cfSnap(k.enemies),en=cfClone(sn.en);const ack=sn.ack||{};
+ for(const l of CF.log)if(l.seq>(ack[l.from]||0))cfApplyD(en,l.d);
+ for(const e of en){const o=k.enemies.find(x=>x.uid===e.uid);if(o&&o.dieAt){e.dieAt=o.dieAt;e.dk=o.dk}}
+ k.enemies.length=0;k.enemies.push(...en);if(sn.tg)k.tg=sn.tg;CF.base=cfSnap(k.enemies);cfDeaths(before);
+ const now=Date.now();CF.log=CF.log.filter(l=>now-l.at<15000)}
+function cfIds(){const k=S.combat;return (k&&k.ids)||S.coop.seats.map(s=>s.id)}
+function cfKOd(id){if(id===S.coop.me)return !!(S.combat&&S.combat.ko);const p=CO.peers[id];return !!(p&&p.f&&S.combat&&p.f.fs===S.combat.fs&&p.f.ko)}
+const cfGone=id=>{if(id===S.coop.me)return false;const p=CO.peers[id];return !!(p&&(Date.now()-p.t>60000||p.sank))};
+function cfTargets(k,turn){const L=cfIds().filter(id=>!cfKOd(id)&&!cfGone(id));const tg={};if(!L.length)return tg;
+ for(const e of k.enemies)if(e.hp>0)tg[e.uid]=L[seedFrom(k.fs+'|'+turn+'|'+e.uid)%L.length];return tg}
+const cfAoe=m=>!!(m&&(m.fire||m.flood||m.nm==='Fury'||m.aoe));
+/* during the monsters' turn, an attack aimed at a friend doesn't hurt you */
+function cfInt(e){const m=e.intent;if(!cfOn()||!m)return m;const k=S.combat;if(cfAoe(m)||!k.tg||k.tg[e.uid]===S.coop.me)return m;return {...m,_sk:1,weak:0,exp:0,junk:0}}
+/* the fighters who still count: in this fight, connected, not knocked out, not gone */
+function cfFighters(){const k=S.combat;return coCrew().filter(x=>cfIds().includes(x.id)&&x.live&&!x.sank&&!x.win).filter(x=>{if(x.me)return !k.ko;const f=x.f;if(!f||f.fs!==k.fs)return true;return !f.ko&&!f.done})}
+const cfReady=x=>x.me?S.combat.rd===S.combat.turn:!!(x.f&&x.f.fs===S.combat.fs&&x.f.rd===S.combat.turn);
+function cfHost(){if(!cfOn()||!coIsHost())return;const k=S.combat;if(k.eturn||k.coGo||busy)return;if(k.rd!==k.turn)return;const fs=cfFighters();if(!fs.every(cfReady))return;const key=k.fs+':'+k.turn;if(CF.goKey===key)return;CF.goKey=key;
+ cfFlush();const go={id:S.coop.me,fs:k.fs,t:k.turn,en:cfClone(k.enemies),tg:k.tg||cfTargets(k,k.turn),ack:{...CF.ack,[S.coop.me]:CF.seq}};CF.lastGo=go;coCast('go',go);cfGo(go)}
+function cfGo(go){const k=S.combat;if(!cfOn()||!go||go.fs!==k.fs||go.t!==k.turn||k.coGo||k.eturn||busy)return;if(k.rd!==k.turn&&!k.ko)return;if(!coIsHost())cfAdopt(go);else if(go.tg)k.tg=go.tg;k.coGo=1;CF.ed={};endTurn()}
+/* between your end-of-turn effects and the monsters' moves: share what your end-of-turn did; the host waits a moment for everyone's */
+async function cfMid(){if(!cfOn())return;const k=S.combat;const d=cfDiff();const seq=++CF.seq;CF.log.push({from:S.coop.me,seq,d,at:Date.now()});CF.base=cfSnap(k.enemies);coCast('ed',{id:S.coop.me,fs:k.fs,t:k.turn,seq,d});
+ if(coIsHost()){const t0=Date.now();const need=()=>cfFighters().filter(x=>!x.me).every(x=>CF.ed[x.id]===k.turn);while(!need()&&Date.now()-t0<3500)await new Promise(r=>setTimeout(r,120));render()}}
+/* after the monsters' moves: the host shares the true state and who each monster aims at next; friends wait for it */
+async function cfPost(){if(!cfOn())return;const k=S.combat;
+ if(coIsHost()){k.coGo=0;k.tg=cfTargets(k,k.turn+1);const sn={id:S.coop.me,fs:k.fs,t:k.turn,en:cfClone(k.enemies),tg:k.tg,ack:{...CF.ack,[S.coop.me]:CF.seq}};CF.lastSn=sn;CF.base=cfSnap(k.enemies);coCast('sn',sn);return}
+ const t0=Date.now();while(!(CF.sn&&CF.sn.fs===k.fs&&CF.sn.t===k.turn)&&Date.now()-t0<9000)await new Promise(r=>setTimeout(r,120));
+ k.coGo=0;
+ if(CF.sn&&CF.sn.fs===k.fs&&CF.sn.t===k.turn)cfAdopt(CF.sn);else{k.tg=cfTargets(k,k.turn+1);CF.base=cfSnap(k.enemies)}}
+/* knocked out instead of sinking, while a friend is still standing */
+function cfKO(){if(!cfOn())return false;const k=S.combat;const others=cfIds().filter(id=>id!==S.coop.me&&!cfKOd(id)&&!cfGone(id)&&(()=>{const p=CO.peers[id];return !!p&&!(p.f&&p.f.fs===k.fs&&p.f.done)})());if(!others.length)return false;
+ S.hp=0;if(!k.ko){k.ko=1;addFx('p','Knocked out','st');try{toast('You\u2019re knocked out. If your team wins, you wake up with a quarter of your HP.')}catch(_){}}coSay();return true}
+async function cfWin(){if(!cfOn()||CF.winning||busy)return;const k=S.combat;if(alive().length||k.eturn)return;CF.winning=1;busy=true;try{await victoryBeat()}finally{busy=false;CF.winning=0}if(S.combat===k)winFight()}
+function coRedraw2(){try{if(S.screen==='combat'&&!busy)render()}catch(e){}}
+function cfMsg(e,p){const k=S.combat;
+ if(e==='cp'){CF.feed.push({id:p.id,n:String(p.n||'').slice(0,40),at:Date.now()});CF.feed=CF.feed.slice(-4);if(cfOn())coRedraw2();return}
+ if(!cfOn()||p.fs!==k.fs)return;
+ if(e==='fd'||e==='ed'){const before=cfSnap(k.enemies);cfApplyD(k.enemies,p.d||[]);if(CF.base)cfApplyD(CF.base,p.d||[]);if(CF.sn&&CF.sn.fs===k.fs)cfApplyD(CF.sn.en,p.d||[]);CF.log.push({from:p.id,seq:p.seq,d:p.d||[],at:Date.now()});CF.ack[p.id]=Math.max(CF.ack[p.id]||0,p.seq||0);if(e==='ed')CF.ed[p.id]=p.t;cfDeaths(before);if(!busy&&!k.eturn){render();if(!alive().length)cfWin()}return}
+ if(e==='go'){if(!coIsHost())cfGo(p);return}
+ if(e==='sn'){if(!coIsHost()&&(!CF.sn||CF.sn.t!==p.t||CF.sn.fs!==p.fs))CF.sn=cfClone(p);return}
+ if(e==='rs'){if(!coIsHost()&&p.t===k.turn&&!k.eturn&&!busy&&!k.coGo){cfAdopt(p);render();if(!alive().length)cfWin()}return}}
+/* the status each player shares also says how their fight is going */
+function cfStat(){const k=S&&S.combat;if(k&&k.team)return {fs:k.fs,t:k.turn,rd:k.rd||0,ko:k.ko?1:0,b:k.p.block||0,hc:k.hand.length,et:k.eturn?1:0};const l=S&&S.coop&&S.coop.lastF;return l?{fs:l,done:1}:null}
+/* how a group fight starts: same monsters for everyone, tougher for a bigger team; everyone's own monster-affecting keepsakes are shared as changes */
+{const _en=enterNode;enterNode=function(k){const c=S&&S.coop,n=S&&S.map&&S.map.nodes[k];if(c&&c.team&&!(c.team.k===k&&n&&(n.t==='fight'||n.t==='elite'||n.t==='boss')))c.team=null;return _en.apply(this,arguments)}}
+{const _sf=startFight;startFight=function(keys,kind,row){const c=S&&S.coop,tm=c&&c.team;if(!tm||S.pos!==tm.k||!(kind==='fight'||kind==='elite'||kind==='boss'))return _sf.apply(this,arguments);c.team=null;
+ const nd=S.map.nodes[tm.k],rs=S.rs,fsn=S.fseen,lf=S.lastFoes;S.rs=seedFrom('mp-'+c.code+'-f'+(S.ch||1)+'-'+tm.step);
+ try{if(kind==='fight'){S.fseen=c.fseen||[];S.lastFoes=c.lastFoes||[];keys=pickFight(nd.r<3?'easy':'hard');c.fseen=S.fseen;c.lastFoes=S.lastFoes}else if(kind==='elite')keys=nd.err&&E[nd.err]?[nd.err]:pick(chap().pools.elite);
+  var r=_sf.call(this,keys,kind,row)}
+ finally{S.rs=rs;if(kind==='fight'){S.fseen=fsn;S.lastFoes=lf}}
+ const k=S.combat;if(!k)return r;k.team=1;k.fs=(S.ch||1)+'-'+tm.step;k.ids=(tm.ids||c.seats.map(s=>s.id)).slice(0,4);const n=Math.max(1,Math.min(4,tm.n||k.ids.length)),mul=(CF_MULT[n]||1)*(n>1&&(kind==='elite'||kind==='boss')?1.1:1);
+ k.enemies.forEach(e=>{e.max=Math.round(e.max*mul);e.hp=Math.round(e.hp*mul)});k.rd=0;k.ko=0;k.coGo=0;
+ CF.seq=0;CF.log=[];CF.ack={};CF.sn=null;CF.ed={};CF.goKey=null;CF.lastGo=null;CF.lastSn=null;CF.feed=[];k.tg=cfTargets(k,1);
+ /* the shared starting state leaves out what this player's own keepsakes did to the monsters; that part goes out as this player's first change */
+ const eb=kind==='elite'||kind==='boss',sub={exp:(has('lens')?1:0)+(has('fhorn')&&eb?2:0),glow:has('lantern')?3:0,daz:has('mcharm')?1:0,weak:(has('seaglass')?1:0)+(has('fhorn')&&eb?1:0)};
+ CF.base=cfSnap(k.enemies);let vb=has('vialbelt')?3:0;for(const e of CF.base){for(const s in sub)if(sub[s]&&typeof e.st[s]==='number'){e.st[s]-=sub[s];if(e.st[s]<=0)delete e.st[s]}if(vb&&(e.st.venom||0)>=vb){e.st.venom-=vb;if(e.st.venom<=0)delete e.st.venom;vb=0}}
+ setTimeout(()=>{try{cfFlush();coSay()}catch(_){}},400);return r}}
+/* End turn in a group fight waits for everyone */
+{const _et=endTurn;endTurn=async function(){const k=S&&S.combat;if(cfOn()&&!k.coGo){if(busy||k.eturn)return;if(k.rd===k.turn)return;cfFlush();k.rd=k.turn;k.sel=-1;k.look=null;coSay();render();cfHost();return}return _et.apply(this,arguments)}}
+{const _pc=playCard;playCard=async function(i,t){const k=S&&S.combat;if(cfOn()&&(k.rd===k.turn||k.ko||k.eturn))return;try{if(cfOn()&&k.hand[i]){const c=k.hand[i];if(!busy&&cc(c)<=k.energy)coCast('cp',{id:S.coop.me,n:C[c.id].n})}}catch(_){}return _pc.apply(this,arguments)}}
+{const _ut=useTonic;useTonic=async function(i){const k=S&&S.combat;if(cfOn()&&S.screen==='combat'&&(k.rd===k.turn||k.ko||k.eturn))return;return _ut.apply(this,arguments)}}
+{const _aa=afterAction;afterAction=async function(){if(cfOn()&&S.hp<=0&&!busy){if(cfKO()){render();return}}return _aa.apply(this,arguments)}}
+{const _wf=winFight;winFight=function(){const k=S&&S.combat;if(k&&k.team){try{cfFlush()}catch(_){}if(S.coop)S.coop.lastF=k.fs;if(k.ko||S.hp<=0){S.hp=Math.max(1,Math.ceil(S.maxHp*.25));k.ko=0;try{toast('Your team won. You wake up with '+S.hp+' HP.')}catch(_){}}}const r=_wf.apply(this,arguments);try{coSay()}catch(_){}return r}}
+/* the referee loop: share changes, keep everyone in step, ready a knocked-out diver's turn, and end the dive if the whole team is down */
+setInterval(()=>{try{if(!cfOn())return;const k=S.combat;
+ if(!k.eturn&&!busy)cfFlush();
+ if(k.ko&&k.rd!==k.turn&&!k.eturn&&!busy){k.rd=k.turn;coSay();render()}
+ if(coIsHost()){cfHost();if(!k.eturn&&!busy&&!k.coGo&&Date.now()-CF.rsAt>4000){CF.rsAt=Date.now();coCast('rs',{id:S.coop.me,fs:k.fs,t:k.turn,en:cfClone(k.enemies),tg:k.tg,ack:{...CF.ack,[S.coop.me]:CF.seq}})}}
+ else{const h=coCrew().filter(coActive)[0];const hp=h&&CO.peers[h.id];if(hp&&hp.go)cfGo(hp.go);if(hp&&hp.sn&&hp.sn.fs===k.fs&&(!CF.sn||CF.sn.t!==hp.sn.t))CF.sn=cfClone(hp.sn)}
+ if(k.ko&&!busy&&!k.eturn){const wonBy=cfIds().some(id=>{const p=CO.peers[id];return p&&p.f&&p.f.fs===k.fs&&p.f.done});const up=cfIds().filter(id=>id!==S.coop.me&&!cfKOd(id)&&!cfGone(id)&&!!CO.peers[id]);
+  if(wonBy){winFight();render();return}if(!up.length){S.combat=null;endRun(0);S.screen='over';render();return}}
+ if(!busy&&!k.eturn&&!alive().length)cfWin();
+ if(S.screen==='combat'&&!busy&&!k.eturn&&(k.rd===k.turn||CF.feed.some(f=>Date.now()-f.at<4500)))render()}catch(e){}},700);
+/* drawing: friends' divers stand with yours, monsters show who they're aiming at, and a short line says what friends just played */
+function cfName(id){const s=S.coop.seats.find(x=>x.id===id);return s?s.name:'Diver'}
+function cfFriends(){const k=S.combat;return S.coop.seats.filter(s=>s.id!==S.coop.me&&cfIds().includes(s.id)).map(s=>{const p=CO.peers[s.id]||{},f=p.f&&p.f.fs===k.fs?p.f:null;return {...s,hp:p.hp,mx:p.mx,f,off:!p.t||Date.now()-p.t>60000||p.sank}})}
+function cfFriendsV(){const L=cfFriends();if(!L.length)return '';const k=S.combat;
+ const spr=`<div class="cfrow n${L.length+1}">${L.map((x,i)=>{const ko=x.f&&x.f.ko;return `<div class="cff${ko||x.off?' ko':''}" style="--i:${i}"><div class="cfa">${idl(x.h,'cf'+x.id)}</div><div class="cfo">${ko?'<span class="cfko">Out</span>':x.off?'<span class="cfko">No signal</span>':x.f&&x.f.rd===k.turn&&!k.eturn?'<span class="cfok" title="Ready"><b>Ready</b></span>':''}${x.f&&!ko&&!x.off?`<span class="cfhc" title="${esc18(x.name)}: ${x.f.hc} cards in hand">${x.f.hc}</span>`:''}</div></div>`}).join('')}</div>`;
+ const crew=`<div class="cfcrew">${L.map(x=>{const ko=x.f&&x.f.ko;return `<div class="cfc${ko||x.off?' ko':''}"><img src="${HELM[x.h]||HELM.wren}" alt=""><b>${esc18(x.name)}</b><span class="cfh"><i style="width:${x.mx?Math.max(0,Math.min(100,x.hp/x.mx*100)):0}%"></i><em>${ko?'Knocked out':x.off?'No signal':x.mx?Math.max(0,x.hp)+'/'+x.mx:''}</em></span>${x.f&&x.f.b&&!ko?`<span class="cfb">${x.f.b}</span>`:''}</div>`}).join('')}</div>`;
+ return spr+crew}
+{const _iv=intentV;intentV=function(e){const h=_iv.apply(this,arguments);try{if(cfOn()&&S.combat.tg&&!has('eyepatch')){if(cfAoe(e.intent))return h.replace(/<\/div>\s*$/,'<em class="cftg all">All divers</em></div>');const id=S.combat.tg[e.uid];if(id&&(e.intent.atk||e.intent.weak||e.intent.exp||e.intent.junk)){const me=id===S.coop.me,s=S.coop.seats.find(x=>x.id===id);return h.replace(/<\/div>\s*$/,`<em class="cftg${me?' me':''}"><img src="${HELM[s&&s.h]||HELM.wren}" alt="">${me?'You':esc18(cfName(id))}</em></div>`)}}}catch(_){}return h}}
+{const _vc=VIEWS.combat;VIEWS.combat=function(){let h=_vc.apply(this,arguments);try{if(cfOn()){const k=S.combat,n=Math.min(4,cfIds().length);
+  h=h.replace('<div class="field ','<div class="field cofight cn'+n+(k.ko?' cfme-ko':'')+' ');
+  const pi=h.indexOf('<button class="ent player');if(pi>=0){const pe=h.indexOf('</button>',h.indexOf('id="ent-p"',pi));if(pe>0)h=h.slice(0,pe+9)+cfFriendsV()+h.slice(pe+9)}
+  const feed=CF.feed.filter(f=>Date.now()-f.at<4500).slice(-2);if(feed.length)h=h.replace('<div class="belt">','<div class="cffeed">'+feed.map(f=>`<span><img src="${HELM[(S.coop.seats.find(x=>x.id===f.id)||{}).h]||HELM.wren}" alt=""><b>${esc18(cfName(f.id))}</b> played ${esc18(f.n)}</span>`).join('')+'</div><div class="belt">');
+  const info=t=>{h=h.replace(/<div class="info[^"]*">[^]*?<\/div>\s*<div class="hand"/,`<div class="info cfinfo"><span>${t}</span></div>\n <div class="hand cfwait"`)};
+  if(k.ko&&!k.eturn)info('<b>You\u2019re knocked out.</b> If your team wins this fight, you wake up with a quarter of your HP.');
+  else if(k.rd===k.turn&&!k.eturn){const w=cfFighters().filter(x=>!x.me&&!cfReady(x));info(w.length?'Waiting for '+w.map(x=>esc18(x.name)).join(' and ')+' to end their turn.':'Everyone\u2019s ready. The monsters move\u2026');h=h.replace(/data-act="end"([^>]*)>End turn</,'data-act="end" disabled$1>Waiting</')}}}catch(e){}return h}}
+function cfPlace(){const f=document.querySelector('.field.cofight');if(!f)return;const pl=f.querySelector('.ent.player'),row=f.querySelector('.cfrow');if(!pl||!row)return;const sp=pl.querySelector('.spr')||pl,px=sp.querySelector('.pxs');
+ const rr=row.getBoundingClientRect(),z=row.offsetWidth?rr.width/row.offsetWidth:1,pr=sp.getBoundingClientRect(),vr=px?px.getBoundingClientRect():{left:pr.left+pr.width*.25,right:pr.left+pr.width*.75,width:pr.width*.5};if(pr.width<10)return;
+ const L=[...row.children],n=L.length+1,narrow=rr.width<520,tk=hero()==='tinker',fh=cfFriends().map(x=>x.h);
+ const put=(el,cx,lift,sc,zi)=>{const w=pr.width*sc,h=pr.height*sc,x=cx-w/2-rr.left,y=pr.bottom-rr.top-pr.height*lift;el.style.left=(x/z).toFixed(1)+'px';el.style.top=((y-h)/z).toFixed(1)+'px';el.style.width=(w/z).toFixed(1)+'px';el.style.height=(h/z).toFixed(1)+'px';el.style.zIndex=String(zi)};
+ const tkx=i=>fh[i]==='tinker'?pr.width*.3:0;
+ if(narrow){/* folded phones: one friend stands beside you, the others a step behind in a back row, all at full size */
+  const f1=pr.left+pr.width*(tk?1.5:.95);if(L[0])put(L[0],f1+tkx(0),0,1,-1);
+  if(L[1])put(L[1],f1-pr.width*.5+tkx(1),.33,.9,-3);if(L[2])put(L[2],f1+pr.width*.26+tkx(2),.3,.9,-4)}
+ else{const gap=pr.width*.62;let acc=0,first=pr.left+pr.width*(tk?1.42:.92);L.forEach((el,i)=>{if(i>0)acc+=gap*(fh[i-1]==='tinker'?1.5:1)*(fh[i]==='tinker'?1.15:1);put(el,first+acc+tkx(i),.02*i,1,-1-i)})}
+ const cr=f.querySelector('.cfcrew'),bl=f.querySelector('.belt');if(cr&&bl){const br=bl.getBoundingClientRect(),fr2=f.getBoundingClientRect(),dz=document.body.classList.contains('deskz'),wide=fr2.width>=560*(f.offsetWidth?fr2.width/f.offsetWidth:1);cr.classList.toggle('row',wide);const cb=cr.getBoundingClientRect(),zs=cr.offsetWidth?cb.width/cr.offsetWidth:1;let L,T;if(dz){L=fr2.width/2-cb.width/2;T=br.top-fr2.top}else if(wide){L=br.right-fr2.left+8;T=br.top-fr2.top}else{L=br.left-fr2.left;T=br.bottom-fr2.top+6}cr.style.left=(L/zs).toFixed(1)+'px';cr.style.top=(T/zs).toFixed(1)+'px';
+  const fd=f.querySelector('.cffeed'),inf=document.querySelector('.s-combat .info');if(fd&&!dz){const fb=fd.getBoundingClientRect(),zf=fd.offsetWidth?fb.width/fd.offsetWidth:1,ib=inf?inf.getBoundingClientRect():{bottom:fr2.top},cb2=cr.getBoundingClientRect();let top=Math.max(ib.bottom-fr2.top+4,6);if(wide)top=Math.max(top,cb2.bottom-fr2.top+4);fd.style.top=(top/zf).toFixed(1)+'px';if(!wide){fd.style.left='auto';fd.style.right='8px';fd.style.transform='none';fd.style.alignItems='flex-end'}}}}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(S&&S.combat&&S.combat.team)cfPlace()}catch(e){}return r}}
+window.cfMid=cfMid;window.cfPost=cfPost;window.cfWin=cfWin;
+/* the one contest: a sealed cache the whole group reaches together holds a single keepsake. Everyone stops a dial on the glowing notch; the closest takes the keepsake and everyone else gets 30 gold. */
+const KC_P=1300;
+function kcOn(){return !!(S&&S.coop&&S.screen==='chest'&&S.chest&&S.chest.co)}
+function kcNotch(co){return seedFrom('kc-'+S.coop.code+'-'+co.step)%360}
+function kcScore(co){const a=((Date.now()-co.t0)%KC_P)/KC_P*360,d=Math.abs(a-kcNotch(co)),dd=Math.min(d,360-d);return Math.max(0,Math.round(100-dd/1.8))}
+function kcPlayers(co){const crew=coCrew();return co.ids.filter(id=>{const x=crew.find(c=>c.id===id);return x&&x.live&&!x.sank&&!x.win})}
+function kcDecide(){if(!kcOn()||!coIsHost())return;const co=S.chest.co;if(co.st==='done')return;const L=kcPlayers(co),got=L.filter(id=>co.sc[id]!=null);if(!got.length)return;if(!co.first)co.first=Date.now();
+ if(got.length<L.length&&Date.now()-co.first<20000)return;let w=null,best=-1;for(const s of S.coop.seats){if(!L.includes(s.id))continue;const v=co.sc[s.id];if(v!=null&&v>best){best=v;w=s.id}}if(!w)return;
+ const kw={id:S.coop.me,step:co.step,w,sc:co.sc};co.kw=kw;coCast('kw',kw);kcApply(kw)}
+function kcApply(kw){if(!kcOn())return;const co=S.chest.co;if(kw.step!==co.step||co.st==='done')return;Object.assign(co.sc,kw.sc||{});co.win=kw.w;co.st='done';
+ if(kw.w!==S.coop.me){S.gold+=30;S.chest.open=1;S.chest.at=Date.now();S.chest.relic=null;S.chest.lost=1;try{Snd.sfx('coin')}catch(e){}}else{try{Snd.sfx('chime')}catch(e){}}render()}
+{const _ms=cfMsg;cfMsg=function(e,p){if(e==='kc'){if(kcOn()&&p.step===S.chest.co.step){S.chest.co.sc[p.id]=p.sc;render();kcDecide()}return}if(e==='kw'){kcApply(p);return}return _ms.apply(this,arguments)}}
+{const _en2=enterNode;enterNode=function(k){const c=S&&S.coop,n=S&&S.map&&S.map.nodes[k];if(c&&n&&n.t==='chest'&&c.step>0)c.chestK={k,step:c.step-1,ids:(CO.last&&CO.last.ids)||coCrew().filter(coActive).map(x=>x.id)};return _en2.apply(this,arguments)}}
+{const _mv=coApply;coApply=function(mv){if(mv&&mv.ids&&S&&S.coop)S.coop.lastIds=mv.ids;return _mv.apply(this,arguments)}}
+{const _vch=VIEWS.chest;VIEWS.chest=function(){try{const c=S.coop;if(c&&S.chest&&!S.chest.co&&!S.chest.open&&c.chestK&&c.chestK.k===S.pos){const ids=(c.lastIds||c.chestK.ids).slice(0,4);c.chestK=null;if(ids.length>1)S.chest.co={step:c.step-1,ids,sc:{},st:'play',t0:Date.now()}}}catch(e){}
+ let h=_vch.apply(this,arguments);try{if(kcOn()){const co=S.chest.co,me=S.coop.me,won=co.st==='done'&&co.win===me;
+  const list=`<div class="kcl">${co.ids.map(id=>{const s=S.coop.seats.find(x=>x.id===id)||{},v=co.sc[id];return `<span class="${co.win===id?'w':''}"><img src="${HELM[s.h]||HELM.wren}" alt=""><b>${esc18(s.name||'Diver')}${id===me?' (you)':''}</b><em>${v==null?'\u2026':v}</em></span>`}).join('')}</div>`;
+  h=h.replace('<section class="scene">',`<section class="scene kcs kc-${co.st}">`);
+  if(co.st==='play'){const el=((Date.now()-co.t0)%KC_P)/1000,nt=kcNotch(co);h=h.replace(/<p class="lead">A brass strongbox[^]*?<\/button>/,`<p class="lead">One keepsake is inside, and only one of you can take it. Stop the needle on the glowing notch. The closest diver takes the keepsake, and everyone else gets 30 gold.</p><div class="kcd"><svg viewBox="-60 -60 120 120" aria-hidden="true"><circle r="52" fill="#0b2a30" stroke="#e0ac45" stroke-width="4"/>${Array.from({length:24},(_,i)=>`<rect x="-1" y="-50" width="2" height="${i%2?5:8}" fill="#6fd0b6" transform="rotate(${i*15})"/>`).join('')}<g transform="rotate(${nt})"><path d="M-7-51h14l-4 14h-6z" fill="#ffd76a" class="kcn"/></g><g class="kcneedle" style="animation-duration:${KC_P/1000}s;animation-delay:-${el.toFixed(3)}s"><path d="M-3 6L0-46L3 6z" fill="#ff8a6a" stroke="#3a1a0a" stroke-width="1"/></g><circle r="7" fill="url(#gBrass)" stroke="#5e3d0e" stroke-width="1.5"/></svg></div><button class="pri big" data-act="kcstop">Stop</button>${list}`)}
+  else if(co.st==='wait')h=h.replace(/<p class="lead">A brass strongbox[^]*?<\/button>/,`<p class="lead">You stopped it at <b>${co.sc[me]}</b> out of 100. Waiting for the others\u2026</p>${list}`);
+  else if(won)h=h.replace('<h1>A sealed cache</h1>','<h1>A sealed cache</h1><p class="lead kcwin">You stopped closest, so the keepsake is yours.</p>'+list);
+  else{const w=S.coop.seats.find(x=>x.id===co.win)||{};h=h.replace(/<p class="lead">Inside are 60 gold coins\.<\/p>/,`<p class="lead">${esc18(w.name||'A friend')} stopped closest and takes the keepsake. You get 30 gold.</p>${list}`)}}}catch(e){}return h}}
+{const _act3=act;act=function(a,ds){try{if(kcOn()){const co=S.chest.co;if(a==='kcstop'&&co.st==='play'){const sc=kcScore(co);co.sc[S.coop.me]=sc;co.st='wait';try{Snd.sfx('ui')}catch(e){}coCast('kc',{id:S.coop.me,step:co.step,sc});render();kcDecide();return}if(a==='open'&&!(co.st==='done'&&co.win===S.coop.me))return}}catch(e){}return _act3.apply(this,arguments)}}
+setInterval(()=>{try{if(kcOn()){const co=S.chest.co;if(coIsHost())kcDecide();else if(co.st!=='done'){const h=coCrew().filter(coActive)[0],hp=h&&CO.peers[h.id];if(hp&&hp.kw)kcApply(hp.kw)}}}catch(e){}},800);
+{const _cm=coMe;coMe=function(){const m=_cm.apply(this,arguments);try{if(kcOn()&&S.chest.co.kw)m.kw=S.chest.co.kw}catch(e){}return m}}
 
 
 
