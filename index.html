@@ -2109,24 +2109,6 @@ body.deskz .gear .sk{position:relative}body.deskz .gear .sk .plv{position:absolu
 .gear .ptrick{display:inline;margin-left:10px;font-size:1.05em;line-height:1.3;letter-spacing:0;text-transform:none;opacity:.95;color:#e6f2f4}.gear .ptrick b{color:#ffd24a}
 .petend{margin:.3em auto 0;font-size:.95em;opacity:.9}
 .petend.up{color:#ffd24a;opacity:1;text-shadow:0 0 8px rgba(255,210,74,.5)}
-/* v150 bounty board */
-.btyb{text-align:center}
-.btyw{display:grid;grid-template-columns:1fr;gap:12px;max-width:420px;margin:14px auto 12px;padding:16px 14px;border-radius:10px;background:repeating-linear-gradient(90deg,#5a3a1e 0 22px,#4e321a 22px 23px,#5f3e20 23px 47px);border:3px solid #2a1a0c;box-shadow:inset 0 0 0 2px #7a5430,inset 0 0 18px #0008,0 6px 18px #0008}
-.btyn{position:relative;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:14px 14px 12px;border-radius:3px;background:linear-gradient(#f2e6c8,#e4d3a8);color:#2a1a0c;border:0;box-shadow:2px 3px 0 #0006;cursor:pointer;transform:rotate(-.6deg)}
-.btyn:nth-child(2){transform:rotate(.7deg)}.btyn:nth-child(3){transform:rotate(-.3deg)}
-.btyn:hover,.btyn:focus-visible{outline:2px solid #ffd76a;outline-offset:2px}
-.btyn .pin{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#3a7a8a;box-shadow:inset -2px -2px 0 #0004,0 2px 0 #0006}
-.btyn.hard .pin{background:#c8402e}
-.btyn b{font-size:16px;color:#3a1e0a}.btyn span{font-size:14px;line-height:1.35}
-.btyn small{font-size:12.5px;color:#6a4a20;font-weight:700}
-.btyn em{position:absolute;top:8px;right:10px;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#b8382a;padding:2px 7px;border-radius:999px}
-@media (min-width:560px){.btyw{grid-template-columns:repeat(3,1fr);max-width:760px}.btyn{min-height:150px}}
-.btychip{display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:3px 8px 3px 5px;border-radius:999px;background:#2a1a0c;border:1px solid #7a5430;color:#f2e6c8;font-size:11.5px;line-height:1.2;vertical-align:middle;max-width:170px}
-.btychip i{width:12px;height:14px;flex:none;border-radius:2px;background:linear-gradient(#f2e6c8,#d8c494);box-shadow:inset 0 -2px 0 #0003}
-.btychip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.btychip b{color:#ffd76a}
-.btychip.hard{border-color:#c8402e}.btychip.done{background:#1d3a1e;border-color:#5ac85a}.btychip.done b{color:#8aff8a}.btychip.fail{opacity:.6}
-.btyh{color:#ffd76a}
-.btyend{font-size:14px;color:#cfe}.btyend.done{color:#8aff8a}
 /* v151: the Tinker and the crab */
 .pxi.tk .pxf,.pxc .pxf{animation:pxLoop 2.8s steps(14,jump-end) infinite!important}
 .pxc .pxf{animation-delay:-1.3s!important}
@@ -2279,6 +2261,12 @@ body.deskz .scene.kc-done .pic{zoom:.7}
 .cofight .ent.player .tkbadge.on{transform:translate(-36px,16px)}
 body.deskz .cff .cfo{zoom:var(--dz,1)}
 @media (max-width:519px){.cff .cfok b{display:none}.cff .cfok::before{content:'\2713'}.cff .cfok{padding:1px 5px;font-size:11px}}
+.card.cfteam .ty{background:linear-gradient(#ffe08a,#c8961e);color:#2a1a00;border-color:#6a4806}
+.cfpk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:100%;margin-bottom:4px}
+.cfpk.none{color:#ffb49a;font-size:12px}
+.cfpick{display:flex;align-items:center;gap:5px;background:#0b2a30;border:1.5px solid #2d6a6a;border-radius:999px;padding:3px 10px 3px 4px;color:#e8f6f2;font-size:12px;font-weight:700}
+.cfpick.on{border-color:#ffd76a;background:#3a2e08;color:#ffd76a}
+.cfpick img{width:18px;height:18px;image-rendering:pixelated}
 </style>
 </head>
 <body>
@@ -4728,7 +4716,7 @@ function topbar(){
  return `<header class="top"><span class="stat hp">${ic('heart')}${S.hp}/${S.maxHp}</span><span class="stat gold">${ic('coin')}${S.gold}</span><span class="stat">${S.trench?`<span class="dl">Trench </span>depth ${S.trench.d} \u00b7 ${tMeters(S.trench.d)} m`:`${(S.ch||1)>1?'<span class="dlc">Ch </span>'+S.ch+' \u00b7 ':''}${S.stats.depth>(S.map.rows||8)+1||(S.combat&&S.combat.enemies.some(e=>e.key==='fathom'))?'The very bottom':`<span class="dl">Depth </span>${S.stats.depth}/${(S.map.rows||8)+1}`}`}</span>
  ${S.screen!=='map'&&S.map&&!S.trench?'<button class="snd mapb" data-act="showmap" aria-label="Look at the map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.6"/></svg></button>':''}<button class="deckb" data-act="deck">Deck ${S.deck.length}</button><button class="snd gearb" data-act="panel" data-p="settings" aria-label="Settings"><svg viewBox="-12 -12 24 24"><path d="${gearD(0,0,10,8,3)}" fill="currentColor"/><circle r="3.5" fill="#0b2a30"/></svg></button><button class="snd menub" data-act="menu" aria-label="Run menu: save and quit, or abandon the run"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="snd ${Snd.isOn()?'':'off'}" data-act="snd" aria-label="Sound is ${Snd.isOn()?'on':'off'}. Tap to turn it ${Snd.isOn()?'off':'on'}."><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${Snd.isOn()?'<path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg></button>
  <span class="pots">${S.potions.map((t,i)=>t?`<button class="pot" data-act="pot" data-i="${i}" data-tip="p:${t}" aria-label="${T[t].n}">${flask(T[t].col,t)}</button>`:'<span class="pot empty"></span>').join('')}</span>
- <span class="relics">${errJar()}${S.relics.map(id=>`<button class="relic" data-act="relic" data-id="${id}" data-tip="r:${id}" aria-label="${R[id].n}. Tap to see what it does.">${relicIcon(id)}</button>`).join('')}${btyChip()}</span>${!showTitle&&S.screen==='map'?nextBar():''}</header>`;
+ <span class="relics">${errJar()}${S.relics.map(id=>`<button class="relic" data-act="relic" data-id="${id}" data-tip="r:${id}" aria-label="${R[id].n}. Tap to see what it does.">${relicIcon(id)}</button>`).join('')}</span>${!showTitle&&S.screen==='map'?nextBar():''}</header>`;
 }
 function nextBar(){
  const side=c=>((S.map.cols||5)>5?['far left','left','mid-left','middle','mid-right','right','far right']:['far left','left','middle','right','far right'])[c]||'',N=S.map.nodes;
@@ -8278,7 +8266,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 154</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 155</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -9948,68 +9936,6 @@ function shReveal(id,isNew){if(!C[id]||document.getElementById('meet'))return;co
   setTimeout(()=>{const dk=o.querySelector('.mtdk');if(dk&&dk.animate){const a=dk.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'});a.onfinish=()=>o.remove();setTimeout(()=>o.remove(),400)}else o.remove()},fx?420:200)};
  o.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();end()});setTimeout(end,6000)}
 try{if(typeof window.claude?.hot?.ready==='function'){window.claude.hot.ready(boot);setTimeout(()=>boot(window.claude?.hot?.data??{}),1500)}else boot(window.claude?.hot?.data??{})}catch(e){boot({})}
-/* ===== v150 bounty board (Javi, Dec 26): pick 1 of 3 side goals before a normal dive ===== */
-const BTY={
- clean:{n:'Clean hands',d:'Win a fight without playing a Block card.',g:1},
- quick:{n:'Quick work',d:'Win 3 fights in 3 turns or less.',g:3},
- big:{n:'Big hit',d:'Deal 30 or more damage with one card.',g:1},
- combo:{n:'Combo',d:'Play 6 cards in one turn.',g:1},
- shop:{n:'Shopper',d:'Spend 200 gold in shops.',g:200},
- salv:{n:'Salvager',d:'Bolt 2 parts onto cards.',g:2},
- hunt:{n:'Monster hunter',d:'Beat 2 elites.',g:2},
- lungs:{n:'Iron lungs',d:'Reach the chapter 1 boss with more than half your HP.',g:1},
- dwren:{n:'Full vent',d:'Vent 10 Pressure at once.',g:1,h:'wren'},
- dmarla:{n:'Blinding light',d:'Put 10 Glow on one monster.',g:1,h:'marla'},
- dnix:{n:'Deadly dose',d:'Put 15 Venom on one monster.',g:1,h:'nix'},
- untouched:{n:'Untouched',d:'Beat an elite without losing any HP.',g:1,hard:1},
- notonic:{n:'No tonics',d:'Beat a boss without drinking a tonic.',g:1,hard:1},
- thin:{n:'Thin air',d:'Win a fight with 10 HP or less left.',g:1,hard:1}};
-const btyOn=()=>S&&S.bty&&BTY[S.bty.id]&&!S.bty.done&&!S.bty.fail;
-function btyRoll(){const h=hero(),norm=Object.keys(BTY).filter(k=>!BTY[k].hard&&(!BTY[k].h||BTY[k].h===h)),hard=Object.keys(BTY).filter(k=>BTY[k].hard);const a=shuffle(norm.slice());return [a[0],a[1],pick(hard)]}
-function btyAdd(id,n){if(!btyOn()||S.bty.id!==id)return;const b=S.bty,B=BTY[id];b.p=Math.min(B.g,(b.p||0)+(n||1));if(b.p>=B.g)btyWin()}
-function btySet(id,v){if(!btyOn()||S.bty.id!==id)return;const b=S.bty,B=BTY[id];b.p=Math.min(B.g,Math.max(b.p||0,v));if(b.p>=B.g)btyWin()}
-function btyWin(){const b=S.bty,B=BTY[b.id];b.done=1;b.p=B.g;if(B.hard){b.rare=1}else{S.gold+=60}
- const t=B.hard?'Pick a rare card after this':'+60 gold';try{if(S.combat)banner('Bounty done!',B.n+' \u00b7 '+t)}catch(e){}try{toast('Bounty done: '+B.n+'. '+(B.hard?'You get to pick a rare card.':'You get 60 gold.'))}catch(e){}try{Snd.sfx('coin')}catch(e){}}
-function btyChip(){if(!S||!S.bty||!BTY[S.bty.id])return '';const b=S.bty,B=BTY[b.id],g=B.g,p=Math.min(g,b.p||0);const st=b.done?'done':b.fail?'fail':'';
- return `<button class="btychip ${st}${B.hard?' hard':''}" data-act="btyinfo" aria-label="Bounty: ${B.n}. ${B.d}"><i></i><span>${B.n}</span><b>${b.done?'\u2713':b.fail?'\u2715':g>1?p+'/'+g:'0/1'}</b></button>`}
-function vBounty(){const L=S.btyPick||[];const rw=B=>B.hard?'Pick 1 of 3 rare cards, plus 30 diver XP at the end':'60 gold right away, plus 15 diver XP at the end';
- return `<section class="scene btyb"><p class="kicker">Before the dive</p><h1>Bounty board</h1><p class="lead small">Pick one side goal for this dive, or skip it. If you don\u2019t finish it, you lose nothing.</p>
- <div class="btyw">${L.map((id,i)=>{const B=BTY[id];return `<button class="btyn${B.hard?' hard':''}" data-act="btypick" data-i="${i}"><i class="pin"></i>${B.hard?'<em>Hard</em>':''}<b>${B.n}</b><span>${B.d}</span><small>${rw(B)}</small></button>`}).join('')}</div>
- <button class="ghost" data-act="btyskip">Skip the bounty</button></section>`}
-VIEWS.bounty=vBounty;
-/* start: after picking a diver, on normal dives only (not the very first one, daily, fun or trench) */
-{const _nr=newRun;newRun=function(h,opts){const r=_nr.apply(this,arguments);try{const o=opts||{};if(S&&!S.daily&&!S.fun&&!S.trench&&!o.daily&&!o.fun&&(META.runs||0)>=1){S.btyPick=btyRoll();S.btyAfter=S.screen;S.screen='bounty';render()}}catch(e){}return r}}
-function btyLeave(){S.btyPick=null;S.screen=S.btyAfter&&S.btyAfter!=='bounty'?S.btyAfter:'map';S.btyAfter=null;render()}
-{const _act=act;act=function(a,ds){if(a==='btypick'){const id=S&&S.btyPick&&S.btyPick[+ds.i];if(id){S.bty={id,p:0,g0:S.deck.filter(c=>c.g).length,gold:S.gold};try{Snd.sfx('ui')}catch(e){}}btyLeave();save();return}
- if(a==='btyskip'){try{Snd.sfx('ui')}catch(e){}btyLeave();save();return}
- if(a==='btyinfo'){const b=S&&S.bty,B=b&&BTY[b.id];if(B)toast((b.done?'Done: ':b.fail?'Missed: ':'Bounty: ')+B.d);return}
- if(a==='btycard'){const w=S&&S.reward;if(w&&w.bty&&!w.got.bty){const id=w.bty[+ds.i];if(id){S.deck.push(newCard(id));w.got.bty=1;try{Snd.sfx('ui')}catch(e){}render()}}return}
- if(a==='btycskip'){const w=S&&S.reward;if(w){w.got.bty=1;render()}return}
- return _act.apply(this,arguments)}}
-/* tracking */
-const btyK=()=>{const k=S&&S.combat;if(!k)return null;return k.bt=k.bt||{blk:0,pl:{},lost:0,ton:0}};
-{const _pc=playCard;playCard=function(i,t){const k=S&&S.combat,c=k&&k.hand&&k.hand[i];let id=c&&c.id;const r=_pc.apply(this,arguments);try{if(id&&k&&k.hand&&!k.hand.includes(c)){const b=btyK();if(b){if(/Gain [^.]*Block/i.test(C[id].d||''))b.blk=1;b.pl[k.turn]=(b.pl[k.turn]||0)+1;if(b.pl[k.turn]>=6)btyAdd('combo')}}}catch(e){}return r}}
-{const _hp=hurtP;hurtP=function(d){const h0=S&&S.hp;const r=_hp.apply(this,arguments);try{const b=btyK();if(b&&S.hp<h0)b.lost+=h0-S.hp}catch(e){}return r}}
-if(typeof loseHP==='function'){const _lh=loseHP;loseHP=function(){const h0=S&&S.hp;const r=_lh.apply(this,arguments);try{const b=btyK();if(b&&S.hp<h0)b.lost+=h0-S.hp}catch(e){}return r}}
-{const _ut=useTonic;useTonic=function(i){const inF=!!(S&&S.combat&&S.screen==='combat');const had=S&&S.potions&&S.potions[i];const r=_ut.apply(this,arguments);try{if(inF&&had&&!S.potions[i]){const b=btyK();if(b)b.ton=1}}catch(e){}return r}}
-{const _vp=ventPr;ventPr=function(){const n=_vp.apply(this,arguments);try{if(n>=10)btyAdd('dwren')}catch(e){}return n}}
-{const _sf=startFight;startFight=function(keys,kind){const r=_sf.apply(this,arguments);try{if(btyOn()&&S.bty.id==='lungs'&&(kind==='boss'||(S.combat&&S.combat.kind==='boss'))&&(S.ch||1)===1){if(S.hp>S.maxHp/2)btyAdd('lungs');else{S.bty.fail=1;toast('Bounty missed: Iron lungs.')}}}catch(e){}return r}}
-{const _wf=winFight;winFight=function(){const k=S&&S.combat;let b=null,kind=null,turn=0,hp=0;try{if(k){b=k.bt||{blk:0,lost:0,ton:0};kind=k.kind;turn=k.turn||0;hp=S.hp}}catch(e){}
- try{if(k&&btyOn()){const id=S.bty.id;if(id==='clean'&&!b.blk)btyAdd('clean');if(id==='quick'&&turn<=3)btyAdd('quick');if(id==='hunt'&&kind==='elite')btyAdd('hunt');if(id==='untouched'&&kind==='elite'&&!b.lost)btyAdd('untouched');if(id==='notonic'&&kind==='boss'&&!b.ton)btyAdd('notonic');if(id==='thin'&&hp>0&&hp<=10)btyAdd('thin')}}catch(e){}
- return _wf.apply(this,arguments)}}
-/* polled checks: big hit, shop spending, grafts, Glow and Venom; rare card pick on the next reward screen */
-{const _r=render;render=function(){try{if(S&&S.bty){if(btyOn()){const id=S.bty.id;
-  if(id==='big'&&(S.stats.big||0)>=30)btyAdd('big');
-  if(id==='salv')btySet('salv',Math.max(0,S.deck.filter(c=>c.g).length-(S.bty.g0||0)));
-  if(id==='shop'){const g=S.gold,l=S.bty.gold==null?g:S.bty.gold;if(S.screen==='shop'&&g<l)btyAdd('shop',l-g)}
-  if((id==='dmarla'||id==='dnix')&&S.combat&&S.combat.enemies){let m=0;for(const e of S.combat.enemies)if(e&&e.st)m=Math.max(m,id==='dmarla'?(e.st.glow||0):(e.st.venom||0));if(m>=(id==='dmarla'?10:15))btyAdd(id)}}
-  S.bty.gold=S.gold;
-  if(S.bty.rare&&S.screen==='reward'&&S.reward&&!S.reward.bty){S.reward.bty=rollCards(3,'rare');S.bty.rare=0}}}catch(e){}return _r.apply(this,arguments)}}
-{const _vr=vReward;vReward=function(){let h=_vr.apply(this,arguments);try{const w=S.reward;if(w&&w.bty&&w.bty.length&&!w.got.bty){const sec=`<h2 class="btyh">Bounty reward: pick a rare card</h2><div class="pick">${w.bty.map((id,i)=>`<div class="rwc jr2">${cardV(pv({id}),'btycard',i,'big')}</div>`).join('')}</div><button class="ghost" data-act="btycskip">Skip the rare card</button>`;h=h.replace('<div class="rwgo">',sec+'<div class="rwgo">')}}catch(e){}return h}}
-{const _rx=runXP;runXP=function(win){let x=_rx.apply(this,arguments);try{if(S&&S.bty&&S.bty.done&&BTY[S.bty.id])x+=BTY[S.bty.id].hard?30:15}catch(e){}return x}}
-{const _ve=vEnd;vEnd=function(win){let h=_ve.apply(this,arguments);try{if(S&&S.bty&&BTY[S.bty.id]){const B=BTY[S.bty.id];h=h.replace('</h1>',`</h1><p class="btyend${S.bty.done?' done':''}">Bounty: ${B.n} \u00b7 ${S.bty.done?'done, +'+(B.hard?30:15)+' XP':'not finished'}</p>`)}}catch(e){}return h}}
-
-VIEWS.reward=vReward;
 /* v150: treasure maps. Torn chart pieces stay on the account (up to 3). With 3, the next normal dive shows an X on one stop of a random chapter; reaching it opens a treasure: pick 1 of 3 big rewards, then the stop goes on as usual. */
 ACH.push(['xmark','X Marks the Spot','Find a sunken treasure.','g']);
 LOG.push({t:'The treasure chart',h:'Find a sunken treasure to read this page.',ok:()=>!!(META.tmapFound),d:'The chart was drawn by the Engine\u2019s last paymaster, who saw the spring was wound too tight and quietly moved the city\u2019s gold down into the trench, a little each night, in watertight brass chests. The flood came before the paymaster could come back for it. They tore the chart in pieces and gave one to each diver they trusted, so that only divers working together could ever find the X.'});
@@ -10521,6 +10447,82 @@ function kcApply(kw){if(!kcOn())return;const co=S.chest.co;if(kw.step!==co.step|
 {const _act3=act;act=function(a,ds){try{if(kcOn()){const co=S.chest.co;if(a==='kcstop'&&co.st==='play'){const sc=kcScore(co);co.sc[S.coop.me]=sc;co.st='wait';try{Snd.sfx('ui')}catch(e){}coCast('kc',{id:S.coop.me,step:co.step,sc});render();kcDecide();return}if(a==='open'&&!(co.st==='done'&&co.win===S.coop.me))return}}catch(e){}return _act3.apply(this,arguments)}}
 setInterval(()=>{try{if(kcOn()){const co=S.chest.co;if(coIsHost())kcDecide();else if(co.st!=='done'){const h=coCrew().filter(coActive)[0],hp=h&&CO.peers[h.id];if(hp&&hp.kw)kcApply(hp.kw)}}}catch(e){}},800);
 {const _cm=coMe;coMe=function(){const m=_cm.apply(this,arguments);try{if(kcOn()&&S.chest.co.kw)m.kw=S.chest.co.kw}catch(e){}return m}}
+
+/* v155 multiplayer stage 4: team cards. Seventeen cards that only show up as rewards in Dive together dives: three for each diver and five neutral ones. Cards that help "an ally" let you pick which friend before you play them; their effect reaches that friend's game as a team message. */
+const CF_TEAM={wren:['cfbulk','cfvalve','cfrelay'],marla:['cfsignal','cfshared','cfbeacon'],nix:['cfsupply','cfpass','cfmark'],tinker:['cfescort','cfspare','cfgwind'],any:['cfhold','cfrally','cfpincer','cftake','cfpull']};
+CF.hitT={};
+function cfAllies(ko){if(!cfOn())return [];return cfFriends().filter(x=>!x.off&&x.f&&(ko?x.f.ko:!x.f.ko))}
+function cfAllyPick(ko){const k=S.combat,L=cfAllies(ko);if(!L.length)return null;const sel=L.find(x=>x.id===k.cfAlly);if(sel)return sel.id;return L.slice().sort((a,b)=>(a.hp/(a.mx||1))-(b.hp/(b.mx||1)))[0].id}
+function cfTA(to,fx){if(!cfOn()||!to)return;const k=S.combat;coCast('ta',{id:S.coop.me,fs:k.fs,to,fx});if(fx.taunt&&coIsHost())cfTaunt(S.coop.me)}
+function cfTaunt(id){const k=S.combat;if(!k||!k.tg)return;for(const e of k.enemies)if(e.hp>0&&!cfAoe(e.intent))k.tg[e.uid]=id;if(coIsHost()){CF.rsAt=Date.now();coCast('rs',{id:S.coop.me,fs:k.fs,t:k.turn,en:cfClone(k.enemies),tg:k.tg,ack:{...CF.ack,[S.coop.me]:CF.seq}})}}
+function cfTaApply(fx,from){const k=S.combat,nm=esc18(cfName(from));if(!k)return;
+ if(fx.taunt){if(coIsHost())cfTaunt(fx.taunt);return}
+ if(fx.wake!=null){if(k.ko){k.ko=0;S.hp=Math.max(S.hp,fx.wake);k.rd=0;addFx('p',nm+' pulled you up: '+S.hp+' HP','heal');try{toast(nm+' pulled you up.')}catch(_){}coSay()}return}
+ if(k.ko)return;
+ if(fx.b){P().block+=fx.b;addFx('p','+'+fx.b+' Block from '+nm,'blk')}
+ if(fx.heal)heal(fx.heal);
+ if(fx.draw)draw(fx.draw);
+ if(fx.en){k.energy+=fx.en;addFx('p','+'+fx.en+' energy from '+nm,'st')}
+ if(fx.hooks)addHooks(fx.hooks);
+ if(fx.part){for(let i=0;i<fx.part;i++)try{tkBoltRand()}catch(_){}}
+ if(fx.relay){k.cfRelay=fx.relay;addFx('p','Next attack +'+fx.relay+' from '+nm,'st')}
+ render()}
+{const _ms4=cfMsg;cfMsg=function(e,p){if(e==='ta'){if(cfOn()&&p.fs===S.combat.fs&&(p.to===S.coop.me||p.to==='*'))cfTaApply(p.fx||{},p.id);return}
+ if(e==='fd'&&cfOn()&&p.fs===S.combat.fs){for(const x of p.d||[])if(x[1]<0)CF.hitT[x[0]]=S.combat.turn}return _ms4.apply(this,arguments)}}
+/* the cards: each has a plain frame until pictures are made */
+function cfCard(id,base,upv){C[id]={...base,r:-3,team:1};const u={...base,...upv,n:base.n+'+',up:1,base:id,r:-3,team:1};C[id+'+']=u}
+const cfAllN=()=>cfOn()?cfAllies().length:0;
+cfCard('cfbulk',{n:'Bulkhead',t:'S',c:1,h:'wren',d:'You and the ally with the lowest HP each gain 6 Block.',s:'6 Block x2',f:()=>{gainB(6);const L=cfAllies();if(L.length){const a=L.slice().sort((a,b)=>a.hp/(a.mx||1)-b.hp/(b.mx||1))[0];cfTA(a.id,{b:6})}}},
+ {d:'You and the ally with the lowest HP each gain 9 Block.',s:'9 Block x2',f:()=>{gainB(9);const L=cfAllies();if(L.length){const a=L.slice().sort((a,b)=>a.hp/(a.mx||1)-b.hp/(b.mx||1))[0];cfTA(a.id,{b:9})}}});
+cfCard('cfvalve',{n:'Overflow Valve',t:'S',c:1,h:'wren',k:'v',d:'Vent all Pressure. You and every ally gain that much Block.',s:'Block = {P}',now:()=>prNow()+' Block',f:()=>{const n=ventPr();if(n>0){gainB(n);cfTA('*',{b:n})}}},
+ {c:0});
+cfCard('cfrelay',{n:'Rivet Relay',t:'A',c:1,tg:1,h:'wren',d:"Deal 6 damage. Each ally's next attack this turn deals 4 more.",s:'6 dmg',f:t=>{hit(t,6);cfTA('*',{relay:4})}},
+ {d:"Deal 9 damage. Each ally's next attack this turn deals 6 more.",s:'9 dmg',f:t=>{hit(t,9);cfTA('*',{relay:6})}});
+cfCard('cfsignal',{n:'Lantern Signal',t:'S',c:1,h:'marla',ally:1,d:'An ally draws 2 cards.',s:'Ally draws 2',f:()=>{const a=cfAllyPick();if(a)cfTA(a,{draw:2})}},
+ {d:'An ally draws 3 cards.',s:'Ally draws 3',f:()=>{const a=cfAllyPick();if(a)cfTA(a,{draw:3})}});
+cfCard('cfshared',{n:'Shared Light',t:'S',c:1,tg:1,h:'marla',d:'Apply 2 Dazzle. The diver it was aiming at gains 5 Block.',s:'2{D}, 5 Block',f:t=>{apply(t,'daz',2);const id=S.combat.tg&&S.combat.tg[t.uid];if(!cfOn()||!id||id===S.coop.me)gainB(5);else cfTA(id,{b:5})}},
+ {d:'Apply 3 Dazzle. The diver it was aiming at gains 8 Block.',s:'3{D}, 8 Block',f:t=>{apply(t,'daz',3);const id=S.combat.tg&&S.combat.tg[t.uid];if(!cfOn()||!id||id===S.coop.me)gainB(8);else cfTA(id,{b:8})}});
+cfCard('cfbeacon',{n:'Beacon of Hope',t:'S',c:1,sink:1,h:'marla',d:'Every diver heals 4 HP. Sink.',s:'All heal 4',f:()=>{heal(4);cfTA('*',{heal:4})}},
+ {d:'Every diver heals 6 HP. Sink.',s:'All heal 6',f:()=>{heal(6);cfTA('*',{heal:6})}});
+cfCard('cfsupply',{n:'Smuggled Supplies',t:'S',c:0,sink:1,h:'nix',ally:1,d:'An ally gains 1 energy. Sink.',s:'Ally +1 energy',f:()=>{const a=cfAllyPick();if(a)cfTA(a,{en:1})}},
+ {d:'An ally gains 2 energy. Sink.',s:'Ally +2 energy',f:()=>{const a=cfAllyPick();if(a)cfTA(a,{en:2})}});
+cfCard('cfpass',{n:'Pass the Hooks',t:'S',c:1,h:'nix',ally:1,d:"Add 2 Hooks to an ally's hand.",s:'Ally +2 Hooks',f:()=>{const a=cfAllyPick();if(a)cfTA(a,{hooks:2})}},
+ {d:"Add 3 Hooks to an ally's hand.",s:'Ally +3 Hooks',f:()=>{const a=cfAllyPick();if(a)cfTA(a,{hooks:3})}});
+cfCard('cfmark',{n:'Marked Prey',t:'S',c:1,tg:1,h:'nix',d:'Apply 4 Venom and 1 Exposed.',s:'4{V} 1{X}',f:t=>{apply(t,'venom',4);apply(t,'exp',1)}},
+ {d:'Apply 6 Venom and 1 Exposed.',s:'6{V} 1{X}',f:t=>{apply(t,'venom',6);apply(t,'exp',1)}});
+cfCard('cfescort',{n:'Crab Escort',t:'S',c:1,h:'tinker',ally:1,d:"An ally gains Block equal to your crab's Shell, plus 3.",s:'Ally Block',f:()=>{const a=cfAllyPick();const sh=(S.combat.tk&&S.combat.tk.sh)||0;if(a)cfTA(a,{b:sh+3});else gainB(3)}},
+ {d:"An ally gains Block equal to your crab's Shell, plus 6.",s:'Ally Block',f:()=>{const a=cfAllyPick();const sh=(S.combat.tk&&S.combat.tk.sh)||0;if(a)cfTA(a,{b:sh+6});else gainB(6)}});
+cfCard('cfspare',{n:'Spare for a Friend',t:'S',c:0,h:'tinker',ally:1,d:"Bolt a Spare Part onto a card in an ally's hand.",s:'Ally part',f:()=>{const a=cfAllyPick();if(a)cfTA(a,{part:1})}},
+ {d:"Bolt Spare Parts onto 2 cards in an ally's hand.",s:'Ally 2 parts',f:()=>{const a=cfAllyPick();if(a)cfTA(a,{part:2})}});
+cfCard('cfgwind',{n:'Group Wind-Up',t:'S',c:1,h:'tinker',d:'Your crab gains 2 Wind for each diver in the fight.',s:'2 Wind each',f:()=>{try{tkWind(2*(1+cfAllN()))}catch(_){}}},
+ {d:'Your crab gains 3 Wind for each diver in the fight.',s:'3 Wind each',f:()=>{try{tkWind(3*(1+cfAllN()))}catch(_){}}});
+cfCard('cfhold',{n:'Hold the Line',t:'S',c:1,d:'Every diver gains 5 Block.',s:'All 5 Block',f:()=>{gainB(5);cfTA('*',{b:5})}},
+ {d:'Every diver gains 8 Block.',s:'All 8 Block',f:()=>{gainB(8);cfTA('*',{b:8})}});
+cfCard('cfrally',{n:'Rally Cry',t:'S',c:1,d:'Every diver draws 1 card.',s:'All draw 1',f:()=>{draw(1);cfTA('*',{draw:1})}},
+ {c:0});
+cfCard('cfpincer',{n:'Pincer',t:'A',c:1,tg:1,d:'Deal 6 damage. Deal 6 more if an ally hit it this turn.',s:'6 (+6) dmg',f:t=>{hit(t,6+(cfOn()&&CF.hitT[t.uid]===S.combat.turn?6:0))}},
+ {d:'Deal 9 damage. Deal 9 more if an ally hit it this turn.',s:'9 (+9) dmg',f:t=>{hit(t,9+(cfOn()&&CF.hitT[t.uid]===S.combat.turn?9:0))}});
+cfCard('cftake',{n:'Take the Hit',t:'S',c:1,d:'Gain 6 Block. Monsters aiming at allies aim at you this turn.',s:'6 Block, taunt',f:()=>{gainB(6);if(cfOn())cfTA('*',{taunt:S.coop.me})}},
+ {d:'Gain 10 Block. Monsters aiming at allies aim at you this turn.',s:'10 Block, taunt',f:()=>{gainB(10);if(cfOn())cfTA('*',{taunt:S.coop.me})}});
+cfCard('cfpull',{n:'Pull Them Up',t:'S',c:1,sink:1,ally:'ko',d:'Wake a knocked-out ally with 10 HP. Sink.',s:'Wake ally',f:()=>{const a=cfAllyPick(1);if(a)cfTA(a,{wake:10})}},
+ {d:'Wake a knocked-out ally with 18 HP. Sink.',s:'Wake ally',f:()=>{const a=cfAllyPick(1);if(a)cfTA(a,{wake:18})}});
+/* Rivet Relay's bonus goes on a friend's next attack */
+{const _hit=hit;hit=function(t,base){const k=S&&S.combat;if(k&&k.cfRelayOn)base+=k.cfRelay||0;return _hit.call(this,t,base)}}
+{const _pc4=playCard;playCard=async function(i,t){const k=S&&S.combat;const c=k&&k.hand[i];const on=!!(k&&c&&k.cfRelay&&C[c.id].t==='A'&&cc(c)<=k.energy&&!busy);if(on)k.cfRelayOn=1;try{return await _pc4.apply(this,arguments)}finally{if(on&&S.combat===k){k.cfRelayOn=0;k.cfRelay=0}}}}
+{const _st4=startTurn;startTurn=function(){const k=S&&S.combat;if(k){k.cfRelay=0;k.cfRelayOn=0}return _st4.apply(this,arguments)}}
+/* team cards are rewards in Dive together dives only */
+{const _rc=rollCards;rollCards=function(n,mode){const r=_rc.apply(this,arguments);try{if(S&&S.coop&&S.coop.code&&!S.daily&&Array.isArray(r)&&r.length){const ch=mode==='rare'||mode==='elite'?.55:.35;if(Math.random()<ch){const pool=(CF_TEAM[hero()]||[]).concat(CF_TEAM.any).filter(id=>!r.includes(id));if(pool.length)r[Math.floor(Math.random()*r.length)]=pool[Math.floor(Math.random()*pool.length)]}}}catch(e){}return r}}
+/* a team card wears a gold Team tag; an ally card asks which friend */
+{const _cv=cardV;cardV=function(c){let h=_cv.apply(this,arguments);try{const d=C[c.id];if(d&&d.team)h=h.replace('<button class="card ','<button class="card cfteam ').replace(/<span class="ty">[^<]*<\/span>/,'<span class="ty">Team</span>')}catch(e){}return h}}
+{const _vc4=VIEWS.combat;VIEWS.combat=function(){let h=_vc4.apply(this,arguments);try{const k=S.combat;if(cfOn()&&k.sel>=0&&k.hand[k.sel]){const d=C[k.hand[k.sel].id];if(d&&d.ally){const ko=d.ally==='ko',L=cfAllies(ko),cur=cfAllyPick(ko);const pk=L.length?`<span class="cfpk">${L.map(x=>`<button class="cfpick${x.id===cur?' on':''}" data-act="cfally" data-id="${x.id}"><img src="${HELM[x.h]||HELM.wren}" alt="">${esc18(x.name)}</button>`).join('')}</span>`:`<span class="cfpk none">${ko?'No friend is knocked out.':'No friend can take it right now.'}</span>`;
+  h=h.replace(/(<div class="info[^"]*">)/,'$1'+pk)}}}catch(e){}return h}}
+{const _a4=act;act=function(a,ds){if(a==='cfally'&&S&&S.combat){S.combat.cfAlly=ds.id;try{Snd.sfx('ui')}catch(e){}render();return}return _a4.apply(this,arguments)}}
+
+/* v155 fixes (Javi Dec 27): the Tinker and crab fit inside the pick card, looks and pets thumbnails.
+   On the pick screen only, the crab stands a step closer and a walking pet moves in, so the group fits the card. */
+{const VB='0 0 130 160';const r0=render;render=function(){const out=r0.apply(this,arguments);try{if(pickHero)document.querySelectorAll('.pick svg.tkspr').forEach(s=>{if(!s.hasAttribute('data-pk')){s.setAttribute('data-pk','1');s.setAttribute('viewBox',VB);s.style.overflow='hidden';const NS='http://www.w3.org/2000/svg',wrap=(el,t,top)=>{const g=document.createElementNS(NS,'g');g.setAttribute('transform',t);el.parentNode.insertBefore(g,el);g.appendChild(el);if(top)s.appendChild(g)};const c=s.querySelector('.tkcr');if(c)wrap(c,'translate(-46 0)');s.querySelectorAll('.accWalk,.accStand').forEach(g=>wrap(g,'translate(-162 2)',1))}})}catch(e){}return out}}
+/* old saves that were on the removed bounty board go back to where they were */
+VIEWS.bounty=function(){try{S.screen=S.btyAfter&&S.btyAfter!=='bounty'?S.btyAfter:'map';S.btyAfter=null;S.btyPick=null;setTimeout(render,0)}catch(e){}return ''};
 
 
 
