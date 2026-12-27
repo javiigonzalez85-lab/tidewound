@@ -2127,6 +2127,36 @@ body.deskz .gear .sk{position:relative}body.deskz .gear .sk .plv{position:absolu
 .btychip.hard{border-color:#c8402e}.btychip.done{background:#1d3a1e;border-color:#5ac85a}.btychip.done b{color:#8aff8a}.btychip.fail{opacity:.6}
 .btyh{color:#ffd76a}
 .btyend{font-size:14px;color:#cfe}.btyend.done{color:#8aff8a}
+/* v151: the Tinker and the crab */
+.pxi.tk .pxf,.pxc .pxf{animation:pxLoop 2.8s steps(14,jump-end) infinite!important}
+.pxc .pxf{animation-delay:-1.3s!important}
+html.calm .pxi.tk .pxf,html.calm .pxc .pxf{animation:none!important}
+#ent-p[data-pxa] .pix .pxi.tk{visibility:visible!important}
+svg.tkspr{overflow:visible}
+.tkcr{transform-box:fill-box}
+#ent-p[data-tkp] .tkcr{animation:tkStep .62s ease-in-out}
+@keyframes tkStep{0%{transform:none}35%{transform:translateX(16px) translateY(-2px)}55%{transform:translateX(18px)}100%{transform:none}}
+html.calm #ent-p[data-tkp] .tkcr{animation:none}
+.tkbadge text.tkbn{font:800 14px system-ui,sans-serif;fill:#fff;stroke:#000;stroke-width:3px;paint-order:stroke;pointer-events:none}
+.tkbadge .z{opacity:.5}
+.tkbadge .pop{animation:tkPop .7s ease-out}
+.tkbadge .tkbw,.tkbadge .tkbs{transform-box:fill-box;transform-origin:center}
+@keyframes tkPop{0%{transform:scale(1)}30%{transform:scale(1.35);filter:brightness(1.8)}100%{transform:scale(1)}}
+.tkbadge .taunt path:first-child{stroke:#ffd76a;stroke-width:2.6}
+html.calm .tkbadge .pop{animation:none}
+.card.hT{background:linear-gradient(170deg,#2f8f4e,#17592c 55%,#0a2c15)!important;color:#f2f6f4;box-shadow:0 0 0 3px var(--fr),0 0 0 4.5px #000a,0 7px 16px #000a}
+.card.hT .tx{text-shadow:0 1px 2px #000,0 0 3px #000c}
+.card.hT.sel,.card.hT.lifted{box-shadow:0 0 0 3px var(--fr2),0 0 18px var(--fr),0 10px 22px #000c}
+.lgc.hT{border-left-color:#3aa860}
+.rwc.jfd:has(.card.hT){--cb1:#2f8f4e;--cb2:#17592c;--cb3:#0a2c15}
+.card .tkpb{position:absolute;left:3px;top:36%;display:flex;flex-direction:column;gap:2px;z-index:3;pointer-events:none}
+.card .tkpb i{width:13px;height:13px;border-radius:2px;background:radial-gradient(circle at 50% 50%,#3a2a08 0 22%,transparent 24%),linear-gradient(135deg,#ffe08a,#b98a2a);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);box-shadow:0 0 0 1px #000}
+.card.big .tkpb i{width:16px;height:16px}
+.hand .card.tkok{box-shadow:0 0 0 3px #ffd76a,0 0 16px #ffd76a,0 7px 16px #000a!important}
+.hand .card.tkno{filter:brightness(.6)}
+.info.tkbi{color:#ffe7a0}
+.info.tkbi .tkbx{margin-left:8px;padding:2px 10px;border-radius:10px;border:1px solid #ffd76a88;background:#0b2a30;color:#ffe7a0;font:inherit;font-size:.9em;cursor:pointer;pointer-events:auto}
+.title.pick .hpicks.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
 </style>
 </head>
 <body>
@@ -3370,7 +3400,7 @@ function busses(){if(musB||!ctx)return;musB=ctx.createGain();fxB=ctx.createGain(
 let mlp=null;function muffle(v){if(!ctx||!musB)return;try{if(!mlp){mlp=ctx.createBiquadFilter();mlp.type='lowpass';mlp.frequency.value=20000;mlp.Q.value=.7;musB.disconnect();musB.connect(mlp);mlp.connect(master)}if(mlp.__v!==!!v){mlp.__v=!!v;mlp.frequency.setTargetAtTime(v?650:20000,ctx.currentTime,.3)}}catch(e){}}
 function blip(kind,i){if(!ctx||!on||ctx.state!=='running')return;busses();
  /* voices: pitch, wave, loudness, breath, mouth shape. The mouth shape keeps each voice in the range phone speakers can play (Javi, Dec 23) */
- const V={wren:[190,'square',.05,0,1150],marla:[300,'square',.04,0,1500],nix:[165,'sawtooth',.07,1,1250],k1:[120,'square',.05,0,900],k2:[104,'sawtooth',.095,1,820],k3:[88,'sawtooth',.11,0,700]}[kind]||[180,'square',.05,0,1100];
+ const V={wren:[190,'square',.05,0,1150],marla:[300,'square',.04,0,1500],nix:[165,'sawtooth',.07,1,1250],tinker:[150,'square',.055,0,1000],k1:[120,'square',.05,0,900],k2:[104,'sawtooth',.095,1,820],k3:[88,'sawtooth',.11,0,700]}[kind]||[180,'square',.05,0,1100];
  const t=ctx.currentTime+.005,h=Math.sin((i+1)*12.9898)*43758.5453,r=h-Math.floor(h),f=V[0]*(1+(r-.4)*.35),d=.07+r*.03;
  try{const o=ctx.createOscillator(),bp=ctx.createBiquadFilter(),g=ctx.createGain();o.type=V[1];o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(.86+r*.1),t+d);
   bp.type='bandpass';bp.frequency.setValueAtTime(V[4]*(.85+r*.3),t);bp.Q.value=2.2;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(V[2]*4,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);
@@ -3701,7 +3731,7 @@ function potRoll(){const c=S.potC==null?.25:Math.min(.6,S.potC),hit=R01()<c;S.po
 function givePot(id){const i=S.potions.indexOf(null);if(i<0)return false;S.potions[i]=id;return true}
 function gainRelic(id){S.relics.push(id);try{Snd.sfx('relic')}catch(e){}R[id].on&&R[id].on()}/*TOASTFIX2*/
 const STARTERS=['boiler','pvalve','tinder','lantern'];
-function rollCards(n,mode){const ids=Object.keys(C).filter(k=>C[k].r>=0&&(C[k].h===hero()||tw('cross')&&HEROES[C[k].h])&&cardOpen(k)&&!C[k].up),out=[];let g=0;while(out.length<n&&g++<300){let r;if(mode==='rare')r=2;else{const x=R01()*100,el=mode==='elite';r=x<(el?24:10)?2:x<(el?62:42)?1:0}let pool=ids.filter(k=>C[k].r===r&&!out.includes(k));if(!pool.length&&mode==='rare')pool=ids.filter(k=>C[k].r===1&&!out.includes(k));if(pool.length)out.push(pick(pool))}if(has('sirenp')&&mode!=='rare'&&out.length&&!out.some(k=>C[k].r===2)){const rp=ids.filter(k=>C[k].r===2&&!out.includes(k));if(rp.length)out[out.length-1]=pick(rp)}return out}
+function rollCards(n,mode){const ids=Object.keys(C).filter(k=>C[k].r>=0&&(C[k].h===hero()||tw('cross')&&HEROES[C[k].h]&&C[k].h!=='tinker')&&cardOpen(k)&&!C[k].up),out=[];let g=0;while(out.length<n&&g++<300){let r;if(mode==='rare')r=2;else{const x=R01()*100,el=mode==='elite';r=x<(el?24:10)?2:x<(el?62:42)?1:0}let pool=ids.filter(k=>C[k].r===r&&!out.includes(k));if(!pool.length&&mode==='rare')pool=ids.filter(k=>C[k].r===1&&!out.includes(k));if(pool.length)out.push(pick(pool))}if(has('sirenp')&&mode!=='rare'&&out.length&&!out.some(k=>C[k].r===2)){const rp=ids.filter(k=>C[k].r===2&&!out.includes(k));if(rp.length)out[out.length-1]=pick(rp)}return out}
 
 const MROWS=12,MCOLS=7,BOSSK=MROWS+',3';
 function genMap(){
@@ -3792,7 +3822,7 @@ const TWN=id=>(TWISTS.find(t=>t[0]===id)||[0,id])[1];
 const tw=id=>!!(S&&(S.fun||S.daily)&&S.tw&&S.tw.includes(id));
 let funPick=false,funTw=[];
 const topLvl=()=>Math.max(1,...Object.keys(HEROES).map(lvlOf));
-const heroOpen=h=>!HUNL[h]||topLvl()>=HUNL[h]||!!(META.hOpen&&META.hOpen[h]);
+const heroOpen=h=>h==='tinker'?(acctLvl()>=15||!!(META.hOpen&&META.hOpen.tinker)):!HUNL[h]||topLvl()>=HUNL[h]||!!(META.hOpen&&META.hOpen[h]);
 function migHero(){if(META.hOpen)return;META.hOpen={};if((META.runs||0)>0||Object.values(META.xp||{}).some(v=>v>0))for(const h in HUNL)META.hOpen[h]=1;saveMeta()}
 migHero();
 const LOCK={seize:2,oxid:2,windup:4,shammer:4,geyser:6,breach:6,boilover:9,governor:9,pstorm:12,rbloom:12,anchor:16,safety:16,
@@ -4518,7 +4548,7 @@ function cardV(c,act,i,cls=''){
  const dim=act==='hand'&&(cc(c)>k.energy||(busy&&!acting));
  const sel=act==='hand'&&k.sel===i;
  const tl=d.d.length+(c.g?gCap(c.g).length+3:0);
- const hc=d.t==='J'?'':{wren:'hW',marla:'hM',nix:'hN'}[d.h||(d.base&&C[d.base]&&C[d.base].h)]||'hX';
+ const hc=d.t==='J'?'':{wren:'hW',marla:'hM',nix:'hN',tinker:'hT'}[d.h||(d.base&&C[d.base]&&C[d.base].h)]||'hX';
  return `<button class="card t${d.t} ${hc} r${Math.max(-1,Math.min(2,d.r??0))} ${d.up?'up':''} ${c.g?'grafted'+(GK[c.g.k]&&GK[c.g.k].cur?' gcur':''):''} ${d.t!=='J'&&META.plays&&META.plays[baseId(c.id)]>=50?'mast':''} ${tl>95?'lt3':tl>70?'lt2':tl>52?'lt1':''} ${cls} ${c.sh?'shiny':''} ${sel?'sel':''} ${dim?'dim':''}" data-act="${act}" data-i="${i}" data-u="${c.u||''}" data-tip="c:${c.id}" aria-label="${c.sh?'Shiny ':''}${d.n}, costs ${d.c}. ${d.d}${c.g?' Salvaged part: '+gText(c.g)+'.':''}">${d.t!=='J'&&META.plays&&META.plays[baseId(c.id)]>=50?'<i class="mrv" aria-hidden="true"></i>':''}${c.sh?'<i class="shn" aria-hidden="true"></i><i class="shs" aria-hidden="true">\u2605</i>':''}<span class="cost${cc(c)<d.c?' gcdn':cc(c)>d.c?' gcup':''}">${cc(c)}</span>${d.up?'<span class="upb" aria-hidden="true">+</span>':''}${c.g?`<span class="gft">${gIcon(c.g)}</span>`:''}${d.k?`<span class="pk ${d.k}" aria-hidden="true">${PKI[d.k]}</span>`:''}${act==='hand'&&(k.ovl||k.brw)&&!dim?'<span class="x2">×2</span>':''}<span class="cn">${d.n}</span><span class="art${cpxK(c.id)?' px':''}"><i class="abk" aria-hidden="true"></i>${cpxK(c.id)?cpxImg(c.id):CA[c.id]?`<svg viewBox="0 0 60 40">${SET.art?'<g filter="url(#fLitS)">'+CA[c.id]+'</g>':CA[c.id]}</svg>`:`<svg viewBox="0 0 24 24">${typeArt[d.t]}</svg>`}${act==='hand'&&d.now?`<span class="now">${d.now()}</span>`:''}</span><span class="tx long"><span>${act==='hand'?liveDmg(c,d,kwify(d.d),1):kwify(d.d)}${c.g?`<span class="gtx">+ ${kwify(gCap(c.g))}</span>`:''}</span></span><span class="tx short"><span>${act==='hand'?liveDmg(c,d,d.now&&d.now()!==''?`<b>${d.now()}</b>${d.k==='v'?', vents':''}`:ico(d.s),0):ico(d.s)}</span></span><span class="ty">${TN[d.t]}</span></button>`;
 }
 const STI={
@@ -4717,7 +4747,7 @@ function codexV(){const sn=META.seen;sn.t=sn.t||{};sn.g=sn.g||{};sn.e=sn.e||{};
  const tabs=[['c','Cards',cnt(cards,sn.c),cards.length],['r','Keepsakes',cnt(rel,sn.r),rel.length],['t','Tonics',cnt(ton,sn.t),ton.length],['g','Parts',cnt(parts,sn.g),parts.length],['e','Monsters',cnt(mach,sn.e),mach.length],['b','Bosses',cnt(boss,sn.e),boss.length],['l','Logbook',LOG.filter(p=>p.ok(sn,W)).length,LOG.length],['s','\u2605 Binder',cards.filter(k=>(META.shiny||{})[k]).length,cards.length]];
  if(!tabs.some(t=>t[0]===libTab))libTab='c';
  let body='';const hn=h=>HEROES[h]?HEROES[h].n:'a diver';
- if(libTab==='c'){const grp=[['wren','Wren'],['marla','Marla'],...(HEROES.nix?[['nix','Nix']]:[]),['any','Neutral']];
+ if(libTab==='c'){const grp=[['wren','Wren'],['marla','Marla'],...(HEROES.nix?[['nix','Nix']]:[]),...(HEROES.tinker?[['tinker','Tinker']]:[]),['any','Neutral']];
   body=grp.map(([g,n])=>{const ks=cards.filter(k=>C[k].h===g);return ks.length?`<h3>${n}</h3><div class="lib">${ks.map((k,i)=>sn.c[k]?cardV({id:k},'lib',i,'big'):`<div class="card big unk"><span class="cn">???</span><span class="tx long"><span>${LOCK[k]?`Unlocks at ${hn(C[k].h)} level ${LOCK[k]}`:'Find it in a run'}</span></span></div>`).join('')}</div>`:''}).join('')}
  else if(libTab==='r')body=`<div class="libr">${rel.map(k=>sn.r[k]?`<div class="loot">${relicIcon(k)}<span>${R[k].n}<small><i class="tier t-${R[k].t||'c'}">${relTier(k)}</i>${relD(k,1)}</small></span></div>`:`<div class="loot unk cdxu"><span class="cdxs">${relicIcon(k)}</span><span>???<small>${RLOCK[k]?`Unlocks at level ${RLOCK[k]}${R[k].h?' for '+hn(R[k].h):''}`:(R[k].t==='b'?'A boss keepsake':R[k].t==='s'?'Sold in shops':R[k].h?'Only for '+hn(R[k].h):'Find it in a run')}</small></span></div>`).join('')}</div>`;
  else if(libTab==='t')body=`<div class="libr">${ton.map(k=>sn.t[k]?`<div class="loot"><span class="cdxi">${flask(T[k].col,k)}</span><span>${T[k].n}<small>${kwify(T[k].d)}</small></span></div>`:`<div class="loot unk cdxu"><span class="cdxi cdxs">${flask(T[k].col,k)}</span><span>???<small>Find it in a run</small></span></div>`).join('')}</div>`;
@@ -8125,7 +8155,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 150</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 151</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -8699,7 +8729,7 @@ function logDay(t){const d=new Date(t),n=new Date();const y=new Date(n);y.setDat
 function logV(){const LG=META.log||[];
  if(logSel!=null&&LG[logSel]){const L=LG[logSel],H=HEROES[L.h]||HEROES.wren,R0=logRes(L);
   const grp={};L.deck.forEach(([id,g])=>{if(!C[id])return;const k=id+'|'+(g||'');grp[k]=grp[k]||{id,g,n:0};grp[k].n++});
-  const deck=Object.values(grp).sort((a,b)=>(C[b.id].r||0)-(C[a.id].r||0)).map(x=>`<span class="lgc ${{wren:'hW',marla:'hM',nix:'hN'}[C[x.id].h||(C[x.id].base&&C[C[x.id].base]&&C[C[x.id].base].h)]||'hX'}"><span class="lga">${cpxK(x.id)?cpxImg(x.id,'lgi'):CA[x.id]?`<svg viewBox="0 0 60 40">${CA[x.id]}</svg>`:''}</span><span class="lgn">${esc18(C[x.id].n)}${x.n>1?` <b>×${x.n}</b>`:''}${x.g?`<small>+ ${esc18(x.g)}</small>`:''}</span></span>`).join('');
+  const deck=Object.values(grp).sort((a,b)=>(C[b.id].r||0)-(C[a.id].r||0)).map(x=>`<span class="lgc ${{wren:'hW',marla:'hM',nix:'hN',tinker:'hT'}[C[x.id].h||(C[x.id].base&&C[C[x.id].base]&&C[C[x.id].base].h)]||'hX'}"><span class="lga">${cpxK(x.id)?cpxImg(x.id,'lgi'):CA[x.id]?`<svg viewBox="0 0 60 40">${CA[x.id]}</svg>`:''}</span><span class="lgn">${esc18(C[x.id].n)}${x.n>1?` <b>×${x.n}</b>`:''}${x.g?`<small>+ ${esc18(x.g)}</small>`:''}</span></span>`).join('');
   const salv=L.deck.filter(x=>x[1]&&C[x[0]]).map(x=>`${esc18(x[1])} on ${esc18(C[x[0]].n)}`);
   const chs={};(L.route||[]).forEach(([c,t])=>{(chs[c]=chs[c]||[]).push(t)});
   const route=Object.keys(chs).map(c=>`<div class="lgr"><b>Ch ${c}</b>${chs[c].map(t=>`<svg viewBox="-15 -15 30 30" aria-label="${esc18(NT[t]||t)}">${t==='boss'?'<circle r="11" fill="#5a1010" stroke="#ff6a4d" stroke-width="2"/><path d="M-5-3h3v3h-3zM2-3h3v3H2zM-5 4h10" stroke="#ffd0c0" stroke-width="1.6" fill="#ffd0c0"/>':(NG[t]||'')}</svg>`).join('')}</div>`).join('');
@@ -9366,7 +9396,7 @@ function pcHandW(W){try{if(!document.body.classList.contains('deskz'))return W;c
 
 /* v133 controller support (Javi, Dec 24): any gamepad moves a highlight in the diver's colour between the things you can press. A presses, B goes back, Start opens the menu, Y ends your turn. The highlight shows only while the controller is in use: the first button press brings it up, a touch or mouse hides it. No button labels on screen */
 const TWPGP={on:false,el:null,last:null,sig:'',prev:[],held:{},rep:{},ring:null,raf:0,poll:0};
-function TWPGpCol(){const h=(typeof pickHero!=='undefined'&&pickHero&&typeof pickSel!=='undefined')?pickSel:(S&&S.hero)||'wren';return {wren:'#5aa0e0',marla:'#f2c14e',nix:'#b37cf0'}[h]||'#5aa0e0'}
+function TWPGpCol(){const h=(typeof pickHero!=='undefined'&&pickHero&&typeof pickSel!=='undefined')?pickSel:(S&&S.hero)||'wren';return {wren:'#5aa0e0',marla:'#f2c14e',nix:'#b37cf0',tinker:'#5ec27a'}[h]||'#5aa0e0'}
 function TWPGpVis(e){if(!e||!e.isConnected)return false;const r=e.getBoundingClientRect();if(r.width<4||r.height<4)return false;if(r.bottom<2||r.right<2||r.top>innerHeight-2||r.left>innerWidth-2){/* scrolled out of a list: still reachable, the list scrolls to it */const sc=TWPGpScroller(e);if(!sc||sc===document.scrollingElement)return false;const R=sc.getBoundingClientRect();if(R.width<20||R.height<20)return false;const h=document.elementFromPoint(Math.min(innerWidth-1,Math.max(0,R.left+R.width/2)),Math.min(innerHeight-1,Math.max(0,R.top+Math.min(R.height/2,60))));return !!h&&(h===sc||sc.contains(h))}const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.pointerEvents==='none'&&!e.closest('svg'))return false;
  const pts=[[.5,.5],[.3,.4],[.7,.4],[.5,.25],[.5,.8]];for(const [fx,fy] of pts){const x=Math.min(innerWidth-1,Math.max(0,r.left+r.width*fx)),y=Math.min(innerHeight-1,Math.max(0,r.top+r.height*fy));const t=document.elementFromPoint(x,y);if(t&&(t===e||e.contains(t)||t.closest&&t.closest('[data-act],button')===e))return true}return false}
 function TWPGpList(){const sel='button:not([disabled]),[data-act]:not([data-act="none"]),.kgift,a[href],input[type=range],select,[role=button]';const out=[];for(const e of document.querySelectorAll(sel)){if(e.closest('[data-act]')!==e&&e.closest('[data-act]')&&e.closest('[data-act]').matches(sel))continue;if(e.closest('.gpring'))continue;if(e.classList&&e.classList.contains('modal'))continue;if(e.dataset&&e.dataset.act==='locked'&&!(typeof planMode!=='undefined'&&planMode&&e.classList.contains('node')))continue;{const q=e.getBoundingClientRect();if(q.width*q.height>innerWidth*innerHeight*.42)continue}if(TWPGpVis(e))out.push(e)}return out}
@@ -9582,7 +9612,7 @@ window.TWNM=TWNS;
 {const _sx=Snd.sfx;Snd.sfx=function(n){try{if(!window.TWNM_off&&TWNS.play(n))return}catch(e){}if(n==='foeatk'||n==='heavyhit')n=n==='foeatk'?'whoosh':'thud';return _sx.call(this,n)}}
 /* --- draw on the map: pencil, eraser and Clear all, in the diver's colour. Drawings stay for the chapter. --- */
 let drawMode=false,drawTool='pen',drawLive=null,drawSure=0,drawFloatH='';
-const DCOL={wren:'#5aa0e0',marla:'#f2c14e',nix:'#b37cf0'};
+const DCOL={wren:'#5aa0e0',marla:'#f2c14e',nix:'#b37cf0',tinker:'#5ec27a'};
 function drawCol(){return DCOL[S&&S.hero]||'#5aa0e0'}
 function drawLay(sv){return sv.closest('.mland')?'land':'port'}
 function drawVB(sv){const v=sv.viewBox&&sv.viewBox.baseVal;return v&&v.width?v:{x:0,y:0,width:800,height:1000}}
@@ -9737,10 +9767,10 @@ function endCols(){const e=document.querySelector('section.end');if(!e||e.queryS
 const SH_ODDS=1/120,SH_BACK=10;
 function shRoll(w){if(!w)return [];if(!w.sh)w.sh=(w.cards||[]).map(()=>Math.random()<SH_ODDS?1:0);return w.sh}
 function shinyCdx(cards){const got=META.shiny||{},n=cards.filter(k=>got[k]).length;const lk=n<SH_BACK;
- const hn={wren:'Wren',marla:'Marla',nix:'Nix',any:'Neutral'};
+ const hn={wren:'Wren',marla:'Marla',nix:'Nix',tinker:'Tinker',any:'Neutral'};
  return `<div class="cdxshb${lk?' lk':''}"><span class="bk">\u2605</span><div><b>Shiny card back${lk?'':' \u00b7 unlocked'}</b><small>${lk?`Collect ${SH_BACK} shiny cards to unlock the shiny card back.`:'Pick it under Card back on the Progress page.'}</small><i><u style="width:${Math.min(100,n/SH_BACK*100)}%"></u></i><small>${Math.min(n,SH_BACK)} / ${SH_BACK}</small></div></div>
  <p class="mute">Any card you're offered as a reward has a small chance to be shiny. It plays the same, it just shines. Every shiny you take is kept here for good.</p>`+
- ['wren','marla','nix','any'].map(g=>{const ks=cards.filter(k=>C[k].h===g);return ks.length?`<h3>${hn[g]}</h3><div class="lib cdxsh">${ks.map((k,i)=>got[k]?cardV({id:k,sh:1},'lib',i,'big'):`<div class="card big unk"><span class="cn">${(META.seen.c||{})[k]?C[k].n:'???'}</span><span class="tx long"><span>Not found shiny yet</span></span></div>`).join('')}</div>`:''}).join('')}
+ ['wren','marla','nix','tinker','any'].map(g=>{const ks=cards.filter(k=>C[k].h===g);return ks.length?`<h3>${hn[g]}</h3><div class="lib cdxsh">${ks.map((k,i)=>got[k]?cardV({id:k,sh:1},'lib',i,'big'):`<div class="card big unk"><span class="cn">${(META.seen.c||{})[k]?C[k].n:'???'}</span><span class="tx long"><span>Not found shiny yet</span></span></div>`).join('')}</div>`:''}).join('')}
 
 /* ---------- v137: tonics from events when the belt is full, clear event results, shiny binder and sounds ---------- */
 function potGive(id){if(givePot(id))return true;(S.potWait=S.potWait||[]).push(id);return false}
@@ -9928,6 +9958,161 @@ function petChap(){if(petOn()!=='vial')return;if(Math.random()<(pet5()?.4:.25)){
  h=h.replace('</h1>',`</h1><p class="petend${up?' up':''}">${up?'<b>Level up!</b> ':''}${a.n} ${up?'grew to level '+u.l1+what:'+'+u.g+' pet XP'}${nx?' \u00b7 '+u.x+'/'+nx+' XP':' \u00b7 max level'}</p>`)}}catch(e){}return h}}
 {const _as=accSvg;accSvg=function(h,svg,id){const out=_as.apply(this,arguments);try{const l=petLv(id);if(l>=2)return out.replace('<g class="acc">',`<g class="acc pl${l>=4?4:2}">`)}catch(e){}return out}}
 {const _gr=gearRow;gearRow=function(h){let o=_gr.apply(this,arguments);try{o=o.replace(/(data-act="acc" data-id="(\w+)"[^>]*>[\s\S]*?<b>[^<]*<\/b>)/g,(m,a,id)=>{if(!id)return m;const l=petLv(id),nx=petNext(id),x=petXP(id),pc=nx?Math.round(100*(x-PLV[l-1])/(nx-PLV[l-1])):100;return a+`<span class="plv">Lv ${l}</span><span class="pbar"><i style="width:${pc}%"></i></span>`});const cur=META.acc&&META.acc[h];const a=cur&&ACC.find(z=>z.id===cur);if(a){const l=petLv(cur),nx=petNext(cur);const t=l>=3?`Trick: ${petTrick(cur)}.`:`Learns a trick at level 3. 1 XP a dive, +1 per boss.`;o=o.replace(/unlocked<\/small><\/p>/,`unlocked</small><span class="ptrick"><b>${a.n}, level ${l}</b> ${nx?'('+petXP(cur)+'/'+nx+' XP)':'(max level)'}. ${t}</span></p>`)}}catch(e){}return o}}
+
+/* v151: the Tinker, a fourth diver, with a wind-up clockwork crab. Wind makes the crab pinch the front monster at the end of every turn (then Wind halves). Shell makes the crab take hits for the Tinker (it resets each turn like Block). Spare Parts bolt onto cards in hand for the rest of the fight. */
+HEROES.tinker={n:'Tinker',hp:70,relics:['tkcrab','tkgrease'],deck:['tkwrench','tkwrench','tkwrench','tkwrench','tkguard','tkguard','tkguard','tkguard','tkwind','tkpocket'],tag:'The tinker',lore:'The Tinker mended clocks in the market arcade before the flood. Alone in the dark water, the Tinker built a friend out of scrap and springs: a wind-up crab that never stops ticking.',blurb:'A clockmaker who dives with a wind-up crab. Wind the crab up and it pinches the front monster at the end of every turn. Give it Shell and it takes the hits for you. Bolt Spare Parts onto your cards to make them stronger.'};
+HUNL.tinker=15;
+BUILDS.tinker=[['Wind-Up','Wind the crab up so its pinch hits hard. Overwind makes it pinch twice and Steel Mainspring stops its Wind from halving.'],['Shell Guard','Pile Shell on the crab so it takes the hits. Snap Back hits as hard as the Shell, and Riveted Shell stops it from resetting.'],['Spare Parts','Bolt parts onto your best cards. Over-Engineer grows with every part, and Masterwork plays cards with 2 or more parts twice.']];
+GL.Wind='At the end of your turn the crab pinches the front monster for damage equal to its Wind. Then its Wind halves, rounded down.';
+GL.Shell='The crab guards you. Monster hits take away the crab\u2019s Shell before your Block and HP. Shell resets at the start of your turn, like Block.';
+GL['Spare Part']='A free card that sinks. Bolt it onto a card in your hand for the rest of the fight: attacks deal 3 more damage, cards that give Block give 3 more, other cards cost 1 less. Up to 3 parts on one card.';
+KW.push(['Wind','Wind'],['Shell','Shell'],['Spare Part','Spare Parts|Spare Part']);
+SN.tkwind='Wind';SN.tkshell='Shell';
+Object.assign(R,{
+ tkcrab:{n:'Wind-Up Crab',col:'#7fd08a',h:'tinker',d:'The Tinker\u2019s clockwork crab fights beside you. It starts every fight with 3 Wind.'},
+ tkgrease:{n:'Grease Gun',col:'#c9a25a',h:'tinker',d:'At the start of every fight, the crab gains 4 Shell.'}
+});
+STARTERS.push('tkcrab','tkgrease');
+Object.assign(RI,{
+ tkcrab:`<ellipse cx="0" cy="4" rx="12" ry="8" fill="url(#gBrass)" stroke="#3a2a08" stroke-width="1.5"/><path d="M-12 2q-8-4-6-12l5 3-1 4M12 2q8-4 6-12l-5 3 1 4" fill="#c98a3a" stroke="#3a2a08" stroke-width="1.3"/><circle cx="-4" cy="-4" r="2.2" fill="#e8fdff" stroke="#3a2a08"/><circle cx="4" cy="-4" r="2.2" fill="#e8fdff" stroke="#3a2a08"/><path d="M-8 11l-3 5M0 12v5M8 11l3 5" stroke="#3a2a08" stroke-width="1.6"/><circle cx="0" cy="4" r="3.4" fill="none" stroke="#7fd08a" stroke-width="1.6"/><path d="M0 0v-3" stroke="#7fd08a" stroke-width="1.6"/>`,
+ tkgrease:`<rect x="-14" y="-6" width="18" height="12" rx="4" fill="#5a6a5a" stroke="#1a2418" stroke-width="1.5"/><path d="M4-3h8l4 3-4 3H4z" fill="url(#gSteel)" stroke="#1a2418" stroke-width="1.2"/><path d="M-10 6l-2 10h6l2-10" fill="#3a2a1a" stroke="#1a0e04" stroke-width="1.2"/><path d="M-8-6v-5h10" stroke="#c9a25a" stroke-width="2" fill="none"/><circle cx="17" cy="0" r="1.8" fill="#e0c060"/>`
+});
+/* the crab's state lives on the fight: w = Wind, sh = Shell */
+const tkNew=()=>({w:has('tkcrab')?3:0,sh:has('tkgrease')?4:0,next:0,up:0,taunt:0});
+const tkS=()=>{const k=S.combat;if(!k.tk)k.tk=tkNew();return k.tk};
+const tkOn=()=>!!(S&&S.combat&&(S.combat.tk||hero()==='tinker'));
+function tkWind(n){const t=tkS();n=Math.max(0,Math.round(n));if(!n)return;t.w+=n;addFx('p','+'+n+' Wind','st')}
+function tkShell(n){const t=tkS();n=Math.max(0,Math.round(n));if(!n)return;t.sh+=n;addFx('p','+'+n+' Shell','blk')}
+/* the crab pinches the front monster for its Wind; drop: Wind halves afterwards */
+function tkPinch(drop){const k=S.combat,t=tkS();const a=alive();if(!a.length||t.w<=0)return 0;const e=a[0];let d=t.w;if(e.st.exp)d=Math.floor(d*1.5);k.tkp=performance.now();try{Snd.sfx('hit')}catch(_){}dealTo(e,d);if(drop&&!P().pw.tkmain)t.w=Math.floor(t.w/2);return d}
+/* Spare Parts */
+const tkPartOk=c=>!!c&&!!C[c.id]&&C[c.id].t!=='J'&&baseId(c.id)!=='tkspare'&&(c.tp||0)<3;
+function tkBolt(c,quiet){if(!tkPartOk(c))return false;const d=C[c.id];c.tp=(c.tp||0)+1;let w;
+ if(d.t==='A'){c.tpd=(c.tpd||0)+3;w='+3 damage'}else if(/\b[Bb]lock\b/.test(d.d)&&d.t!=='P'){c.tpb=(c.tpb||0)+3;w='+3 Block'}else if(cc(c)>0){c.tpc=(c.tpc||0)+1;w='costs 1 less'}else{c.tpb=(c.tpb||0)+3;w='+3 Block'}
+ if(!quiet)addFx('p','Bolted: '+d.n+' '+w,'st');try{Snd.sfx('chain')}catch(_){}return true}
+function tkParts(n){const k=S.combat;let got=0;for(let i=0;i<n;i++){if(k.hand.length>=10)break;k.hand.push(newCard('tkspare'));got++}if(got)addFx('p','+'+got+' Spare Part'+(got>1?'s':''),'st')}
+function tkBoltRand(){const k=S.combat,ok=k.hand.filter(tkPartOk);if(!ok.length){addFx('p','No card to bolt onto','st');return}tkBolt(pick(ok))}
+const tkPartTxt=c=>{const b=[];if(c.tpd)b.push(c.tpd+' more damage');if(c.tpb)b.push(c.tpb+' more Block');if(c.tpc)b.push('costs '+c.tpc+' less');return b.join(', ')};
+const tkU=()=>(window.__tkCard&&window.__tkCard.tp)||0;
+Object.assign(C,{
+tkwrench:{n:'Wrench Tap',t:'A',c:1,tg:1,r:-1,h:'tinker',d:'Deal 6 damage.',s:'6 dmg',f:t=>hit(t,6)},
+tkguard:{n:'Rivet Guard',t:'S',c:1,r:-1,h:'tinker',d:'Gain 5 Block.',s:'5 Block',f:()=>gainB(5)},
+tkwind:{n:'Wind Key',t:'S',c:1,r:-1,h:'tinker',d:'Gain 4 Block. Wind 3.',s:'4 Block, Wind 3',f:()=>{gainB(4);tkWind(3)}},
+tkpocket:{n:'Pocket Parts',t:'S',c:0,r:-1,h:'tinker',d:'Add 2 Spare Parts to your hand.',s:'+2 Spare Parts',f:()=>tkParts(2)},
+tkspare:{n:'Spare Part',t:'S',c:0,r:-2,sink:1,h:'tinker',d:'Bolt onto a card in your hand: +3 damage, +3 Block or 1 less cost. Sink.',s:'Bolt on',f:()=>{const k=S.combat;if(!k.hand.some(tkPartOk)){addFx('p','No card to bolt onto','st');return}k.tkBolt=(k.tkBolt||0)+1}},
+tkspring:{n:'Tight Spring',t:'S',c:0,r:0,h:'tinker',d:'Wind 4.',s:'Wind 4',f:()=>tkWind(4)},
+tkpinch:{n:'Pinch!',t:'A',c:1,r:0,h:'tinker',d:'The crab pinches now. Its Wind doesn\u2019t drop.',s:'Crab pinches',now:()=>(S.combat&&S.combat.tk?S.combat.tk.w:0)+' dmg',f:()=>tkPinch(false)},
+tkratchet:{n:'Ratchet',t:'A',c:1,tg:1,r:0,h:'tinker',d:'Deal 5 damage. Wind 2.',s:'5 dmg, Wind 2',f:t=>{hit(t,5);tkWind(2)}},
+tkrally:{n:'Clockwork Rally',t:'S',c:1,r:1,h:'tinker',d:'Wind 2 for every attack you played this turn.',s:'Wind 2 per attack',now:()=>'Wind '+2*((S.combat&&S.combat.apt)||0),f:()=>{const n=2*(S.combat.apt||0);if(n)tkWind(n);else addFx('p','No attacks yet','st')}},
+tkgrind:{n:'Gear Grind',t:'A',c:2,tg:1,r:1,h:'tinker',d:'Deal 8 damage. If the crab has 8 or more Wind, deal it again.',s:'8 dmg, again at 8 Wind',f:t=>{hit(t,8);if(tkS().w>=8&&t&&t.hp>0)hit(t,8)}},
+tkover:{n:'Overwind',t:'P',c:2,r:1,h:'tinker',d:'When the crab has 8 or more Wind at the end of your turn, it pinches twice.',s:'Pinch twice at 8 Wind',f:()=>{P().pw.tkover=1;addFx('p','Overwind','st')}},
+tkmain:{n:'Steel Mainspring',t:'P',c:2,r:2,h:'tinker',d:'The crab\u2019s Wind no longer halves.',s:'Wind stays',f:()=>{P().pw.tkmain=1;addFx('p','Steel Mainspring','st')}},
+tkgrand:{n:'Grand Clockwork',t:'S',c:2,r:2,sink:1,h:'tinker',d:'Double the crab\u2019s Wind. Sink.',s:'Double Wind',f:()=>{const t=tkS();if(t.w)tkWind(t.w);else addFx('p','No Wind yet','st')}},
+tkhunker:{n:'Hunker Down',t:'S',c:1,r:0,h:'tinker',d:'The crab gains 8 Shell.',s:'8 Shell',f:()=>tkShell(8)},
+tkclaw:{n:'Claw Block',t:'S',c:1,r:0,h:'tinker',d:'Gain 5 Block. The crab gains 4 Shell.',s:'5 Block, 4 Shell',f:()=>{gainB(5);tkShell(4)}},
+tksnap:{n:'Snap Back',t:'A',c:1,tg:1,r:0,h:'tinker',d:'Deal damage equal to the crab\u2019s Shell.',s:'Shell as dmg',now:()=>(S.combat&&S.combat.tk?S.combat.tk.sh:0)+' dmg',f:t=>hit(t,tkS().sh)},
+tkside:{n:'Sidestep',t:'S',c:0,r:0,h:'tinker',d:'The crab gains 4 Shell. Draw 1 card.',s:'4 Shell, draw 1',f:()=>{tkShell(4);draw(1)}},
+tkbarn:{n:'Barnacle Armor',t:'S',c:1,r:1,h:'tinker',d:'The crab gains 6 Shell now and 6 at the start of your next turn.',s:'6 Shell, 6 next turn',f:()=>{tkShell(6);tkS().next+=6}},
+tkshrap:{n:'Shrapnel Burst',t:'P',c:1,r:1,h:'tinker',d:'When the crab\u2019s Shell breaks, deal 8 damage to every monster.',s:'Shell breaks: 8 to all',f:()=>{P().pw.tkshrap=(P().pw.tkshrap||0)+8;addFx('p','Shrapnel Burst','st')}},
+tkrivet:{n:'Riveted Shell',t:'P',c:2,r:2,h:'tinker',d:'The crab\u2019s Shell no longer resets at the start of your turn.',s:'Shell stays',f:()=>{P().pw.tkrivet=1;addFx('p','Riveted Shell','st')}},
+tkiron:{n:'Iron Carapace',t:'S',c:2,r:2,sink:1,h:'tinker',d:'The crab gains 20 Shell. Every monster must attack the crab next turn. Sink.',s:'20 Shell, crab takes all',f:()=>{tkShell(20);tkS().taunt=1;addFx('p','The crab takes the hits','st')}},
+tkjury:{n:'Jury-Rig',t:'S',c:1,r:0,h:'tinker',d:'Gain 4 Block. Bolt a Spare Part onto a random card in your hand.',s:'4 Block, bolt 1',f:()=>{gainB(4);tkBoltRand()}},
+tkscrap:{n:'Scrap Heap',t:'S',c:1,r:0,h:'tinker',d:'Add 3 Spare Parts to your hand.',s:'+3 Spare Parts',f:()=>tkParts(3)},
+tklucky:{n:'Lucky Bolt',t:'S',c:0,r:0,h:'tinker',d:'Bolt a Spare Part onto the top card of your draw pile. Draw 1 card.',s:'Bolt top card, draw 1',f:()=>{const k=S.combat;if(!k.draw.length&&k.disc.length){k.draw=shuffle(k.disc);k.disc=[]}const c=k.draw[k.draw.length-1];if(c&&tkPartOk(c))tkBolt(c);draw(1)}},
+tkovereng:{n:'Over-Engineer',t:'A',c:1,tg:1,r:1,h:'tinker',d:'Deal 6 damage, plus 4 for each part on this card.',s:'6 +4 per part',f:t=>hit(t,6+4*tkU())},
+tkbench:{n:'Tinker\u2019s Bench',t:'P',c:1,r:1,h:'tinker',d:'At the start of every turn, add 1 Spare Part to your hand.',s:'+1 Spare Part each turn',f:()=>{P().pw.tkbench=(P().pw.tkbench||0)+1;addFx('p','Tinker\u2019s Bench','st')}},
+tkcrabup:{n:'Crab Upgrade',t:'S',c:1,r:1,h:'tinker',d:'Bolt a part onto the crab: +2 Wind and +2 Shell at the start of every turn this fight.',s:'+2 Wind, +2 Shell each turn',f:()=>{tkS().up++;addFx('p','Crab upgraded','st')}},
+tkmaster:{n:'Masterwork',t:'P',c:3,r:2,h:'tinker',d:'Cards with 2 or more parts play twice.',s:'2+ parts: play twice',f:()=>{P().pw.tkmaster=1;addFx('p','Masterwork','st')}},
+tkpatent:{n:'Patent Pending',t:'S',c:1,r:2,sink:1,h:'tinker',d:'Every card in your hand gets a Spare Part. Sink.',s:'Bolt every card',f:()=>{const k=S.combat;let n=0;for(const c of k.hand)if(tkBolt(c,1))n++;addFx('p',n?'Bolted '+n+' card'+(n>1?'s':''):'No card to bolt onto','st')}},
+tkwhirl:{n:'Wrench Whirl',t:'A',c:1,r:0,h:'tinker',d:'Deal 4 damage to every monster.',s:'4 dmg to all',f:()=>alive().forEach(e=>hit(e,4))},
+tkoil:{n:'Oil Change',t:'S',c:1,r:0,h:'tinker',d:'Wind 2. The crab gains 4 Shell. Draw 1 card.',s:'Wind 2, 4 Shell, draw 1',f:()=>{tkWind(2);tkShell(4);draw(1)}},
+tktoss:{n:'Toolbox Toss',t:'A',c:2,r:1,h:'tinker',d:'Deal 4 damage 3 times to random monsters.',s:'4 dmg x3 random',f:()=>{for(let i=0;i<3;i++){const a=alive();if(!a.length)break;hit(pick(a),4)}}},
+tkduet:{n:'Crab Duet',t:'A',c:2,tg:1,r:2,h:'tinker',d:'Deal 10 damage. The crab pinches now.',s:'10 dmg + pinch',f:t=>{hit(t,10);tkPinch(true)}}
+});
+for(const k of Object.keys(C))if(/^tk/.test(k)&&C[k].h==='tinker'&&!C[k].up)CPX.add(k);
+/* hand-made upgrades where the usual rule reads oddly */
+Object.assign(C,{
+ 'tkspring+':{...C.tkspring,n:'Tight Spring+',up:1,base:'tkspring',uk:'num',d:'Wind 6.',s:'Wind 6',f:()=>tkWind(6)},
+ 'tkside+':{...C.tkside,n:'Sidestep+',up:1,base:'tkside',uk:'num',d:'The crab gains 7 Shell. Draw 1 card.',s:'7 Shell, draw 1',f:()=>{tkShell(7);draw(1)}},
+ 'tklucky+':{...C.tklucky,n:'Lucky Bolt+',up:1,base:'tklucky',uk:'draw',d:'Bolt a Spare Part onto the top card of your draw pile. Draw 2 cards.',s:'Bolt top card, draw 2',f:t=>{C.tklucky.f(t);draw(1)}},
+ 'tkpocket+':{...C.tkpocket,n:'Pocket Parts+',up:1,base:'tkpocket',uk:'num',d:'Add 3 Spare Parts to your hand.',s:'+3 Spare Parts',f:()=>tkParts(3)},
+ 'tkhunker+':{...C.tkhunker,n:'Hunker Down+',up:1,base:'tkhunker',uk:'num',d:'The crab gains 12 Shell.',s:'12 Shell',f:()=>tkShell(12)},
+ 'tkrally+':{...C.tkrally,n:'Clockwork Rally+',up:1,base:'tkrally',uk:'num',d:'Wind 3 for every attack you played this turn.',s:'Wind 3 per attack',now:()=>'Wind '+3*((S.combat&&S.combat.apt)||0),f:()=>{const n=3*(S.combat.apt||0);if(n)tkWind(n);else addFx('p','No attacks yet','st')}}
+});
+/* moves: what the Tinker does on screen for each card */
+async function tkSwing(t,n=1){const b=entC(t);pose('pose-swing',560);dash(b,420);Snd.sfx('whoosh');await sleep(150);for(let i=0;i<n;i++){Snd.sfx('hit');await pop(V.fist,b,{size:b?Math.max(100,b.h*1):120,from:.4,to:1.1,rot:i*60-20,d:260})}}
+async function tkAll(){pose('pose-swing',560);Snd.sfx('whoosh');await sleep(120);const cs=alive().map(e=>entC(e)).filter(Boolean);Snd.sfx('hit');await Promise.all(cs.map((b,i)=>pop(V.gear,b,{size:Math.max(80,b.h*.8),from:.3,to:1.1,rot:180,d:320})))}
+async function tkKey(){const w=wrenC();pose('pose-glow',560);Snd.sfx('ui');await pop(V.key,above(w,w?w.h*.5:0),{size:54,from:.4,to:1.15,rot:270,d:380})}
+async function tkGuard2(){await guard()}
+Object.assign(MOVES,{
+ tkwrench:t=>tkSwing(t),tkratchet:async t=>{await tkSwing(t);await tkKey()},tkgrind:t=>tkSwing(t,tkS().w>=8?2:1),tksnap:t=>tkSwing(t),tkovereng:t=>tkSwing(t,1+Math.min(2,tkU())),tkduet:t=>tkSwing(t),
+ tkwhirl:()=>tkAll(),tktoss:()=>tkAll(),tkpinch:async()=>{await sleep(60)},
+ tkguard:()=>guard(),tkwind:async()=>{await guard();await tkKey()},tkclaw:()=>guard(),tkjury:()=>guard(),
+ tkspring:()=>tkKey(),tkrally:()=>tkKey(),tkgrand:()=>tkKey(),tkoil:()=>tkKey(),
+ tkhunker:()=>tkGuard2(),tkside:()=>tkGuard2(),tkbarn:()=>tkGuard2(),tkiron:()=>tkGuard2(),
+ tkover:()=>raise2(),tkmain:()=>raise2(),tkshrap:()=>raise2(),tkrivet:()=>raise2(),tkbench:()=>raise2(),tkmaster:()=>raise2(),
+ tkpocket:()=>tkKey(),tkscrap:()=>tkKey(),tklucky:()=>tkKey(),tkcrabup:()=>tkKey(),tkpatent:()=>tkKey(),tkspare:async()=>{await sleep(40)}
+});
+for(const k of Object.keys(C))if(/^tk/.test(k)&&C[k].h==='tinker'&&!C[k].up){try{mkUp(k)}catch(e){}}
+for(const k of ['tkspring','tkside','tklucky','tkpocket','tkhunker','tkrally'])if(MOVES[k])MOVES[k+'+']=MOVES[k];
+/* voice */
+DVL.tinker={boss:['Now that\u2019s a big machine.','Let me see how you tick.','Crab, stay close.','Every gear has a weak tooth.'],low:['Springs are loose. Keep going.','Leaking a bit. Still ticking.','Air\u2019s low, crab. Help me out.','Not wound down yet.','Hold together, old suit.','Patch it later.'],part:['Ooh, good springs in this.','That\u2019ll fit the crab.','Into the parts bag.','Fine brass. I\u2019ll take it.','Now I can build something.','Lovely little cog.'],hit:['Tick, tock, crack!','That\u2019s precision work.','Wound up and let loose!','Clean fit.','Measured twice, hit once.','Gears in motion!'],start:['Wind up, crab.','Tools ready.','Let\u2019s take you apart.','Tick tock, here we go.','Crab, front and centre.','Steady hands.'],elite:['Heavy clockwork. Interesting.','Look at those gears.','Built to last, are you?','Crab, shell up.','A proper puzzle.','Careful now.'],winE:['All fixed.','Took it apart.','Good work, crab.','Back in the toolbox.','Neat and tidy.','Done, and not a screw lost.'],winB:['Stopped your clock!','Crab, we did it!','Biggest repair yet.','Every last gear, undone.','That\u2019s craftsmanship.','Who\u2019s next for the bench?'],pick:['The crab\u2019s wound and ready.','I\u2019ll build my way down.','Got my tools and my friend.','Let\u2019s go fix this city.','Tick tock, let\u2019s dive.']};
+/* looks: the Tinker and the crab, both slow ping-pong idles */
+HELM.tinker='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAFm0lEQVR42rWWzW8beRnHP+OZcTwzHnvs2HFexq5jO5tt4mS722o5Jov2AIgVWmnhDFpO/AGckOiFlbgghJCQgBvHckCICytow4Eu26ZJS9WKhLw2dfyaF49fxp4Zj/eQNkvUFHFhTo+e0Xy/z+/7PPN8f/B/foTLkoqimIIg/Gwim/r2y5wkioiiSM/u3So/q30GPAcIBAJPO53Ok/+ZQFXVlfHxyaXYaBIlIfDm1QzNvn3+/rhyQqc8ZL5YZH9rE8/tcX/tYfF1JOLLQNO0ZTOd2Z2bW8ia6StM56ZJxaeoHB4R0gLIQZmB77N1r0Qmm8PQRH798x/yTjHP5492k+XD0q3LCAIvwOdjsfidwswsweAI8dE4siyzeO0aV2cWiMgRJsYSaIqC69lYVpOFuRwAb7xZwHGc1/ZAeqH5b2Zm5+j3+ujRKIZhIAQCaJpG5kqax/+s4/ZcOrbN7NtX2Fjf5Le/O+Hh6ir1Zhfb7pivIxA1TVuem1/80WAwQJIkYrEYCDASlJElgb29fVzXZ2tnl9CISDASIjERQw0HaA36iIZMwA2l67Wa4HneiqZpy5IkfdfzvBUAQVGUm8lk6seSLBMO6+TyBTRNQ9XU8ypW733OzOzspRU+29sDoFqtIAgB2u0WxYVFbv/lUwFAEgRhOTtrUlhMowaDrP1jk3HZRA7KyLLM40cPKS68RalcQRQEhgwvEIQjBgCyHKRWPWRxocja2oMvmzw7X1hq1Ov8+fcrtOwu73/jBsenNXzfvwCUz2U5qNTo+SKFQo6eL1Jt9qk2+3TaFqOJBI7rcXJqkcnmuH7jK080TZsXU6nxm5nZCUJKCE2JUW8f03jewIjGOT0+QVVCnDYtjJiB6/l88LVlDhsWpYaFEdXxEAkJLuXDEqaZZnwqzfc+/phqrZb0B4MfSC2ry97GAUfVYwB0JYo/GNDxGxw8r5JJ5+meNAFIJcLUjpo83twHoNXtXzhlanyCkBoGIBo9k07SIypTbyQxElEMI8Jp2cGxBzidPn3Xpt3pYlkWrutSbbTZLD+6AKqrI/its3hzY4NJMwNAo14/G1PPG3zH94bJ1omFphk0qkcooTBqVMHzPA6fHSDJIUzTZGP3AGlEOQefHI3gD4cMem16vR4b/3ryNChJyZU7dzg9bjzd3dl6T7K73frOxi4Ap8ddCoVZen2H0s4JU1fGsBo9wnoEf+gTkgL0rJdSjlCvdGjZfSZi5yN9a339wc0Lf/JMIrJU9yQisQRxI0q73cJMm3z9mx/w009+QlCWz+b9oMT1a0USyeT5x67Tp3xYplarEzWMy7epqqpDSQ6SzeYIh3UqlUPCukEuN83du3+nkC+wt7fL6Gj8v+797a3Nv3W73eVXCBRFeTKWGp8TRYmebWPEYgwGPrbdJZFIEgqpOK6L7w8A8LwBnncW9/p9JDFAubRPq2Vd6i2Bt995d04UJSrlEiFFwTDiZ6tCVXFdh77Tx3GcC8CSJOL7Lu3WKZ7nousRVFUdXipRLj8zzBdmaLdbbG/vMOy3kVWdRDKFmc4QlCWSY2MAjI7GsZoWrudRr9VYfbCG0++hh0OYZpb79z57RSZpbCrCyckR7331fVzXp3tcJhvyuLu/R7tl0W63aLesVyoL6xF0XJSAQFCJENZ1gCVVVVf+k0TKpWNsbVfY/vcmc/NX2X8m0zjY5a0JDSk/gRrNY1sOw0Hgom8bQbYe7WAGHLY6HYrFOe789VOu35hZWr2/adq2febZEV0hnU5w+/ZtpnM5PvzWR9S7HtfScZoHh4SiI/iOSzyrEc9qTC+kkNQhQ3uAKAm8Ox1HQCQgBtEjKtPT4wDfv2CZI0GJ6XySX/3yF6yvPyQxmaHTcxE7Z2bvBS4OiDQi44lf2uRofIw//fEPTEyOv+hV5Pw28gUj8FXfwqqB4QAAAABJRU5ErkJggg==';
+Object.assign(PXD.sh,{'tinker-idle':{F:142,n:14,bb:[18,17,125,142]},'tkcrab-idle':{F:66,n:14,bb:[4,15,60,65]}});
+SKINS.tinker=SKINS.tinker||[];
+ACC_P.tinker={top:[58,4],side:[84,44],neck:[55,58],chest:[59,78]};PET_F.tinker=[96,6];PET_G.tinker=[-30,154];
+IDLE.tinker=3;
+{const s=146/125,w=142*s,x=63-((18+125)/2)*s,y=151-142*s-w*.056;const th=146,ch=th*.62*66/51,cx=63+th*.08-ch*4/66,cy=151-ch+ch*.03;
+ SPR.tinker=`<svg class="spr painted pix tkspr" viewBox="0 0 130 160" style="overflow:visible"><g>${shadow(62,152,40,7)}${pxSheet('tinker-idle','pxi tk',x,y,w)}<g class="tkcr">${shadow(cx+ch*32/66,152.5,ch*.36,5)}${pxSheet('tkcrab-idle','pxc',cx,cy,ch)}</g><g class="tkbadge"></g></g></svg>`;}
+PXK.add('tinker');
+function tkBadges(k){const t=k.tk||{w:0,sh:0},now=performance.now(),sf=now-(k.tkSf||0)<750,wf=now-(k.tkWf||0)<750;
+ const gear=`<g class="tkbw ${t.w?'':'z'} ${wf?'pop':''}" data-tip="s:tkwind:${t.w}" aria-label="Crab Wind ${t.w}"><circle cx="0" cy="0" r="12.5" fill="#1c3a24" stroke="#0a140c" stroke-width="2"/>${[0,45,90,135,180,225,270,315].map(a=>`<rect x="-2.6" y="-15" width="5.2" height="5" rx="1" fill="#e0ac45" stroke="#3a2a08" stroke-width=".8" transform="rotate(${a})"/>`).join('')}<circle r="10" fill="url(#gBrass)" stroke="#3a2a08" stroke-width="1.2"/><text y="5.2" text-anchor="middle" class="tkbn">${t.w}</text></g>`;
+ const shl=`<g class="tkbs ${t.sh?'':'z'} ${sf?'pop':''} ${t.taunt?'taunt':''}" data-tip="s:tkshell:${t.sh}" aria-label="Crab Shell ${t.sh}"><path d="M0-14l12 4v6q0 11-12 17q-12-6-12-17v-6z" fill="#3fa8c8" stroke="#08202a" stroke-width="2"/><path d="M0-10l8 3v4q0 8-8 12q-8-4-8-12v-4z" fill="#1d6a86"/><text y="5.2" text-anchor="middle" class="tkbn">${t.sh}</text></g>`;
+ return `<g class="tkbadge on"><g transform="translate(108 50)">${gear}</g><g transform="translate(140 50)">${shl}</g></g>`}
+/* wrappers */
+{const _sf=startFight;startFight=function(){const r=_sf.apply(this,arguments);try{const k=S.combat;if(k&&!k.tk&&(hero()==='tinker'||has('tkcrab')||has('tkgrease')))k.tk=tkNew()}catch(e){}return r}}
+{const _st=startTurn;startTurn=function(){const k=S&&S.combat;try{if(k&&!k.tk&&(hero()==='tinker'||has('tkcrab')||has('tkgrease')))k.tk=tkNew();if(k&&k.tk&&k.turn>0){if(!P().pw.tkrivet)k.tk.sh=0;k.tk.taunt=0}if(k)k.tkBolt=0}catch(e){}
+ const r=_st.apply(this,arguments);
+ try{if(k&&k.tk&&S.combat===k){const t=k.tk;if(t.next){const n=t.next;t.next=0;tkShell(n)}if(t.up){t.w+=2*t.up;t.sh+=2*t.up;addFx('p','Crab: +'+2*t.up+' Wind, +'+2*t.up+' Shell','st')}}if(k&&S.combat===k&&P().pw.tkbench)tkParts(P().pw.tkbench)}catch(e){}return r}}
+{const _et=endTurn;endTurn=async function(){const k=S&&S.combat;if(busy||!k)return;k.tkBolt=0;
+ if(k.tk&&k.tk.w>0&&alive().length){busy=true;try{const t=k.tk,n=P().pw.tkover&&t.w>=8?2:1;render();await sleep(canFx()?160:0);for(let i=0;i<n;i++){if(!alive().length||S.combat!==k)break;tkPinch(false);render();await sleep(canFx()?640:40)}if(S.combat===k&&!P().pw.tkmain){t.w=Math.floor(t.w/2);k.tkWf=performance.now()}}finally{busy=false}
+  if(S.combat!==k)return;if(!alive().length){busy=true;await victoryBeat();busy=false;winFight();return}}
+ return _et.apply(this,arguments)}}
+{const _hp=hurtP;hurtP=function(d){const e=window.__petE,k=S&&S.combat;
+ if(e&&k&&k.tk&&d>0&&(k.tk.sh>0||k.tk.taunt)){const t=k.tk,had=t.sh,a=t.taunt?d:Math.min(t.sh,d);t.sh=Math.max(0,t.sh-a);d-=a;k.tkSf=performance.now();addFx('p',t.taunt&&a>had?'The crab takes it':'-'+a+' Shell','blk');try{Snd.sfx('block')}catch(_){}
+  if(had>0&&t.sh===0&&P().pw.tkshrap){const n=P().pw.tkshrap;addFx('p','Shrapnel!','st');alive().forEach(x=>dealTo(x,n))}
+  if(d<=0){window.__petE=null;return}}
+ return _hp.call(this,d)}}
+{const _cc=cc;cc=function(c){const v=_cc.apply(this,arguments);return c&&c.tpc?Math.max(0,v-c.tpc):v}}
+{const _hit=hit;hit=function(t,base){const c=window.__tkCard;if(c&&c.tpd)base+=c.tpd;return _hit.call(this,t,base)}}
+{const _gb=gainB;gainB=function(n){const c=window.__tkCard;if(c&&c.tpb&&!c.__tb){c.__tb=1;n+=c.tpb}return _gb.call(this,n)}}
+{const _dm=dmgMod;dmgMod=function(n,x){return _dm.call(this,n+(window.__tkLD||0),x)}}
+{const _ld=liveDmg;liveDmg=function(c){const p=window.__tkLD;window.__tkLD=c?((c.tpd||0)+(baseId(c.id)==='tkovereng'?4*(c.tp||0):0)):0;try{return _ld.apply(this,arguments)}finally{window.__tkLD=p}}}
+{const _pc=playCard;playCard=async function(i,t){const k=S&&S.combat,c=k&&k.hand[i];if(!c||!c.tp||busy||cc(c)>k.energy)return _pc.apply(this,arguments);
+ let setB=0;if(c.tp>=2&&P().pw.tkmaster&&!k.brw&&!k.ovl){k.brw=1;setB=1}const pv=window.__tkCard;window.__tkCard=c;c.__tb=0;
+ try{return await _pc.apply(this,arguments)}finally{window.__tkCard=pv;if(setB&&S.combat===k&&k.brw&&k.hand.includes(c))k.brw=0;
+  if(S.combat===k&&c.tpb&&!c.__tb&&alive().length){P().block+=c.tpb;addFx('p','+'+c.tpb+' Block','blk');render()}c.__tb=0}}}
+{const _cv=cardV;cardV=function(c,act,i,cls){let h=_cv.apply(this,arguments);try{if(c&&c.tp){const n=c.tp;h=h.replace(/<\/button>$/,`<span class="tkpb" aria-label="${n} part${n>1?'s':''}: ${tkPartTxt(c)}">${'<i></i>'.repeat(n)}</span></button>`).replace('<button class="card','<button class="card tkp')}
+  const k=S&&S.combat;if(act==='hand'&&k&&k.tkBolt)h=h.replace('<button class="card','<button class="card '+(tkPartOk(c)?'tkok':'tkno'))}catch(e){}return h}}
+{const _vc=VIEWS.combat;VIEWS.combat=function(){let h=_vc.apply(this,arguments);try{const k=S.combat;
+  if(k&&k.tk&&h.includes('<g class="tkbadge"></g>'))h=h.replace('<g class="tkbadge"></g>',tkBadges(k));
+  if(k&&performance.now()-(k.tkp||0)<700)h=h.replace('id="ent-p"','id="ent-p" data-tkp="1"');
+  if(k&&k.tkBolt&&!busy){const a=h.indexOf('<div class="info '),b=a>=0?h.indexOf('<div class="hand"',a):-1;if(a>=0&&b>a)h=h.slice(0,a)+`<div class="info tkbi"><span><b>Spare Part</b> Tap a card in your hand to bolt the part on. <button class="tkbx" data-act="tkbx">Skip</button></span></div>\n  `+h.slice(b)}
+ }catch(e){}return h}}
+{const _id=idl;idl=function(key,uid){if(key==='tinker'){let svg=SPR.tinker;try{svg=skinSvg('tinker',svg,null)}catch(e){}const sv=SPR.tinker;SPR.tinker=svg;try{return _id.apply(this,arguments)}finally{SPR.tinker=sv}}return _id.apply(this,arguments)}}
+{const _th=tipHTML;tipHTML=function(code){const [kind,a,b]=String(code).split(':');
+ if(kind==='s'&&a==='tkwind'){const n=+b;return `<h4>Crab Wind ${n}</h4><p>${GL.Wind}</p>${P().pw.tkmain?'<p class="tk">Steel Mainspring: its Wind doesn\u2019t halve.</p>':''}${P().pw.tkover?'<p class="tk">Overwind: at 8 or more Wind it pinches twice.</p>':''}`}
+ if(kind==='s'&&a==='tkshell'){const n=+b,k=S&&S.combat;return `<h4>Crab Shell ${n}</h4><p>${GL.Shell}</p>${k&&k.tk&&k.tk.taunt?'<p class="tk">Iron Carapace: every monster attacks the crab this turn.</p>':''}${P().pw.tkrivet?'<p class="tk">Riveted Shell: it doesn\u2019t reset.</p>':''}`}
+ return _th.apply(this,arguments)}}
+{const _act=act;act=function(a,ds){try{const k=S&&S.combat;
+ if(a==='tkbx'&&k){k.tkBolt=0;render();return}
+ if(a==='hand'&&k&&k.tkBolt>0&&!busy){const c=k.hand[+ds.i];if(tkPartOk(c)){tkBolt(c);k.tkBolt--;k.sel=-1;render()}else toast('That card can\u2019t take a part.');return}
+ if(a==='hlock'&&ds&&ds.id==='tinker'){toast('The Tinker unlocks at account level 15. Your account is level '+acctLvl()+'.');return}
+ }catch(e){}return _act.apply(this,arguments)}}
+{const _vp=vPick;vPick=function(){let h=_vp.apply(this,arguments);try{if(!heroOpen('tinker')){const p=Math.min(100,acctLvl()/15*100);h=h.replace(/(data-id="tinker" aria-label="Tinker, locked: )unlocks when any diver reaches level 15/,'$1unlocks at account level 15').replace(/(data-id="tinker"[\s\S]*?)Unlocks at level 15<\/i><span class="xpb"><em style="width:[^"]*"/,`$1Unlocks at account level 15</i><span class="xpb"><em style="width:${p}%"`)}}catch(e){}return h}}
+if(VIEWS.pick===vPick)VIEWS.pick=vPick;
+
 
 
 }
