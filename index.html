@@ -2002,13 +2002,13 @@ body.deskz .title.home .hm{margin:0 6vw 0 auto}
 .foes .ent.lunge{animation:foeStep .5s cubic-bezier(.3,0,.3,1)!important}
 @keyframes foeStep{0%{transform:none}40%{transform:translateX(-38px)}55%{transform:translateX(-38px)}100%{transform:none}}
 .foes .ent.hit{animation:none!important}
-.foes .ent.hit .spr{animation:foeHit .32s ease-out!important}
+.foes .ent:not(.dying).hit .spr{animation:foeHit .32s ease-out!important}
 @keyframes foeHit{0%{filter:brightness(3) saturate(0)}30%{transform:translateX(7px);filter:brightness(1.6) sepia(1) hue-rotate(-40deg) saturate(4)}100%{transform:none}}
-.foes .ent.buff .spr{animation:foeBuff .55s ease-in-out!important}
+.foes .ent:not(.dying).buff .spr{animation:foeBuff .55s ease-in-out!important}
 @keyframes foeBuff{40%{filter:drop-shadow(0 0 14px #ffb15c) brightness(1.2)}}
-.foes .ent.guard .spr{animation:foeGuard .5s ease-in-out!important}
+.foes .ent:not(.dying).guard .spr{animation:foeGuard .5s ease-in-out!important}
 @keyframes foeGuard{30%{filter:drop-shadow(0 0 16px #6fd0b6) brightness(1.25)}}
-.foes .ent.roar .spr{animation:foeRoar 1.1s ease-in-out!important;transform-origin:50% 100%}
+.foes .ent:not(.dying).roar .spr{animation:foeRoar 1.1s ease-in-out!important;transform-origin:50% 100%}
 @keyframes foeRoar{0%{transform:none}30%{transform:scale(1.06);filter:brightness(1.5) drop-shadow(0 0 24px #ff4d3a)}100%{transform:none}}
 html.calm .foes .ent.roar .spr{animation:none!important}
 html.calm .foes .ent.lunge,html.calm .foes .ent.hit .spr,html.calm .foes .ent.buff .spr,html.calm .foes .ent.guard .spr{animation:none!important}
@@ -8274,7 +8274,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 156</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 157</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
