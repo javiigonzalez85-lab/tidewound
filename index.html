@@ -2275,6 +2275,62 @@ body.deskz .cff .cfo{zoom:var(--dz,1)}
 .cfc.lost em{color:#ffcf7a}
 .field .cflostb{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:40;max-width:min(460px,70%);padding:6px 12px;border-radius:10px;border:2px solid #c8902e;background:#06222aee;color:#e8f6f4;font-size:clamp(14px,.8vw,22px);line-height:1.35;text-align:center;pointer-events:none}
 .field .cflostb b{color:#ffcf7a}
+/* v159 a friend's played card */
+.cfghost{position:fixed;z-index:60;pointer-events:none;transform-origin:50% 100%}
+.cfghost .card{width:100%;--cw:inherit;margin:0;pointer-events:none;box-shadow:0 6px 16px #000a}
+/* v159 teammates' health and block above their divers */
+.cff .cfhb{display:flex;align-items:center;gap:2px;pointer-events:none}
+.cff .cfbar{position:relative;display:block;width:46px;height:12px;border-radius:7px;background:#2a0f12;border:1.5px solid #000;overflow:hidden;box-shadow:0 1px 2px #000}
+.cff .cfbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#e2554a,#b3262a);border-radius:5px}
+.cff .cfbar em{position:relative;display:block;text-align:center;font-style:normal;font-size:9px;line-height:10px;font-weight:800;color:#fff;text-shadow:0 0 2px #000,0 1px 0 #000}
+.cff .cfsh{position:relative;width:20px;height:22px;display:flex;align-items:center;justify-content:center;font-style:normal;background:#1d6a86;border:1.5px solid #bfe8ff;border-radius:40% 40% 50% 50%/30% 30% 70% 70%;box-shadow:0 1px 2px #000}
+.cff .cfsh b{font-size:10px;font-weight:900;color:#fff}
+.cff .cfsh[hidden],.cfc .cfb[hidden]{display:none}
+.cff.ko .cfbar{opacity:.6}
+.cffl{position:fixed;z-index:61;pointer-events:none;font-weight:900;font-size:17px;white-space:nowrap;text-shadow:0 0 3px #000,0 2px 0 #000}
+.cffl.dmg{color:#ff6a5a}.cffl.heal{color:#7dff8e}.cffl.blk{color:#9fe3ff}
+body.deskz .cff .cfbar{width:62px;height:14px}body.deskz .cff .cfbar em{font-size:10.5px;line-height:12px}
+.cfrow>.cff:nth-child(2) .cfo{margin-top:-15px}
+/* v159 split vote roll on the map */
+.cospin{position:fixed;z-index:62;pointer-events:none;border-radius:50%;border:4px solid #ffd76a;box-shadow:0 0 0 3px #000,0 0 18px #ffd76a,inset 0 0 10px #ffd76a;transition:left .08s,top .08s}
+.cospin.land{border-color:#ff6a4d;box-shadow:0 0 0 3px #000,0 0 26px #ff6a4d,inset 0 0 12px #ff6a4d;animation:cospinp .45s ease-out 2}
+@keyframes cospinp{50%{transform:scale(1.25)}}
+.cospinb{position:fixed;z-index:62;left:50%;top:22%;transform:translateX(-50%);pointer-events:none;background:#071b20ee;border:2px solid #e0ac45;border-radius:12px;padding:10px 18px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 6px 20px #000c;text-align:center}
+.cospinb b{font-size:13px;color:#e0ac45;letter-spacing:.04em;text-transform:uppercase}
+.cospinb span{font-size:18px;font-weight:800;color:#fff}
+.cospinb.land span{color:#ffd76a}
+body.deskz .cospinb{zoom:var(--dz,1)}
+/* v159 pen sizes */
+.drawbar .dszs{display:inline-flex;gap:4px;align-items:center;padding:0 2px}
+.drawbar .dib.dsz{width:40px;height:40px}
+.drawbar .dsz i{display:block;border-radius:50%;background:var(--dcol,#5aa0e0);border:2px solid #000}
+svg.map .mhelmf{pointer-events:none}
+svg.map .planf{pointer-events:none}
+.cffl.big{font-size:26px;-webkit-text-stroke:1px #000}
+/* v159 give a tonic to a teammate */
+.cfgive{margin:10px 0 4px;text-align:center}
+.cfgive>b{display:block;font-size:13px;color:#e0ac45;margin-bottom:6px}
+.cfgive .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.cfgive button{display:inline-flex;align-items:center;gap:6px}
+.cfgive img{width:22px;height:22px;image-rendering:pixelated}
+.cffly{position:fixed;z-index:63;pointer-events:none;width:44px;height:44px}
+.cffly svg{width:100%;height:100%}
+.cffly img{width:100%;height:100%;image-rendering:pixelated}
+/* v159 crew bar health */
+.cobar .coc{grid-template-columns:22px 1fr auto}
+.cobar .coc .cohp{grid-column:3;grid-row:1/3;position:relative;width:64px;height:15px;border-radius:8px;background:#2a0f12;border:1.5px solid #000;overflow:hidden;box-shadow:0 1px 2px #000;align-self:center}
+.cobar .coc .cohp i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#e2554a,#b3262a)}
+.cobar .coc .cohp.lo i{background:linear-gradient(#ff7a52,#c2331b);animation:cohpb 1.2s ease-in-out infinite}
+@keyframes cohpb{50%{filter:brightness(1.35)}}
+.cobar .coc .cohp em{position:relative;display:block;text-align:center;font-style:normal;font-size:10.5px;line-height:12px;font-weight:800;color:#fff;text-shadow:0 0 2px #000,0 1px 0 #000}
+.cobar .coleave{flex:1 1 100%;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.cobar .coleave button{font-size:12px;padding:5px 10px}
+@media (max-width:760px){.cobar .coc .cohp{width:44px;height:14px}.cobar .coc .cohp em{font-size:9.5px;line-height:11px}.cobar .coc{column-gap:4px;padding:3px 4px}}
+/* v159 events picked together */
+.evco{position:relative;z-index:3;margin:6px auto 4px;text-align:center;font-size:13px;color:#ffe7a0;background:#071b20d9;border:1px solid #e0ac4566;border-radius:10px;padding:5px 10px;width:max-content;max-width:92%}
+.evkg{position:relative}
+.evkg .evvote{position:absolute;top:-12px;right:8px;display:flex;gap:2px;z-index:2}
+.evkg .evvote img{width:24px;height:24px;image-rendering:pixelated;background:#0b2a30;border:1.5px solid #e0ac45;border-radius:50%;padding:1px}
 </style>
 </head>
 <body>
@@ -8025,7 +8081,7 @@ const RXG=new Set(["crab", "rat", "golem", "gargoyle", "stevedore", "cslime", "s
 const RXDROP=["pump", "lampwatch", "choir", "weathercock", "minelayer", "hauler", "epress", "stoker", "cauldron", "pyre", "matriarch", "pendulum", "ediver", "matron", "echoshell", "wraith", "figurehead", "quartermaster"];
 /* Javi's own boss idle animations (Dec 24): frames, seconds per loop, file version. The Siren plays forward then back so her hair sways smoothly */
 const RXA={siren:[22,1.82,'b49c32'],slag:[13,1.05,'787487'],lure:[10,1.05,'22049f'],squid:[9,1.2,'5db5b8'],angler:[10,1.2,'8e2410'],admiral:[22,1.75,'f805cc'],alphahound:[12,0.88,'d95387'],anvil:[10,1.4,'bb6731'],bellows:[13,1.0,'7f50f3'],bellringer:[26,1.75,'7c0642'],bosun:[20,1.75,'d2d17b'],buoy:[12,1.0,'ff4c34'],cantor:[12,0.88,'89e8be'],cart:[15,1.0,'ff0fce'],ccrab:[15,1.0,'c2f2d1'],choirengine:[13,1.0,'0da5a6'],cinder:[13,1.0,'ba18e2'],clock:[13,1.0,'dfcb7a'],cogd:[13,1.0,'5cce57'],crab:[14,1.0,'318c7a'],crucible:[9,1.0,'af5b4a'],cslime:[11,0.75,'25a4ee'],deckhand:[14,1.0,'7e9673'],diver:[14,1.0,'f98d63'],diver2:[13,1.0,'abd4c0'],drainmaw:[13,1.0,'c84ea2'],drownedheart:[13,1.0,'7d9777'],eel:[14,1.0,'c5168c'],engine:[15,1.0,'d9a78f'],fathom:[15,1.0,'f394fc'],gargoyle:[13,1.0,'e2c471'],gearwright:[18,1.75,'fb221f'],golem:[12,0.88,'e4e6a1'],gsmith:[20,1.75,'f1903e'],hopper:[7,0.88,'2b3bde'],hound:[13,1.0,'d7c641'],imp:[12,1.0,'6e38a9'],jelly:[13,1.0,'69bc20'],krane:[12,1.0,'e80966'],lamplighter:[16,1.0,'ff8628'],lamprey:[13,1.0,'6b0d44'],ldiver:[22,1.75,'7d1776'],moth:[14,1.0,'f14629'],oeel:[9,1.0,'f987be'],press:[12,1.0,'398ff5'],rat:[13,1.0,'3cd7af'],rigspider:[15,1.0,'03cf30'],saw:[10,0.88,'2a356d'],sentinel:[18,1.5,'2a4c77'],shellk:[14,1.0,'1a9d63'],smelter:[22,1.5,'08a431'],spinner:[24,1.5,'3cdedc'],spring:[15,1.0,'4dff63'],stevedore:[22,1.75,'4e5680'],tongs:[13,1.0,'fae4aa'],tug:[26,1.75,'d9c368'],urchin:[18,1.51,'0b6f0b'],verger:[15,1.0,'0af471'],warden:[8,0.88,'917e4b'],wisp:[12,1.0,'2ead8e'],gull:[13,1.0,'f66204']};
-const RXF=new Set(['tongs']);
+const RXF=new Set(['tongs','smelter']);
 function rxSvg(k){const d=RX[k];if(!d)return null;const W=d[0],H=d[1],bb=d[2],boss=!!(E[k]&&E[k].boss)||k==='fathom',el=boss||PX_ELITE.has(k),sc=el?1:.82,g=RXG.has(k),bh=bb[3]-bb[1],gap=g?0:bh*.16,vh=bh/sc+3+gap,vw=Math.max(bb[2]-bb[0]+6,vh*.55),cx=(bb[0]+bb[2])/2,vy=bb[3]+2+gap-vh,sw=(bb[2]-bb[0])*(g?.52:.4),sy=bb[3]+gap+.8;
  return `<svg class="spr pix rx${boss?' pxb nok nod':''}${g?' gnd':''}" viewBox="${(cx-vw/2).toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}"><ellipse class="rxsh" cx="${cx.toFixed(1)}" cy="${sy.toFixed(1)}" rx="${sw.toFixed(1)}" ry="${Math.max(2.4,bh*.055).toFixed(1)}" fill="#000" opacity="${g?.72:.62}"/>${RXF.has(k)?`<g class="rxflip" transform="translate(${(2*cx).toFixed(1)} 0) scale(-1 1)">`:''}${RXA[k]?`<svg class="pxs rxi" x="0" y="0" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" overflow="hidden" style="--rxn:${RXA[k][0]};--rxd:${RXA[k][1]}s"><image class="pxf" href="art/px-rxa-${k}-idle.webp?v=${RXA[k][2]}" x="0" y="0" width="${W*RXA[k][0]}" height="${H}" preserveAspectRatio="none" style="image-rendering:pixelated"/></svg>`:`<image href="art/rx-${k}-${d[3]}.webp" x="0" y="0" width="${W}" height="${H}" style="image-rendering:pixelated"/>`}${RXF.has(k)?'</g>':''}</svg>`}
 (function(){try{
@@ -8275,7 +8331,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 158</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 159</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -10377,7 +10433,7 @@ function cfStat(){const k=S&&S.combat;if(k&&k.team)return {fs:k.fs,t:k.turn,rd:k
 {const _en=enterNode;enterNode=function(k){const c=S&&S.coop,n=S&&S.map&&S.map.nodes[k];if(c&&c.team&&!(c.team.k===k&&n&&(n.t==='fight'||n.t==='elite'||n.t==='boss')))c.team=null;return _en.apply(this,arguments)}}
 {const _sf=startFight;startFight=function(keys,kind,row){const c=S&&S.coop,tm=c&&c.team;if(!tm||S.pos!==tm.k||!(kind==='fight'||kind==='elite'||kind==='boss'))return _sf.apply(this,arguments);c.team=null;
  const nd=S.map.nodes[tm.k],rs=S.rs,fsn=S.fseen,lf=S.lastFoes;S.rs=seedFrom('mp-'+c.code+'-f'+(S.ch||1)+'-'+tm.step);
- try{if(kind==='fight'){S.fseen=c.fseen||[];S.lastFoes=c.lastFoes||[];keys=pickFight(nd.r<3?'easy':'hard');c.fseen=S.fseen;c.lastFoes=S.lastFoes}else if(kind==='elite')keys=nd.err&&E[nd.err]?[nd.err]:pick(chap().pools.elite);
+ try{if(c.keepKeys){}else if(kind==='fight'){S.fseen=c.fseen||[];S.lastFoes=c.lastFoes||[];keys=pickFight(nd.r<3?'easy':'hard');c.fseen=S.fseen;c.lastFoes=S.lastFoes}else if(kind==='elite')keys=nd.err&&E[nd.err]?[nd.err]:pick(chap().pools.elite);
   var r=_sf.call(this,keys,kind,row)}
  finally{S.rs=rs;if(kind==='fight'){S.fseen=fsn;S.lastFoes=lf}}
  const k=S.combat;if(!k)return r;k.team=1;k.fs=(S.ch||1)+'-'+tm.step;k.ids=(tm.ids||c.seats.map(s=>s.id)).slice(0,4);const n=Math.max(1,Math.min(4,tm.n||k.ids.length)),mul=(CF_MULT[n]||1)*(n>1&&(kind==='elite'||kind==='boss')?1.1:1);
@@ -10571,6 +10627,232 @@ setInterval(()=>{try{if(!cfOn()||busy)return;const k=S.combat;if(k.eturn||coIsHo
 setInterval(()=>{try{if(!cfOn()||busy||showTitle||pickHero||S.screen!=='combat')return;const sig=cfFriends().map(x=>(coLostS(x.id)?'l':'')+(cfGone(x.id)?'g':'')).join(',');if(sig!==CO.fSig){CO.fSig=sig;render()}}catch(e){}},1000);
 /* on PC the banner sits just under the friends bar */
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{const b=document.querySelector('.field .cflostb');if(b){const f=b.closest('.field'),cr=f.querySelector('.cfcrew');if(cr){const fr=f.getBoundingClientRect(),cb=cr.getBoundingClientRect(),z=b.offsetWidth?b.getBoundingClientRect().width/b.offsetWidth:1;b.style.top=((cb.bottom-fr.top+6)/z).toFixed(1)+'px'}}}catch(e){}return r}}
+
+/* v159 multiplayer: see friends' actions in team fights, and share map drawings with the group (Javi Dec 27: priority) */
+/* --- 1. a friend plays a card: their diver lunges or casts, the card floats up from them and flies at its target, and the hits land on the monsters --- */
+{const _pc=playCard;playCard=async function(i,t){const k=S&&S.combat;try{if(cfOn()&&k&&k.hand[i]&&!busy&&!(k.rd===k.turn||k.ko||k.eturn)){const c=k.hand[i];if(cc(c)<=k.energy)coCast('ca',{id:S.coop.me,fs:k.fs,c:c.id,g:c.g||null,t:t&&t.uid&&t.uid!=='p'?t.uid:null})}}catch(_){}return _pc.apply(this,arguments)}}
+function cfFriendEl(id){const L=cfFriends(),i=L.findIndex(x=>x.id===id);if(i<0)return null;return document.querySelectorAll('.field.cofight .cfrow>.cff')[i]||null}
+function cfShowAct(p){if(!cfOn()||!C[p.c]||showTitle||S.screen!=='combat')return;const el=cfFriendEl(p.id);if(!el)return;const a=el.querySelector('.cfa')||el,ty=C[p.c].t,atk=ty==='A';
+ try{if(canFx()){if(atk)a.animate([{transform:'translateX(0)'},{transform:'translateX(22%)',offset:.35},{transform:'translateX(0)'}],{duration:520,easing:'ease-out'});else a.animate([{filter:'brightness(1)'},{filter:'brightness(1.8) drop-shadow(0 0 8px #ffd76a)',offset:.4},{filter:'brightness(1)'}],{duration:640})}}catch(_){}
+ const r=a.getBoundingClientRect();if(!r.width)return;const box=document.createElement('div');box.className='cfghost';box.innerHTML=cardV({id:p.c,g:p.g||undefined},'none',0,'');document.body.appendChild(box);
+ const w=Math.max(74,Math.min(124,r.width*.9)),x=r.left+r.width/2,y=r.top-4;box.style.cssText=`left:${x-w/2}px;top:${y-w*1.5}px;width:${w}px;--cw:${w}px`;
+ let tx=0,ty2=-24;const te=p.t&&document.getElementById('ent-'+p.t);if(te&&atk){const tr=te.getBoundingClientRect();tx=tr.left+tr.width/2-x;ty2=tr.top+tr.height*.45-(y-w*.75)}
+ const d=window.__pvSlow?6000:(canFx()?1600:700);try{Snd.sfx(atk?'whoosh':'ui')}catch(_){}
+ box.animate([{transform:'translate(0,12px) scale(.6)',opacity:0},{transform:'translate(0,0) scale(1)',opacity:1,offset:.14},{transform:'translate(0,-6px) scale(1)',opacity:1,offset:.62},{transform:`translate(${tx.toFixed(0)}px,${ty2.toFixed(0)}px) scale(${atk?.45:.8})`,opacity:0}],{duration:d,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>box.remove();setTimeout(()=>box.remove(),d+400)}
+{const _m=cfMsg;cfMsg=function(e,p){
+ if(e==='ca'){try{if(cfOn()&&p.fs===S.combat.fs&&!busy)cfShowAct(p);else if(cfOn()&&p.fs===S.combat.fs)setTimeout(()=>cfShowAct(p),400)}catch(_){}return}
+ if((e==='fd'||e==='ed')&&cfOn()){const k=S.combat;const b=new Map(k.enemies.map(x=>[x.uid,{hp:x.hp,bl:x.block||0}]));const r=_m.apply(this,arguments);try{if(p.fs===k.fs){let any=0;for(const x of k.enemies){const o=b.get(x.uid);if(!o)continue;const dh=o.hp-x.hp;if(dh>0){addFx(x.uid,'-'+dh,'dmg');any=1}else if(o.bl>(x.block||0)&&o.hp===x.hp){addFx(x.uid,'Blocked','blk');any=1}}if(any&&!busy&&!k.eturn)render()}}catch(_){}return r}
+ return _m.apply(this,arguments)}}
+/* --- 2. map drawings: everyone in the group sees every drawing, in each diver's colour, on phones and PCs alike --- */
+/* drawings are shared in map units (row and column), so a line drawn on a phone's tall map lands in the same place on a PC's wide map */
+function drawToRC(sv,q){const v=drawVB(sv),MR=S.map.rows||8,MC=S.map.cols||5,x=v.x+q[0]*v.width,y=v.y+q[1]*v.height;if(drawLay(sv)==='land'){const cw=(v.width-190)/MR;return [+((x-64)/cw).toFixed(3),+((y-46)/((v.height-92)/MC)).toFixed(3)]}const rh=MC>5?70:76;return [+((y-50)/rh).toFixed(3),+(x/(v.width/MC)).toFixed(3)]}
+function drawFromRC(sv,rc){const v=drawVB(sv),MR=S.map.rows||8,MC=S.map.cols||5,[r,c]=rc;let x,y;if(drawLay(sv)==='land'){const cw=(v.width-190)/MR;x=64+r*cw;y=46+c*(v.height-92)/MC}else{const rh=MC>5?70:76;x=c*v.width/MC;y=50+r*rh}return [(x-v.x)/v.width,(y-v.y)/v.height]}
+const coDrOn=()=>coOn()&&S.map;
+function coDr(){const c=S.coop,ch=S.ch||1;if(!c.dr||c.drCh!==ch){c.dr=[];c.drCh=ch}return c.dr}
+function coDrSend(st,live){try{coCast('dw',{id:S.coop.me,ch:S.ch||1,st,live:live?1:0})}catch(_){}}
+function coDrMine(){return coDr().filter(s=>s.o===S.coop.me)}
+/* paint the shared lines on every map on screen, on top of your own local drawing */
+/* pen sizes: thin, normal, thick (Javi) */
+let drawSize=(()=>{try{const s=localStorage.getItem('tw-dsz');const v=s==null?1:+s;return v===0||v===2?v:1}catch(_){return 1}})();
+const DSZ=[.5,1,1.9];
+drawPaint=function(){if(!S)return;document.querySelectorAll('svg.map').forEach(sv=>{sv.querySelectorAll('.mdraw').forEach(x=>x.remove());const L=(S.draw&&S.draw[drawLay(sv)])||[];if(!L.length&&!drawLive){sv.classList.toggle('drawing',drawMode&&!!sv.closest('#app'));sv.classList.toggle('erasing',drawMode&&drawTool==='erase');return}const v=drawVB(sv),w0=Math.max(3.5,Math.min(v.width,v.height*1.1)/105);
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','mdraw');
+ g.innerHTML=L.map(st=>{const w=w0*(DSZ[st.s]||1);return `<path d="${drawD(st.p,v)}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="${(w*1.9+1.6).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${drawD(st.p,v)}" fill="none" stroke="${st.c}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`}).join('');
+ sv.appendChild(g);sv.classList.toggle('drawing',drawMode&&!!sv.closest('#app'));sv.classList.toggle('erasing',drawMode&&drawTool==='erase')})};
+document.addEventListener('pointerdown',e=>{try{if(drawLive&&drawLive.st&&!drawLive.erase&&drawLive.id===e.pointerId&&drawLive.st.s==null){drawLive.st.s=drawSize;drawPaint()}}catch(_){}},true);
+function dszAdd(){try{if(drawMode&&drawFloatH.indexOf("dszs")<0){const sz=[0,1,2].map(i=>`<button class="ghost dib dsz${drawSize===i?' on':''}" data-act="drawsz" data-i="${i}" aria-label="${['Thin','Normal','Thick'][i]} pen" title="${['Thin','Normal','Thick'][i]} pen"><i style="width:${[7,13,22][i]}px;height:${[7,13,22][i]}px"></i></button>`).join('');drawFloatH=drawFloatH.replace(/(<button class="ghost dib[^"]*" data-act="drawerase")/,'<span class="dszs">'+sz+'</span>$1')}}catch(_){}}
+{const v=vMap;vMap=function(){const h=v.apply(this,arguments);dszAdd();return h}}
+{const v=VIEWS.map;VIEWS.map=function(){const h=v.apply(this,arguments);dszAdd();return h}}
+{const _a=act;act=function(a,ds){if(a==='drawsz'){drawSize=Math.max(0,Math.min(2,+ds.i||0));try{localStorage.setItem('tw-dsz',drawSize)}catch(_){}drawTool='pen';drawSure=0;try{Snd.sfx('ui')}catch(_){}render();return}return _a.apply(this,arguments)}}
+{const _dp=drawPaint;drawPaint=function(){const r=_dp.apply(this,arguments);try{document.querySelectorAll('svg.map .mdrawc').forEach(x=>x.remove());if(!coDrOn())return r;const L=coDr();if(!L.length)return r;document.querySelectorAll('svg.map').forEach(sv=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','mdrawc');const v=drawVB(sv),w0=Math.max(3.5,Math.min(v.width,v.height*1.1)/105);
+ g.innerHTML=L.map(st=>{const w=w0*(DSZ[st.s]||1),pts=st.q.map(rc=>drawFromRC(sv,rc));const d=drawD(pts,v);return `<path d="${d}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="${(w*1.9+1.6).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/><path data-sid="${st.i}" d="${d}" fill="none" stroke="${st.c}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`}).join('');
+ const own=sv.querySelector('.mdraw');if(own)sv.insertBefore(g,own);else sv.appendChild(g)})}catch(_){}return r}}
+/* while you draw, your line goes out a few times a second; when you lift your finger it moves into the shared drawing */
+let coDrT=0,coDrCur=null;
+document.addEventListener('pointerdown',e=>{coDrCur=drawLive&&!drawLive.erase&&drawLive.id===e.pointerId?drawLive:null},true);
+document.addEventListener('pointermove',e=>{try{if(!drawLive||drawLive.erase||!coDrOn()||e.pointerId!==drawLive.id)return;const now=Date.now();if(now-coDrT<250)return;coDrT=now;const st=drawLive.st;if(!st.i)st.i=Math.random().toString(36).slice(2,9);coDrSend({i:st.i,o:S.coop.me,c:st.c,s:st.s,q:st.p.map(q=>drawToRC(drawLive.sv,q))},1)}catch(_){}},true);
+{const fin=e=>{try{const cur=coDrCur;if(!cur||!coDrOn()||e.pointerId!==cur.id)return;coDrCur=null;const sv=cur.sv,st=cur.st,lay=drawLay(sv);if(!st.i)st.i=Math.random().toString(36).slice(2,9);
+ const sh={i:st.i,o:S.coop.me,c:st.c,s:st.s,q:st.p.map(q=>drawToRC(sv,q))};const L=coDr(),j=L.findIndex(x=>x.i===sh.i);if(j>=0)L[j]=sh;else L.push(sh);
+ if(S.draw&&S.draw[lay])S.draw[lay]=S.draw[lay].filter(x=>x!==st);coDrSend(sh,0);setTimeout(()=>{try{drawPaint()}catch(_){}},0)}catch(_){}};
+ document.addEventListener('pointerup',fin,true);document.addEventListener('pointercancel',fin,true)}
+/* the eraser rubs out your own shared lines too; Clear all clears yours for everyone */
+document.addEventListener('pointerdown',e=>{try{if(!drawMode||drawTool!=='erase'||!coDrOn()||S.screen!=='map')return;const sv=e.target.closest&&e.target.closest('#app svg.map');if(!sv)return;coDrEraseAt(sv,e)}catch(_){}},true);
+document.addEventListener('pointermove',e=>{try{if(!drawLive||!drawLive.erase||!coDrOn()||e.pointerId!==drawLive.id)return;coDrEraseAt(drawLive.sv,e)}catch(_){}},true);
+function coDrEraseAt(sv,e){const q=drawPt(sv,e);if(!q)return;const v=drawVB(sv),rr=.025*Math.max(1,v.width/v.height),L=coDr(),gone=[];
+ for(const st of L){if(st.o!==S.coop.me)continue;const pts=st.q.map(rc=>drawFromRC(sv,rc));if(pts.some(p=>Math.hypot((p[0]-q[0])*v.width/v.height,p[1]-q[1])<rr))gone.push(st.i)}
+ if(!gone.length)return;S.coop.dr=L.filter(x=>!gone.includes(x.i));try{coCast('dx',{id:S.coop.me,ch:S.ch||1,ids:gone})}catch(_){}drawPaint()}
+{const _a=act;act=function(a,ds){if(a==='drawclr'&&coDrOn()&&drawSure){S.coop.dr=coDr().filter(x=>x.o!==S.coop.me);try{coCast('dx',{id:S.coop.me,ch:S.ch||1,all:1})}catch(_){}}return _a.apply(this,arguments)}}
+/* friends' lines arrive, and every 12 s each player resends their own, so someone who joins or comes back sees them all */
+{const _m=cfMsg;cfMsg=function(e,p){
+ if(e==='dw'||e==='dx'||e==='db'){try{if(!coDrOn()||p.ch!==(S.ch||1))return;const L=coDr();
+  if(e==='dw'&&p.st&&Array.isArray(p.st.q)&&p.st.q.length<1200){const st={i:String(p.st.i||'').slice(0,12),o:p.id,c:/^#[0-9a-f]{6}$/i.test(p.st.c)?p.st.c:'#5aa0e0',s:[0,1,2].includes(p.st.s)?p.st.s:1,q:p.st.q.filter(x=>Array.isArray(x)&&x.length===2&&isFinite(x[0])&&isFinite(x[1]))};const j=L.findIndex(x=>x.i===st.i&&x.o===p.id);if(j>=0)L[j]=st;else L.push(st)}
+  if(e==='dx'){S.coop.dr=L.filter(x=>!(x.o===p.id&&(p.all||(p.ids||[]).includes(x.i))))}
+  if(e==='db'&&Array.isArray(p.L)){const mine=L.filter(x=>x.o!==p.id);S.coop.dr=mine.concat(p.L.filter(s=>s&&Array.isArray(s.q)).slice(0,60).map(s=>({i:String(s.i||'').slice(0,12),o:p.id,c:/^#[0-9a-f]{6}$/i.test(s.c)?s.c:'#5aa0e0',s:[0,1,2].includes(s.s)?s.s:1,q:s.q})))}
+  if(!showTitle&&!pickHero&&S.screen==='map'||document.querySelector('.mapmodal svg.map,.kmapv svg.map'))drawPaint()}catch(_){}return}
+ return _m.apply(this,arguments)}}
+setInterval(()=>{try{if(!coDrOn()||!CO.ok)return;const M=coDrMine();if(!M.length&&!S.coop.drSentEmpty)return;S.coop.drSentEmpty=!M.length?1:0;coCast('db',{id:S.coop.me,ch:S.ch||1,L:M})}catch(_){}},12000);
+/* --- 3. every teammate's health and block, right above their diver and in the crew list, kept live --- */
+function cfHB(x){const ko=x.f&&x.f.ko,b=x.f&&!ko&&!x.off?(x.f.b||0):0,pc=x.mx?Math.max(0,Math.min(100,x.hp/x.mx*100)):0;
+ return `<span class="cfhb${b?' blk':''}"><i class="cfsh"${b?'':' hidden'}><b>${b}</b></i><span class="cfbar"><i style="width:${pc.toFixed(1)}%"></i><em>${ko?'Out':x.mx?Math.max(0,x.hp)+'/'+x.mx:''}</em></span></span>`}
+cfFriendsV=function(){const L=cfFriends();if(!L.length)return '';const k=S.combat;
+ const spr=`<div class="cfrow n${L.length+1}">${L.map((x,i)=>{const ko=x.f&&x.f.ko;return `<div class="cff${ko||x.off?' ko':''}" data-cid="${esc18(x.id)}" style="--i:${i}"><div class="cfa">${idl(x.h,'cf'+x.id)}</div><div class="cfo">${ko?'<span class="cfko">Out</span>':x.off?'<span class="cfko">No signal</span>':x.f&&x.f.rd===k.turn&&!k.eturn?'<span class="cfok" title="Ready"><b>Ready</b></span>':''}${!x.off?cfHB(x):''}</div></div>`}).join('')}</div>`;
+ const crew=`<div class="cfcrew">${L.map(x=>{const ko=x.f&&x.f.ko,b=x.f&&!ko&&!x.off?(x.f.b||0):0;return `<div class="cfc${ko||x.off?' ko':''}" data-cid="${esc18(x.id)}"><img src="${HELM[x.h]||HELM.wren}" alt=""><b>${esc18(x.name)}</b><span class="cfh"><i style="width:${x.mx?Math.max(0,Math.min(100,x.hp/x.mx*100)):0}%"></i><em>${ko?'Knocked out':x.off?'No signal':x.mx?Math.max(0,x.hp)+'/'+x.mx:''}</em></span><span class="cfb"${b?'':' hidden'} title="Block">${b}</span></div>`}).join('')}</div>`;
+ return spr+crew};
+const CFL={};
+function cfFloat(el,txt,cls){const r=el.getBoundingClientRect();if(!r.width)return;const d=document.createElement('div');d.className='cffl '+cls;d.textContent=txt;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top-2)+'px';document.body.appendChild(d);
+ const t=window.__pvSlow?6000:(canFx()?1100:700);d.animate([{transform:'translate(-50%,0) scale(.7)',opacity:0},{transform:'translate(-50%,-10px) scale(1.15)',opacity:1,offset:.2},{transform:'translate(-50%,-34px) scale(1)',opacity:0}],{duration:t,easing:'ease-out',fill:'forwards'}).onfinish=()=>d.remove();setTimeout(()=>d.remove(),t+300)}
+setInterval(()=>{try{if(!cfOn()||showTitle||S.screen!=='combat')return;const fs=S.combat.fs;for(const x of cfFriends()){const ko=x.f&&x.f.ko,b=x.f&&!ko&&!x.off?(x.f.b||0):0,hp=Math.max(0,x.hp||0),key=fs+':'+x.id,o=CFL[key];CFL[key]={hp,b,ko,mx:x.mx};
+  const ff=document.querySelector(`.field.cofight .cff[data-cid="${CSS.escape(x.id)}"]`),fc=document.querySelector(`.field.cofight .cfc[data-cid="${CSS.escape(x.id)}"]`);if(!o||!ff)continue;if(o.hp===hp&&o.b===b&&o.ko===ko&&o.mx===x.mx)continue;
+  const hb=ff.querySelector('.cfhb');if(hb){hb.outerHTML=cfHB(x)}else{const cfo=ff.querySelector('.cfo');if(cfo)cfo.insertAdjacentHTML('beforeend',cfHB(x))}
+  if(fc){const i=fc.querySelector('.cfh i'),em=fc.querySelector('.cfh em'),bb=fc.querySelector('.cfb');if(i)i.style.width=(x.mx?Math.max(0,Math.min(100,hp/x.mx*100)):0)+'%';if(em)em.textContent=ko?'Knocked out':x.mx?hp+'/'+x.mx:'';if(bb){bb.textContent=b;bb.hidden=!b}}
+  const at=ff.querySelector('.cfhb')||ff;if(hp<o.hp){cfFloat(at,'-'+(o.hp-hp),'dmg');try{const a=ff.querySelector('.cfa');if(a&&canFx())a.animate([{filter:'brightness(1)'},{filter:'brightness(2) sepia(1) hue-rotate(-40deg)',offset:.2},{filter:'brightness(1)'}],{duration:420})}catch(_){}}
+  else if(hp>o.hp)cfFloat(at,'+'+(hp-o.hp),'heal');
+  if(b>o.b)cfFloat(at,'+'+(b-o.b)+' Block','blk')}}catch(_){}},250);
+/* PC: keep the crew list clear of the health bars above the divers */
+{const _p=cfPlace;cfPlace=function(){const r=_p.apply(this,arguments);try{const f=document.querySelector('.field.cofight'),cr=f&&f.querySelector('.cfcrew');if(!cr||!document.body.classList.contains('deskz'))return r;const bars=[...f.querySelectorAll('.cff .cfo')].map(x=>x.getBoundingClientRect()).filter(x=>x.height);if(!bars.length)return r;
+ const top=Math.min(...bars.map(x=>x.top)),cb=cr.getBoundingClientRect(),fr=f.getBoundingClientRect(),zs=cr.offsetWidth?cb.width/cr.offsetWidth:1;if(cb.bottom>top-4){const T=Math.max(6,top-4-cb.height-fr.top);cr.style.top=(T/zs).toFixed(1)+'px'}}catch(_){}return r}}
+/* --- 4. split vote on the map: when the group picks different stops, the next stop is drawn at random (each vote is one ticket) and everyone sees the roll land --- */
+coDecide=function(){if(!coOn()||!coIsHost()||S.screen!=='map')return;if(CO.spin&&CO.spin.step===S.coop.step&&CO.spin.ch===(S.ch||1))return;const a=coGroup();if(!a.every(x=>coReady(x)&&(x.me||!coLostS(x.id)&&!coQuiet(x)))){CO.tAll=0;return}
+ const av=avail(),votes=a.map(x=>x.v).filter(v=>v&&av.includes(v));if(!votes.length){CO.tAll=0;return}
+ if(votes.length<a.length){if(!CO.tAll){CO.tAll=Date.now();coRedraw()}if(Date.now()-CO.tAll<20000)return}
+ const o=[...new Set(votes)];let k=o[0],spin=null;if(o.length>1){k=votes[Math.floor(Math.random()*votes.length)];spin={o,k,at:Date.now(),seed:Math.floor(Math.random()*1e6)}}
+ const mv={id:S.coop.me,step:S.coop.step,ch:S.ch||1,k,n:a.length,ids:a.map(x=>x.id)};if(spin)mv.spin=spin;CO.last=mv;coCast('mv',mv);coApply(mv)};
+function coSpinPos(key){const g=document.querySelector(`#app svg.map g.node[data-k="${CSS.escape(key)}"]`);const c=g&&(g.querySelector('circle.ring')||g.querySelector('circle'));if(!c)return null;const r=c.getBoundingClientRect();return r.width?r:null}
+function coSpin(mv,done){const sp=mv.spin,o=sp.o.slice(),fin=o.indexOf(sp.k);CO.spin={step:mv.step,ch:mv.ch};
+ const ring=document.createElement('div');ring.className='cospin';const ban=document.createElement('div');ban.className='cospinb';ban.innerHTML='<b>Different stops picked</b><span>Rolling to choose one\u2026</span>';document.body.appendChild(ring);document.body.appendChild(ban);
+ let rnd=sp.seed||1;const R=()=>{rnd=(rnd*9301+49297)%233280;return rnd/233280};
+ /* a fixed-length roll (not changed by Game speed): about 14 hops that slow down, then it lands on the drawn stop. Tap to skip. */
+ const hops=[];let i=Math.floor(R()*o.length),n=12+((fin-i+o.length*4)%o.length)+(o.length===2?0:0);for(let h=0;h<n;h++){hops.push(i);i=(i+1)%o.length}while(hops.length&&hops[hops.length-1]!==fin)hops.push(i=(i+1)%o.length);if(!hops.length)hops.push(fin);
+ let t=0,h=0,end=false;const place=key=>{const r=coSpinPos(key);if(!r){ring.style.opacity='0';return}ring.style.opacity='1';const s=Math.max(r.width,r.height)+18;ring.style.left=(r.left+r.width/2-s/2)+'px';ring.style.top=(r.top+r.height/2-s/2)+'px';ring.style.width=ring.style.height=s+'px'};
+ const finish=()=>{if(end)return;end=true;document.removeEventListener('pointerdown',skip,true);place(sp.k);ring.classList.add('land');const nt=S.map&&S.map.nodes[sp.k];ban.innerHTML=`<b>The roll picked</b><span>${esc18(nt?NT[nt.t]||'this stop':'this stop')}</span>`;ban.classList.add('land');try{Snd.sfx('nodePick')}catch(_){}
+  setTimeout(()=>{ring.remove();ban.remove();CO.spin=null;done()},900)};
+ const skip=e=>{e.preventDefault();e.stopPropagation();finish()};document.addEventListener('pointerdown',skip,true);
+ const step=()=>{if(end)return;if(h>=hops.length){finish();return}place(o[hops[h]]);try{Snd.sfx('ui')}catch(_){}const left=hops.length-h;h++;setTimeout(step,left>5?110:left>2?200:330)};step()}
+{const _ap=coApply;coApply=function(mv){try{if(mv&&mv.spin&&!mv.spun&&coOn()&&mv.step===S.coop.step&&mv.ch===(S.ch||1)&&S.screen==='map'&&!busy&&avail().includes(mv.k)){if(CO.spin&&CO.spin.step===mv.step)return;const late=Math.abs(Date.now()-(mv.spin.at||0))>8000&&!coIsHost();if(!late&&!showTitle){const m2={...mv,spun:1};coSpin(mv,()=>coApply(m2));return}}}catch(_){}return _ap.apply(this,arguments)}}
+{const _a=act;act=function(a,ds){if(a==='node'&&CO.spin&&coOn())return;return _a.apply(this,arguments)}}
+/* v159 Javi: with 2 divers, monsters get double health (was 1.7x). 3 and 4 divers and the elite/boss extra stay as they were. */
+CF_MULT[2]=2;
+/* --- 5. Javi: in team fights every monster attack hits all the divers at once; no more aimed attacks or target pills --- */
+cfInt=function(e){return e.intent};
+{const _iv=intentV;intentV=function(e){const h=_iv.apply(this,arguments);try{if(cfOn())return h.replace(/<em class="cftg[^"]*">[^]*?<\/em>/g,'')}catch(_){}return h}}
+cfCard('cfshared',{n:'Shared Light',t:'S',c:1,tg:1,h:'marla',d:'Apply 2 Dazzle. You and every ally gain 3 Block.',s:'2{D}, 3 Block',f:t=>{apply(t,'daz',2);gainB(3);if(cfOn())cfTA('*',{b:3})}},
+ {d:'Apply 3 Dazzle. You and every ally gain 5 Block.',s:'3{D}, 5 Block',f:t=>{apply(t,'daz',3);gainB(5);if(cfOn())cfTA('*',{b:5})}});
+cfCard('cftake',{n:'Take the Hit',t:'S',c:1,d:'Gain 7 Block. Every ally gains 3 Block.',s:'7 Block, allies 3',f:()=>{gainB(7);if(cfOn())cfTA('*',{b:3})}},
+ {d:'Gain 10 Block. Every ally gains 5 Block.',s:'10 Block, allies 5',f:()=>{gainB(10);if(cfOn())cfTA('*',{b:5})}});
+/* --- 6. map: every diver's helmet sits on the group's stop, and each player's planned route shows for everyone in their colour --- */
+function coFriendSeats(){return (S.coop.seats||[]).filter(x=>x.id!==S.coop.me)}
+function coMapExtras(){if(!coOn()||!S.map||showTitle)return;const crew=coCrew();document.querySelectorAll('svg.map').forEach(sv=>{sv.querySelectorAll('.mhelmf,.planf').forEach(x=>x.remove());const me=sv.querySelector('.mhelm');const NS='http://www.w3.org/2000/svg';
+ const F=coFriendSeats();
+ /* friends' planned routes */
+ const pls=S.coop.pls||{};const ng=k=>sv.querySelector(`.node[data-k="${CSS.escape(k)}"]`);const pos=g=>{const m=g&&/translate\(([-\d.]+) ([-\d.]+)\)/.exec(g.getAttribute('transform')||'');return m?[+m[1],+m[2]]:null};
+ F.forEach((f,fi)=>{const pl=pls[f.id];if(!pl||pl.ch!==(S.ch||1)||!Array.isArray(pl.k)||!pl.k.length)return;const pts=[];const st=S.pos&&ng(S.pos);if(st)pts.push(pos(st));pl.k.forEach(k=>{const p=pos(ng(k));if(p)pts.push(p)});if(pts.length<2&&!(pts.length===1&&!st))return;
+  const off=(fi+1)*5*(fi%2?-1:1),col=DCOL[f.h]||'#5aa0e0';const g=document.createElementNS(NS,'g');g.setAttribute('class','planf');
+  const d=pts.map((p,i)=>(i?'L':'M')+(p[0]+off).toFixed(1)+' '+(p[1]+off).toFixed(1)).join('');
+  g.innerHTML=`<path d="${d}" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="3.5" stroke-dasharray="2 8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const last=pts[pts.length-1];g.innerHTML+=`<image href="${HELM[f.h]||HELM.wren}" x="${(last[0]+off+8).toFixed(1)}" y="${(last[1]+off-30).toFixed(1)}" width="24" height="24" style="image-rendering:pixelated"/>`;
+  const first=sv.querySelector('.node');if(first)sv.insertBefore(g,first);else sv.appendChild(g)});
+ /* friends' helmets beside yours on the stop the group is on */
+ if(!me)return;const x=+me.getAttribute('x'),y=+me.getAttribute('y');F.forEach((f,i)=>{const c=crew.find(z=>z.id===f.id);if(c&&(c.sank||!c.live&&!c.wait))return;const im=document.createElementNS(NS,'image');im.setAttribute('class','mhelmf');im.setAttribute('href',HELM[f.h]||HELM.wren);const dx=[-26,26,0][i]||0,dy=i===2?-24:6;im.setAttribute('x',(x+dx+3).toFixed(1));im.setAttribute('y',(y+dy+3).toFixed(1));im.setAttribute('width','28');im.setAttribute('height','28');im.setAttribute('style','image-rendering:pixelated');sv.insertBefore(im,me)})})}
+{const _r=render;render=function(){const o=_r.apply(this,arguments);try{coMapExtras()}catch(_){}return o}}
+let coPlSent='';
+setInterval(()=>{try{if(!coOn()||!CO.ok||!S.map)return;const k=(S.plan||[]).slice(0,30),j=JSON.stringify([S.ch||1,k]);const now=Date.now();if(j!==coPlSent||now-(S.coop.plAt||0)>12000){coPlSent=j;S.coop.plAt=now;coCast('pl',{id:S.coop.me,ch:S.ch||1,k})}}catch(_){}},400);
+{const _m=cfMsg;cfMsg=function(e,p){if(e==='pl'){try{if(!coOn()||!p||!p.id||p.id===S.coop.me)return;const pls=S.coop.pls=S.coop.pls||{};const k=Array.isArray(p.k)?p.k.filter(x=>typeof x==='string'&&S.map&&S.map.nodes[x]).slice(0,30):[];const old=JSON.stringify(pls[p.id]||null);pls[p.id]={ch:p.ch,k};if(old!==JSON.stringify(pls[p.id])&&(S.screen==='map'||document.querySelector('.mapmodal svg.map,.kmapv svg.map')))coMapExtras()}catch(_){}return}return _m.apply(this,arguments)}}
+/* --- 7. Javi: when monsters hit a diver, everyone sees it right away: damage number, flash, and "Blocked" on that diver --- */
+{const _ax=addFx;addFx=function(u,t,c){const r=_ax.apply(this,arguments);try{if(u==='p'&&cfOn()&&S.combat&&S.combat.eturn&&(c==='dmg'&&/^-\d+$/.test(String(t))||c==='blk'&&t==='Blocked'))coCast('pf',{id:S.coop.me,fs:S.combat.fs,c,t:String(t),hp:Math.max(0,S.hp),b:S.combat.p.block||0})}catch(_){}return r}}
+{const _m=cfMsg;cfMsg=function(e,p){if(e==='pf'){try{if(!cfOn()||p.fs!==S.combat.fs||p.id===S.coop.me)return;const pr=CO.peers[p.id];if(pr){pr.hp=+p.hp||0;if(pr.f&&pr.f.fs===p.fs)pr.f.b=+p.b||0}
+  const key=p.fs+':'+p.id,o=CFL[key];if(o){o.hp=+p.hp||0;o.b=+p.b||0}
+  const ff=document.querySelector(`.field.cofight .cff[data-cid="${CSS.escape(p.id)}"]`);if(!ff)return;const x=cfFriends().find(z=>z.id===p.id);if(x){const hb=ff.querySelector('.cfhb');if(hb)hb.outerHTML=cfHB(x)}
+  const fc=document.querySelector(`.field.cofight .cfc[data-cid="${CSS.escape(p.id)}"]`);if(fc&&x){const i=fc.querySelector('.cfh i'),em=fc.querySelector('.cfh em'),bb=fc.querySelector('.cfb');if(i)i.style.width=(x.mx?Math.max(0,Math.min(100,x.hp/x.mx*100)):0)+'%';if(em)em.textContent=x.mx?Math.max(0,x.hp)+'/'+x.mx:'';if(bb){bb.textContent=x.f&&x.f.b||0;bb.hidden=!(x.f&&x.f.b)}}
+  const at=ff.querySelector('.cfhb')||ff,a=ff.querySelector('.cfa');
+  if(p.c==='dmg'){cfFloat(at,String(p.t),'dmg big');try{if(a&&canFx()){a.animate([{transform:'translateX(0)',filter:'brightness(1)'},{transform:'translateX(-7px)',filter:'brightness(2.2) sepia(1) hue-rotate(-40deg)',offset:.15},{transform:'translateX(5px)',offset:.35},{transform:'translateX(0)',filter:'brightness(1)'}],{duration:460})}}catch(_){}}
+  else cfFloat(at,'Blocked','blk')}catch(_){}return}return _m.apply(this,arguments)}}
+/* coop + plan mode: tapping a stop adds it to your route instead of voting */
+{const _a=act;act=function(a,ds){if(a==='node'&&planMode&&coOn()&&S&&S.screen==='map'&&ds&&ds.k){planTap(ds.k);return}return _a.apply(this,arguments)}}
+/* --- 8. Javi: in team fights, helpful tonics (Iron, Spark, Kelp, Clarity) can be given to a teammate; everyone sees the flask fly --- */
+const CF_GIVE={iron:{b:12},spark:{en:2},kelpt:{heal:15},clear:{draw:3}};
+function cfGiveTo(){return cfFriends().filter(x=>!x.off&&!(x.f&&x.f.ko))}
+{const _vm=vModal;vModal=function(){let h=_vm.apply(this,arguments);try{const m=S.modal;if(m&&m.k==='pot'&&cfOn()&&S.screen==='combat'&&!busy&&!S.combat.ko&&CF_GIVE[S.potions[m.i]]){const L=cfGiveTo();if(L.length){const t=T[S.potions[m.i]];
+ const row=`<div class="cfgive"><b>Or give it to a teammate</b><div class="row">${L.map(x=>`<button class="ghost" data-act="potgive" data-id="${esc18(x.id)}"><img src="${HELM[x.h]||HELM.wren}" alt="">${esc18(x.name)}</button>`).join('')}</div></div>`;
+ h=h.replace(/(<div class="row"><button class="pri" data-act="potuse")/,row+'$1')}}}catch(_){}return h}}
+function cfFly(a,b,html){if(!a||!b||!canFx())return;const r1=a.getBoundingClientRect(),r2=b.getBoundingClientRect();if(!r1.width||!r2.width)return;const d=document.createElement('div');d.className='cffly';d.innerHTML=html;document.body.appendChild(d);
+ const x1=r1.left+r1.width/2,y1=r1.top+r1.height*.35,x2=r2.left+r2.width/2,y2=r2.top+r2.height*.35;d.style.left=x1+'px';d.style.top=y1+'px';
+ d.animate([{transform:'translate(-50%,-50%) scale(.6)',opacity:0},{transform:'translate(-50%,-50%) scale(1.1)',opacity:1,offset:.15},{transform:`translate(calc(-50% + ${(x2-x1).toFixed(0)}px),calc(-50% + ${(y2-y1-40).toFixed(0)}px)) scale(1)`,opacity:1,offset:.6},{transform:`translate(calc(-50% + ${(x2-x1).toFixed(0)}px),calc(-50% + ${(y2-y1).toFixed(0)}px)) scale(.5)`,opacity:0}],{duration:window.__pvSlow?6000:1000,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>d.remove();setTimeout(()=>d.remove(),window.__pvSlow?6500:1400)}
+const cfDivEl=id=>id===S.coop.me?(document.querySelector('#ent-p .spr')||document.getElementById('ent-p')):((cfFriendEl(id)||{}).querySelector?cfFriendEl(id).querySelector('.cfa'):null);
+function cfGiveShow(p){try{const t=T[p.tn];if(!t)return;cfFly(cfDivEl(p.id),cfDivEl(p.to),flask(t.col,p.tn));try{Snd.sfx('tonic')}catch(_){}}catch(_){}}
+{const _a=act;act=function(a,ds){if(a==='potgive'){try{const m=S.modal,k=S.combat;if(!m||!cfOn()||busy||k.ko)return;const id=S.potions[m.i],fx=CF_GIVE[id];const to=cfGiveTo().find(x=>x.id===ds.id);if(!fx||!to)return;
+  S.potions[m.i]=null;S.modal=null;cfTA(to.id,{...fx,tn:id});const g={id:S.coop.me,fs:k.fs,to:to.id,tn:id};coCast('tg',g);render();setTimeout(()=>cfGiveShow(g),30);try{save()}catch(_){}}catch(_){}return}return _a.apply(this,arguments)}}
+{const _ta=cfTaApply;cfTaApply=function(fx,from){try{if(fx&&fx.tn&&T[fx.tn]&&S.combat&&!S.combat.ko){toast(cfName(from)+' gave you a '+T[fx.tn].n+'.');if(fx.draw)addFx('p','Drew '+fx.draw,'st')}}catch(_){}return _ta.apply(this,arguments)}}
+{const _m=cfMsg;cfMsg=function(e,p){if(e==='tg'){try{if(cfOn()&&p.fs===S.combat.fs)cfGiveShow(p)}catch(_){}return}return _m.apply(this,arguments)}}
+/* --- 9. map crew bar: each diver's health as a red bar with the number, and a clearer wait line that says what each player is doing --- */
+{const _cb=coBar;coBar=function(){let h=_cb.apply(this,arguments);try{const crew=coCrew(),i=h.indexOf('<p class="coln');if(i<0)return h;
+ const cards=crew.map(x=>{const pc=x.mx?Math.max(0,Math.min(100,x.hp/x.mx*100)):0,lo=pc<=30;return `<div class="coc${x.me?' me':''}${!x.live||x.sank?' off':''}"><img src="${HELM[x.h]||HELM.wren}" alt=""><b>${esc18(x.name)}${x.me?' <small>(you)</small>':''}</b><small>${coStat(x)}</small>${x.mx&&!x.sank?`<span class="cohp${lo?' lo':''}" title="Health"><i style="width:${pc.toFixed(1)}%"></i><em>${Math.max(0,x.hp)}/${x.mx}</em></span>`:''}</div>`}).join('');
+ h='<div class="cobar">'+cards+h.slice(i);
+ const a=crew.filter(coActive),wait=a.filter(x=>!coReady(x));if(wait.length&&!coMeOff()){const why=x=>{const s=coStat(x);return s==='Between chapters'?'finishing the last chapter':s==='Picking a reward'?'picking a reward':s==='In a fight'?'in a fight':s==='With the Keeper'?'with the Keeper':s?s.toLowerCase():'busy'};
+  const t='Waiting for '+wait.map(x=>`${esc18(x.name)} (${why(x)})`).join(', ')+'. The group picks the next stop once everyone is back on the map.';h=h.replace(/(<p class="coln">)Waiting for [^<]*? to finish their stop\./,'$1'+t)}}catch(_){}return h}}
+
+/* --- 10. Javi: "we are no longer together". Cause: on the map, a player whose game went quiet for a minute (phone locked, app in the background, between chapters) was dropped and the rest moved on; when they came back they were stops behind and never caught up. Now:
+   - on the map the group keeps waiting for a quiet player; after a minute anyone can tap "Go on without NAME" (their choice, never automatic)
+   - a player who is behind (fewer stops, or an earlier chapter) is brought to the group's stop as soon as they're back on the map */
+function coGroup(){const L=(S.coop.left)||{};return coCrew().filter(x=>!x.sank&&!x.win&&(x.me||!L[x.id]||x.live&&CO.peers[x.id]&&CO.peers[x.id].t>L[x.id]))}
+const coQuiet=x=>!x.me&&(!CO.peers[x.id]||Date.now()-CO.peers[x.id].t>60000);
+{const _me=coMe;coMe=function(){const m=_me.apply(this,arguments);try{m.pos=S.pos||null}catch(_){}return m}}
+{const _a=act;act=function(a,ds){if(a==='coleave'){try{const id=ds.id;if(coOn()&&id&&id!==S.coop.me){S.coop.left=S.coop.left||{};S.coop.left[id]=Date.now();coCast('lf',{id:S.coop.me,who:id,at:S.coop.left[id]});try{Snd.sfx('ui')}catch(_){}render()}}catch(_){}return}return _a.apply(this,arguments)}}
+{const _m=cfMsg;cfMsg=function(e,p){if(e==='lf'){try{if(coOn()&&p.who&&p.who!==S.coop.me){S.coop.left=S.coop.left||{};S.coop.left[p.who]=Date.now();coRedraw()}}catch(_){}return}return _m.apply(this,arguments)}}
+/* the map crew bar: say plainly who the group is waiting for, and offer the button once someone has been quiet for a minute */
+{const _cb=coBar;coBar=function(){let h=_cb.apply(this,arguments);try{if(coMeOff())return h;const G=coGroup(),W=G.filter(x=>!coReady(x)||!x.me&&(coLostS(x.id)||coQuiet(x))),Q=W.filter(coQuiet);
+ h=h.replace(/<p class="coln lost">[^]*?then the group carries on\.<\/p>/,'');
+ if(W.length){const why=x=>{if(coQuiet(x))return 'lost the connection';const s=coStat(x);return /^Lost signal/.test(s)?'lost signal':s==='Between chapters'?'finishing the last chapter':s==='Picking a reward'?'picking a reward':s==='In a fight'?'in a fight':s==='With the Keeper'?'with the Keeper':s?s.toLowerCase():'busy'};
+  const t='Waiting for '+W.map(x=>`${esc18(x.name)} (${why(x)})`).join(', ')+'. The group stays together and picks the next stop once everyone is here.';
+  const btn=Q.length?`<span class="coleave">${Q.map(x=>`<button class="ghost" data-act="coleave" data-id="${esc18(x.id)}">Go on without ${esc18(x.name)}</button>`).join('')}</span>`:'';
+  h=h.replace(/<p class="coln">[^]*?<\/p>/,`<p class="coln">${t}</p>${btn}`)}}catch(_){}return h}}
+/* catch up: a player who is behind the group is brought to the group's stop once they are on the map */
+let coCatchAt=0;
+setInterval(()=>{try{if(!coOn()||!CO.ok||showTitle||busy||swimming||CO.spin||S.screen!=='map'&&S.screen!=='chapter'){coCatchAt=0;return}
+ const me={ch:S.ch||1,step:S.coop.step};const P=coGroup().filter(x=>!x.me&&x.live&&!coQuiet(x)&&x.ch!=null&&x.step!=null);if(!P.length){coCatchAt=0;return}
+ const lead=P.slice().sort((a,b)=>(b.ch-a.ch)||(b.step-a.step))[0];const behind=lead.ch>me.ch||(lead.ch===me.ch&&lead.step>me.step);if(!behind){coCatchAt=0;return}
+ if(!coCatchAt){coCatchAt=Date.now();return}if(Date.now()-coCatchAt<3000)return;coCatchAt=0;
+ if(lead.ch>me.ch){/* move to the group's chapter: the next chapter's screen comes up as usual (keeper gift, then the map), then this catches up the stops */
+  if(S.screen==='map'){nextChapter();try{toast('Catching up with your group in the next chapter.')}catch(_){}}return}
+ if(S.screen!=='map')return;const N=S.map&&S.map.nodes;if(lead.pos&&N&&N[lead.pos]){S.pos=lead.pos;S.path=S.path||[];if(!S.path.includes(lead.pos))S.path.push(lead.pos);try{S.stats.depth=Math.max(S.stats.depth||0,(N[lead.pos].r||0)+1)}catch(_){}}
+ S.coop.step=lead.step;S.coop.vote=null;S.plan=[];try{save()}catch(_){}try{toast('You caught up with your group.')}catch(_){}render();setTimeout(coSay,100)}catch(_){}},1000);
+/* --- 11. Javi: "we get separated every time we get to an event and there is an enemy". Cause: an Unknown stop rolls its surprise fight on each player's own dice, so one player got a fight and the other got the event, and that fight was never a team fight. Now in a team dive the surprise is rolled once for the whole group, and a surprise fight is a team fight with everyone. */
+{const _us=unkSurprise;unkSurprise=function(n){const tm=coOn()&&(S.coop.team||S.coop.evTeam);if(!tm)return _us.apply(this,arguments);try{const f=S.unkF==null?.1:S.unkF,x=(seedFrom(S.coop.code+'|unk|'+(S.ch||1)+'|'+tm.step+'|'+S.pos)%10000)/10000;
+ if(x<f){S.unkF=.1;S.unkHit='fight';S.coop.unkNow=1;try{startFight(pickFight(n.r<3?'easy':'hard'),'fight',n.r)}finally{S.coop.unkNow=0;S.coop.evTeam=null}return true}
+ S.coop.evTeam=null;S.unkF=Math.min(.5,f+.1);if(x<f+.03){S.unkHit='shop';genShop();return true}if(x<f+.05){S.unkHit='chest';S.chest={open:0,relic:null};S.screen='chest';return true}coEvDraw(tm);return false}catch(_){return _us.apply(this,arguments)}}}
+{const _en=enterNode;enterNode=function(k){try{const c=S&&S.coop,n=S&&S.map&&S.map.nodes[k];if(c&&c.team&&c.team.k===k&&n&&n.t==='event')c.evTeam={...c.team};else if(c)c.evTeam=null}catch(_){}return _en.apply(this,arguments)}}
+{const _sf=startFight;startFight=function(keys,kind,row){try{const c=S&&S.coop;if(c&&!c.team&&c.evTeam&&c.evTeam.k===S.pos&&S.screen!=='combat'&&kind==='fight'&&c.unkNow){c.team=c.evTeam;c.evTeam=null}}catch(_){}return _sf.apply(this,arguments)}}
+/* --- 12. Javi: "fix event fights first". In a team dive the whole group gets the same event, picks its choice together, and a fight that a choice starts is a team fight.
+   - the event is drawn from one shared list, so everyone sees the same one
+   - each player taps a choice; their helmet shows on it for everyone. Once everyone has picked (or 20 s after the first pick if someone is slow), the choice with the most picks wins; a tie is rolled at random
+   - the chosen option then plays out the same way for everyone (same dice), so a fight it starts is one team fight. Rewards and costs still go to each player's own dive */
+const coEvOn=()=>coOn()&&S.screen==='event'&&S.event&&S.event.co&&!S.event.res;
+function coEvVotes(){const co=S.event.co,V=S.coop.evV=S.coop.evV||{},key=co.step+':'+co.r;return V[key]=V[key]||{}}
+function coEvGroup(){const co=S.event.co;return coGroup().filter(x=>co.ids.includes(x.id))}
+{const _a=act;act=function(a,ds){if(a==='ev'&&coEvOn()&&!S.coop.evApply){try{const i=+ds.i,co=S.event.co,ch=EV[S.event.k]&&EV[S.event.k].ch[i];if(!ch||ch.need&&!ch.need())return;const V=coEvVotes();V[S.coop.me]=i;coCast('evv',{id:S.coop.me,step:co.step,r:co.r,i});try{Snd.sfx('ui')}catch(_){}render();coEvDecide()}catch(_){}return}return _a.apply(this,arguments)}}
+{const _m=cfMsg;cfMsg=function(e,p){
+ if(e==='evv'){try{if(!coOn())return;const V=S.coop.evV=S.coop.evV||{},key=p.step+':'+p.r;(V[key]=V[key]||{})[p.id]=+p.i;if(!V[key].__t)V[key].__t=Date.now();if(coEvOn())render();coEvDecide()}catch(_){}return}
+ if(e==='evd'){try{if(!coOn())return;const D=S.coop.evD=S.coop.evD||{};D[p.step+':'+p.r]={i:+p.i,tie:p.tie||null,o:p.o||null};coEvApplyNow()}catch(_){}return}
+ return _m.apply(this,arguments)}}
+function coEvDecide(){try{if(!coEvOn()||!coIsHost())return;const co=S.event.co,key=co.step+':'+co.r,D=S.coop.evD=S.coop.evD||{};if(D[key])return;const V=coEvVotes();if(!V.__t&&Object.keys(V).some(k=>k!=='__t'))V.__t=Date.now();
+ const G=coEvGroup(),voted=G.filter(x=>V[x.id]!=null),wait=G.filter(x=>V[x.id]==null&&(x.me||!coQuiet(x)));if(!voted.length)return;if(wait.length&&Date.now()-(V.__t||Date.now())<20000)return;
+ const n={};voted.forEach(x=>n[V[x.id]]=(n[V[x.id]]||0)+1);const top=Math.max(...Object.values(n)),tied=Object.keys(n).filter(k=>n[k]===top).map(Number);const i=tied[Math.floor(Math.random()*tied.length)];
+ const d={id:S.coop.me,step:co.step,r:co.r,i};if(tied.length>1){d.tie=tied}d.o=Object.keys(n).map(Number);D[key]={i,tie:d.tie||null,o:d.o};coCast('evd',d);coEvApplyNow()}catch(_){}}
+setInterval(()=>{try{if(coEvOn()){coEvDecide();coEvApplyNow()}}catch(_){}},700);
+function coEvApplyNow(){try{if(!coEvOn()||busy)return;const co=S.event.co,key=co.step+':'+co.r,d=(S.coop.evD||{})[key];if(!d)return;const c=S.coop,ev=S.event,ch=EV[ev.k]&&EV[ev.k].ch[d.i];if(!ch)return;
+ co.r++;const lbl=String(ch.l||'').replace(/<[^>]*>/g,'');try{toast((d.tie?'Tie, rolled: ':'The group picked: ')+lbl)}catch(_){}
+ if(ch.need&&!ch.need()){evDone('Your group chose '+esc18(lbl)+', but you couldn\u2019t take it this time.');return}
+ const rs=S.rs;S.rs=seedFrom('mp-'+c.code+'-evr'+(S.ch||1)+'-'+co.step+'-'+(co.r-1));c.team={k:S.pos,step:co.step,n:co.n,ids:co.ids};c.keepKeys=1;c.evApply=1;
+ try{act('ev',{i:String(d.i)})}finally{c.evApply=0;c.keepKeys=0;S.rs=rs;if(S.screen!=='combat')c.team=null}}catch(_){}}
+/* helmets on the choices and a line that says who the group is waiting for */
+{const _ve=VIEWS.event;VIEWS.event=function(){let h=_ve.apply(this,arguments);try{if(coEvOn()){const V=coEvVotes(),G=coEvGroup(),seat=id=>S.coop.seats.find(x=>x.id===id)||{};
+ h=h.replace(/(<button class="evkg[^"]*" data-act="ev" data-i="(\d+)"[^>]*>)/g,(m,a,i)=>{const who=G.filter(x=>V[x.id]===+i);return a+(who.length?`<span class="evvote">${who.map(x=>`<img src="${HELM[seat(x.id).h]||HELM.wren}" alt="" title="${esc18(x.name)}">`).join('')}</span>`:'')});
+ const wait=G.filter(x=>V[x.id]==null),mine=V[S.coop.me]!=null;const t=!mine?'Pick together: tap a choice. The choice with the most picks wins, and a tie is rolled.':wait.length?'Waiting for '+wait.map(x=>esc18(x.name)).join(', ')+' to pick. You can change your pick.':'Everyone picked\u2026';
+ h=h.replace('<div class="evkgifts">',`<p class="evco">${t}</p><div class="evkgifts">`)}}catch(_){}return h}}
+
+/* the event itself is drawn with the group's dice and the group's list of events already seen */
+function coEvDraw(tm){const c=S.coop;c.evPend={tm:{...tm},rs:S.rs,seen:S.evSeen};S.rs=seedFrom('mp-'+c.code+'-ev'+(S.ch||1)+'-'+tm.step);S.evSeen=c.evSeen=c.evSeen||[];setTimeout(coEvDone,0)}
+function coEvDone(){const c=S&&S.coop,p=c&&c.evPend;if(!p)return;c.evPend=null;c.evSeen=S.evSeen;S.evSeen=p.seen;S.rs=p.rs;c.lastEvCo={step:p.tm.step,ids:p.tm.ids||[],n:p.tm.n||1};if(S.event&&!S.event.co)S.event.co={...c.lastEvCo,r:0}}
+{const _ep=evPre;evPre=function(){try{const c=S&&S.coop;if(c&&c.evPend)coEvDone();else if(c&&c.lastEvCo&&S.event&&!S.event.co&&c.lastEvCo.step===c.step-1)S.event.co={...c.lastEvCo,r:0}}catch(_){}return _ep.apply(this,arguments)}}
 
 
 
