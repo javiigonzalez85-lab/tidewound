@@ -4302,7 +4302,7 @@ function vHome(){
   <div class="hm-btns">${hasSave&&S&&!S.ended?'<button class="pri big" data-act="cont">Continue run</button>':''}<button class="${hasSave&&S&&!S.ended?'ghost hmb':'pri big'}" data-act="new">New dive</button>
   <button class="ghost" data-act="daily">Daily challenge${META.best[todayKey()]!=null?` <small>best ${META.best[todayKey()]}</small>`:''}</button><button class="ghost" data-act="fun">Fun dive <small>pick twists</small></button><button class="ghost" data-act="panel" data-p="race">Race a friend <small>same dive, live</small></button><button class="ghost ${trOpen()?'':'lkd'}" data-act="trench">Endless Trench <small>${trOpen()?(META.tBest?'best '+tMeters(META.tBest)+' m':'new mode'):'beat Fathom to open'}</small></button>
   <div class="hm-row"><button class="ghost" data-act="panel" data-p="library">Codex</button><button class="ghost" data-act="panel" data-p="divelog">Dive log</button><button class="ghost" data-act="panel" data-p="progress">Progress</button><button class="ghost" data-act="panel" data-p="trophies">Trophies</button><button class="ghost" data-act="panel" data-p="settings">Settings</button></div>${csOn()&&!CSY.uid?'<button class="ghost cw-open" data-act="cs-open">Sign in or create account</button>':''}</div>
-  <p class="hm-foot">${META.wins} win${META.wins===1?'':'s'} \u00b7 ${tideFoot()} \u00b7 ${fPend()?'<b>Fathom waits at the bottom of your next dive</b>':toF+' more win'+(toF>1?'s':'')+' until Fathom rises'}</p>
+  <p class="hm-foot">${META.wins} win${META.wins===1?'':'s'} \u00b7 ${tideFoot()} \u00b7 ${fPend()?'<b>Fathom waits at the bottom of your next dive</b>':toF+' more win'+(toF>1?'s':'')+' until Fathom rises'}<span class="hm-ver"> \u00b7 ${typeof twBuild==='function'?twBuild():''}</span></p>
  </div>${intro}${csWelcome()}</section>`;
 }
 function skinRow(h){const L=SKINS[h]||[];if(!L.length)return '';const cur=(skinOf(h)||{id:''}).id,n=L.filter(x=>skinOpen(h,x)).length;
@@ -8331,7 +8331,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">Game version 159</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">${typeof twIsApp==="function"&&twIsApp()?"App":"Web"} · Game version 160</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -10482,7 +10482,7 @@ function cfPlace(){const f=document.querySelector('.field.cofight');if(!f)return
  if(narrow){/* folded phones: one friend stands beside you, the others a step behind in a back row, all at full size */
   const f1=pr.left+pr.width*(tk?1.5:.95);if(L[0])put(L[0],f1+tkx(0),0,1,-1);
   if(L[1])put(L[1],f1-pr.width*.5+tkx(1),.33,.9,-3);if(L[2])put(L[2],f1+pr.width*.26+tkx(2),.3,.9,-4)}
- else{const gap=pr.width*.62;let acc=0,first=pr.left+pr.width*(tk?1.42:.92);L.forEach((el,i)=>{if(i>0)acc+=gap*(fh[i-1]==='tinker'?1.5:1)*(fh[i]==='tinker'?1.15:1);put(el,first+acc+tkx(i),.02*i,1,-1-i)})}
+ else{const gap=pr.width*(document.body.classList.contains('deskz')?1.1:.62);let acc=0,first=pr.left+pr.width*((tk?1.42:.92)+(document.body.classList.contains('deskz')?.45:0));L.forEach((el,i)=>{if(i>0)acc+=gap*(fh[i-1]==='tinker'?1.5:1)*(fh[i]==='tinker'?1.15:1);put(el,first+acc+tkx(i),.02*i,1,-1-i)})}
  const cr=f.querySelector('.cfcrew'),bl=f.querySelector('.belt');if(cr&&bl){const br=bl.getBoundingClientRect(),fr2=f.getBoundingClientRect(),dz=document.body.classList.contains('deskz'),wide=fr2.width>=560*(f.offsetWidth?fr2.width/f.offsetWidth:1);cr.classList.toggle('row',wide);const cb=cr.getBoundingClientRect(),zs=cr.offsetWidth?cb.width/cr.offsetWidth:1;let L,T;if(dz){L=fr2.width/2-cb.width/2;T=br.top-fr2.top}else if(wide){L=br.right-fr2.left+8;T=br.top-fr2.top}else{L=br.left-fr2.left;T=br.bottom-fr2.top+6}cr.style.left=(L/zs).toFixed(1)+'px';cr.style.top=(T/zs).toFixed(1)+'px';
   const fd=f.querySelector('.cffeed'),inf=document.querySelector('.s-combat .info');if(fd&&!dz){const fb=fd.getBoundingClientRect(),zf=fd.offsetWidth?fb.width/fd.offsetWidth:1,ib=inf?inf.getBoundingClientRect():{bottom:fr2.top},cb2=cr.getBoundingClientRect();let top=Math.max(ib.bottom-fr2.top+4,6);if(wide)top=Math.max(top,cb2.bottom-fr2.top+4);fd.style.top=(top/zf).toFixed(1)+'px';if(!wide){fd.style.left='auto';fd.style.right='8px';fd.style.transform='none';fd.style.alignItems='flex-end'}}}}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(S&&S.combat&&S.combat.team)cfPlace()}catch(e){}return r}}
@@ -10853,6 +10853,46 @@ function coEvApplyNow(){try{if(!coEvOn()||busy)return;const co=S.event.co,key=co
 function coEvDraw(tm){const c=S.coop;c.evPend={tm:{...tm},rs:S.rs,seen:S.evSeen};S.rs=seedFrom('mp-'+c.code+'-ev'+(S.ch||1)+'-'+tm.step);S.evSeen=c.evSeen=c.evSeen||[];setTimeout(coEvDone,0)}
 function coEvDone(){const c=S&&S.coop,p=c&&c.evPend;if(!p)return;c.evPend=null;c.evSeen=S.evSeen;S.evSeen=p.seen;S.rs=p.rs;c.lastEvCo={step:p.tm.step,ids:p.tm.ids||[],n:p.tm.n||1};if(S.event&&!S.event.co)S.event.co={...c.lastEvCo,r:0}}
 {const _ep=evPre;evPre=function(){try{const c=S&&S.coop;if(c&&c.evPend)coEvDone();else if(c&&c.lastEvCo&&S.event&&!S.event.co&&c.lastEvCo.step===c.step-1)S.event.co={...c.lastEvCo,r:0}}catch(_){}return _ep.apply(this,arguments)}}
+
+/* v160 PC team fights (Javi's screenshot, Dec 27): the page must never scroll sideways or down in a fight, the divers stay on screen, and the monsters stand in one row */
+{const st=document.createElement('style');st.textContent=`
+html:has(body.deskz .s-combat),body.deskz:has(.s-combat){overflow:hidden}
+body.deskz .s-combat .field.cofight .foes.n2>.ent:nth-child(2),body.deskz .s-combat .field.cofight .foes.n3>.ent:nth-child(2){margin-bottom:3.5vh}
+body.deskz .s-combat .field.cofight .foes.n3>.ent:nth-child(2){grid-row:auto;grid-column:auto}
+body.deskz .s-combat .field.cofight .foes>.ent{margin-bottom:3.5vh}
+`;document.head.appendChild(st)}
+function pcNoScroll(){try{if(document.body.classList.contains('deskz')&&(scrollX||scrollY)&&!document.querySelector('.modal'))scrollTo(0,0);const se=document.scrollingElement;if(se&&document.body.classList.contains('deskz')&&(se.scrollTop||se.scrollLeft)&&!document.querySelector('.modal')){se.scrollTop=0;se.scrollLeft=0}}catch(_){}}
+addEventListener('scroll',()=>{if(S&&S.screen==='combat')pcNoScroll()},{passive:true});
+/* keep each friend inside the fight area; if one would go past the right edge, close the row up */
+{const _p=cfPlace;cfPlace=function(){const r=_p.apply(this,arguments);try{const f=document.querySelector('.field.cofight'),row=f&&f.querySelector('.cfrow');if(!row)return r;const fr=f.getBoundingClientRect(),rr=row.getBoundingClientRect(),z=row.offsetWidth?rr.width/row.offsetWidth:1;
+ const L=[...row.children];let over=0;L.forEach(el=>{const b=el.getBoundingClientRect();if(b.width)over=Math.max(over,b.right-(fr.right-8))});
+ if(over>0){const foes=f.querySelector('.foes');const lim=foes?foes.getBoundingClientRect().left:fr.right;L.forEach((el,i)=>{const b=el.getBoundingClientRect();const nl=Math.max(fr.left+4,b.left-over*(i+1)/L.length);el.style.left=((nl-rr.left)/z).toFixed(1)+'px'})}
+ L.forEach(el=>{const b=el.getBoundingClientRect();if(b.width&&b.left<fr.left)el.style.left=((fr.left+2-rr.left)/z).toFixed(1)+'px'})}catch(_){}pcNoScroll();return r}}
+setInterval(()=>{try{if(S&&S.screen==='combat'&&document.body.classList.contains('deskz'))pcNoScroll()}catch(_){}},1000);
+addEventListener('resize',()=>{setTimeout(()=>{try{if(S&&S.combat&&S.combat.team&&!busy)render()}catch(_){}},300)});
+/* PC team fights: the crew list sits at the very top of the fight, clear of the monsters' plans */
+{const _p=cfPlace;cfPlace=function(){const r=_p.apply(this,arguments);try{if(!document.body.classList.contains('deskz'))return r;const f=document.querySelector('.field.cofight'),cr=f&&f.querySelector('.cfcrew');if(!cr)return r;const cb=cr.getBoundingClientRect(),zs=cr.offsetWidth?cb.width/cr.offsetWidth:1;const bars=[...f.querySelectorAll('.cff .cfo')].map(x=>x.getBoundingClientRect()).filter(x=>x.height);const ints=[...f.querySelectorAll('.foes .intent,.foes .ent .int,.foes [class*="intent"]')].map(x=>x.getBoundingClientRect()).filter(x=>x.height);
+ const fr=f.getBoundingClientRect();const T=4;cr.style.top=(T/zs).toFixed(1)+'px';
+ const nb=cr.getBoundingClientRect();const hit=ints.concat(bars).some(q=>!(q.right<nb.left||q.left>nb.right||q.bottom<nb.top||q.top>nb.bottom));if(hit){const lim=Math.min(...ints.concat(bars).map(q=>q.top));if(lim-fr.top-nb.height-4>=0)cr.style.top=((lim-fr.top-nb.height-4)/zs).toFixed(1)+'px'}}catch(_){}return r}}
+/* PC: friends stand in a row right of your diver, spread evenly between you and the monsters (small overlap only when 3-4 divers need the room) */
+{const st=document.createElement('style');st.textContent=`body.deskz .s-combat .field.cofight.cfn3 .foes,body.deskz .s-combat .field.cofight.cfn4 .foes{padding-left:0!important;column-gap:.6vw!important;justify-content:end;margin-right:-3vw!important}
+body.deskz .s-combat .field.cofight.cfn4 .foes{column-gap:0!important}
+body.deskz .s-combat .field.cofight.cfsq .player .spr,body.deskz .s-combat .field.cofight.cfsq .foes .ent .spr{zoom:.8}
+`;document.head.appendChild(st)}
+let cfSqBusy=0;
+{const _p=cfPlace;cfPlace=function(){const r=_p.apply(this,arguments);try{if(!document.body.classList.contains('deskz'))return r;const f=document.querySelector('.field.cofight'),row=f&&f.querySelector('.cfrow'),me=f&&(f.querySelector('.player .spr')||f.querySelector('.player img'));if(!row||!me)return r;
+ const L=[...row.children].filter(el=>el.getBoundingClientRect().width);const n=L.length;f.classList.toggle('cfn3',n==2);f.classList.toggle('cfn4',n>=3);if(!n)return r;
+ const rr=row.getBoundingClientRect(),z=row.offsetWidth?rr.width/row.offsetWidth:1;const fe=[...f.querySelectorAll('.foes .ent')].map(e=>(e.querySelector('.spr,img')||e).getBoundingClientRect()).filter(b=>b.width);const lim=(fe.length?Math.min(...fe.map(b=>b.left)):f.getBoundingClientRect().right)-10;
+ const mb=me.getBoundingClientRect();const sp=L.map(el=>{const s=el.querySelector('.spr,img')||el;const b=s.getBoundingClientRect(),eb=el.getBoundingClientRect();return{el,w:b.width,off:b.left-eb.left}});
+ const w=Math.max(...sp.map(x=>x.w));const x0=mb.right-mb.width*.12;let step=w*.88;if(n>1&&x0+step*(n-1)+w>lim)step=Math.max(w*.35,(lim-w-x0)/(n-1));let x1=x0;if(n==1&&x0+w>lim)x1=Math.max(mb.left+mb.width*.4,lim-w);
+ sp.forEach((x,i)=>{const sl=(n==1?x1:x0+step*i);x.el.style.left=((sl-x.off-rr.left)/z).toFixed(1)+'px'});if((n==1?x0+w>lim:step<w*.72)&&!f.classList.contains('cfsq')&&!cfSqBusy){f.classList.add('cfsq');cfSqBusy=1;try{cfPlace()}finally{cfSqBusy=0}}}catch(_){}return r}}
+
+/* v160: a small tag that says which build this is, App (the Android app) or Web (the website), so players can check they match before diving together */
+function twIsApp(){try{const C=window.Capacitor;if(C&&(typeof C.isNativePlatform==='function'?C.isNativePlatform():C.isNative))return true;return location.protocol==='capacitor:'}catch(_){return false}}
+
+function twBuild(){return (twIsApp()?'App':'Web')+' v160'}
+{const st=document.createElement('style');st.textContent=`.hm-ver{white-space:nowrap;opacity:.75}
+.tw-fish svg{transform:scaleX(-1)}`;document.head.appendChild(st)}
 
 
 
