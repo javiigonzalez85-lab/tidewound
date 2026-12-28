@@ -8331,7 +8331,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">${typeof twIsApp==="function"&&twIsApp()?"App":"Web"} · Game version 161</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">${typeof twIsApp==="function"&&twIsApp()?"App":"Web"} · Game version 162</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -10891,7 +10891,7 @@ let cfSqBusy=0;
 /* v160: a small tag that says which build this is, App (the Android app) or Web (the website), so players can check they match before diving together */
 function twIsApp(){try{const C=window.Capacitor;if(C&&(typeof C.isNativePlatform==='function'?C.isNativePlatform():C.isNative))return true;return location.protocol==='capacitor:'}catch(_){return false}}
 
-function twBuild(){return (twIsApp()?'App':'Web')+' v161'}
+function twBuild(){return (twIsApp()?'App':'Web')+' v162'}
 {const st=document.createElement('style');st.textContent=`.hm-ver{white-space:nowrap;opacity:.75}
 .tw-fish svg{transform:scaleX(-1)}
 body.deskz .s-combat .field:not(.cofight) .foes>.ent,body.deskz .s-combat .field:not(.cofight) .foes.n2>.ent:nth-child(2),body.deskz .s-combat .field:not(.cofight) .foes.n3>.ent:nth-child(2){margin-bottom:calc(3.5vh + 26px)!important}
@@ -10902,6 +10902,48 @@ async function twAppShare(blob){try{const P=(window.Capacitor&&window.Capacitor.
  const w=await FS.writeFile({path:'tidewound-dive.png',data:b64,directory:'CACHE'});
  await SH.share({title:'Tidewound',text:'My Tidewound dive',files:[w.uri],dialogTitle:'Share your dive'});return true}
  catch(e){if(e&&/cancel/i.test(String(e.message||e)))return true;return false}}
+
+/* v162: pets say what they do (Javi Dec 28: "right now you don't even know what they do").
+   Under the pets row: the chosen pet's trick, when it learns it, what each level adds, and how it earns XP.
+   End of dive: a clear level-up box with old -> new. */
+const PLVN=['','','a soft glow','learns its trick','gold trim','a stronger trick'];
+function petInfo(id){const a=ACC.find(z=>z.id===id),t=PTR[id];if(!a||!t)return '';const l=petLv(id),nx=petNext(id),x=petXP(id);
+ const pc=nx?Math.round(100*(x-PLV[l-1])/(nx-PLV[l-1])):100;
+ const trick=l>=5?`${cap1(t[0])}, now ${t[1]}.`:l>=3?`${cap1(t[0])}.`:`At level 3 it learns: ${t[0]}.`;
+ const steps=[2,3,4,5].map(n=>`<span class="pist${l>=n?' got':''}${l+1===n?' next':''}"><b>Lv ${n}</b> ${n===3?'trick':n===5?'stronger: '+t[1]:PLVN[n]}</span>`).join('');
+ return `<div class="petinfo"><p class="pih"><b>${a.n}</b> <span>Level ${l}</span><span class="pibar"><i style="width:${pc}%"></i></span><small>${nx?x+'/'+nx+' XP':'max level'}</small></p><p class="pitr">${trick}</p><p class="pisteps">${steps}</p><p class="pixp">1 XP for each dive it joins, +1 for each boss. Normal dives only.</p></div>`}
+function cap1(t){return t?t.charAt(0).toUpperCase()+t.slice(1):t}
+{const st=document.createElement('style');st.textContent=`
+.skins.gear .ptrick{display:none!important}
+.petinfo{margin:6px 0 2px;padding:8px 10px;border-radius:10px;background:#06161cd8;border:1px solid #e0ac4566;text-align:left;font-size:12.5px;line-height:1.35;color:#e6f2f4;text-transform:none;letter-spacing:0}
+.petinfo p{margin:0}
+.petinfo .pih{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.petinfo .pih b{color:#ffd24a;font-size:1.1em}
+.petinfo .pih span{opacity:.9}
+.petinfo .pibar{display:inline-block;width:70px;height:6px;border-radius:3px;background:#0b2a30;overflow:hidden;border:1px solid #3c6a6a}
+.petinfo .pibar i{display:block;height:100%;background:#ffd24a}
+.petinfo .pih small{opacity:.75}
+.petinfo .pitr{margin-top:4px;font-weight:700}
+.petinfo .pisteps{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.pist{font-size:.9em;padding:2px 6px;border-radius:7px;background:#0b2a30;border:1px solid #2d5156;opacity:.7}
+.pist b{color:#9fc7c0}
+.pist.got{opacity:1;border-color:#e0ac45aa;background:#2a2008}
+.pist.got b{color:#ffd24a}
+.pist.next{opacity:1;border-style:dashed;border-color:#8ff0dc}
+.petinfo .pixp{margin-top:4px;font-size:.88em;opacity:.7}
+body.deskz .petinfo{font-size:13px}
+.petlv{margin:8px auto 0;max-width:420px;padding:8px 12px;border-radius:10px;background:#06161ce0;border:1.5px solid #e0ac45;text-align:left;font-size:14px;line-height:1.35}
+.petlv b.pl{color:#ffd24a}
+.petlv .plold{opacity:.65;text-decoration:line-through}
+.petlv .plnew{color:#8ff0dc;font-weight:800}
+.petlv.small{border-color:#e0ac4566;font-size:13px}
+`;document.head.appendChild(st)}
+{const _gr2=gearRow;gearRow=function(h){let o=_gr2.apply(this,arguments);try{const cur=META.acc&&META.acc[h];if(cur&&PTR[cur]){const i=o.lastIndexOf('</div>');if(i>0)o=o.slice(0,i)+petInfo(cur)+o.slice(i)}}catch(e){}return o}}
+{const _ve2=vEnd;vEnd=function(win){let h=_ve2.apply(this,arguments);try{const u=S&&S.petUp,a=u&&ACC.find(z=>z.id===u.id),t=u&&PTR[u.id];if(a&&t){const nx=petNext(u.id),up=u.l1>u.l0;let body='';
+ if(up){const ch=[];for(let n=u.l0+1;n<=u.l1;n++){if(n===3)ch.push(`New trick: <span class="plnew">${t[0]}</span>`);else if(n===5)ch.push(`Stronger trick: <span class="plold">${t[0]}</span> <span class="plnew">now ${t[1]}</span>`);else ch.push(`It now has ${PLVN[n]}.`)}
+  body=`<b class="pl">Level up!</b> ${a.n}: level ${u.l0} \u2192 <b class="pl">${u.l1}</b><br>${ch.join('<br>')}${nx?`<br><small>${u.x}/${nx} XP to level ${u.l1+1} (${u.l1+1===3?'learns its trick':u.l1+1===5?'stronger trick':PLVN[u.l1+1]})</small>`:'<br><small>Max level</small>'}`}
+ else body=`${a.n} +${u.g} pet XP \u00b7 ${nx?u.x+'/'+nx+' XP to level '+(u.l1+1)+' ('+(u.l1+1===3?'learns: '+t[0]:u.l1+1===5?'stronger: '+t[1]:PLVN[u.l1+1])+')':'max level'}`;
+ h=h.replace(/<p class="petend[^"]*">[\s\S]*?<\/p>/,`<div class="petlv${up?'':' small'}">${body}</div>`)}}catch(e){}return h}}
 
 
 
