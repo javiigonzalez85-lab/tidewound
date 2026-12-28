@@ -8100,7 +8100,7 @@ const ARTOP={"r1-anvil-hall": ["#2d3f42", "#3a5255"], "r1-canal-bridge": ["#3469
 try{const _pa=paintArena;paintArena=function(c,a){const h=_pa(c,a);if(!h)return h;const P=PXARENA[c+'-'+a],t=P&&ARTOP[P[0]];return t?h.replace('<div class="parena"','<div class="parena" style="background:linear-gradient('+t[0]+','+t[1]+' 70%)"'):h}}catch(e){}
 /*FIX2*/function effZ(e){let z=1;try{for(let x=e;x&&x.nodeType===1;x=x.parentElement){const v=parseFloat(getComputedStyle(x).zoom);if(v>0)z*=v}}catch(_){}return z} function ubot(sp){const r=sp.getBoundingClientRect(),cs=getComputedStyle(sp),m=cs.transform;let T=r.top,h=r.height;if(m&&m!=='none'){const v=m.match(/matrix\(([^)]+)\)/);if(!v)return null;const[a,b,c,d,e,f]=v[1].split(',').map(Number);if(Math.abs(b)>.02||Math.abs(c)>.02||d<=.05)return null;const zz=document.body.classList.contains('deskz')?effZ(sp):1;const oy=(parseFloat((cs.transformOrigin||'').split(' ')[1])||0)*zz;T=r.top-oy*(1-d)-f*zz;h=r.height/d}return {b:T+h,h}}
 function gshT(id){try{return gsh[id]||0}catch(e){return 0}}
-function fitGround(){const ps=document.querySelector('.s-combat .field>.player .spr');if(!ps)return;try{const fo=document.querySelector('.s-combat .foes.n3');if(fo&&!fo.dataset.gl){fo.dataset.gl=1;const es=[...fo.children].filter(x=>x.classList.contains('ent')),gs=es.filter(x=>x.classList.contains('gnd')),fl=es.filter(x=>!x.classList.contains('gnd'));if(gs.length>=2)fo.classList.add('g3row');else if(gs.length===1&&es.indexOf(gs[0])===1){[[gs[0],'2','1'],[fl[0],'1','1 / 3'],[fl[1],'2','2']].forEach(([x,r,c])=>{if(x){x.style.gridRow=r;x.style.gridColumn=c}})}}}catch(e){}const pe=ps.closest('.ent'),pcs=pe&&getComputedStyle(pe);if(pcs&&pcs.transform!=='none'&&pcs.transform!=='matrix(1, 0, 0, 1, 0, 0)')return;const pu=ubot(ps);if(!pu||pu.h<10)return;const feet=pu.b-pu.h*.045;
+function fitGround(){const ps=document.querySelector('.s-combat .field>.player .spr');if(!ps)return;try{const fo=document.querySelector('.s-combat .foes.n3');if(fo&&!fo.dataset.gl){fo.dataset.gl=1;const es=[...fo.children].filter(x=>x.classList.contains('ent')),gs=es.filter(x=>x.classList.contains('gnd')),fl=es.filter(x=>!x.classList.contains('gnd'));if(gs.length>=2||!document.body.classList.contains('deskz'))fo.classList.add('g3row');else if(gs.length===1&&es.indexOf(gs[0])===1){[[gs[0],'2','1'],[fl[0],'1','1 / 3'],[fl[1],'2','2']].forEach(([x,r,c])=>{if(x){x.style.gridRow=r;x.style.gridColumn=c}})}}}catch(e){}const pe=ps.closest('.ent'),pcs=pe&&getComputedStyle(pe);if(pcs&&pcs.transform!=='none'&&pcs.transform!=='matrix(1, 0, 0, 1, 0, 0)')return;const pu=ubot(ps);if(!pu||pu.h<10)return;const feet=pu.b-pu.h*.045;
  for(const el of document.querySelectorAll('.s-combat .foes .ent.gnd')){const id=el.id,sp=el.querySelector('.spr');if(!sp)continue;el.style.translate='0 '+(gsh[id]||0)+'px';
   if(/lunge|\bhit\b|dying|dead|pose-/.test(el.className)||el.closest('.bintro2'))continue;const ecs=getComputedStyle(el);if(ecs.transform!=='none'&&ecs.transform!=='matrix(1, 0, 0, 1, 0, 0)')continue;const curA=parseFloat((ecs.translate||'').split(' ')[1])||0;const fo=el.closest('.foes'),sc=(fo&&parseFloat(fo.style.scale)||1)*effZ(el),ru=ubot(sp);if(!ru||ru.h<10)continue;const r={bottom:ru.b,height:ru.h};
   const cur=gsh[id]||0;let d=Math.round(curA+(feet-(r.bottom-r.height*.03))/sc);d=Math.max(-90,Math.min(140,d));if(Math.abs(d-cur)>1){gsh[id]=d;el.style.translate='0 '+d+'px'}}}
@@ -8300,7 +8300,7 @@ async function csSync(manual){if(!csOn()||!CSY.uid||csBusy||!navigator.onLine)re
 async function csSignIn(create){const em=((document.getElementById('cs-em')||{}).value||'').trim(),pw=(document.getElementById('cs-pw')||{}).value||'';
  if(!em||pw.length<6){csMsg='Enter your email and a password of at least 6 characters.';render();return}
  csMsg=create?'Creating your account\u2026':'Signing in\u2026';render();
- try{if(create){const j=await csAuth('signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:em,password:pw});if(!j.access_token){csMsg='Check your email and tap the confirm link once. Then come back here and sign in.';render();return}csKeep(j)}
+ try{if(create){const j=await csAuth('signup?redirect_to='+encodeURIComponent((typeof twIsApp==='function'&&twIsApp())?'https://javiigonzalez85-lab.github.io/tidewound/':location.origin+location.pathname),{email:em,password:pw});if(!j.access_token){csMsg='Check your email and tap the confirm link once. Then come back here and sign in.';render();return}csKeep(j)}
   else csKeep(await csAuth('token?grant_type=password',{email:em,password:pw}));
   const other=!!CSY.owner&&CSY.owner!==CSY.uid;
   /* progress on this device belongs to someone else: start this account from its own cloud save */
@@ -8331,7 +8331,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">${typeof twIsApp==="function"&&twIsApp()?"App":"Web"} · Game version 160</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">${typeof twIsApp==="function"&&twIsApp()?"App":"Web"} · Game version 161</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -9537,9 +9537,10 @@ async function recapPic(){const end=document.querySelector('.end');if(!end)retur
  return await new Promise(res=>cv.toBlob(res,'image/png'))}
 async function shareRecap(btn){if(btn)btn.disabled=true;try{const blob=await recapPic();if(!blob){toast('Could not make the picture.');return}
  const file=new File([blob],'tidewound-dive.png',{type:'image/png'});
+ if(typeof twIsApp==='function'&&twIsApp()){const r=await twAppShare(blob);if(r)return}
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Tidewound'});return}}catch(e){if(e&&e.name==='AbortError')return}
  const url=URL.createObjectURL(blob);let saved=false;try{const a=document.createElement('a');a.href=url;a.download='tidewound-dive.png';document.body.appendChild(a);a.click();a.remove();saved=true}catch(_){}
- if(window.top!==window||!saved){const ov=document.createElement('div');ov.className='rshov';ov.innerHTML=`<img src="${url}" alt="Your dive"><p>Press and hold the picture to save it.</p><button class="ghost">Close</button>`;ov.onclick=e=>{if(e.target.tagName!=='IMG'){ov.remove();URL.revokeObjectURL(url)}};document.body.appendChild(ov)}else{toast('Saved the picture of your dive.');setTimeout(()=>URL.revokeObjectURL(url),4000)}}
+ if(window.top!==window||!saved||(typeof twIsApp==='function'&&twIsApp())){const ov=document.createElement('div');ov.className='rshov';ov.innerHTML=`<img src="${url}" alt="Your dive"><p>${(typeof twIsApp==='function'&&twIsApp())?'Take a screenshot to keep it.':'Press and hold the picture to save it.'}</p><button class="ghost">Close</button>`;ov.onclick=e=>{if(e.target.tagName!=='IMG'){ov.remove();URL.revokeObjectURL(url)}};document.body.appendChild(ov)}else{toast('Saved the picture of your dive.');setTimeout(()=>URL.revokeObjectURL(url),4000)}}
  finally{if(btn)btn.disabled=false}}
 {const _ac=act;act=function(a,ds){if(a==='rshare'){shareRecap(document.querySelector('.end .rshare'));return}return _ac.apply(this,arguments)}}
 
@@ -10890,9 +10891,17 @@ let cfSqBusy=0;
 /* v160: a small tag that says which build this is, App (the Android app) or Web (the website), so players can check they match before diving together */
 function twIsApp(){try{const C=window.Capacitor;if(C&&(typeof C.isNativePlatform==='function'?C.isNativePlatform():C.isNative))return true;return location.protocol==='capacitor:'}catch(_){return false}}
 
-function twBuild(){return (twIsApp()?'App':'Web')+' v160'}
+function twBuild(){return (twIsApp()?'App':'Web')+' v161'}
 {const st=document.createElement('style');st.textContent=`.hm-ver{white-space:nowrap;opacity:.75}
-.tw-fish svg{transform:scaleX(-1)}`;document.head.appendChild(st)}
+.tw-fish svg{transform:scaleX(-1)}
+body.deskz .s-combat .field:not(.cofight) .foes>.ent,body.deskz .s-combat .field:not(.cofight) .foes.n2>.ent:nth-child(2),body.deskz .s-combat .field:not(.cofight) .foes.n3>.ent:nth-child(2){margin-bottom:calc(3.5vh + 26px)!important}
+body.deskz .s-combat .field:not(.cofight) .foes.n3>.ent:nth-child(2){grid-row:auto;grid-column:auto}`;document.head.appendChild(st)}
+/* v161: share the dive picture inside the Android app (the app's web view has no share sheet and ignores download links); uses the app's Filesystem and Share plugins */
+async function twAppShare(blob){try{const P=(window.Capacitor&&window.Capacitor.Plugins)||{};const FS=P.Filesystem,SH=P.Share;if(!FS||!SH||!FS.writeFile||!SH.share)return false;
+ const b64=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=no;fr.readAsDataURL(blob)});
+ const w=await FS.writeFile({path:'tidewound-dive.png',data:b64,directory:'CACHE'});
+ await SH.share({title:'Tidewound',text:'My Tidewound dive',files:[w.uri],dialogTitle:'Share your dive'});return true}
+ catch(e){if(e&&/cancel/i.test(String(e.message||e)))return true;return false}}
 
 
 
