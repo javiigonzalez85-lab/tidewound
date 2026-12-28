@@ -4863,7 +4863,7 @@ function vShop(){
 const SCRAPI='<svg class="svi" viewBox="0 0 24 28" aria-hidden="true"><rect x="3" y="2" width="18" height="24" rx="3" fill="#d9d0b8" stroke="#000" stroke-width="1.5"/><rect x="6" y="5" width="12" height="8" fill="#8a7c5c"/><path d="M5 6L19 24M19 6L5 24" stroke="#e0443a" stroke-width="3.2" stroke-linecap="round"/></svg>';
 const UPGI='<svg class="svi" viewBox="0 0 24 28" aria-hidden="true"><rect x="3" y="2" width="18" height="24" rx="3" fill="#d9d0b8" stroke="#000" stroke-width="1.5"/><rect x="6" y="5" width="12" height="8" fill="#8a7c5c"/><path d="M12 25V12M6.5 17L12 11l5.5 6" stroke="#3fbf6a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
 function shopFit(){const sec=document.querySelector('.s-shop .shop1');if(!sec)return;let top=0;for(let e=sec;e;e=e.offsetParent)top+=e.offsetTop;top-=scrollY;const dzk=document.body.classList.contains('deskz')?(parseFloat(getComputedStyle(sec).zoom)||1):1;if(dzk!==1)top=sec.getBoundingClientRect().top;const H=Math.max(dzk!==1?300:380,Math.floor((innerHeight-top-6)/dzk)),W=sec.clientWidth;sec.style.height=H+'px';
- const G=12,nc=sec.querySelectorAll('.scards1 .ware').length||6,lH=44,opts=nc<=5?[[2,3],[3,2],[5,1]]:[[2,3],[3,2],[4,2],[6,1]];
+ const G=26,nc=sec.querySelectorAll('.scards1 .ware').length||6,lH=44,opts=nc<=5?[[2,3],[3,2],[5,1]]:[[2,3],[3,2],[4,2],[6,1]];
  const fit=(aw,ah)=>{let b=null;for(const [c,r] of opts){if(c*r<nc)continue;const w=Math.min((aw-(c-1)*G)/c,((ah-(r-1)*(G+12)-12)/r)*.72);if(!b||w>b[2])b=[c,r,w]}return b};
  const kwL=Math.round(W*.27),bL=fit(W-kwL-24,H-84-lH-28),khP=Math.round(H*(W/H<.6?.17:.19)),ahP=H-khP-68-lH-30,bP=fit(W-8,ahP);
  const land=W/H>1.25||(W/H>.8&&bL[2]>bP[2]*1.12),b=land?bL:bP;
@@ -8331,7 +8331,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">${typeof twIsApp==="function"&&twIsApp()?"App":"Web"} · Game version 164</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">${typeof twIsApp==="function"&&twIsApp()?"App":"Web"} · Game version 165</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -10891,7 +10891,7 @@ let cfSqBusy=0;
 /* v160: a small tag that says which build this is, App (the Android app) or Web (the website), so players can check they match before diving together */
 function twIsApp(){try{const C=window.Capacitor;if(C&&(typeof C.isNativePlatform==='function'?C.isNativePlatform():C.isNative))return true;return location.protocol==='capacitor:'}catch(_){return false}}
 
-function twBuild(){return (twIsApp()?'App':'Web')+' v164'}
+function twBuild(){return (twIsApp()?'App':'Web')+' v165'}
 {const st=document.createElement('style');st.textContent=`.hm-ver{white-space:nowrap;opacity:.75}
 .tw-fish svg{transform:scaleX(-1)}
 body.deskz .s-combat .field:not(.cofight) .foes>.ent,body.deskz .s-combat .field:not(.cofight) .foes.n2>.ent:nth-child(2),body.deskz .s-combat .field:not(.cofight) .foes.n3>.ent:nth-child(2){margin-bottom:calc(3.5vh + 26px)!important}
@@ -10979,6 +10979,14 @@ const CFNB='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAABGCAYAAABxLuKEAA
 function cfGivesBlock(id){try{const d=C[id];if(!d)return true;return /gain[^.]*\bBlock\b/i.test(d.d||'')||/gainB\(/.test(String(d.f||''))}catch(e){return true}}
 {const st=document.createElement('style');st.textContent=`.card.tS .cbd.nb{background-image:url(${CFNB})!important}`;document.head.appendChild(st)}
 {const _cv2=cardV;cardV=function(c){const h=_cv2.apply(this,arguments);try{const id=c&&(c.id||c);const d=C[id];if(d&&d.t==='S'&&!cfGivesBlock(id))return h.replace('<i class="cbd"','<i class="cbd nb"')}catch(e){}return h}}
+
+/* v165: reward cards spaced apart so no badge or cost coin overlaps the next card, and the green Upgraded tag sits on top (Javi Dec 28). */
+{const st=document.createElement('style');st.textContent=`
+.scene .pick,.modal .pick{column-gap:32px!important;row-gap:34px!important}
+.modal .grid{column-gap:28px!important;row-gap:26px!important}
+.s-shop .scards1{column-gap:26px!important;row-gap:38px!important}
+.rwc .uptag{z-index:9!important;top:-20px!important}
+`;document.head.appendChild(st)}
 
 
 
