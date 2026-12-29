@@ -4289,10 +4289,11 @@ function aura(st,pw){
 }
 const HITM={eel:'elec',jelly:'elec',lure:'elec',spinner:'elec',squid:'ink',diver:'ink',ediver:'ink',cinder:'fire',moth:'fire',hound:'fire',crucible:'fire',bellows:'fire',hopper:'fire',crab:'chip',golem:'chip',urchin:'chip',rat:'chip',clock:'heart'};
 /* Javi's hit effect: his pixel slash and burst over the monster that was hit (12 frames, 0.8 s at normal game speed) */
-function jvFx(sp){if(!canFx()||!sp||!window.TWJV)return false;const w=Math.max(120,Math.min(240,sp.h*1.35)),h=w*.94;const d=document.createElement('div');d.className='vfx jvfx';Object.assign(d.style,{left:sp.x+'px',top:sp.y+'px',width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-(h*400/752)+'px',backgroundImage:'url('+TWJV.fx+')'});document.body.appendChild(d);anim(d,[{backgroundPosition:'0% 0'},{backgroundPosition:'100% 0'}],{duration:800,easing:'steps(12,jump-none)'}).then(()=>d.remove());return true}
-function jvBrk(sp){if(!canFx()||!sp||!window.TWJV)return;const h=Math.max(130,Math.min(270,sp.h*1.3)),w=h*.871;const d=document.createElement('div');d.className='vfx jvfx';Object.assign(d.style,{left:sp.x+'px',top:sp.y+'px',width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-h*.495+'px',backgroundImage:'url('+TWJV.bfx+')'});document.body.appendChild(d);anim(d,[{backgroundPosition:'0% 0'},{backgroundPosition:'100% 0'}],{duration:800,easing:'steps(12,jump-none)'}).then(()=>d.remove())}
-function jvGain(sp){if(!canFx()||!sp||!window.TWJV||!TWJV.gfx)return false;const h=Math.max(130,Math.min(290,sp.h*1.15)),w=h*886/1252;const d=document.createElement('div');d.className='vfx jvfx jvg';Object.assign(d.style,{left:sp.x+'px',top:(sp.y+sp.h/2)+'px',width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-h+'px',backgroundImage:'url('+TWJV.gfx+')'});document.body.appendChild(d);anim(d,[{backgroundPosition:'0% 0'},{backgroundPosition:'100% 0'}],{duration:800,easing:'steps(24,jump-none)'}).then(()=>d.remove());return true}
-function jvPow(){try{Snd.sfx('pow')}catch(_){}const el=document.getElementById('ent-p');if(!canFx()||!el||!window.TWJV)return;const sp=ctr(el.querySelector('.spr')||el);if(!sp)return;const h=Math.max(190,Math.min(440,sp.h*1.95)),w=h*.5625;const d=document.createElement('div');d.className='vfx jvfx jvpw';Object.assign(d.style,{left:sp.x+'px',top:(sp.y+sp.h/2)+'px',width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-h*.667+'px',backgroundImage:'url('+TWJV.pfx+')'});document.body.appendChild(d);anim(d,[{backgroundPosition:'0% 0'},{backgroundPosition:'100% 0'}],{duration:740,easing:'steps(22,jump-none)'}).then(()=>d.remove())}
+function jvFx(sp,uid){if(!canFx()||!sp||!window.TWJV)return false;const w=Math.max(120,Math.min(240,sp.h*1.35)),h=w*.94;const d=document.createElement('div');d.className='vfx jvfx';Object.assign(d.style,{left:sp.x+'px',top:sp.y+'px',width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-(h*400/752)+'px',backgroundImage:'url('+TWJV.fx+')'});document.body.appendChild(d);jvFollow(d,uid,q=>[q.x,q.y]);anim(d,[{backgroundPosition:'0% 0'},{backgroundPosition:'100% 0'}],{duration:800,easing:'steps(12,jump-none)'}).then(()=>d.remove());return true}
+function jvBrk(sp,uid){if(!canFx()||!sp||!window.TWJV)return;const h=Math.max(130,Math.min(270,sp.h*1.3)),w=h*.871;const d=document.createElement('div');d.className='vfx jvfx';Object.assign(d.style,{left:sp.x+'px',top:sp.y+'px',width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-h*.495+'px',backgroundImage:'url('+TWJV.bfx+')'});document.body.appendChild(d);jvFollow(d,uid,q=>[q.x,q.y]);anim(d,[{backgroundPosition:'0% 0'},{backgroundPosition:'100% 0'}],{duration:800,easing:'steps(12,jump-none)'}).then(()=>d.remove())}
+function jvGain(sp,uid){if(!canFx()||!sp||!window.TWJV||!TWJV.gfx)return false;const h=Math.max(130,Math.min(290,sp.h*1.15)),w=h*886/1252;const d=document.createElement('div');d.className='vfx jvfx jvg';Object.assign(d.style,{left:sp.x+'px',top:(sp.y+sp.h/2)+'px',width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-h+'px',backgroundImage:'url('+TWJV.gfx+')'});document.body.appendChild(d);jvFollow(d,uid,q=>[q.x,q.y+q.h/2]);anim(d,[{backgroundPosition:'0% 0'},{backgroundPosition:'100% 0'}],{duration:800,easing:'steps(24,jump-none)'}).then(()=>d.remove());return true}
+function jvPow(){try{Snd.sfx('pow')}catch(_){}const el=document.getElementById('ent-p');if(!canFx()||!el||!window.TWJV)return;const sp=ctr(el.querySelector('.spr')||el);if(!sp)return;const h=Math.max(190,Math.min(440,sp.h*1.95)),w=h*.5625;const d=document.createElement('div');d.className='vfx jvfx jvpw';Object.assign(d.style,{left:sp.x+'px',top:(sp.y+sp.h/2)+'px',width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-h*.667+'px',backgroundImage:'url('+TWJV.pfx+')'});document.body.appendChild(d);jvFollow(d,'p',q=>[q.x,q.y+q.h/2]);anim(d,[{backgroundPosition:'0% 0'},{backgroundPosition:'100% 0'}],{duration:740,easing:'steps(22,jump-none)'}).then(()=>d.remove())}
+function jvFollow(node,uid,fn){if(!node||!uid)return;const t0=performance.now();const tick=()=>{if(performance.now()-t0>2200)return;if(node.isConnected||performance.now()-t0<400){const el=document.getElementById('ent-'+uid);const sp=el&&ctr(el);if(sp&&node.isConnected){const p=fn(sp);node.style.left=p[0]+'px';node.style.top=p[1]+'px'}}else return;requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 function hitFlavor(u,sp){
  if(!canFx()||!sp)return;
  if(u==='p'){
@@ -5277,7 +5278,7 @@ function runFx(){
  const list=fx,seen={},played={};fx=[];let delay=0;
  for(const f of list){
   if(f.c==='lunge'){const el=document.getElementById('ent-'+f.u);if(el)el.classList.add('lunge');if(!played.wh){played.wh=1;Snd.sfx('foeatk')}delay=250;continue}
-  if(delay&&canFx())setTimeout(()=>oneFx(f,seen,played),delay);else oneFx(f,seen,played);
+  if(delay&&canFx())setTimeout(()=>oneFx(f,seen,played),delay);else requestAnimationFrame(()=>{try{oneFx(f,seen,played)}catch(e){}});
  }
 }
 const ZAP=c=>`<svg viewBox="-60 -60 120 120"><g fill="none" stroke-linecap="round"><path d="M-44,30 Q-6,-4 40,-38" stroke="${c}" stroke-width="9" opacity=".9"/><path d="M-40,40 Q2,8 46,-26" stroke="#fff" stroke-width="4"/><path d="M-30,48 Q8,22 44,-8" stroke="${c}" stroke-width="5" opacity=".7"/></g></svg>`;
@@ -5291,7 +5292,7 @@ function juiceNum(f,el,n){const t=String(f.t||'');let m,kind,txt,big=false;
  const e=document.createElement('div');const hv=kind==='dmg'?+String(txt).replace('-',''):0,huge=hv>=20;if(huge&&f.u!=='p')txt+='!';e.className='jf j'+kind+(big?' jbig':'')+(f.u==='p'&&kind==='dmg'?' jme':'')+(kind==='dmg'?' jnew'+(huge?' jhuge':''):'');
  const W=innerWidth,base=Math.max(26,Math.min(46,W*.085)),b2=Math.max(32,Math.min(60,W*.105)),sz=kind==='dmg'?(huge?b2*1.8:big?b2*1.4:b2):big?base*1.45:kind==='blk'?base*1.5:base;
  if(kind==='blk'){e.innerHTML=JSHIELD+'<b>'+txt+'</b>';e.style.setProperty('--sz',sz+'px');e.style.fontSize=(sz*.5)+'px'}else{e.textContent=txt;e.style.fontSize=sz+'px'}
- e.style.left=x+'px';e.style.top=y+'px';
+ e.style.left=x+'px';e.style.top=y+'px';try{jvFollow(e,f.u,q=>[q.x,q.y-q.h/2+q.h*(kind==='blk'?.14:.32)+(n-1)*30])}catch(_){}
  const calm=reduced()||!document.body.animate;
  if(calm){document.body.appendChild(e);if(e.animate)e.animate([{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.7},{opacity:0,transform:'translate(-50%,-110%)'}],{duration:1000,fill:'forwards'});setTimeout(()=>e.remove(),1050);return true}
  const s2=el.querySelector('.spr'),foe=f.u!=='p',stop=kind==='dmg'&&big?100:0;
@@ -5324,7 +5325,7 @@ function juiceCard(hel,t){if(!hel||!canFx())return false;const r=hel.getBounding
    c.animate([{transform:`translate3d(${ex}px,${ey}px,0) scale(.62) rotate(14deg)`,opacity:1},{transform:`translate3d(${(ex+ux*12).toFixed(1)}px,${(ey+uy*12).toFixed(1)}px,0) scale(.8,.34) rotate(10deg)`,opacity:1,offset:.35},{transform:`translate3d(${(ex-ux*26).toFixed(1)}px,${(ey-uy*26-10).toFixed(1)}px,0) scale(.42) rotate(-24deg)`,opacity:0}],{duration:230,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'}).onfinish=()=>c.remove();
    jClash(to,ux,uy);
    const el=document.getElementById('ent-'+t.uid),sp=el&&(el.querySelector('.spr')||el);
-   if(el)el.animate([{translate:'0px 0px'},{translate:`${(ux*16).toFixed(1)}px ${(uy*6).toFixed(1)}px`,offset:.22},{translate:`${(-ux*3).toFixed(1)}px 0px`,offset:.65},{translate:'0px 0px'}],{duration:300,easing:'ease-out'});
+   if(el)el.animate([{translate:'0px 0px'},{translate:`${(ux*16).toFixed(1)}px ${(uy*6).toFixed(1)}px`,offset:.22},{translate:`${(-ux*3).toFixed(1)}px 0px`,offset:.65},{translate:'0px 0px'}],{duration:300,easing:'ease-out',composite:'add'});
    if(sp)sp.animate([{transform:'scale(1,1)'},{transform:'scale(1.14,.86)',offset:.2},{transform:'scale(.95,1.05)',offset:.55},{transform:'scale(1,1)'}],{duration:300,easing:'ease-out',composite:'add'})};
  }
  setTimeout(()=>c.remove(),1000);
@@ -5350,9 +5351,9 @@ function oneFx(f,seen,played){
  if(f.c==='mothbite'){if(canFx()){const a=document.getElementById('ent-p');shoot(V.moth,a&&ctr(a),sp,{size:30,d:300,arc:-50,face:false})}once('sparkle')}
  if(f.c==='plate'){if(canFx())pop(V.shield,sp,{size:sp?Math.min(140,sp.h*.9):90,from:.8,to:1,d:300});once('clank')}
  if(f.c==='roar'){restart('roar');quake();once('alarm')}
- if(f.c==='brk'){jvBrk(sp);once('brk')}
- if(f.c==='dmg'){restart('hit');if(!(f.u!=='p'&&jvFx(sp)))hitFlavor(f.u,sp);once(f.u==='p'?'hurt':(+String(f.t).replace(/\D/g,'')>=12?'heavyhit':'hit'))}
- if(f.c==='blk'){if(canFx()&&!(f.t!=='Blocked'&&jvGain(sp)))pop(V.shield,sp,{size:sp?Math.min(160,sp.h*1.05):110,from:.7,to:1.08,d:420});if(f.t==='Blocked')once('clank');else{restart('guard');once('block')}}
+ if(f.c==='brk'){jvBrk(sp,f.u);once('brk')}
+ if(f.c==='dmg'){restart('hit');if(!(f.u!=='p'&&jvFx(sp,f.u)))hitFlavor(f.u,sp);once(f.u==='p'?'hurt':(+String(f.t).replace(/\D/g,'')>=12?'heavyhit':'hit'))}
+ if(f.c==='blk'){if(canFx()&&!(f.t!=='Blocked'&&jvGain(sp,f.u)))pop(V.shield,sp,{size:sp?Math.min(160,sp.h*1.05):110,from:.7,to:1.08,d:420});if(f.t==='Blocked')once('clank');else{restart('guard');once('block')}}
  if(f.c==='heal')once('heal');
  if(f.c==='pr'){once('press');const g=el.querySelector('.st.gauge');if(g){g.classList.remove('pump');void g.offsetWidth;g.classList.add('pump')}}
  if(f.c==='vent')once('vent');
@@ -8357,7 +8358,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">${typeof twIsApp==="function"&&twIsApp()?"App":"Web"} · Game version 168</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">${typeof twIsApp==="function"&&twIsApp()?"App":"Web"} · Game version 169</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -10917,7 +10918,7 @@ let cfSqBusy=0;
 /* v160: a small tag that says which build this is, App (the Android app) or Web (the website), so players can check they match before diving together */
 function twIsApp(){try{const C=window.Capacitor;if(C&&(typeof C.isNativePlatform==='function'?C.isNativePlatform():C.isNative))return true;return location.protocol==='capacitor:'}catch(_){return false}}
 
-function twBuild(){return (twIsApp()?'App':'Web')+' v168'}
+function twBuild(){return (twIsApp()?'App':'Web')+' v169'}
 {const st=document.createElement('style');st.textContent=`.hm-ver{white-space:nowrap;opacity:.75}
 .tw-fish svg{transform:scaleX(-1)}
 body.deskz .s-combat .field:not(.cofight) .foes>.ent,body.deskz .s-combat .field:not(.cofight) .foes.n2>.ent:nth-child(2),body.deskz .s-combat .field:not(.cofight) .foes.n3>.ent:nth-child(2){margin-bottom:calc(3.5vh + 26px)!important}
