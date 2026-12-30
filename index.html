@@ -4012,15 +4012,15 @@ const lvlOf=h=>{const x=META.xp[h]||0;let l=1;for(let i=1;i<LVLX.length;i++)if(x
 function migrateMeta(){if((META.xpv||0)>=2)return;META.lvOld=META.lvOld||{};for(const h in (META.xp||{})){const x=META.xp[h]||0;let l=1;for(let i=1;i<LVLX_OLD.length;i++)if(x>=LVLX_OLD[i])l=i+1;const lo=LVLX_OLD[l-1],hi=LVLX_OLD[l],f=hi?Math.max(0,Math.min(1,(x-lo)/(hi-lo))):0;META.lvOld[h]=Math.max(META.lvOld[h]||0,l);META.xp[h]=Math.round(LVLX[l-1]+f*(LVLX[l]-LVLX[l-1]))}META.xpv=2;saveMeta()}
 /*FATHOMFIX*/const fPend=()=>Math.floor((META.wins||0)/3)>(META.fUsed||0);
 function migFathom(){if(META.fUsed==null){META.fUsed=Math.floor((META.wins||0)/3);META.fathom=0;saveMeta()}}migrateMeta();migFathom();
-/* divers unlock by level: Wren from the start, Marla when any diver reaches level 5, Nix at level 10. Saves that already have dives keep every diver open. */
-const HUNL={marla:5,nix:10};
+/* divers unlock by level: Wren from the start, Marla when any diver reaches level 2, Nix at level 4, the Tinker at account level 5. Saves that already have dives keep every diver open. */
+const HUNL={marla:2,nix:4};const TKUNL=5;
 /* Fun dive: a separate mode where the player picks run twists. Normal and daily dives never get twists. */
 const TWISTS=[['gold','Gold Rush','Fights pay double gold.','Shops stock one fewer card.'],['net','Wide Net','Card rewards offer one more choice.','You can\u2019t skip them.'],['light','Light Pack','Start without 2 basic attacks and 2 basic blocks.','8 less max HP.'],['scrap','Scrap Storm','Any fight can drop a salvage part.','Elites drop no keepsake.'],['hoard','Keepsake Hoard','Start with 2 random keepsakes.','No blessing at the start.'],['brew','Tonic Brewer','4 tonic slots and more tonic drops.','Shops sell no tonics.'],['fog','Fog of the Deep','Most stops are Unknown rooms, full of surprises.','You can\u2019t plan your path.'],['kit','Polished Kit','Your starting deck is upgraded.','Air pockets only let you rest.'],['cross','Crossed Lines','Card rewards can include the other divers\u2019 cards.','You see one fewer choice.'],['quick','Quick Start','Draw 2 extra cards on each fight\u2019s first turn.','1 less energy that turn.'],['glass','Glass Hull','You deal 25% more damage.','You take 25% more.'],['shift','Shifting Tides','After each boss, 3 cards in your deck turn into new ones.','They may not fit your plan.']];
 const TWN=id=>(TWISTS.find(t=>t[0]===id)||[0,id])[1];
 const tw=id=>!!(S&&(S.fun||S.daily)&&S.tw&&S.tw.includes(id));
 let funPick=false,funTw=[];
 const topLvl=()=>Math.max(1,...Object.keys(HEROES).map(lvlOf));
-const heroOpen=h=>h==='tinker'?(acctLvl()>=15||!!(META.hOpen&&META.hOpen.tinker)):!HUNL[h]||topLvl()>=HUNL[h]||!!(META.hOpen&&META.hOpen[h]);
+const heroOpen=h=>h==='tinker'?(acctLvl()>=TKUNL||!!(META.hOpen&&META.hOpen.tinker)):!HUNL[h]||topLvl()>=HUNL[h]||!!(META.hOpen&&META.hOpen[h]);
 function migHero(){if(META.hOpen)return;META.hOpen={};if((META.runs||0)>0||Object.values(META.xp||{}).some(v=>v>0))for(const h in HUNL)META.hOpen[h]=1;saveMeta()}
 migHero();
 const LOCK={seize:2,oxid:2,windup:4,shammer:4,geyser:6,breach:6,boilover:9,governor:9,pstorm:12,rbloom:12,anchor:16,safety:16,
@@ -8362,7 +8362,7 @@ function csRow(){
  if(!CS.url)return `<div class="setrow cloud"><b>Cloud save</b><span>Sign-in and cloud save are coming soon. Your progress saves on this device.</span></div>`;
  if(!csOn())return `<div class="setrow cloud"><b>Cloud save</b><span>Sign in to keep your progress on every device. This works in the installed game at javiigonzalez85-lab.github.io/tidewound.</span></div>`;
  if(CSY.uid)return `<div class="setrow cloud"><b>Cloud save</b><span>Signed in as ${csHtml(CSY.email)}. ${CSY.last?'Saved '+csAgo(CSY.last)+'.':''}${CSY.err?' Last try didn\u2019t work: '+csHtml(CSY.err):''}${csMsg?' '+csHtml(csMsg):''}</span>${csDelAsk?`<span class="csdel">Delete your account and cloud save for good? This can\u2019t be undone. Your progress on this device stays.</span><div class="seg"><button data-act="cs-del-no">Cancel</button><button data-act="cs-del-yes" class="danger">Delete for good</button></div>`:`<div class="seg"><button data-act="cs-sync">Save now</button><button data-act="cs-out">Sign out</button><button data-act="cs-del">Delete account</button></div>`}</div>`;
- return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">${typeof twIsApp==="function"&&twIsApp()?"App":"Web"} · Game version 171</p></div>`}
+ return `<div class="setrow cloud signin"><b>Cloud save</b><span>Sign in to save your levels, looks and current dive to the cloud, and pick up on any device.</span><div class="csf"><input id="cs-em" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" value="${csHtml(csEm)}"><input id="cs-pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"></div><div class="seg"><button data-act="cs-in">Sign in</button><button data-act="cs-new">Create account</button></div>${csMsg?`<p class="csm">${csHtml(csMsg)}</p>`:''}<p class="csv">${typeof twIsApp==="function"&&twIsApp()?"App":"Web"} · Game version 172</p></div>`}
 /* the link in the confirm email opens the game with a sign-in attached: use it, so the player is signed in straight away */
 async function csFromLink(){let h;try{h=new URLSearchParams((location.hash||'').replace(/^#/,''))}catch(e){return}
  const clean=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
@@ -10107,7 +10107,7 @@ function petChap(){if(petOn()!=='vial')return;if(Math.random()<(pet5()?.4:.25)){
 
 /* v151: the Tinker, a fourth diver, with a wind-up clockwork crab. Wind makes the crab pinch the front monster at the end of every turn (then Wind halves). Shell makes the crab take hits for the Tinker (it resets each turn like Block). Spare Parts bolt onto cards in hand for the rest of the fight. */
 HEROES.tinker={n:'Tinker',hp:70,relics:['tkcrab','tkgrease'],deck:['tkwrench','tkwrench','tkwrench','tkwrench','tkguard','tkguard','tkguard','tkguard','tkwind','tkpocket'],tag:'The tinker',lore:'The Tinker mended clocks in the market arcade before the flood. Alone in the dark water, the Tinker built a friend out of scrap and springs: a wind-up crab that never stops ticking.',blurb:'A clockmaker who dives with a wind-up crab. Wind the crab up and it pinches the front monster at the end of every turn. Give it Shell and it takes the hits for you. Bolt Spare Parts onto your cards to make them stronger.'};
-HUNL.tinker=15;
+HUNL.tinker=TKUNL;
 BUILDS.tinker=[['Wind-Up','Wind the crab up so its pinch hits hard. Overwind makes it pinch twice and Steel Mainspring stops its Wind from halving.'],['Shell Guard','Pile Shell on the crab so it takes the hits. Snap Back hits as hard as the Shell, and Riveted Shell stops it from resetting.'],['Spare Parts','Bolt parts onto your best cards. Over-Engineer grows with every part, and Masterwork plays cards with 2 or more parts twice.']];
 GL.Wind='At the end of your turn the crab pinches the front monster for damage equal to its Wind. Then its Wind halves, rounded down.';
 GL.Shell='The crab guards you. Monster hits take away the crab\u2019s Shell before your Block and HP. Shell resets at the start of your turn, like Block.';
@@ -10254,9 +10254,9 @@ function tkBadges(k){const t=k.tk||{w:0,sh:0},now=performance.now(),sf=now-(k.tk
 {const _act=act;act=function(a,ds){try{const k=S&&S.combat;
  if(a==='tkbx'&&k){k.tkBolt=0;render();return}
  if(a==='hand'&&k&&k.tkBolt>0&&!busy){const c=k.hand[+ds.i];if(tkPartOk(c)){tkBolt(c);k.tkBolt--;k.sel=-1;render()}else toast('That card can\u2019t take a part.');return}
- if(a==='hlock'&&ds&&ds.id==='tinker'){toast('The Tinker unlocks at account level 15. Your account is level '+acctLvl()+'.');return}
+ if(a==='hlock'&&ds&&ds.id==='tinker'){toast('The Tinker unlocks at account level '+TKUNL+'. Your account is level '+acctLvl()+'.');return}
  }catch(e){}return _act.apply(this,arguments)}}
-{const _vp=vPick;vPick=function(){let h=_vp.apply(this,arguments);try{if(!heroOpen('tinker')){const p=Math.min(100,acctLvl()/15*100);h=h.replace(/(data-id="tinker" aria-label="Tinker, locked: )unlocks when any diver reaches level 15/,'$1unlocks at account level 15').replace(/(data-id="tinker"[\s\S]*?)Unlocks at level 15<\/i><span class="xpb"><em style="width:[^"]*"/,`$1Unlocks at account level 15</i><span class="xpb"><em style="width:${p}%"`)}}catch(e){}return h}}
+{const _vp=vPick;vPick=function(){let h=_vp.apply(this,arguments);try{if(!heroOpen('tinker')){const p=Math.min(100,acctLvl()/TKUNL*100);h=h.replace(new RegExp('(data-id="tinker" aria-label="Tinker, locked: )unlocks when any diver reaches level '+TKUNL),'$1unlocks at account level '+TKUNL).replace(new RegExp('(data-id="tinker"[\\s\\S]*?)Unlocks at level '+TKUNL+'</i><span class="xpb"><em style="width:[^"]*"'),`$1Unlocks at account level ${TKUNL}</i><span class="xpb"><em style="width:${p}%"`)}}catch(e){}return h}}
 if(VIEWS.pick===vPick)VIEWS.pick=vPick;
 
 /* v152 multiplayer stage 1: Dive together. A lobby inside the divers' sub: the host gets a 4-letter code, up to 4 divers join, each takes a seat (climbing down the hatch), picks a diver and taps Ready. The host dives when everyone is ready. For now the group starts the same dive (same map and monsters) and sees each other's progress, like Race a friend; shared map and team fights come in the next stages. */
@@ -10922,7 +10922,7 @@ let cfSqBusy=0;
 /* v160: a small tag that says which build this is, App (the Android app) or Web (the website), so players can check they match before diving together */
 function twIsApp(){try{const C=window.Capacitor;if(C&&(typeof C.isNativePlatform==='function'?C.isNativePlatform():C.isNative))return true;return location.protocol==='capacitor:'}catch(_){return false}}
 
-function twBuild(){return (twIsApp()?'App':'Web')+' v171'}
+function twBuild(){return (twIsApp()?'App':'Web')+' v172'}
 {const st=document.createElement('style');st.textContent=`.hm-ver{white-space:nowrap;opacity:.75}
 .tw-fish svg{transform:scaleX(-1)}
 body.deskz .s-combat .field:not(.cofight) .foes>.ent,body.deskz .s-combat .field:not(.cofight) .foes.n2>.ent:nth-child(2),body.deskz .s-combat .field:not(.cofight) .foes.n3>.ent:nth-child(2){margin-bottom:calc(3.5vh + 26px)!important}
